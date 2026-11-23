@@ -67,7 +67,7 @@ ok 187 · failed 0 · no image URL 2 (from `static/img/missions/manifest.json`)
 | `generated/site.json`    | 412,702        |
 | `generated/index.json`   | 28,292         |
 | `generated/scrolly.json` | 95,516         |
-| `generated/divisions/`   | 907,297        |
+| `generated/divisions/`   | 907,317        |
 | `generated/missions/`    | 2,893,050      |
 | `static/data/papers/`    | 37,951,204     |
-| **total**                | **42,288,061** |
+| **total**                | **42,288,081** |

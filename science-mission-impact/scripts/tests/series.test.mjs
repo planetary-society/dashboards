@@ -7,7 +7,8 @@ import {
 	buildWindowSeries,
 	foldYears,
 	monthOffset,
-	papersByYearMap
+	papersByYearMap,
+	papersPastCeiling
 } from '../lib/series.mjs';
 
 describe('papersByYearMap', () => {
@@ -204,5 +205,39 @@ describe('buildWindowSeries', () => {
 		assert.deepEqual(series.years, [2000, 2001, 2002, 2003, 2004, 2005]);
 		assert.deepEqual(series.papers, [1, 1, 0, 0, 0, 0]);
 		assert.deepEqual(series.citations, [1, 0, 1, 1, 0, 0]);
+	});
+});
+
+describe('papersPastCeiling', () => {
+	const at = (bibcode, day) => ({ bibcode, date: `${day}T00:00:00Z` });
+	it('counts papers from the cut to each natural end, before the until date, once each', () => {
+		const counts = papersPastCeiling([
+			// ended 2022-06-15: natural end 2024-07-01, so June 2024 counts and July does not
+			{ from: '2024-01-01', missionEnd: '2022-06-15', records: [
+				at('pre', '2023-12-01'), at('jun', '2024-06-01'), at('jul', '2024-07-01'), at('shared', '2025-03-01'), { bibcode: 'undated' }
+			] },
+			// still operating: runs to the until date
+			{ from: '2024-01-01', missionEnd: null, records: [
+				at('shared', '2025-03-01'), at('a', '2025-12-01'), at('partial', '2026-02-01')
+			] }
+		], 2, '2026-01-01');
+		assert.deepEqual([...counts], [[2024, 1], [2025, 2]]);
+	});
+
+	it('rolls a December end into the next year', () => {
+		const counts = papersPastCeiling([{ from: '2024-01-01', missionEnd: '2022-12-31', records: [
+			at('dec', '2024-12-01'), at('jan', '2025-01-01')
+		] }], 2, '2026-01-01');
+		assert.deepEqual([...counts], [[2024, 1]]);
+	});
+
+	it('adds to the window series as papers only', () => {
+		const { series, edges } = buildWindowSeries({
+			rows: [{ bibcode: 'x', year: 2023 }], citations: new Map([['x', ['2024ApJ...1']]]), citationYears: 3, asOfYear: 2026,
+			laterPapers: new Map([[2024, 5], [2025, 7]])
+		});
+		assert.deepEqual(series.papers, [1, 5, 7, 0]);
+		assert.deepEqual(series.citations, [0, 1, 0, 0]);
+		assert.equal(edges, 1);
 	});
 });

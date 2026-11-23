@@ -154,10 +154,11 @@ export function buildLifetimeSeries({ papers, citations, asOfYear }) {
  * @param {Map<string, string[]>} args.citations bibcode -> its representative citing list
  * @param {number} args.citationYears calendar years after publication that still count
  * @param {number} args.asOfYear
+ * @param {Map<number, number>} [args.laterPapers] year -> papers counted with no citations (papersPastCeiling)
  * @returns {{series: object|null, edges: number}} the series, and the citations counted into it
  */
-export function buildWindowSeries({ rows, citations, citationYears, asOfYear }) {
-	const papers = new Map();
+export function buildWindowSeries({ rows, citations, citationYears, asOfYear, laterPapers = new Map() }) {
+	const papers = new Map(laterPapers);
 	const cites = new Map();
 	const seen = new Set();
 	let edges = 0;
@@ -175,6 +176,41 @@ export function buildWindowSeries({ rows, citations, citationYears, asOfYear }) 
 		}
 	}
 	return { series: buildLifetimeSeries({ papers, citations: cites, asOfYear }), edges };
+}
+
+/**
+ * Papers a full-mission window cut at the maturity ceiling would hold uncut, for the by-year chart
+ * only: each mission's papers dated from its cut (`from`) to its natural end, and before `until`,
+ * each paper once. The natural end is upstream's publication_end: the first of the month after
+ * mission end + `postEndYears`, open while the mission operates (no end date). Their citation
+ * windows have not closed, so they carry no citations and stay out of every statistic.
+ *
+ * @param {{records: {bibcode: string, date?: string}[], from: string, missionEnd: string|null}[]} spans
+ * @param {number} postEndYears
+ * @param {string} until exclusive YYYY-MM-DD
+ * @returns {Map<number, number>} year -> papers
+ */
+export function papersPastCeiling(spans, postEndYears, until) {
+	const seen = new Set();
+	const out = new Map();
+	for (const { records, from, missionEnd } of spans) {
+		let stop = until;
+		if (missionEnd) {
+			const [y, m] = missionEnd.split('-').map(Number);
+			const next = (y + postEndYears) * 12 + m; // the month after the end month, as months since year 0
+			const end = `${Math.floor(next / 12)}-${String((next % 12) + 1).padStart(2, '0')}-01`;
+			if (end < stop) stop = end;
+		}
+		for (const { bibcode, date } of records) {
+			const day = date?.slice(0, 10);
+			// upstream's start <= date < end, on ADS's normalized `date`; an undated record is out
+			if (!(day >= from && day < stop) || seen.has(bibcode)) continue;
+			seen.add(bibcode);
+			const year = Number(day.slice(0, 4));
+			out.set(year, (out.get(year) ?? 0) + 1);
+		}
+	}
+	return out;
 }
 
 /**

@@ -86,7 +86,8 @@ import {
 	accumulateCitationYears,
 	buildLifetimeSeries,
 	buildWindowSeries,
-	papersByYearMap
+	papersByYearMap,
+	papersPastCeiling
 } from './lib/series.mjs';
 import { buildSite, byCost, byLaunch, tileSort } from './lib/site.mjs';
 import { loadClps } from './lib/clps.mjs';
@@ -887,10 +888,19 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 	const divisionFullAffiliations = new Map();
 	// where each institution record falls on the maps, worked out once for the missions and reused by the division
 	const placed = new WeakMap();
+	// Missions whose full-mission window stops at the maturity ceiling, for the chart's later papers.
+	const pastCeiling = [];
 	function* citationSources() {
-		for (const { id, shortTitle } of resolved) {
+		for (const { id, shortTitle, statsMission } of resolved) {
 			const included = new Set((rowsByMission.get(shortTitle) ?? []).map((row) => row.bibcode));
 			const records = paths.source.readMission(id, 'records').records ?? [];
+			const own = records.filter((r) => included.has(r.bibcode));
+			const cohort = statsMission.full_mission_cohort;
+			if (cohort?.status === 'available' && cohort.end_date_source === 'maturity_ceiling') {
+				const missionEnd = paths.source.readMission(id).mission?.mission_end_date || null;
+				if (missionEnd !== null && !/^\d{4}-\d{2}-\d{2}$/.test(missionEnd)) throw new PackagingError(`${id}: unreadable mission_end_date ${JSON.stringify(missionEnd)}`);
+				pastCeiling.push({ records: own, from: cohort.publication_end_date, missionEnd });
+			}
 			const citations = paths.source.readMission(id, 'citations').citations ?? {};
 			const institutions = new Map((paths.source.readMission(id, 'institutions').institutions ?? []).map((inst) => [inst.id, inst]));
 			// A preview run maps only its awaiting missions, and only in lifetime (their pages have no active view).
@@ -914,7 +924,7 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 				maps: affiliations && affiliationMaps(affiliations, institutions, id, placed),
 				fullMaps: fullAffiliations && affiliationMaps(fullAffiliations, institutions, id, placed)
 			});
-			yield { name: shortTitle, records: records.filter((r) => included.has(r.bibcode)), citations };
+			yield { name: shortTitle, records: own, citations };
 		}
 	}
 	const citationAudit = citationRepresentatives(citationSources(), divisionBest, { historyStatus: scopeLifetime.history_status, limits: config.citationHistory });
@@ -1003,11 +1013,13 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 	if (divisionLifetimeSeries) divisionLifetimeSeries.citationCoverage = coverage;
 	// The same chart in the Active Mission Window: its papers, and each paper's citations through its
 	// citation window. Checked against the scope's reported total like the lifetime series.
+	// Papers past the maturity ceiling still show, through the last completed year, without citations.
 	const { series: divisionFullSeries, edges: fullEdges } = buildWindowSeries({
 		rows: fullPapersJson.papers,
 		citations: citationOverrides,
 		citationYears: snapshot.fullPolicy.citationYears,
-		asOfYear
+		asOfYear,
+		laterPapers: papersPastCeiling(pastCeiling, snapshot.fullPolicy.postEndYears, `${asOfYear}-01-01`)
 	});
 	if (divisionFullSeries) {
 		divisionFullSeries.citationCoverage = citationCoverage({ expected: summaryFull.citations_total, observed: fullEdges,

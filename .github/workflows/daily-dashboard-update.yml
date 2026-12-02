@@ -163,8 +163,22 @@ jobs:
       # bake's delete-and-rebuild too.
       # Pushes made with GITHUB_TOKEN start no workflows, but they do start
       # the Pages branch build -- that is what publishes this commit.
-      - name: Commit & push changes
+      # The action never pulls, so it only commits; the next step pushes.
+      - name: Commit changes
+        id: commit
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: daily data refresh"
           file_pattern: "docs/data/cancellations/* docs/cancellations/** docs/sitemap.xml"
+          skip_push: true
+
+      # Another workflow (the hourly Day of Action job) may push to main while
+      # this runs; rebase onto it and retry instead of losing the day's data.
+      # The jobs write different files, so the rebase cannot conflict.
+      - name: Push changes
+        if: steps.commit.outputs.changes_detected == 'true'
+        run: |
+          # The action sets no persistent identity; the rebase needs a committer.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash scripts/ci/push-with-retry.sh

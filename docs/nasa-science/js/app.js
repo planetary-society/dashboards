@@ -11,7 +11,8 @@ import {
     getGeoidFromDistrict,
     fetchText,
     groupBy,
-    sumBy
+    sumBy,
+    IMPACT_REPORT_MIN_SPENDING
 } from '../../shared/js/utils.js';
 import { ValueBox, createScienceValueBoxes } from '../../shared/js/components/value-box.js';
 import { TabNavigation } from '../../shared/js/components/tabs.js';
@@ -39,7 +40,7 @@ class NASAScienceDashboard {
         this.fiscalYears = []; // Array of years, sorted descending (newest first)
         this.startYear = null; // Will be set from fiscalYears (oldest)
         this.endYear = null;   // Will be set from fiscalYears (newest)
-        this.minSpending = 50000; // Minimum spending threshold for "districts with spending"
+        this.minSpending = IMPACT_REPORT_MIN_SPENDING; // Minimum spending threshold for "districts with spending"
 
         // Raw data from CSVs
         this.districtRawData = [];
@@ -371,7 +372,6 @@ class NASAScienceDashboard {
      */
     initStateSelector() {
         this.stateSelector = new StateSelector('reports-table', {
-            minSpending: this.minSpending, // Threshold for PDF availability
             mapContainer: document.querySelector('.map-container'), // For mobile UX - hide map during selection
 
             onStateSelect: (stateAbbr, districts) => {

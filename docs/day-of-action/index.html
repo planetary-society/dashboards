@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Day of Action - The Planetary Society</title>
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="../shared/img/TPS_Logo_3Stack-White.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../shared/css/variables.css" />
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="../shared/css/components.css" />
+    <link rel="stylesheet" href="css/page.css" />
+
+    <script type="module" src="js/app.js"></script>
+    <!-- app.js's imports, fetched alongside it rather than after it: one round trip fewer before event.json and data.json. -->
+    <link rel="modulepreload" href="js/views.js" />
+    <link rel="modulepreload" href="js/vault.js" />
+    <link rel="modulepreload" href="js/offline.js" />
+    <link rel="modulepreload" href="vendor/marked.esm.js" />
+    <link rel="modulepreload" href="vendor/purify.es.mjs" />
+    <link rel="modulepreload" href="../shared/js/utils.js" />
+    <link rel="modulepreload" href="../shared/js/constants.js" />
+  </head>
+  <body>
+    <!-- Static ids carry a doa- prefix so they never collide with section anchors, which come from staff-written section names.
+         Visible copy comes from COPY in js/views.js; only the no-JavaScript message is written here. -->
+    <a class="doa-skip" href="#doa-main">Skip to content</a>
+
+    <!-- The shared Navbar's markup and classes without its <h1>: this page has its own visible heading. -->
+    <header class="navbar">
+      <div class="navbar-brand">
+        <a
+          href="https://www.planetary.org"
+          class="navbar-logo-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="../shared/img/TPS_Logo_3Stack-White.png"
+            alt="The Planetary Society"
+            class="navbar-logo"
+            width="141"
+            height="44"
+          />
+        </a>
+      </div>
+      <!-- One link is not navigation: no nav landmark. On the two event days it becomes "Call event line". -->
+      <div class="navbar-nav">
+        <a id="doa-nav-contact" class="navbar-contact" hidden>Contact</a>
+      </div>
+    </header>
+
+    <main id="doa-main" class="doa" tabindex="-1">
+      <!-- The black band: event title in every state; on the dashboard also the countdown, key dates and what is next. -->
+      <div id="doa-band" class="doa-band">
+        <div class="doa-band-inner">
+          <div class="doa-band-head">
+            <h1 id="doa-title" tabindex="-1">Day of Action</h1>
+            <p id="doa-greeting" class="doa-greeting" hidden></p>
+          </div>
+          <div id="doa-band-body" class="doa-band-body" hidden></div>
+        </div>
+      </div>
+
+      <div id="doa-latest" class="doa-latest" hidden></div>
+
+      <nav id="doa-jump" class="doa-jump" aria-label="Sections" hidden>
+        <ul id="doa-jump-list"></ul>
+        <p id="doa-jump-stale" class="doa-jump-stale" aria-hidden="true" hidden></p>
+      </nav>
+
+      <div class="doa-body">
+        <div id="doa-notice" class="doa-notice-area" role="status"></div>
+
+        <noscript>
+          <p class="error-message">This page needs JavaScript.</p>
+        </noscript>
+
+        <div id="doa-booting" class="doa-booting doa-narrow" aria-hidden="true">
+          <div class="skeleton doa-skel"></div>
+          <div class="skeleton doa-skel"></div>
+        </div>
+
+        <section id="doa-unlock" class="doa-narrow doa-form-box" aria-labelledby="doa-unlock-heading" hidden>
+          <h2 id="doa-unlock-heading"></h2>
+          <form id="doa-form" novalidate>
+            <label id="doa-email-label" for="doa-email" class="doa-label"></label>
+            <div id="doa-unlock-message" role="alert"></div>
+            <input
+              id="doa-email"
+              class="doa-input"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="go"
+              required
+            />
+            <button id="doa-unlock-button" type="submit" class="btn btn-primary doa-btn doa-btn-wide"></button>
+            <!-- The button already shows "Checking…"; this says it to screen readers. -->
+            <p id="doa-unlock-status" class="sr-only" role="status"></p>
+          </form>
+        </section>
+
+        <section id="doa-closed" class="doa-narrow doa-form-box" aria-labelledby="doa-closed-heading" hidden>
+          <h2 id="doa-closed-heading"></h2>
+          <p id="doa-closed-text" class="doa-lede"></p>
+          <div id="doa-closed-contact"></div>
+        </section>
+
+        <div id="doa-load-error" class="doa-narrow doa-load-error" hidden>
+          <p id="doa-load-error-text" tabindex="-1"></p>
+          <button id="doa-load-retry" type="button" class="btn btn-secondary doa-btn"></button>
+        </div>
+
+        <div id="doa-dashboard" class="doa-layout" hidden></div>
+      </div>
+    </main>
+
+    <!-- Outside <main>, so it is the page's contentinfo landmark. -->
+    <footer id="doa-footer" class="doa-footer" hidden>
+      <div class="doa-footer-inner">
+        <div id="doa-footer-contact"></div>
+        <button id="doa-sign-out" type="button" class="btn btn-secondary doa-btn"></button>
+      </div>
+    </footer>
+
+    <!-- Phone width only: the meeting-schedule button (and on the two event days a call button), fixed at the bottom. -->
+    <div id="doa-bar" class="doa-bar" hidden></div>
+  </body>
+</html>

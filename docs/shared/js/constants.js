@@ -42,6 +42,9 @@ export const STATE_NAMES = {
     'PR': 'Puerto Rico', 'VI': 'U.S. Virgin Islands'
 };
 
+// DC and the territories: no senators, and one non-voting House member each
+export const NON_STATE_CODES = ['DC', 'AS', 'GU', 'MP', 'PR', 'VI'];
+
 // Color palette - The Planetary Society branding
 export const COLORS = {
     // Brand colors
@@ -136,7 +139,9 @@ export const DATA_URLS = {
     fyAwards: '../data/cancellations/cancellations_for_convenience_awards_by_fiscal_year.csv',
     // NASA Science spending data
     scienceDistrict: '../data/science/NASA-district-Science-summary.csv',
-    scienceState: '../data/science/NASA-state-Science-summary.csv'
+    scienceState: '../data/science/NASA-state-Science-summary.csv',
+    // Member sentiment report index (Day of Action page)
+    sentimentManifest: '../data/sentiment/manifest.json'
 };
 
 // Contact information

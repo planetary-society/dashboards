@@ -1,0 +1,104 @@
+{
+  "_about": [
+    "SYNTHETIC fixture for the Day of Action dashboard build. No real people. Every email is @example.org.",
+    "Shape: { tabName: rows } exactly as the Sheets API returns values with UNFORMATTED_VALUE + SERIAL_NUMBER.",
+    "Dates are serial days since 1899-12-30: 46327=2026-11-01, 46357=2026-12-01, 46371=2026-12-15, 46402=2027-01-15, 46412=2027-01-25, 46418=2027-01-31, 46419=2027-02-01, 46420=2027-02-02, 46433=2027-02-15.",
+    "Times are fractions of a day: 0.375=09:00, 0.5=12:00, 0.3541666667=08:30, 0.7083333333=17:00.",
+    "Rows are ragged (trailing empty cells omitted). Keys starting with _ are not tabs.",
+    "Never-publish canaries: any address ('Example St'), phone ('555-01'), last name, 'secret-internal-note', 'DRAFT-NOT-PUBLISHED', 'Unpublished agenda row', 'Unpublished info row'.",
+    "Never-read canaries: the Registrations columns 'Status' and 'Sent to AA' and the whole 'Virtual Training Attendance' tab are real megasheet columns the build no longer reads. They stay here so tests can prove none of it reaches the output.",
+    "Registrations cases by row: 2 Ada (full data); 3 Grace (state as full name, district as VA-08, email with spaces and capitals, numeric-free); 4+5 Carl and Ann share one email (Ann has no district); 6 Mae cancelled (boolean); 7 no email; 8 Bob at-large; 9 Katherine no state or district; 10 Dana unrecognised state; 11 Eli odd Status; 12 Fay cancelled as the string TRUE; 13 Gus in DC with district 98; 14 blank first name; 15 Hal district 'AL' in Wyoming; 16 Ivy district TX-07 but State CA (warning, district wins); 17 Jo district 'banana' (warning, null); 18 Kim Sent to AA as the string FALSE; 19 and 20 are empty template rows exactly as the real megasheet returns them (unticked checkboxes and a '-' placeholder from a filled-down formula in 'Prev. D of As'): they are not registrants and must produce no warning.",
+    "Expected: 13 distinct registrant emails, 14 people. Dropped: rows 6, 7, 12.",
+    "Event Info: rows 2-8 have Section 'Updates' and are updates; rows 9-20 are info. Updates: rows 5 and 6 are invalid (bad date, missing title); row 4 is an unpublished draft; row 7 is empty; row 8 carries hostile Markdown for the browser check. Info: row 17 unpublished; row 18 has no Body (valid: a title and a link); row 19 has no Title (warning, left out); row 20 is the Schedules row (the meeting-schedule portal button, never an info card). Event Agenda: row 8 unpublished, row 9 bad date.",
+    "_settings is NOT a tab: it stands in for event.json's settings (fixture mode merges it over them; tests pass it as event settings). It has no contactEmail: that is event.json's top-level key.",
+    "The leak guard (a registrant email inside a published Event-tab cell or setting) is NOT triggered by this fixture; tests add such a cell themselves."
+  ],
+
+  "_settings": {
+    "dayOfMessage": "**Today is the day.** Check in at the registration table first.",
+    "afterEventMessage": "Thank you! Please file your meeting reports.",
+    "dashboardCloses": "2027-02-15",
+    "scheduleReleaseDate": "2027-01-25",
+    "dayOfPhone": "+1 202-555-0199"
+  },
+
+  "Registrations": [
+    ["Order Date", "No Show", "Canceled", "First Name", "Last Name", "Helper", "VIP", "Sent to AA", 2026, 30, "2025-10", 36, "2025-03", 17, 2024, 9, 2023, 8, 2022, 11, 2021, 10, 2020, 5, 2019, 5, "Status", "Prev. D of As", "Address Line 1", "City", "State", "ZIP", "District", "Phone", "Email", "Notes"],
+    [46327, false, false, "Ada", "Lovelace", false, false, true, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "First Time", 0, "1 Example St", "Pasadena", "CA", "91101", 12, "555-0101", "ada@example.org"],
+    [46327, false, false, "Grace", "Hopper", false, false, false, true, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Returning", 3, "2 Example St", "Arlington", "Virginia", "22201", "VA-08", "555-0102", "  Grace@Example.org "],
+    [46328, false, false, "Carl", "Sagan", false, false, true, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Returning", 5, "3 Example St", "Ithaca", "NY", "14850", 19, "555-0103", "sagan@example.org", "Bought both tickets"],
+    [46328, false, false, "Ann", "Druyan", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "First Time", 0, "3 Example St", "Ithaca", "NY", "14850", "", "555-0103", "sagan@example.org"],
+    [46329, false, true, "Mae", "Jemison", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "First Time", 0, "4 Example St", "Chicago", "IL", "60601", 7, "555-0104", "mae@example.org"],
+    [46329, false, false, "Nobody", "Noemail", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "First Time", 0, "5 Example St", "Denver", "CO", "80201", 1, "555-0105"],
+    [46330, false, false, "Bob", "Behnken", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Returning", 1, "6 Example St", "Anchorage", "AK", "99501", "At-Large", "555-0106", "bob@example.org"],
+    [46330, false, false, "Katherine", "Johnson", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "First Time", 0, "", "", "", "", "", "", "katherine@example.org"],
+    [46331, false, false, "Dana", "Scully", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Returning", 2, "8 Example St", "Cair Paravel", "Narnia", "00000", 3, "555-0108", "dana@example.org"],
+    [46331, false, false, "Eli", "Whitney", false, true, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "VIP guest", 0, "9 Example St", "Columbus", "OH", "43004", 3, "555-0109", "eli@example.org"],
+    [46332, false, "TRUE", "Fay", "Wray", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Returning", 1, "10 Example St", "Seattle", "WA", "98101", 7, "555-0110", "fay@example.org"],
+    [46332, false, false, "Gus", "Grissom", false, false, true, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Returning", 4, "11 Example St", "Washington", "DC", "20001", 98, "555-0111", "gus@example.org"],
+    [46333, false, false, "", "Anonymous", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "First Time", 0, "12 Example St", "Baltimore", "MD", "21201", 7, "555-0112", "noname@example.org"],
+    [46333, false, false, "Hal", "Clement", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "First Time", 0, "13 Example St", "Cheyenne", "WY", "82001", "AL", "555-0113", "hal@example.org"],
+    [46334, false, false, "Ivy", "League", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Returning", 2, "14 Example St", "Fresno", "CA", "93650", "TX-07", "555-0114", "ivy@example.org"],
+    [46334, false, false, "Jo", "March", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "First Time", 0, "15 Example St", "Boston", "MA", "02101", "banana", "555-0115", "jo@example.org"],
+    [46335, false, false, "Kim", "Stanley", false, false, "FALSE", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Returning", 6, "16 Example St", "Davis", "CA", "95616", "CA04", "555-0116", "kim@example.org"],
+    ["", false, false, "", "", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "-"],
+    ["", false, false, "", "", false, false, false, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "-"]
+  ],
+
+  "Virtual Training Attendance": [
+    ["Timestamp", "First Name", "Last Name", "Email"],
+    [46402.75, "Ada", "Lovelace", "Ada@example.org"],
+    [46402.76, "Carl", "Sagan", "sagan@example.org"],
+    [46402.77, "Stranger", "Danger", "not-registered@example.org"]
+  ],
+
+  "Overview": [
+    [],
+    ["", "", "Count", "", "", "", "State", "Participants", "Percentage", "", "", "Date"],
+    ["", "Active Registrations", 13, "", "", "", "AL - Alabama", "-", "-", "", "Training Day", 46418],
+    ["", "Total Registrations", 15, "", "", "", "AK - Alaska", 1, 0.0769, "", "Day of Action", 46419],
+    ["", "Groups", 0, "", "", "", "AS - American Samoa", "-", "-", "", "Registration Opened", 46327],
+    ["", "States Represented", 9, "", "", "", "AZ - Arizona", "-", "-"],
+    ["", "Districts Represented", 0, "", "", "", "AR - Arkansas", "-", "-", "", "Last Updated", 46357.4375],
+    [],
+    ["", "", "Event Date", "First Reg. Date", "Lead Time"],
+    ["", "2027 D of A", 46419, 46327, 92],
+    ["", "2026 D of A", 46132, 45999, 133],
+    ["", "Days until next D of A", 62]
+  ],
+
+  "Event Agenda": [
+    ["Publish", "Date", "Start", "End", "Title", "Location", "Link", "Details"],
+    [true, 46402, "", "", "Virtual training", "Online", "https://video.example.org/live", "Required for first-time participants."],
+    [true, 46412, "", "", "Meeting schedules released", "", "", ""],
+    [true, 46418, 0.5, 0.7083333333, "In-person training", "Example Hotel, Ballroom A", "https://maps.example.org/hotel", "Lunch provided."],
+    [true, 46419, 0.375, 0.7083333333, "Congressional meetings", "Capitol Hill", "", "Follow your personal schedule."],
+    [true, 46419, 0.3541666667, 0.375, "Check-in and breakfast", "Example Hotel, Lobby", "https://maps.example.org/hotel", ""],
+    [true, 46419, 0.7083333333, "", "Reception", "Example Hotel, Rooftop", "", ""],
+    [false, 46419, 0.25, "", "Unpublished agenda row", "Staff only", "", ""],
+    [true, "TBD", "", "", "Bad date agenda row", "", "", ""]
+  ],
+
+  "Event Info": [
+    ["Publish", "Section", "Date", "Title", "Body", "Link label", "Link URL", "Order", "Pin", "Internal notes"],
+    [true, "Updates", 46371, "Hotel block closes Friday", "Book by **Friday** using the link in [Travel](#travel).\n\n- Rooms are limited\n- Rate ends Dec 18", "", "", "", false, "secret-internal-note"],
+    [true, "Updates", 46357, "Welcome to the 2027 Day of Action", "We're glad you're coming. Start with the *Training* section.", "", "", "", true],
+    [false, "Updates", 46402, "DRAFT-NOT-PUBLISHED", "This draft must never appear.", "", "", "", false],
+    [true, "Updates", "next week", "Bad date row", "This row has a date that is not a date.", "", "", "", false],
+    [true, "Updates", 46402, "", "This row has no title.", "", "", "", false],
+    [],
+    [true, "Updates", 46402, "Formatting check", "A [bad link](javascript:alert(1)) and a [quote link](https://example.org/\" onmouseover=\"alert(1)) and raw <script>alert(1)</script> and <img src=x onerror=alert(1)> and a [phone](tel:+12025550199) and a [mail](mailto:advocacy@example.org).", "", "", "", false],
+    [true, "The Ask", "", "Our request", "Ask your members to **support NASA science** in the FY 2028 budget.", "Leave-behind (PDF)", "https://files.example.org/leave-behind.pdf", 1],
+    [true, "Training", "", "Before you arrive", "Watch the recording if you missed the live session.", "Training recording", "https://video.example.org/training", 2],
+    [true, "Training", "", "New to this?", "Start here: what a congressional meeting is like.", "", "", 2],
+    [true, "Training", "", "Welcome back", "What changed since last year.", "", "", 2],
+    [true, "Locations & check-in", "", "Check-in", "Check in at the Example Hotel lobby from 8:30 AM. Bring photo ID.", "Map", "https://maps.example.org/hotel", 3],
+    [true, "Day-of contacts", "", "Event line", "Call or text the event line: [+1 202-555-0199](tel:+12025550199).", "", "", 4],
+    [true, "After the event", "", "Meeting reports", "File a meeting report for every office you visited.", "Meeting report form", "https://forms.example.org/report", 5],
+    [true, "Travel", "", "Getting there", "Metro: Capitol South or Union Station.", "", "", ""],
+    [false, "Staff notes", "", "Unpublished info row", "Must never appear.", "", "", 9],
+    [true, "Travel", "", "Hotel booking", "", "Book a room", "https://hotel.example.org/block", ""],
+    [true, "Travel", "", "", "This row has no title.", "", "", ""],
+    [true, "Schedules", "", "Your meeting schedule", "Sign in with the email you registered with.", "", "https://schedule.example.org/tps", ""]
+  ]
+}

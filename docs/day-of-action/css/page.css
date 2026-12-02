@@ -1,0 +1,1833 @@
+/**
+ * Day of Action page styles. Builds on the shared tokens and components.
+ *
+ * Under a black band (countdown, key dates, what is next), five zones told apart by surface rather than card chrome:
+ *   schedule   one solid blue panel (the only saturated block)
+ *   logistics  the agenda timeline and "Need to know" on white
+ *   members    your members of Congress
+ *   resources  quiet link rows on white, in a grid of groups
+ *   updates    dated notes on light grey
+ * Phone: one column in that order, with the meeting-schedule button also in a bar fixed to the bottom.
+ * Wide screens (64rem): logistics then resources in a main column, with schedule, members and updates
+ * in a right-hand column.
+ *
+ * Contrast: white on --doa-blue-dark is 6.3:1 (the panel holds small text, so not Neptune #037CC2, 4.5:1);
+ * Comet Dust on black 11.6:1, Lunar Soil on black 6.3:1, Medium Neptune on black 9.4:1;
+ * Crater Shadow on white 10:1 and on Slushy Brine 9.1:1. Rocket Flame marks warnings only.
+ * Nested padding is in px so 200% text keeps a readable column on a phone.
+ */
+
+:root {
+  --doa-black: #000000;
+  --doa-ink: #1a1a1a;
+  --doa-blue: var(--blue-500); /* Neptune Blue: marks and large type only */
+  --doa-blue-dark: #0063a9; /* links, buttons and the schedule panel */
+  --doa-blue-hover: #004f88;
+  --doa-blue-mid: #80bde0; /* Medium Neptune: links and focus on black */
+  --doa-blue-light: #bfdef0; /* Light Neptune */
+  --doa-flame: var(--orange-500); /* Rocket Flame: warnings only */
+  --doa-brine: #f5f5f5; /* Slushy Brine */
+  --doa-comet: #c3c3c3; /* Comet Dust */
+  --doa-lunar: #8c8c8c; /* Lunar Soil */
+  --doa-crater: #414141; /* Crater Shadow */
+  --doa-panel-dark: #01141f; /* Neptune at 16% on black: the dark theme's highlighted panel */
+  --doa-rule: #dedede;
+  --doa-tap: 44px;
+  --doa-max: 76rem;
+  --doa-gutter: clamp(16px, 4vw, 40px);
+  --doa-ring: var(--doa-blue-dark); /* focus rings; lighter on black and on the solid blue panel */
+
+  /* Type scale */
+  --doa-fs-sm: var(--text-sm);
+  --doa-fs-base: var(--text-base);
+  --doa-fs-md: var(--text-xl);
+  --doa-fs-lg: 1.75rem;
+  --doa-fs-display: clamp(2.25rem, 1.5rem + 3.2vw, 3.5rem);
+}
+
+html {
+  scroll-padding-top: 3.5rem; /* clears the sticky jump nav, in rem so it grows with the text */
+  /* Jumps land at once: an email link's section is held in place while data above it loads. */
+  scroll-behavior: auto;
+}
+
+/* The offline notice under the jump nav can wrap to two lines on a phone. */
+html.doa-is-stale {
+  scroll-padding-top: 7rem;
+}
+
+body {
+  background: #ffffff;
+  color: var(--doa-ink);
+  overflow-wrap: anywhere; /* long pasted URLs wrap instead of widening the page */
+}
+
+.doa h1,
+.doa h2,
+.doa h3,
+.doa h4,
+.doa h5,
+.doa h6 {
+  color: inherit;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* ---------- focus and links ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--doa-ring);
+  outline-offset: 2px;
+}
+
+/* On black, and on the solid blue panel, rings are light (.doa-panel--quiet sets its own). */
+.navbar,
+.doa-band {
+  --doa-ring: var(--doa-blue-mid);
+}
+
+.doa-panel {
+  --doa-ring: #ffffff;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* A heading that a jump or a redraw moves focus to: a brief ring, so sighted keyboard users see where they are. */
+.doa :is(h1, h2, h3, h4, h5, p)[tabindex="-1"]:focus {
+  outline: 3px solid transparent;
+  outline-offset: 4px;
+  animation: doa-focus-flash 1800ms ease-out;
+}
+
+@keyframes doa-focus-flash {
+  0%,
+  45% {
+    outline-color: var(--doa-ring);
+  }
+  100% {
+    outline-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doa :is(h1, h2, h3, h4, h5, p)[tabindex="-1"]:focus {
+    animation: none;
+    outline-color: var(--doa-ring);
+  }
+}
+
+/* The shared buttons transition "all", which fades the focus ring in from white. */
+.btn,
+.navbar-nav a,
+.navbar-contact {
+  transition-property: background-color, border-color, color, box-shadow, transform;
+}
+
+a {
+  color: var(--doa-blue-dark);
+}
+
+a:hover {
+  color: var(--doa-blue-hover);
+}
+
+.doa-skip {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: var(--z-modal);
+  padding: 12px 16px;
+  background: #ffffff;
+  color: var(--doa-ink);
+  border-radius: 4px;
+}
+
+.doa-skip:focus {
+  top: 8px;
+}
+
+/* ---------- site header ---------- */
+
+/* On this page the jump nav is the sticky bar; two stacked sticky bars would eat a phone screen.
+   The bar grows with large text instead of clipping the Contact button. */
+.navbar {
+  position: static;
+  background: var(--doa-black);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--doa-crater);
+  height: auto;
+  min-height: 64px;
+  padding-block: 8px;
+}
+
+.navbar-contact {
+  min-height: var(--doa-tap);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------- the black band ---------- */
+
+.doa {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.doa:focus {
+  outline: none;
+}
+
+.doa-band {
+  background: var(--doa-black);
+  color: #ffffff;
+}
+
+.doa-band-inner {
+  max-width: var(--doa-max);
+  margin: 0 auto;
+  padding: 28px var(--doa-gutter) 32px;
+}
+
+.doa-band h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.doa-band--dashboard h1 {
+  font-size: var(--doa-fs-md);
+}
+
+.doa-greeting {
+  color: var(--doa-comet);
+  margin: 2px 0 0;
+}
+
+.doa-band-body {
+  margin-top: 20px;
+}
+
+.doa-now {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.doa-band a:not(.btn) {
+  color: var(--doa-blue-mid);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.doa-band a:not(.btn):hover {
+  color: #ffffff;
+}
+
+/* The countdown, or the after-event banner or the empty text in the same place. */
+.doa-phase {
+  margin: 0;
+  max-width: 16em;
+  text-wrap: balance;
+}
+
+.doa-phase--count {
+  font-size: var(--doa-fs-display);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+/* .doa-prose too, whose line height this replaces. */
+.doa-prose.doa-phase--banner {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.doa-phase--banner strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.doa-phase--quiet {
+  font-size: var(--doa-fs-md);
+  line-height: 1.4;
+  color: var(--doa-comet);
+}
+
+.doa-band-lead > * + * {
+  margin-top: 20px;
+}
+
+/* What is next on the agenda, and (Day of Action) the rows for what is on now and next. */
+.doa-next,
+.doa-today-row {
+  background: var(--doa-panel-dark);
+  border-left: 4px solid var(--doa-blue);
+}
+
+.doa-band .doa-next-label,
+.doa-band .doa-today-label {
+  font-size: var(--doa-fs-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--doa-blue-mid);
+  display: flex;
+  gap: 8px;
+}
+
+.doa-next {
+  padding: 16px 20px;
+}
+
+.doa-band .doa-next-label {
+  margin: 0 0 4px;
+  align-items: center;
+}
+
+.doa-next-title {
+  font-size: var(--doa-fs-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  margin: 0 0 4px;
+}
+
+.doa-next-meta {
+  color: var(--doa-comet);
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+.doa-band-side > * + * {
+  margin-top: 16px;
+}
+
+/* Day of Action, when nothing timed is left: a quiet line beside the headline. */
+.doa-band-step {
+  font-size: 1.0625rem;
+  margin-bottom: 0;
+  max-width: 40rem;
+}
+
+/* The staff's Day of Action message, under the headline. */
+.doa-band-note {
+  color: var(--doa-comet);
+  font-size: var(--doa-fs-base);
+  max-width: 40rem;
+}
+
+.doa-band-note strong {
+  color: #ffffff;
+}
+
+/* Day of Action: what is on now and what is next, one compact row each. */
+.doa-today {
+  display: grid;
+  gap: 8px;
+}
+
+.doa-today-row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: 16px;
+  padding: 12px 16px;
+}
+
+.doa-band .doa-today-label {
+  line-height: 1.5;
+  margin: 2px 0 0;
+  align-items: baseline;
+}
+
+/* "Happening now" gets a solid dot as well as its words. */
+.doa-today-row.is-now .doa-today-label::before,
+.doa-next--now .doa-next-label::before {
+  content: "";
+  flex: 0 0 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--doa-blue-mid);
+  align-self: center;
+}
+
+.doa-today-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.doa-today-meta {
+  color: var(--doa-comet);
+  font-size: 0.9375rem;
+  margin: 2px 0 0;
+}
+
+@media (max-width: 30rem) {
+  .doa-today-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Before you go: the next few deadlines, dated. */
+.doa-band .doa-before-title {
+  font-size: var(--doa-fs-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--doa-comet);
+  margin: 0 0 6px;
+}
+
+.doa-before-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.doa-before-list li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin: 0;
+}
+
+.doa-before-date {
+  flex: 0 0 4.25rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.doa-band .doa-before-list a {
+  padding-block: 0.6em; /* a taller hit area without moving the text */
+}
+
+/* The Day of Action band is shorter, so the schedule button in the right rail is on the first screen. */
+.doa-band[data-phase="event"] .doa-band-inner {
+  padding-block: 20px 24px;
+}
+
+.doa-band[data-phase="event"] .doa-band-body {
+  margin-top: 14px;
+}
+
+.doa-band[data-phase="event"] .doa-now {
+  gap: 20px;
+}
+
+.doa-band[data-phase="event"] .doa-phase--count {
+  font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+}
+
+/* ---------- the date track ---------- */
+
+.doa-track {
+  position: relative;
+  container-type: inline-size;
+}
+
+.doa-track-stops {
+  list-style: none;
+  margin: 0;
+  padding: 30px 0 0;
+  display: flex;
+}
+
+.doa-stop {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 26px 6px 0;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.doa-stop-dot {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--doa-black);
+  border: 2px solid #ffffff;
+}
+
+.doa-stop-date,
+.doa-stop-title {
+  display: block;
+}
+
+.doa-stop-date {
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.9375rem;
+}
+
+.doa-stop-title {
+  color: var(--doa-comet);
+  font-size: var(--doa-fs-sm);
+}
+
+/* Done: filled grey dot and greyed words. Today: the large Neptune dot and white words. */
+.doa-stop.is-done .doa-stop-dot {
+  background: var(--doa-comet);
+  border-color: var(--doa-comet);
+}
+
+.doa-stop.is-done .doa-stop-date {
+  color: var(--doa-comet);
+  font-weight: var(--font-weight-medium);
+}
+
+.doa-stop.is-done .doa-stop-title {
+  color: var(--doa-lunar);
+}
+
+.doa-stop.is-today .doa-stop-dot {
+  width: 24px;
+  height: 24px;
+  background: var(--doa-blue);
+  border: 3px solid #ffffff;
+}
+
+.doa-stop.is-today .doa-stop-title {
+  color: #ffffff;
+}
+
+/* The line: dashed ahead of today, solid behind it. */
+.doa-track-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38px;
+  height: 2px;
+  border-top: 2px dashed var(--doa-lunar);
+}
+
+.doa-track-progress {
+  position: absolute;
+  left: 0;
+  top: -2px;
+  height: 2px;
+  width: var(--today);
+  background: #ffffff;
+}
+
+.doa-track-today {
+  position: absolute;
+  left: var(--today);
+  bottom: -8px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 1;
+}
+
+.doa-track-today.is-start {
+  transform: none;
+  align-items: flex-start;
+}
+
+.doa-track-today.is-end {
+  transform: translateX(-100%);
+  align-items: flex-end;
+}
+
+.doa-track-today-label {
+  font-size: var(--doa-fs-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.doa-track-today-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--doa-blue);
+  border: 3px solid #ffffff;
+}
+
+.doa-track-today.is-on-stop .doa-track-today-dot {
+  visibility: hidden; /* the stop itself is drawn as today */
+}
+
+/* The one page-load moment: today's marker slides along the line to where it belongs. */
+/* Fill backwards only: once it ends the element's own left/width apply (an implicit end keyframe
+   holding var(--today) was seen to fall back to 0 in Chromium after a repaint). */
+.doa-track--intro .doa-track-today {
+  animation: doa-slide 1100ms var(--ease-out-expo) 150ms backwards;
+}
+
+.doa-track--intro .doa-track-progress {
+  animation: doa-grow 1100ms var(--ease-out-expo) 150ms backwards;
+}
+
+@keyframes doa-slide {
+  from {
+    left: 0;
+  }
+  to {
+    left: var(--today);
+  }
+}
+
+@keyframes doa-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--today);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doa-track--intro .doa-track-today,
+  .doa-track--intro .doa-track-progress {
+    animation: none;
+  }
+}
+
+/* Too narrow for a line across (a phone, or large text): the dates as a short vertical list, date then title. */
+@container (max-width: 27.99rem) {
+  .doa-track-rail {
+    display: none;
+  }
+
+  .doa-track-stops {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .doa-stop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+    text-align: left;
+    padding: 0 0 10px 34px;
+  }
+
+  .doa-stop-date {
+    flex: 0 0 3.75rem;
+  }
+
+  .doa-stop::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 12px;
+    bottom: -12px;
+    width: 2px;
+    background: var(--doa-lunar);
+  }
+
+  .doa-stop:last-child::before {
+    content: none;
+  }
+
+  .doa-stop-dot {
+    left: 12px;
+    top: 11px;
+  }
+}
+
+/* ---------- latest update strip ---------- */
+
+.doa-latest {
+  background: var(--doa-brine);
+  border-bottom: 1px solid var(--doa-rule);
+}
+
+.doa-latest-inner {
+  max-width: var(--doa-max);
+  margin: 0 auto;
+  padding: 0 var(--doa-gutter);
+}
+
+.doa-latest-link {
+  display: inline-block;
+  padding: 11px 0;
+  min-height: var(--doa-tap);
+  color: var(--doa-ink);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.doa-latest-label {
+  color: var(--doa-crater);
+}
+
+.doa-latest-title {
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--doa-blue-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.doa-latest-link:hover {
+  color: var(--doa-blue-dark);
+}
+
+/* ---------- jump nav ---------- */
+
+.doa-jump {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: #ffffff;
+  border-bottom: 1px solid var(--doa-comet);
+}
+
+.doa-jump ul {
+  position: relative; /* offsetLeft of the links is measured from here */
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 max(4px, calc(var(--doa-gutter) - 12px));
+  max-width: var(--doa-max);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.doa-jump ul::-webkit-scrollbar {
+  display: none;
+}
+
+.doa-jump li {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.doa-jump a {
+  display: block;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  line-height: var(--doa-tap);
+  padding: 0 12px;
+  color: var(--doa-ink);
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.doa-jump a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 10px;
+}
+
+/* Where you are: a thick Neptune rule and heavier type, so it never reads like a hover. */
+.doa-jump a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 10px;
+  font-weight: var(--font-weight-semibold);
+  text-decoration-color: var(--doa-blue);
+}
+
+/* Unseen updates, beside "Updates". */
+.doa-nav-count {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 0.45em;
+  border-radius: var(--border-radius-full);
+  background: var(--doa-blue-dark);
+  color: #ffffff;
+  font-size: var(--doa-fs-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: 0.05em;
+}
+
+/* Arrows at whichever end has entries off-screen (only on very narrow screens or large text). */
+.doa-jump.doa-more-left::before,
+.doa-jump.doa-more-right::after {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  height: var(--doa-tap);
+  width: 32px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  color: var(--doa-ink);
+  font-size: var(--text-lg);
+  pointer-events: none;
+}
+
+.doa-jump.doa-more-left::before {
+  content: "‹";
+  left: 0;
+  padding-left: 8px;
+}
+
+.doa-jump.doa-more-right::after {
+  content: "›";
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+
+.doa-jump-stale {
+  margin: 0;
+  padding: 4px 16px;
+  background: var(--doa-brine);
+  border-top: 2px solid var(--doa-flame);
+  color: var(--doa-ink);
+  font-size: var(--doa-fs-sm);
+  text-align: center;
+}
+
+/* ---------- page body and zones ---------- */
+
+.doa-body {
+  max-width: var(--doa-max);
+  margin: 0 auto;
+  padding: 32px var(--doa-gutter) 48px;
+}
+
+.doa-narrow {
+  max-width: 34rem;
+}
+
+.doa-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/*
+ * Page order is the phone order: schedule, logistics, members, resources, updates. The schedule zone is
+ * first so keyboard and screen-reader users reach it early; wide screens put it at the top of a right-hand
+ * column with members and updates under it, and logistics then resources in the main column.
+ */
+@media (min-width: 64rem) {
+  .doa-now {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 56px;
+    row-gap: 36px;
+  }
+
+  .doa-band-lead {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .doa-band-side {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .doa-band[data-phase="event"] .doa-band-side {
+    align-self: start;
+  }
+
+  .doa-now:not(:has(> .doa-band-side)) > .doa-band-lead {
+    grid-column: 1 / -1;
+  }
+
+  .doa-track {
+    grid-column: 1 / -1;
+  }
+
+  /*
+   * Main column: logistics then resources. Right column: schedule, members, then updates. Each column
+   * stacks without waiting for the other: logistics spans the first three rows and updates the last two,
+   * so schedule and members alone set the first two rows and resources alone the last. Any slack lands
+   * in the flexible third row: under members, or above resources.
+   */
+  .doa-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: clamp(32px, 4vw, 64px);
+    row-gap: 0;
+  }
+
+  .doa-zone--schedule {
+    grid-column: 2;
+    grid-row: 1;
+    padding-bottom: 40px;
+  }
+
+  .doa-zone--logistics {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    padding-bottom: 56px;
+  }
+
+  .doa-zone--members {
+    grid-column: 2;
+    grid-row: 2;
+    padding-bottom: 40px;
+  }
+
+  .doa-zone--resources {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .doa-zone--updates {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    align-self: start;
+  }
+}
+
+.doa-zone-title {
+  font-size: var(--doa-fs-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+/* Logistics carries the band's black down into the page. */
+.doa-zone--logistics > .doa-zone-title {
+  padding-bottom: 10px;
+  border-bottom: 4px solid var(--doa-black);
+}
+
+.doa-zone--resources > .doa-zone-title {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--doa-comet);
+}
+
+.doa-sub-title {
+  font-size: var(--doa-fs-md);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 12px;
+}
+
+.doa-meta {
+  color: var(--doa-crater);
+  font-size: var(--doa-fs-sm);
+  margin-bottom: 4px;
+}
+
+.doa-empty {
+  color: var(--doa-crater);
+}
+
+.doa-booting {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doa-skel {
+  height: 5rem;
+}
+
+/* Loading blocks are flat: no shimmer gradient. */
+.doa .skeleton {
+  background: var(--doa-brine);
+  animation: none;
+}
+
+/* ---------- buttons ---------- */
+
+.doa-btn {
+  min-height: var(--doa-tap);
+  padding: 8px 20px;
+  font-size: var(--doa-fs-base);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  border-radius: 4px;
+}
+
+.doa-btn-small {
+  font-size: var(--doa-fs-sm);
+  padding: 8px 16px;
+}
+
+.doa-btn-wide {
+  width: 100%;
+}
+
+.doa .btn-primary {
+  background-color: var(--doa-blue-dark);
+  box-shadow: none;
+}
+
+.doa .btn-primary:hover {
+  background-color: var(--doa-blue-hover);
+}
+
+.doa .btn-secondary {
+  color: var(--doa-ink);
+  border: 1px solid var(--doa-lunar);
+}
+
+.doa-btn-outline {
+  background: transparent;
+  color: var(--doa-black);
+  border: 2px solid var(--doa-black);
+}
+
+.doa-btn-outline:hover {
+  background: var(--doa-black);
+  color: #ffffff;
+}
+
+.doa-btn-light {
+  background: #ffffff;
+  color: var(--doa-black);
+  border: 2px solid #ffffff;
+}
+
+.doa-btn-light:hover {
+  background: var(--doa-blue-light);
+  border-color: var(--doa-blue-light);
+  color: var(--doa-black);
+}
+
+.doa .btn:disabled {
+  cursor: progress;
+  opacity: 0.75;
+  transform: none;
+}
+
+.doa-action {
+  margin: 12px 0;
+}
+
+.doa-action a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--doa-tap);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A link that opens a new tab, on a button: a small arrow (the words are in the screen-reader text). */
+.doa-ext {
+  margin-left: 0.4em;
+  font-size: 0.85em;
+  font-weight: var(--font-weight-normal);
+}
+
+/* On the big centred buttons the arrow sits in the corner, so it never pushes the label onto another line. */
+.doa-panel-btn,
+.doa-bar-btn {
+  position: relative;
+}
+
+.doa-panel-btn .doa-ext,
+.doa-bar-btn .doa-ext {
+  position: absolute;
+  top: 4px;
+  right: 7px;
+  margin: 0;
+}
+
+/* The event line: label over number, centred, full width. */
+.doa-phone {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: center;
+  gap: 2px;
+  padding-block: 10px;
+}
+
+.doa-phone-number {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.doa-band-side > .doa-action {
+  margin: 16px 0 0;
+}
+
+.doa-band-side > .doa-action:first-child {
+  margin-top: 0;
+}
+
+/* ---------- unlock, closed and error states ---------- */
+
+.doa-form-box {
+  border-top: 4px solid var(--doa-black);
+  padding-top: 20px;
+}
+
+.doa-form-box h2 {
+  font-size: var(--doa-fs-lg);
+  margin-bottom: 8px;
+}
+
+.doa-lede {
+  margin-bottom: 20px;
+}
+
+.doa-label {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 4px;
+}
+
+.doa-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  font-size: 1rem; /* 16px keeps iOS from zooming on focus */
+  color: var(--doa-ink);
+  background: #ffffff;
+  border: 2px solid var(--doa-crater);
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.doa-input[aria-invalid="true"] {
+  border-color: var(--red-700);
+}
+
+/* An empty live region stays in the accessibility tree but takes no space. */
+#doa-unlock-message:empty {
+  margin: 0;
+}
+
+.doa-load-error {
+  border-left: 4px solid var(--doa-flame);
+  background: var(--doa-brine);
+  padding: 16px 20px;
+}
+
+.doa-load-error p {
+  margin-bottom: 8px;
+}
+
+/* ---------- notices ---------- */
+
+.doa-notice {
+  border-left: 4px solid var(--doa-blue-dark);
+  background: var(--doa-blue-light);
+  padding: 12px 16px;
+  margin-bottom: 24px;
+}
+
+.doa-notice p {
+  margin-bottom: 8px;
+}
+
+.doa-notice > :last-child {
+  margin-bottom: 0;
+}
+
+.doa-notice--warn {
+  border-left-color: var(--doa-flame);
+  background: var(--doa-brine);
+}
+
+/* ---------- staff-written prose and in-text links ---------- */
+
+.doa-prose {
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.doa-prose a,
+.doa-line a,
+.doa-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Inline links in a sentence (the contact line, links in staff prose): a taller hit area without moving the text. */
+.doa-line a,
+.doa-prose a {
+  padding-block: 0.6em;
+  margin-inline: -2px;
+  padding-inline: 2px;
+}
+
+.doa-prose p,
+.doa-prose ul,
+.doa-prose ol,
+.doa-prose blockquote {
+  margin-bottom: 12px;
+}
+
+.doa-prose ul,
+.doa-prose ol {
+  padding-left: 1.25rem;
+}
+
+.doa-prose blockquote {
+  border-left: 3px solid var(--doa-comet);
+  padding-left: 12px;
+  color: var(--doa-crater);
+}
+
+.doa-prose h3,
+.doa-prose h4,
+.doa-prose h5,
+.doa-prose h6 {
+  font-size: var(--doa-fs-base);
+  margin: 12px 0 8px;
+}
+
+.doa-prose > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- badges ---------- */
+
+.doa-badge {
+  display: inline-block;
+  font-size: var(--doa-fs-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  padding: 0.1em 0.55em;
+  border-radius: var(--border-radius-full);
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+
+.doa-badge--new,
+.doa-badge--now {
+  background: var(--doa-blue-dark);
+  color: #ffffff;
+}
+
+.doa-badge--next {
+  border: 1px solid var(--doa-blue-dark);
+  color: var(--doa-blue-dark);
+}
+
+.doa-badge--pinned,
+.doa-badge--past {
+  background: #e4e4e4;
+  color: var(--doa-ink);
+}
+
+/* ---------- folds ---------- */
+
+.doa-fold {
+  margin-top: 16px;
+  border-top: 1px solid var(--doa-rule);
+}
+
+.doa-fold > summary {
+  min-height: var(--doa-tap);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--doa-blue-dark);
+  font-weight: var(--font-weight-semibold);
+  list-style: none;
+}
+
+.doa-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.doa-fold > summary::before {
+  content: "▸";
+}
+
+.doa-fold[open] > summary::before {
+  content: "▾";
+}
+
+.doa-fold > summary:hover {
+  text-decoration: underline;
+}
+
+/* ---------- logistics: the agenda timeline ---------- */
+
+.doa-agenda {
+  container-type: inline-size;
+}
+
+.doa-day + .doa-day,
+.doa-agenda .doa-fold .doa-day {
+  margin-top: 8px;
+}
+
+.doa-day-label {
+  font-size: var(--doa-fs-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--doa-crater);
+  margin: 16px 0 12px;
+}
+
+.doa-day.is-today .doa-day-label {
+  color: var(--doa-black);
+  font-size: 1.0625rem;
+}
+
+.doa-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Each item is a dot on one vertical line; the line runs from this dot to the next one. */
+.doa-tl-item {
+  --dot-x: 9px;
+  position: relative;
+  padding: 0 0 22px 34px;
+  margin: 0;
+}
+
+.doa-tl-item::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--dot-x) - 1px);
+  top: 12px;
+  bottom: -12px;
+  width: 2px;
+  background: var(--doa-comet);
+}
+
+.doa-tl-item:last-child::before {
+  content: none;
+}
+
+.doa-tl-item::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--dot-x) - 8px);
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--doa-crater);
+}
+
+.doa-tl-item.is-now::after {
+  background: var(--doa-blue-dark);
+  border-color: var(--doa-blue-dark);
+  box-shadow: 0 0 0 4px var(--doa-blue-light);
+}
+
+.doa-tl-item.is-next::after {
+  border: 4px solid var(--doa-blue-dark);
+}
+
+.doa-tl-item.is-past::after {
+  background: var(--doa-lunar);
+  border-color: var(--doa-lunar);
+}
+
+.doa-tl-item.is-past {
+  color: var(--doa-crater);
+}
+
+.doa-tl-item p {
+  margin-bottom: 2px;
+}
+
+.doa-tl-when {
+  font-size: var(--doa-fs-base);
+  line-height: 1.4;
+  font-weight: var(--font-weight-semibold);
+  color: var(--doa-crater);
+}
+
+.doa-tl-item .doa-tl-where {
+  font-size: 0.9375rem;
+}
+
+.doa-tl-title {
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.doa-tl-item.is-now .doa-tl-title {
+  font-size: var(--doa-fs-md);
+}
+
+.doa-tl-item .doa-prose {
+  font-size: 0.9375rem;
+}
+
+/* Room for a time column: time | line | what and where. */
+@container (min-width: 36rem) {
+  .doa-tl-item {
+    --dot-x: calc(11rem + 16px);
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 32px;
+    padding-left: 0;
+  }
+
+  .doa-tl-item > * {
+    grid-column: 2;
+  }
+
+  .doa-tl-item > .doa-tl-when {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    text-align: right;
+    padding-top: 1px;
+  }
+
+  .doa-tl-when .doa-badge {
+    margin-top: 4px;
+  }
+}
+
+/* ---------- logistics: need to know ---------- */
+
+.doa-need {
+  margin-top: 36px;
+}
+
+.doa-need-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 28px 36px;
+}
+
+.doa-group--logistics {
+  border-top: 3px solid var(--doa-black);
+  padding-top: 12px;
+}
+
+.doa-group-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 8px;
+}
+
+.doa-row + .doa-row {
+  margin-top: 16px;
+}
+
+.doa-row-title {
+  font-size: var(--doa-fs-base);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 2px;
+}
+
+.doa-row .doa-prose {
+  font-size: 0.9375rem;
+}
+
+.doa-row .doa-action {
+  margin: 8px 0 0;
+}
+
+/* ---------- resources ---------- */
+
+.doa-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 32px 36px;
+}
+
+.doa-group--resource .doa-row {
+  padding-top: 12px;
+  border-top: 1px solid var(--doa-rule);
+}
+
+.doa-group--resource .doa-row + .doa-row {
+  margin-top: 12px;
+}
+
+.doa-group--resource .doa-action {
+  margin: 0;
+}
+
+/* Resource links, member background links and report links: full-width rows, at least 44px tall. */
+.doa-action a.doa-row-link {
+  display: flex;
+  width: 100%;
+  min-height: var(--doa-tap);
+  align-items: center;
+  padding-block: 6px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.doa-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.doa-links li {
+  margin: 0;
+  border-top: 1px solid var(--doa-rule);
+}
+
+.doa-links a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--doa-tap);
+  padding: 6px 0;
+  font-size: 0.9375rem;
+}
+
+/* ---------- schedule: the blue panel ---------- */
+
+.doa-panel {
+  background: var(--doa-blue-dark);
+  color: #ffffff;
+  padding: 24px;
+  border-radius: 4px;
+}
+
+.doa-panel-title {
+  font-size: var(--doa-fs-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.doa-panel .doa-action {
+  margin: 0;
+}
+
+.doa-panel-btn {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 20px;
+  background: #ffffff;
+  color: var(--doa-blue-dark);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+.doa-panel-btn:hover {
+  background: var(--doa-blue-light);
+  color: var(--doa-black);
+}
+
+.doa-panel-note {
+  font-size: 0.9375rem;
+  margin: 14px 0 0;
+}
+
+.doa-panel-note + .doa-panel-note {
+  margin-top: 8px;
+}
+
+.doa-panel a:not(.btn) {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* No schedule link yet: only the note, on a quieter light panel. */
+.doa-panel--quiet {
+  background: var(--doa-blue-light);
+  color: var(--doa-ink);
+  --doa-ring: var(--doa-blue-dark);
+}
+
+/* The darker blue: 4.5:1 or better on Light Neptune. */
+.doa-panel--quiet a:not(.btn) {
+  color: var(--doa-blue-hover);
+}
+
+/* Before the release date: when the schedule opens, as plain words. */
+.doa-panel-opens {
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+.doa-panel-explain {
+  margin-top: 10px;
+}
+
+.doa-panel--quiet .doa-panel-title {
+  font-size: var(--doa-fs-md);
+  margin-bottom: 8px;
+}
+
+.doa-panel--quiet .doa-panel-note:first-of-type {
+  margin-top: 0;
+}
+
+/* ---------- members of Congress ---------- */
+
+.doa-members {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.doa-place-title {
+  font-size: var(--doa-fs-base);
+  font-weight: var(--font-weight-semibold);
+  margin: 12px 0 4px;
+}
+
+.doa-place {
+  color: var(--doa-crater);
+  margin-bottom: 4px;
+}
+
+.doa-place-group + .doa-place-group {
+  margin-top: 20px;
+}
+
+.doa-members li {
+  padding: 10px 0;
+  border-top: 1px solid var(--doa-rule);
+  margin: 0;
+}
+
+.doa-member {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 0;
+}
+
+.doa-party {
+  font-weight: var(--font-weight-normal);
+  color: var(--doa-crater);
+}
+
+.doa-members .doa-meta,
+.doa-members .doa-action {
+  margin: 0;
+}
+
+.doa-members .doa-action a {
+  font-size: 0.9375rem;
+}
+
+.doa-place-group .doa-links {
+  margin-top: 4px;
+}
+
+.doa-place-group > .doa-line {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+}
+
+/* ---------- updates ---------- */
+
+.doa-zone--updates {
+  background: var(--doa-brine);
+  margin-inline: calc(-1 * var(--doa-gutter));
+  padding: 28px var(--doa-gutter) 32px;
+}
+
+@media (min-width: 64rem) {
+  .doa-zone--updates {
+    margin-inline: 0;
+    padding: 28px 32px 32px;
+    border-radius: 4px;
+  }
+}
+
+.doa-update + .doa-update,
+.doa-zone--updates .doa-fold .doa-update {
+  border-top: 1px solid var(--doa-comet);
+  padding-top: 16px;
+  margin-top: 20px;
+}
+
+.doa-update-meta {
+  color: var(--doa-crater);
+  font-size: var(--doa-fs-sm);
+  margin: 0 0 2px;
+}
+
+.doa-update-title {
+  font-size: var(--doa-fs-md);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 6px;
+}
+
+.doa-zone--updates .doa-fold {
+  border-top-color: var(--doa-comet);
+}
+
+/* ---------- footer ---------- */
+
+.doa-footer {
+  max-width: var(--doa-max);
+  margin: 0 auto;
+  padding: 0 var(--doa-gutter) 48px;
+}
+
+.doa-footer-inner {
+  padding-top: 20px;
+  border-top: 1px solid var(--doa-comet);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.doa-footer .doa-line {
+  margin: 0;
+}
+
+/* ---------- bottom bar (phone width) ---------- */
+
+.doa-bar {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  .doa-bar:not([hidden]) {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    background: #ffffff;
+    border-top: 1px solid var(--doa-comet);
+    box-shadow: 0 -2px 10px rgb(0 0 0 / 0.08);
+    padding: 8px max(var(--doa-gutter), env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))
+      max(var(--doa-gutter), env(safe-area-inset-left));
+  }
+
+  .doa-bar-inner {
+    display: flex;
+    gap: 8px;
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+
+  .doa-bar-btn {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 6px 24px; /* room for the corner arrow */
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  .doa-bar-btn--schedule {
+    background: var(--doa-blue-dark);
+    color: #ffffff;
+  }
+
+  .doa-bar-btn--schedule:hover {
+    background: var(--doa-blue-hover);
+    color: #ffffff;
+  }
+
+  /* An outline button (.doa-btn-outline); the bar is white, so its clear fill matches. */
+  .doa-bar-btn--call {
+    flex: 0 1 auto;
+    padding-inline: 14px;
+  }
+
+  /* Room at the end of the page so the bar never covers the footer, and focus never lands under it. */
+  html.doa-has-bar body {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+
+  html.doa-has-bar {
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  /* The bar carries the call button, so the band does not repeat it. */
+  html.doa-has-bar .doa-band-phone {
+    display: none;
+  }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  .navbar,
+  .doa-jump,
+  .doa-skip,
+  .doa-latest,
+  .doa-track-rail,
+  .doa-bar,
+  .doa-ext,
+  button,
+  .doa-notice-area,
+  #doa-unlock {
+    display: none !important;
+  }
+
+  html.doa-has-bar body {
+    padding-bottom: 0;
+  }
+
+  body,
+  .doa-band,
+  .doa-next,
+  .doa-today-row,
+  .doa-panel,
+  .doa-zone--updates {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .doa-band *,
+  .doa-panel * {
+    color: #000000 !important;
+  }
+
+  .doa-band-inner,
+  .doa-body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .doa-band {
+    border-bottom: 2px solid #000000;
+    margin-bottom: 16px;
+  }
+
+  .doa-panel {
+    border: 2px solid #000000;
+  }
+
+  .doa-layout {
+    display: block;
+  }
+
+  .doa-zone {
+    margin-bottom: 24px;
+  }
+
+  .doa-zone--updates {
+    margin-inline: 0;
+    padding: 0;
+  }
+
+  .doa-fold > summary::before {
+    content: none;
+  }
+
+  .doa a.btn {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}

@@ -14,6 +14,33 @@ test:
 bake:
     node scripts/bake-seo.mjs
 
+# --- Day of Action registrant dashboard (docs/day-of-action) ------------------
+
+doa := "scripts/day-of-action"
+
+# Install the build's dependencies (Google sign-in, XML parser)
+doa-install:
+    cd {{doa}} && npm ci --ignore-scripts
+
+# Roster and build tests (the dependency-free ones run in `just test`)
+doa-test:
+    cd {{doa}} && npm test
+
+# Add --sworn once the new Congress is seated and the dataset reflects it.
+# Rebuild docs/day-of-action/members.csv from the Clerk of the House and the legislators dataset
+doa-members *flags:
+    node {{doa}}/fetch-members.mjs {{flags}}
+
+# Needs GOOGLE_SERVICE_ACCOUNT_B64, DOA_SHEET_ID and DOA_BUILD_SECRET in a git-ignored .env.
+# Real megasheet, read-only, written to a path of your choice (not the repo): prints only a status line and sheet warnings
+doa-dry-run out:
+    node --env-file=.env scripts/build-day-of-action.mjs --out {{out}}
+
+# Sealed with a public development secret: never commit the output.
+# Build an encrypted data file from the synthetic fixture, for local development only
+doa-fixture out *flags:
+    node scripts/build-day-of-action.mjs --fixture tests/fixtures/day-of-action-sheet.json --out {{out}} {{flags}}
+
 # --- Science Mission Impact (docs/science-mission-impact) ---------------------
 
 # Install the mini-site's dependencies

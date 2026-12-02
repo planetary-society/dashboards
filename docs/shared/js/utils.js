@@ -287,6 +287,41 @@ export function getGeoidFromDistrict(districtStr) {
     return `${stateFips}${parsed.toString().padStart(2, '0')}`;
 }
 
+/** Where the per-state and per-district NASA Science impact report PDFs live */
+export const IMPACT_REPORT_BASE_URL = 'https://planetary.s3.amazonaws.com/assets/impact-reports';
+
+/** A geography gets a report when any fiscal year reaches this many dollars */
+export const IMPACT_REPORT_MIN_SPENDING = 50000;
+
+/**
+ * Build the impact report PDF URL for a state or district.
+ * No district, '' or '00' (at-large) gives the statewide report.
+ * @param {string} stateAbbr - Two-letter state abbreviation (e.g., 'CA')
+ * @param {string|number} [districtNum] - District number, padded to 2 digits
+ * @param {string} [baseUrl] - Report base URL
+ * @returns {string} PDF URL
+ */
+export function impactReportUrl(stateAbbr, districtNum, baseUrl = IMPACT_REPORT_BASE_URL) {
+    const num = String(districtNum ?? '').padStart(2, '0');
+    return num === '00'
+        ? `${baseUrl}/${stateAbbr}/${stateAbbr}-NASA-Science.pdf`
+        : `${baseUrl}/${stateAbbr}/${num}/${stateAbbr}-${num}-NASA-Science.pdf`;
+}
+
+/**
+ * Whether a state/district row has enough spending for an impact report.
+ * Reads every fiscal-year value on the row: `fyYYYY` (processed rows) or
+ * `fy_YYYY_obligations` (raw CSV rows), as numbers or numeric strings.
+ * @param {Object} row - State or district data row
+ * @param {number} [minSpending] - Threshold any one fiscal year must reach
+ * @returns {boolean}
+ */
+export function hasImpactReport(row, minSpending = IMPACT_REPORT_MIN_SPENDING) {
+    return Object.keys(row)
+        .filter(key => /^fy(\d{4}|_\d{4}_obligations)$/.test(key))
+        .some(key => row[key] >= minSpending);
+}
+
 /**
  * Convert state abbreviation to FIPS code
  * @param {string} stateAbbr - Two-letter state abbreviation

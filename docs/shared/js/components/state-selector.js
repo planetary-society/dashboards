@@ -4,7 +4,12 @@
  */
 
 import { STATE_FIPS_MAP, STATE_NAMES } from '../constants.js';
-import { groupBy, formatCurrency } from '../utils.js';
+import {
+    groupBy,
+    formatCurrency,
+    impactReportUrl,
+    hasImpactReport
+} from '../utils.js';
 
 // Threshold for showing district search
 const LARGE_STATE_THRESHOLD = 15;
@@ -17,8 +22,6 @@ export class StateSelector {
      * @param {Function} options.onStateSelect - Callback when state is selected (stateAbbr, districts)
      * @param {Function} options.onDistrictSelect - Callback when district is selected (districtCode, districtData)
      * @param {Function} options.onReset - Callback when selection is reset
-     * @param {string} options.reportBaseUrl - Base URL for report PDFs
-     * @param {number} options.minSpending - Minimum spending threshold for PDF availability
      */
     constructor(containerId, options = {}) {
         this.container = document.getElementById(containerId);
@@ -26,9 +29,6 @@ export class StateSelector {
             onStateSelect: options.onStateSelect || (() => {}),
             onDistrictSelect: options.onDistrictSelect || (() => {}),
             onReset: options.onReset || (() => {}),
-            reportBaseUrl: options.reportBaseUrl ||
-                'https://planetary.s3.amazonaws.com/assets/impact-reports',
-            minSpending: options.minSpending || 50000,
             mapContainer: options.mapContainer || null  // Reference to map container element for mobile UX
         };
 
@@ -196,7 +196,7 @@ export class StateSelector {
         const detailsEl = this.container.querySelector('#state-details');
 
         // Get state-level report URL
-        const stateReportUrl = `${this.options.reportBaseUrl}/${stateAbbr}/${stateAbbr}-NASA-Science.pdf`;
+        const stateReportUrl = impactReportUrl(stateAbbr);
 
         // Detect at-large only state (single district ending in -00)
         const isAtLargeOnly = districts.length === 1 &&
@@ -309,10 +309,7 @@ export class StateSelector {
      * @returns {boolean} True if district meets spending threshold in any fiscal year
      */
     hasSufficientData(district) {
-        // Dynamically check all fiscal year properties
-        return Object.keys(district)
-            .filter(key => /^fy\d{4}$/.test(key))
-            .some(key => district[key] >= this.options.minSpending);
+        return hasImpactReport(district);
     }
 
     /**
@@ -324,9 +321,7 @@ export class StateSelector {
         const num = district.district.split('-')[1].padStart(2, '0');
         const stateAbbr = district.state;
 
-        const reportUrl = num === '00'
-            ? `${this.options.reportBaseUrl}/${stateAbbr}/${stateAbbr}-NASA-Science.pdf`
-            : `${this.options.reportBaseUrl}/${stateAbbr}/${num}/${stateAbbr}-${num}-NASA-Science.pdf`;
+        const reportUrl = impactReportUrl(stateAbbr, num);
 
         // Format: "WA-02" or "At-Large" for 00 districts
         const displayCode = num === '00' ? `${stateAbbr} At-Large` : `${stateAbbr}-${num}`;

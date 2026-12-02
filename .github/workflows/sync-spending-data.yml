@@ -59,4 +59,5 @@ jobs:
           git config --local user.name "GitHub Action"
           git add data/*.csv docs/data/science/*.csv
           git commit -m "Update NASA summary data files - $(date)"
-          git push
+          # Another workflow may push to main meanwhile; rebase onto it and retry.
+          bash scripts/ci/push-with-retry.sh

@@ -1,0 +1,179 @@
+# GitHub Action Workflow: Day of Action Update
+#
+# Every hour (and on demand) this job reads the Day of Action megasheet with a
+# read-only Google service account, encrypts the registrant dashboard and, only
+# when something changed, commits the one generated file,
+# docs/day-of-action/data.json. That push publishes it through the Pages
+# branch build like any other push to main. Most runs find nothing changed and
+# commit nothing.
+#
+# THIS REPO IS PUBLIC AND SO ARE THESE LOGS. The build prints only fixed status
+# words and step labels, never sheet contents, and the two issues it keeps
+# (sheet warnings, failures) carry only tab / row / column names and a run link.
+# Keep it that way when editing: no `set -x`, no printing env, no uploading
+# artifacts or caches, no `git add` of anything but data.json.
+#
+# NEVER give this workflow a `pull_request` or `pull_request_target` trigger:
+# it holds the service-account key and the build secret, and a PR trigger would
+# run code from a fork with them, or publish an unreviewed data.json.
+#
+# Secrets (build step only): GOOGLE_SERVICE_ACCOUNT_B64, DOA_SHEET_ID,
+# DOA_BUILD_SECRET. They belong in the `day-of-action` Environment (Settings →
+# Environments), NOT at repository level, and that environment's deployment
+# branches must be limited to `main`. Otherwise any collaborator could run an
+# edited copy of this workflow from a branch and print the Google key.
+#
+# The job's write token is not left on disk (`persist-credentials: false`): it
+# is handed only to the push and to the two `gh` steps, all after the build,
+# so npm packages, tests and the build never run with it in .git/config.
+#
+# `allow_shrink` overrides the guard that stops a build when the registrant
+# count falls by more than 20% (use it after deliberate cuts or when switching
+# to the next event).
+
+name: Day of Action Update
+
+on:
+  schedule:
+    - cron: '23 * * * *' # hourly, off the top of the hour
+  workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: Allow the registrant count to fall by more than 20%
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # commit data.json
+  issues: write # the sheet-warnings and failure issues
+
+# Runs of this workflow queue rather than overlap or cancel: each one reads the
+# previous data.json, so two at once could undo each other.
+concurrency:
+  group: day-of-action-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: day-of-action # holds the three secrets; restricted to main
+    env:
+      GH_REPO: ${{ github.repository }}
+      # The open issue titled $TITLE that this job opened (anyone can open one
+      # with the same title): pass to `gh issue list --author 'github-actions[bot]'`.
+      OPEN_ISSUE_JQ: 'map(select(.title == env.TITLE)) | .[0].number // empty'
+
+    steps:
+      # The branch head at run time, not the triggering commit: a queued run
+      # must read the data.json the previous run pushed, not one build older.
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Install build dependencies
+        working-directory: scripts/day-of-action
+        run: npm ci --ignore-scripts
+
+      - name: Test
+        run: |
+          node --test tests/day-of-action-*.test.mjs
+          npm test --prefix scripts/day-of-action
+
+      # Writes data.json only when something changed, the warnings list to
+      # $RUNNER_TEMP (outside the checkout), and prints one status line.
+      - name: Build data.json
+        id: build
+        env:
+          GOOGLE_SERVICE_ACCOUNT_B64: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_B64 }}
+          DOA_SHEET_ID: ${{ secrets.DOA_SHEET_ID }}
+          DOA_BUILD_SECRET: ${{ secrets.DOA_BUILD_SECRET }}
+          ALLOW_SHRINK: ${{ inputs.allow_shrink && 'true' || 'false' }}
+          DOA_WARNINGS_FILE: ${{ runner.temp }}/doa-warnings.md
+        run: node scripts/build-day-of-action.mjs
+
+      - name: Commit and push if changed
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+        run: |
+          FILE=docs/day-of-action/data.json
+          if [[ -z "$(git status --porcelain -- "$FILE")" ]]; then
+            echo "No change to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$FILE"
+          git commit -m "chore: day of action refresh"
+          # The token goes only into this push's URL, never into .git/config;
+          # GitHub masks it in the log. The repo is public, so the fetch inside
+          # the script's `git pull --rebase` needs no credentials.
+          REMOTE="${GITHUB_SERVER_URL/:\/\//://x-access-token:${PUSH_TOKEN}@}/${GITHUB_REPOSITORY}.git"
+          # Another workflow may push to main meanwhile; rebase onto it and
+          # retry. Runs of this workflow are serialised and check out the branch
+          # head, and nothing else writes data.json, so the rebase normally just
+          # replays this commit. If two runs ever both wrote data.json, the
+          # rebase conflicts and this step fails loudly (failure issue); the
+          # next hourly run then starts from the file that was pushed.
+          bash scripts/ci/push-with-retry.sh "$REMOTE"
+
+      # One issue, kept current: opened when warnings appear, edited when they
+      # change, closed when the sheet is clean. Runs whether or not anything was
+      # committed (and even if the push failed), but never after a failed build,
+      # whose warnings file is missing or stale.
+      - name: Sync sheet-warnings issue
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Day of Action: sheet warnings'
+        run: |
+          WARNINGS_FILE="$RUNNER_TEMP/doa-warnings.md"
+          number=$(gh issue list --state open --author 'github-actions[bot]' --limit 500 --json number,title --jq "$OPEN_ISSUE_JQ")
+          if [[ ! -s "$WARNINGS_FILE" ]]; then
+            if [[ -n "$number" ]]; then
+              gh issue close "$number" --comment "The sheet has no warnings as of this run."
+            fi
+            echo "No sheet warnings"
+            exit 0
+          fi
+          BODY_FILE="$RUNNER_TEMP/doa-warnings-body.md"
+          {
+            echo "The hourly Day of Action build left these rows or settings out of the dashboard. Fix them in the megasheet; this issue updates itself and closes when the list is empty."
+            echo
+            cat "$WARNINGS_FILE"
+          } > "$BODY_FILE"
+          if [[ -z "$number" ]]; then
+            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
+          elif [[ "$(gh issue view "$number" --json body --jq .body)" != "$(cat "$BODY_FILE")" ]]; then
+            gh issue edit "$number" --body-file "$BODY_FILE"
+          else
+            echo "Sheet-warnings issue already current"
+          fi
+
+      # Failure emails reach only whoever last edited the cron, so open one
+      # issue (run link and job name only; the log says which step). While it
+      # is open, later failures add nothing, to avoid an hourly notification;
+      # close it once fixed so the next failure opens a fresh one.
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Day of Action build is failing'
+          BODY: |
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            Job: ${{ github.job }}
+        run: |
+          number=$(gh issue list --state open --author 'github-actions[bot]' --limit 500 --json number,title --jq "$OPEN_ISSUE_JQ")
+          if [[ -n "$number" ]]; then
+            echo "Failure issue #${number} is already open"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi

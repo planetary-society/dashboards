@@ -16,6 +16,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { injectMarker, setJsonLdDateModified, setMetaDescription } from '../scripts/bake/inject.mjs';
 import {
     SITE_BASE,
@@ -506,6 +507,12 @@ test('renderSitemap emits the fixed URLs plus one per district and Science Missi
 
     assert.equal((xml.match(/<url>/g) || []).length, expected);
     assert.equal((xml.match(/<loc>/g) || []).length, expected);
+});
+
+test('the private Day of Action page is never in the sitemap', () => {
+    const xml = renderSitemap({ districtCodes: ['CA-16'], smiPages: SMI_PAGES });
+    assert.ok(!xml.includes('day-of-action'));
+    assert.ok(!readFileSync(new URL('../docs/sitemap.xml', import.meta.url), 'utf8').includes('day-of-action'));
 });
 
 test('renderSitemap lists supplied Science Mission Impact pages, including downloads and lifetime views', () => {

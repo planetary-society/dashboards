@@ -32,12 +32,12 @@
     "m": 3.481,
     "i100": 87,
     "g": 147,
-    "tori": 188.314,
-    "riq": 508
+    "tori": 173.45,
+    "riq": 487
   },
   "facts": {
     "papers": 799,
-    "citations": 38151,
+    "citations": 38293,
     "publicationYears": [
       2000,
       2026
@@ -105,37 +105,37 @@
     "citations": [
       122,
       288,
-      686,
+      688,
       1119,
-      1426,
-      1560,
+      1428,
+      1563,
       2145,
-      1630,
-      1651,
-      1945,
+      1631,
+      1652,
+      1949,
       1627,
-      1827,
-      2012,
-      1533,
-      1556,
-      1421,
-      1493,
+      1830,
+      2036,
+      1536,
+      1562,
+      1437,
+      1503,
       1675,
       1430,
-      1421,
+      1424,
       1337,
-      1234,
-      1241,
+      1236,
+      1243,
       1217,
-      1575,
-      1452,
-      1528
+      1576,
+      1454,
+      1585
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 38151,
-      "observed": 38151,
+      "expected": 38293,
+      "observed": 38293,
       "missing": 0
     }
   },
@@ -222,51 +222,51 @@
     ],
     "authorCount": 1,
     "year": 2009,
-    "citations": 938
+    "citations": 948
   },
   "ranks": {
     "full": {
       "bins": [
-        49.643,
-        60.932,
-        64.025,
-        68.748,
-        52.698,
-        58.573,
-        67.193,
-        51.041,
-        51.019,
-        32.128
+        49.817,
+        60.344,
+        65.109,
+        68.674,
+        52.98,
+        58.758,
+        66.762,
+        50.472,
+        51.474,
+        31.61
       ],
       "top1": 2
     },
     "window": {
       "bins": [
-        20.815,
-        34.47,
-        37.699,
-        33.782,
-        42.049,
-        41.118,
-        34.882,
-        26.165,
-        33.02,
+        20.719,
+        34.448,
+        37.74,
+        33.925,
+        41.208,
+        41.752,
+        35.242,
+        26.05,
+        32.918,
         12
       ],
       "top1": 2
     },
     "lifetime": {
       "bins": [
-        40.499,
-        58.661,
-        73.705,
-        87.985,
-        105.539,
-        91.869,
-        89.382,
-        97.368,
-        83.531,
-        70.461
+        40.752,
+        59.271,
+        72.087,
+        88.694,
+        105.333,
+        91.809,
+        90.382,
+        97.065,
+        83.606,
+        70
       ],
       "top1": 4
     }
@@ -274,9 +274,9 @@
   "full": {
     "papers": 556,
     "outputBasis": "measured",
-    "citations": 9393,
-    "top10": 25.461,
-    "top10ShareOfDivision": 0.00512,
+    "citations": 9402,
+    "top10": 24.983,
+    "top10ShareOfDivision": 0.00503,
     "top1": 2,
     "top1ShareOfDivision": 0.00402,
     "first": {
@@ -301,7 +301,7 @@
       "m": 4.169
     },
     "spread": {
-      "mean": 16.894,
+      "mean": 16.91,
       "median": 12,
       "uncited": 24,
       "i10": 315,
@@ -311,11 +311,11 @@
   "window": {
     "papers": 316,
     "outputBasis": "measured",
-    "citations": 5934,
+    "citations": 5940,
     "top10": 10,
     "top10ShareOfDivision": 0.00518,
     "top1": 2,
-    "top1ShareOfDivision": 0.01037,
+    "top1ShareOfDivision": 0.01035,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.583,
@@ -338,7 +338,7 @@
       "m": 7.05
     },
     "spread": {
-      "mean": 18.778,
+      "mean": 18.797,
       "median": 13,
       "uncited": 11,
       "i10": 202,
@@ -348,9 +348,9 @@
   "lifetime": {
     "papers": 799,
     "outputBasis": "measured",
-    "citations": 38151,
-    "top10": 50.724,
-    "top10ShareOfDivision": 0.00798,
+    "citations": 38293,
+    "top10": 50.417,
+    "top10ShareOfDivision": 0.00791,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -361,8 +361,8 @@
       "date": "2000-07-00"
     },
     "spread": {
-      "mean": 47.748,
-      "median": 27,
+      "mean": 47.926,
+      "median": 28,
       "uncited": 15,
       "i10": 657,
       "i100": 87
@@ -372,7 +372,7 @@
     "arms": "((=abs:\"Far Ultraviolet Spectroscopic Explorer\" OR =abs:\"Far Ultraviolet Spectrographic Explorer\" OR =abs:\"Far Ultraviolet Spectroscopy Explorer\" OR =abs:\"Far Ultraviolet Explorer\" OR facility:FUSE OR (abs:FUSE AND collection:astronomy AND NOT (=abs:\"file system\" OR =abs:\"file systems\" OR =abs:\"SIT-FUSE\"))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2000-01 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Far+Ultraviolet+Spectroscopic+Explorer%22+OR+%3Dabs%3A%22Far+Ultraviolet+Spectrographic+Explorer%22+OR+%3Dabs%3A%22Far+Ultraviolet+Spectroscopy+Explorer%22+OR+%3Dabs%3A%22Far+Ultraviolet+Explorer%22+OR+facility%3AFUSE+OR+%28abs%3AFUSE+AND+collection%3Aastronomy+AND+NOT+%28%3Dabs%3A%22file+system%22+OR+%3Dabs%3A%22file+systems%22+OR+%3Dabs%3A%22SIT-FUSE%22%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2000-01+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:33:24.108769+00:00",
+    "fetchedAt": "2026-12-04T23:19:14.878396+00:00",
     "reconciliation": {
       "adsReturned": 802,
       "curatedOut": 4,
@@ -437,7 +437,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 938
+      "citations": 948
     },
     {
       "bibcode": "2000ApJ...538L...1M",
@@ -446,7 +446,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 652
+      "citations": 655
     },
     {
       "bibcode": "2003ApJS..146..165S",
@@ -455,7 +455,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 464
+      "citations": 465
     },
     {
       "bibcode": "2007MNRAS.381.1235V",
@@ -464,7 +464,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 463
+      "citations": 465
     },
     {
       "bibcode": "2000ApJ...538L...7S",
@@ -473,7 +473,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 444
+      "citations": 445
     },
     {
       "bibcode": "2006ApJ...637.1025F",
@@ -482,7 +482,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 362
+      "citations": 363
     },
     {
       "bibcode": "2002ApJ...577..221R",
@@ -491,7 +491,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 306
+      "citations": 307
     },
     {
       "bibcode": "2010ApJS..189..309L",
@@ -500,7 +500,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 303
+      "citations": 305
     },
     {
       "bibcode": "2006ApJ...647.1106L",
@@ -509,7 +509,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 299
+      "citations": 302
     },
     {
       "bibcode": "2011ApJ...730....5H",
@@ -545,7 +545,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 261
+      "citations": 263
     },
     {
       "bibcode": "2013ApJ...763..148S",
@@ -590,7 +590,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 226
+      "citations": 227
     },
     {
       "bibcode": "2016ApJ...817..111D",
@@ -599,7 +599,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 218
+      "citations": 217
     },
     {
       "bibcode": "2002ApJ...566..857T",
@@ -608,7 +608,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 216
+      "citations": 215
     }
   ],
   "papersFile": {

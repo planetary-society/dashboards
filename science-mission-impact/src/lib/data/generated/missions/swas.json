@@ -32,12 +32,12 @@
     "m": 1.333,
     "i100": 5,
     "g": 52,
-    "tori": 11.68,
-    "riq": 126
+    "tori": 11.399,
+    "riq": 125
   },
   "facts": {
     "papers": 75,
-    "citations": 2985,
+    "citations": 2999,
     "publicationYears": [
       2000,
       2026
@@ -109,18 +109,18 @@
       139,
       138,
       174,
-      136,
+      141,
       185,
       170,
-      149,
+      150,
       161,
       187,
       181,
       165,
       123,
       112,
-      95,
-      87,
+      96,
+      90,
       67,
       58,
       78,
@@ -129,13 +129,13 @@
       51,
       73,
       51,
-      52
+      56
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 2985,
-      "observed": 2985,
+      "expected": 2999,
+      "observed": 2999,
       "missing": 0
     }
   },
@@ -214,42 +214,42 @@
     }
   },
   "mostCited": {
-    "bibcode": "2000ApJ...539L.129B",
-    "title": "Implications of Submillimeter Wave Astronomy Satellite Observations for Interstellar Chemistry and Star Formation",
-    "firstAuthor": "Bergin, E. A.",
+    "bibcode": "2000ApJ...539L..77M",
+    "title": "The Submillimeter Wave Astronomy Satellite: Science Objectives and Instrument Description",
+    "firstAuthor": "Melnick, Gary J.",
     "authors": [
-      "Bergin, E. A.",
-      "Melnick, G. J.",
-      "Stauffer, J. R.",
-      "Ashby, M. L. N."
+      "Melnick, Gary J.",
+      "Stauffer, John R.",
+      "Ashby, Matthew L. N.",
+      "Bergin, Edwin A."
     ],
     "authorCount": 20,
     "year": 2000,
-    "citations": 145
+    "citations": 147
   },
   "ranks": {
     "full": {
       "bins": [
-        3.402,
-        6.355,
-        6.562,
-        8.776,
-        12.912,
-        9.13,
-        3.862,
+        3.411,
+        6.398,
+        6.135,
+        9.233,
+        12.977,
+        9.04,
+        3.806,
         4,
-        3.872,
-        0.128
+        4,
+        0
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        2.352,
-        2.648,
+        2.34,
+        2.66,
         5,
-        7.412,
-        6.588,
+        7.437,
+        6.563,
         2,
         3,
         1,
@@ -260,14 +260,14 @@
     },
     "lifetime": {
       "bins": [
-        3.235,
-        6.765,
-        2,
+        3.306,
+        6.388,
+        2.306,
         5,
         7,
-        12.065,
-        19.14,
-        9.795,
+        12.268,
+        19.273,
+        9.459,
         6,
         4
       ],
@@ -277,17 +277,17 @@
   "full": {
     "papers": 59,
     "outputBasis": "measured",
-    "citations": 730,
-    "top10": 0.128,
-    "top10ShareOfDivision": 0.00003,
+    "citations": 734,
+    "top10": 0,
+    "top10ShareOfDivision": 0,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
-      "state": "reached",
-      "yearsFromScienceStart": 1.618,
-      "yearsFromFormulation": 11.326,
-      "bibcode": "2000ApJ...539L..77M",
-      "date": "2000-08-00"
+      "state": "none",
+      "yearsFromScienceStart": null,
+      "yearsFromFormulation": null,
+      "bibcode": null,
+      "date": null
     },
     "status": "available",
     "bounds": {
@@ -304,7 +304,7 @@
       "m": 1.715
     },
     "spread": {
-      "mean": 12.373,
+      "mean": 12.441,
       "median": 10,
       "uncited": 2,
       "i10": 35,
@@ -351,7 +351,7 @@
   "lifetime": {
     "papers": 75,
     "outputBasis": "measured",
-    "citations": 2985,
+    "citations": 2999,
     "top10": 4,
     "top10ShareOfDivision": 0.00063,
     "top1": null,
@@ -364,8 +364,8 @@
       "date": "2000-08-00"
     },
     "spread": {
-      "mean": 39.8,
-      "median": 34,
+      "mean": 39.987,
+      "median": 35,
       "uncited": 2,
       "i10": 63,
       "i100": 5
@@ -375,7 +375,7 @@
     "arms": "((=abs:\"Submillimeter Wave Astronomy Satellite\" OR (abs:SWAS AND abs:(observation OR submillimeter OR interstellar OR water OR oxygen) AND NOT abs:\"southwestern atlantic\")) AND collection:astronomy)",
     "filters": "property:refereed AND doctype:article AND pubdate:[1999-01 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Submillimeter+Wave+Astronomy+Satellite%22+OR+%28abs%3ASWAS+AND+abs%3A%28observation+OR+submillimeter+OR+interstellar+OR+water+OR+oxygen%29+AND+NOT+abs%3A%22southwestern+atlantic%22%29%29+AND+collection%3Aastronomy%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1999-01+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-13T23:56:25.527105+00:00",
+    "fetchedAt": "2026-12-04T23:19:04.332185+00:00",
     "reconciliation": {
       "adsReturned": 79,
       "curatedOut": 3,
@@ -417,6 +417,15 @@
   },
   "topCited": [
     {
+      "bibcode": "2000ApJ...539L..77M",
+      "title": "The Submillimeter Wave Astronomy Satellite: Science Objectives and Instrument Description",
+      "firstAuthor": "Melnick, Gary J.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2000,
+      "citations": 147
+    },
+    {
       "bibcode": "2000ApJ...539L.129B",
       "title": "Implications of Submillimeter Wave Astronomy Satellite Observations for Interstellar Chemistry and Star Formation",
       "firstAuthor": "Bergin, E. A.",
@@ -424,15 +433,6 @@
       "authorCount": null,
       "year": 2000,
       "citations": 145
-    },
-    {
-      "bibcode": "2000ApJ...539L..77M",
-      "title": "The Submillimeter Wave Astronomy Satellite: Science Objectives and Instrument Description",
-      "firstAuthor": "Melnick, Gary J.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2000,
-      "citations": 144
     },
     {
       "bibcode": "2000ApJ...539L.101S",
@@ -504,7 +504,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 72
+      "citations": 73
     },
     {
       "bibcode": "2003A&A...406..937B",

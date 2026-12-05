@@ -31,13 +31,13 @@
     "h": 63,
     "m": 1.703,
     "i100": 35,
-    "g": 101,
-    "tori": 184.864,
-    "riq": 357
+    "g": 102,
+    "tori": 184.015,
+    "riq": 356
   },
   "facts": {
     "papers": 380,
-    "citations": 14228,
+    "citations": 14331,
     "publicationYears": [
       1990,
       2026
@@ -126,7 +126,7 @@
       0,
       74,
       328,
-      335,
+      341,
       658,
       504,
       523,
@@ -135,37 +135,37 @@
       345,
       297,
       285,
-      268,
+      293,
       256,
       233,
       220,
       290,
       488,
-      271,
-      231,
+      272,
+      233,
       271,
       248,
       357,
       239,
-      256,
-      473,
-      302,
+      261,
+      474,
+      306,
       347,
-      439,
+      440,
       289,
-      498,
+      499,
       588,
       554,
-      806,
-      835,
+      824,
+      853,
       786,
-      688
+      709
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 14228,
-      "observed": 14228,
+      "expected": 14331,
+      "observed": 14331,
       "missing": 0
     }
   },
@@ -255,50 +255,50 @@
     ],
     "authorCount": 10,
     "year": 1992,
-    "citations": 426
+    "citations": 429
   },
   "ranks": {
     "full": {
       "bins": [
-        46.579,
-        27.692,
-        19.445,
-        7.86,
-        16.861,
-        7.976,
-        7.383,
-        12.205,
-        23.869,
-        17.131
+        46.603,
+        27.757,
+        19.448,
+        7.918,
+        16.78,
+        8.084,
+        7.523,
+        11.888,
+        24.13,
+        16.87
       ],
       "top1": 1
     },
     "window": {
       "bins": [
-        15.361,
-        8.033,
-        4.607,
-        6.757,
-        4.013,
-        3.251,
-        5.308,
-        10.276,
-        12.395,
+        15.333,
+        8.072,
+        4.595,
+        6.892,
+        3.932,
+        3.24,
+        5.366,
+        10.335,
+        12.234,
         12
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        44.63,
-        31.999,
-        39.228,
-        36.709,
-        31.659,
-        35.708,
-        32.734,
-        46.358,
-        39.975,
+        43.786,
+        32.742,
+        39.603,
+        35.931,
+        32.333,
+        35.837,
+        33.36,
+        45.188,
+        40.22,
         41
       ],
       "top1": 3
@@ -307,11 +307,11 @@
   "full": {
     "papers": 187,
     "outputBasis": "measured",
-    "citations": 2248,
-    "top10": 17.131,
-    "top10ShareOfDivision": 0.01578,
+    "citations": 2254,
+    "top10": 16.87,
+    "top10ShareOfDivision": 0.01552,
     "top1": 1,
-    "top1ShareOfDivision": 0.00921,
+    "top1ShareOfDivision": 0.0092,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.641,
@@ -334,7 +334,7 @@
       "m": 4.215
     },
     "spread": {
-      "mean": 12.021,
+      "mean": 12.053,
       "median": 5,
       "uncited": 33,
       "i10": 67,
@@ -344,9 +344,9 @@
   "window": {
     "papers": 82,
     "outputBasis": "measured",
-    "citations": 1653,
+    "citations": 1659,
     "top10": 12,
-    "top10ShareOfDivision": 0.02556,
+    "top10ShareOfDivision": 0.02552,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -371,7 +371,7 @@
       "m": 9.094
     },
     "spread": {
-      "mean": 20.159,
+      "mean": 20.232,
       "median": 12.5,
       "uncited": 12,
       "i10": 46,
@@ -381,9 +381,9 @@
   "lifetime": {
     "papers": 380,
     "outputBasis": "measured",
-    "citations": 14228,
+    "citations": 14331,
     "top10": 41,
-    "top10ShareOfDivision": 0.02601,
+    "top10ShareOfDivision": 0.02594,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -394,10 +394,10 @@
       "date": "1991-04-00"
     },
     "spread": {
-      "mean": 37.442,
+      "mean": 37.713,
       "median": 19,
       "uncited": 36,
-      "i10": 250,
+      "i10": 251,
       "i100": 35
     }
   },
@@ -405,7 +405,7 @@
     "arms": "(abs:(=Magellan AND Venus) NOT =abs:(\"Las Campanas\" OR \"Magellan Telescope\" OR \"Magellan Telescopes\" OR \"Magellan 6.5\" OR \"Magellan Province\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1990-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28abs%3A%28%3DMagellan+AND+Venus%29+NOT+%3Dabs%3A%28%22Las+Campanas%22+OR+%22Magellan+Telescope%22+OR+%22Magellan+Telescopes%22+OR+%22Magellan+6.5%22+OR+%22Magellan+Province%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1990-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:15:21.091073+00:00",
+    "fetchedAt": "2026-12-04T23:01:05.980216+00:00",
     "reconciliation": {
       "adsReturned": 393,
       "curatedOut": 10,
@@ -509,7 +509,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 426
+      "citations": 429
     },
     {
       "bibcode": "1992JGR....9713153H",
@@ -518,7 +518,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 395
+      "citations": 399
     },
     {
       "bibcode": "2018P&SS..150....9A",
@@ -527,7 +527,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 350
+      "citations": 352
     },
     {
       "bibcode": "1996JGR...101.4595M",
@@ -536,7 +536,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1996,
-      "citations": 315
+      "citations": 318
     },
     {
       "bibcode": "1992JGR....9713199S",
@@ -545,7 +545,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 307
+      "citations": 312
     },
     {
       "bibcode": "2016GeoRL..43.8376W",
@@ -554,7 +554,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 274
+      "citations": 276
     },
     {
       "bibcode": "1992JGR....9713103F",
@@ -563,7 +563,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 258
+      "citations": 261
     },
     {
       "bibcode": "1999Icar..139....3K",
@@ -572,7 +572,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 220
+      "citations": 223
     },
     {
       "bibcode": "1992JGR....9713067S",
@@ -581,12 +581,30 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 166
+      "citations": 168
     },
     {
       "bibcode": "1992JGR....9713611S",
       "title": "The morphology and evolution of coronae on Venus",
       "firstAuthor": "Squyres, Steven W.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1992,
+      "citations": 167
+    },
+    {
+      "bibcode": "2011P&SS...59.1559I",
+      "title": "Global geological map of Venus",
+      "firstAuthor": "Ivanov, Mikhail A.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2011,
+      "citations": 166
+    },
+    {
+      "bibcode": "1992JGR....9716183S",
+      "title": "Atmospheric effects on ejecta emplacement and crater formation on Venus from Magellan",
+      "firstAuthor": "Schultz, Peter H.",
       "authors": null,
       "authorCount": null,
       "year": 1992,
@@ -599,16 +617,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 163
-    },
-    {
-      "bibcode": "1992JGR....9716183S",
-      "title": "Atmospheric effects on ejecta emplacement and crater formation on Venus from Magellan",
-      "firstAuthor": "Schultz, Peter H.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1992,
-      "citations": 163
+      "citations": 164
     },
     {
       "bibcode": "2001Icar..150...19B",
@@ -617,16 +626,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2001,
-      "citations": 162
-    },
-    {
-      "bibcode": "2011P&SS...59.1559I",
-      "title": "Global geological map of Venus",
-      "firstAuthor": "Ivanov, Mikhail A.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2011,
-      "citations": 162
+      "citations": 163
     },
     {
       "bibcode": "1992JGR....9713421B",
@@ -662,7 +662,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 139
+      "citations": 143
     },
     {
       "bibcode": "1996JGR...10114861I",
@@ -671,7 +671,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1996,
-      "citations": 136
+      "citations": 138
     },
     {
       "bibcode": "1991Sci...252..260P",
@@ -680,7 +680,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1991,
-      "citations": 132
+      "citations": 134
     }
   ],
   "papersFile": {

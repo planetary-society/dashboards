@@ -30,14 +30,14 @@
   "indices": {
     "h": 56,
     "m": 2.545,
-    "i100": 27,
-    "g": 98,
-    "tori": 56.641,
-    "riq": 342
+    "i100": 29,
+    "g": 99,
+    "tori": 56.474,
+    "riq": 341
   },
   "facts": {
     "papers": 271,
-    "citations": 11762,
+    "citations": 11991,
     "publicationYears": [
       2005,
       2026
@@ -94,33 +94,33 @@
     ],
     "citations": [
       25,
-      140,
-      842,
-      399,
+      291,
+      863,
+      401,
       520,
       362,
       581,
       550,
       797,
-      603,
+      611,
       756,
       697,
-      611,
+      613,
       536,
       522,
-      543,
-      594,
+      544,
+      598,
       481,
-      528,
-      582,
-      507,
-      586
+      530,
+      584,
+      513,
+      616
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 11762,
-      "observed": 11762,
+      "expected": 11991,
+      "observed": 11991,
       "missing": 0
     }
   },
@@ -210,50 +210,50 @@
     ],
     "authorCount": 33,
     "year": 2005,
-    "citations": 723
+    "citations": 755
   },
   "ranks": {
     "full": {
       "bins": [
-        25.562,
-        26.642,
-        23.23,
-        27.308,
-        16.006,
-        17.225,
-        21.383,
-        22.247,
-        17.399,
+        25.58,
+        26.167,
+        22.868,
+        27.421,
+        16.239,
+        18.007,
+        21.453,
+        22.089,
+        17.176,
         35
       ],
-      "top1": 3
+      "top1": 5
     },
     "window": {
       "bins": [
-        9.041,
-        14.614,
-        6.812,
-        8.289,
-        8.399,
-        5.888,
-        6.286,
-        2.276,
-        5.395,
-        13
+        8.999,
+        13.81,
+        7.322,
+        8.037,
+        9.067,
+        5.892,
+        5.302,
+        2.335,
+        5.234,
+        14
       ],
       "top1": 1
     },
     "lifetime": {
       "bins": [
-        16.192,
-        23.07,
-        33.647,
-        25.863,
-        34.181,
-        17.979,
-        32.901,
-        26.704,
-        26.463,
+        16.078,
+        22.652,
+        33.401,
+        23.367,
+        35.9,
+        19.775,
+        33.122,
+        26.044,
+        26.66,
         34
       ],
       "top1": 4
@@ -262,11 +262,11 @@
   "full": {
     "papers": 232,
     "outputBasis": "measured",
-    "citations": 3804,
+    "citations": 3958,
     "top10": 34,
-    "top10ShareOfDivision": 0.03131,
-    "top1": 3,
-    "top1ShareOfDivision": 0.02763,
+    "top10ShareOfDivision": 0.03128,
+    "top1": 5,
+    "top1ShareOfDivision": 0.04601,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.334,
@@ -285,25 +285,25 @@
     },
     "indices": {
       "h": 33,
-      "g": 49,
+      "g": 51,
       "m": 3.245
     },
     "spread": {
-      "mean": 16.397,
-      "median": 8,
+      "mean": 17.06,
+      "median": 8.5,
       "uncited": 15,
       "i10": 107,
-      "i100": 3
+      "i100": 5
     }
   },
   "window": {
     "papers": 80,
     "outputBasis": "measured",
-    "citations": 1688,
-    "top10": 13,
-    "top10ShareOfDivision": 0.02769,
+    "citations": 1840,
+    "top10": 14,
+    "top10ShareOfDivision": 0.02977,
     "top1": 1,
-    "top1ShareOfDivision": 0.0213,
+    "top1ShareOfDivision": 0.02126,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.334,
@@ -322,23 +322,23 @@
     },
     "indices": {
       "h": 20,
-      "g": 39,
+      "g": 41,
       "m": 9.225
     },
     "spread": {
-      "mean": 21.1,
-      "median": 8.5,
+      "mean": 23,
+      "median": 9,
       "uncited": 4,
       "i10": 36,
-      "i100": 1
+      "i100": 3
     }
   },
   "lifetime": {
     "papers": 271,
     "outputBasis": "measured",
-    "citations": 11762,
+    "citations": 11991,
     "top10": 30.833,
-    "top10ShareOfDivision": 0.01956,
+    "top10ShareOfDivision": 0.0195,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -349,18 +349,18 @@
       "date": "2005-10-00"
     },
     "spread": {
-      "mean": 43.402,
+      "mean": 44.247,
       "median": 19,
       "uncited": 9,
       "i10": 191,
-      "i100": 27
+      "i100": 29
     }
   },
   "query": {
     "arms": "(((=abs:\"Deep Impact\" AND (=abs:\"Tempel 1\" OR abs:Tempel OR abs:Hartley OR abs:EPOXI OR abs:EPOCh OR abs:lunar OR abs:Moon OR =abs:\"Deep Impact spacecraft\" OR =abs:\"Deep Impact mission\" OR =abs:\"Deep Impact flyby\" OR =abs:\"Deep Impact experiment\" OR =abs:\"Deep Impact encounter\")) OR (abs:EPOXI AND (abs:comet OR abs:Hartley OR abs:exoplanet OR abs:transit OR abs:Earth OR abs:lunar OR abs:Moon OR abs:planet)) OR (abs:DIXI AND abs:Hartley)))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2005-07 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Deep+Impact%22+AND+%28%3Dabs%3A%22Tempel+1%22+OR+abs%3ATempel+OR+abs%3AHartley+OR+abs%3AEPOXI+OR+abs%3AEPOCh+OR+abs%3Alunar+OR+abs%3AMoon+OR+%3Dabs%3A%22Deep+Impact+spacecraft%22+OR+%3Dabs%3A%22Deep+Impact+mission%22+OR+%3Dabs%3A%22Deep+Impact+flyby%22+OR+%3Dabs%3A%22Deep+Impact+experiment%22+OR+%3Dabs%3A%22Deep+Impact+encounter%22%29%29+OR+%28abs%3AEPOXI+AND+%28abs%3Acomet+OR+abs%3AHartley+OR+abs%3Aexoplanet+OR+abs%3Atransit+OR+abs%3AEarth+OR+abs%3Alunar+OR+abs%3AMoon+OR+abs%3Aplanet%29%29+OR+%28abs%3ADIXI+AND+abs%3AHartley%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2005-07+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:17:34.929370+00:00",
+    "fetchedAt": "2026-12-04T23:02:54.456171+00:00",
     "reconciliation": {
       "adsReturned": 316,
       "curatedOut": 5,
@@ -457,7 +457,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 723
+      "citations": 755
     },
     {
       "bibcode": "2011MNRAS.417.2166S",
@@ -466,7 +466,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 532
+      "citations": 535
     },
     {
       "bibcode": "2009Sci...326..565S",
@@ -475,7 +475,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 446
+      "citations": 450
     },
     {
       "bibcode": "2011Sci...332.1396A",
@@ -484,7 +484,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 437
+      "citations": 440
     },
     {
       "bibcode": "2006Sci...313..635L",
@@ -493,7 +493,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 297
+      "citations": 304
     },
     {
       "bibcode": "2006Sci...311.1453S",
@@ -502,7 +502,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 237
+      "citations": 248
     },
     {
       "bibcode": "2007Icar..187..345H",
@@ -520,7 +520,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 200
+      "citations": 204
     },
     {
       "bibcode": "2007Icar..190..357R",
@@ -538,7 +538,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 189
+      "citations": 190
+    },
+    {
+      "bibcode": "2005Sci...310..265M",
+      "title": "Deep Impact: Observations from a Worldwide Earth-Based Campaign",
+      "firstAuthor": "Meech, K. J.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2005,
+      "citations": 184
     },
     {
       "bibcode": "2016A&A...592A..63D",
@@ -559,22 +568,13 @@
       "citations": 170
     },
     {
-      "bibcode": "2005Sci...310..265M",
-      "title": "Deep Impact: Observations from a Worldwide Earth-Based Campaign",
-      "firstAuthor": "Meech, K. J.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2005,
-      "citations": 168
-    },
-    {
       "bibcode": "2005Sci...310..270M",
       "title": "Parent Volatiles in Comet 9P/Tempel 1: Before and After Impact",
       "firstAuthor": "Mumma, Michael J.",
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 147
+      "citations": 159
     },
     {
       "bibcode": "2005Natur.437..987K",
@@ -583,7 +583,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 132
+      "citations": 147
     },
     {
       "bibcode": "2013Icar..222..550T",
@@ -595,22 +595,22 @@
       "citations": 127
     },
     {
-      "bibcode": "2013Icar..222..634K",
-      "title": "A distribution of large particles in the coma of Comet 103P/Hartley 2",
-      "firstAuthor": "Kelley, Michael S.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 124
-    },
-    {
       "bibcode": "2007Icar..187....4T",
       "title": "The shape, topography, and geology of Tempel 1 from Deep Impact observations",
       "firstAuthor": "Thomas, Peter C.",
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 123
+      "citations": 126
+    },
+    {
+      "bibcode": "2005Sci...310..278H",
+      "title": "The Dust Grains from 9P/Tempel 1 Before and After the Encounter with Deep Impact",
+      "firstAuthor": "Harker, David E.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2005,
+      "citations": 124
     },
     {
       "bibcode": "2007Icar..187...16G",
@@ -619,16 +619,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 121
+      "citations": 124
     },
     {
-      "bibcode": "2019NatGe..12..333B",
-      "title": "Lunar soil hydration constrained by exospheric water liberated by meteoroid impacts",
-      "firstAuthor": "Benna, M.",
+      "bibcode": "2013Icar..222..634K",
+      "title": "A distribution of large particles in the coma of Comet 103P/Hartley 2",
+      "firstAuthor": "Kelley, Michael S.",
       "authors": null,
       "authorCount": null,
-      "year": 2019,
-      "citations": 117
+      "year": 2013,
+      "citations": 124
     }
   ],
   "papersFile": {

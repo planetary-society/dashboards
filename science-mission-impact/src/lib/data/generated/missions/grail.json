@@ -32,12 +32,12 @@
     "m": 3.067,
     "i100": 22,
     "g": 84,
-    "tori": 31.333,
-    "riq": 373
+    "tori": 27.485,
+    "riq": 349
   },
   "facts": {
-    "papers": 192,
-    "citations": 7723,
+    "papers": 193,
+    "citations": 7767,
     "publicationYears": [
       2012,
       2026
@@ -76,35 +76,35 @@
       9,
       12,
       11,
-      15
+      16
     ],
     "citations": [
       1,
       136,
       286,
       323,
-      394,
-      332,
-      497,
+      395,
+      333,
+      498,
       503,
       510,
       549,
       640,
-      895,
-      897,
-      822,
-      938
+      898,
+      902,
+      825,
+      968
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 7723,
-      "observed": 7723,
+      "expected": 7767,
+      "observed": 7767,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 192,
+    "papers": 193,
     "us": {
       "mapped": 102,
       "top": [
@@ -123,7 +123,7 @@
       ]
     },
     "world": {
-      "mapped": 176,
+      "mapped": 177,
       "top": [
         {
           "name": "Massachusetts Institute of Technology",
@@ -189,17 +189,17 @@
     ],
     "authorCount": 16,
     "year": 2013,
-    "citations": 887
+    "citations": 889
   },
   "ranks": {
     "full": {
       "bins": [
-        2.509,
-        3.491,
-        1.49,
-        2.674,
-        2.054,
-        2.782,
+        2.511,
+        3.489,
+        1.516,
+        2.691,
+        2.046,
+        2.747,
         4,
         3,
         5,
@@ -209,14 +209,14 @@
     },
     "window": {
       "bins": [
-        2.68,
-        1.32,
-        2.367,
-        2.633,
+        2.666,
+        1.334,
+        2.377,
+        2.623,
         2,
         3,
-        1.665,
-        1.335,
+        1.715,
+        1.285,
         2,
         8
       ],
@@ -224,16 +224,16 @@
     },
     "lifetime": {
       "bins": [
-        27.192,
-        26.49,
-        26.253,
-        14.631,
-        11.435,
-        14,
-        17.611,
-        13.389,
-        17.038,
-        23.962
+        26.662,
+        28.467,
+        24.923,
+        14.697,
+        11.65,
+        13.717,
+        18.415,
+        13.469,
+        16.976,
+        24.024
       ],
       "top1": 2
     }
@@ -243,9 +243,9 @@
     "outputBasis": "measured",
     "citations": 1113,
     "top10": 9.5,
-    "top10ShareOfDivision": 0.00875,
+    "top10ShareOfDivision": 0.00874,
     "top1": 2,
-    "top1ShareOfDivision": 0.01842,
+    "top1ShareOfDivision": 0.0184,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.906,
@@ -280,9 +280,9 @@
     "outputBasis": "measured",
     "citations": 931,
     "top10": 8,
-    "top10ShareOfDivision": 0.01704,
+    "top10ShareOfDivision": 0.01701,
     "top1": 2,
-    "top1ShareOfDivision": 0.04261,
+    "top1ShareOfDivision": 0.04253,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.906,
@@ -313,10 +313,10 @@
     }
   },
   "lifetime": {
-    "papers": 192,
+    "papers": 193,
     "outputBasis": "measured",
-    "citations": 7723,
-    "top10": 20.962,
+    "citations": 7767,
+    "top10": 21.024,
     "top10ShareOfDivision": 0.0133,
     "top1": null,
     "top1ShareOfDivision": null,
@@ -328,9 +328,9 @@
       "date": "2012-11-00"
     },
     "spread": {
-      "mean": 40.224,
-      "median": 12.5,
-      "uncited": 20,
+      "mean": 40.244,
+      "median": 13,
+      "uncited": 21,
       "i10": 107,
       "i100": 22
     }
@@ -339,15 +339,15 @@
     "arms": "((=abs:\"Gravity Recovery and Interior Laboratory\" OR (abs:GRAIL AND (abs:Moon OR abs:lunar OR abs:gravity)) ))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2012-04 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Gravity+Recovery+and+Interior+Laboratory%22+OR+%28abs%3AGRAIL+AND+%28abs%3AMoon+OR+abs%3Alunar+OR+abs%3Agravity%29%29+%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2012-04+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:19:00.923169+00:00",
+    "fetchedAt": "2026-12-04T23:03:55.428452+00:00",
     "reconciliation": {
-      "adsReturned": 192,
+      "adsReturned": 193,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 192
+      "final": 193
     }
   },
   "curation": {
@@ -362,7 +362,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 887
+      "citations": 889
     },
     {
       "bibcode": "2013Sci...339..668Z",
@@ -380,7 +380,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 237
+      "citations": 239
     },
     {
       "bibcode": "2014JGRE..119.1546W",
@@ -407,6 +407,15 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
+      "citations": 181
+    },
+    {
+      "bibcode": "2013JGRE..118.1415K",
+      "title": "The JPL lunar gravity field to spherical harmonic degree 660 from the GRAIL Primary Mission",
+      "firstAuthor": "Konopliv, Alex S.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2013,
       "citations": 180
     },
     {
@@ -419,15 +428,6 @@
       "citations": 180
     },
     {
-      "bibcode": "2013JGRE..118.1415K",
-      "title": "The JPL lunar gravity field to spherical harmonic degree 660 from the GRAIL Primary Mission",
-      "firstAuthor": "Konopliv, Alex S.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 179
-    },
-    {
       "bibcode": "2017Icar..283..146W",
       "title": "Generation, ascent and eruption of magma on the Moon: New insights into source depths, magma supply, intrusions and effusive/explosive eruptions (Part 1: Theory)",
       "firstAuthor": "Wilson, Lionel",
@@ -435,6 +435,15 @@
       "authorCount": null,
       "year": 2017,
       "citations": 178
+    },
+    {
+      "bibcode": "2014GeoRL..41.5771B",
+      "title": "GRAIL gravity constraints on the vertical and lateral density structure of the lunar crust",
+      "firstAuthor": "Besserer, Jonathan",
+      "authors": null,
+      "authorCount": null,
+      "year": 2014,
+      "citations": 163
     },
     {
       "bibcode": "2018GeCoA.234...50C",
@@ -446,13 +455,13 @@
       "citations": 163
     },
     {
-      "bibcode": "2014GeoRL..41.5771B",
-      "title": "GRAIL gravity constraints on the vertical and lateral density structure of the lunar crust",
-      "firstAuthor": "Besserer, Jonathan",
+      "bibcode": "2015JGRE..120..869L",
+      "title": "Lunar central peak mineralogy and iron content using the Kaguya Multiband Imager: Reassessment of the compositional structure of the lunar crust",
+      "firstAuthor": "Lemelin, Myriam",
       "authors": null,
       "authorCount": null,
-      "year": 2014,
-      "citations": 161
+      "year": 2015,
+      "citations": 141
     },
     {
       "bibcode": "2013JGRE..118.1676L",
@@ -464,22 +473,13 @@
       "citations": 140
     },
     {
-      "bibcode": "2015JGRE..120..869L",
-      "title": "Lunar central peak mineralogy and iron content using the Kaguya Multiband Imager: Reassessment of the compositional structure of the lunar crust",
-      "firstAuthor": "Lemelin, Myriam",
-      "authors": null,
-      "authorCount": null,
-      "year": 2015,
-      "citations": 140
-    },
-    {
       "bibcode": "2012JGRE..11711005J",
       "title": "Lunar floor-fractured craters: Classification, distribution, origin and implications for magmatism and shallow crustal structure",
       "firstAuthor": "Jozwiak, Lauren M.",
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 130
+      "citations": 131
     },
     {
       "bibcode": "2013Sci...342..724M",
@@ -488,7 +488,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 127
+      "citations": 128
     },
     {
       "bibcode": "2014GeoRL..41.1452K",
@@ -506,16 +506,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 124
-    },
-    {
-      "bibcode": "2013JGRE..118.1789Z",
-      "title": "A 3-D numerical study of the thermal evolution of the Moon after cumulate mantle overturn: The importance of rheology and core solidification",
-      "firstAuthor": "Zhang, Nan",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 121
+      "citations": 125
     },
     {
       "bibcode": "2018M&PS...53.1432R",
@@ -524,6 +515,15 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
+      "citations": 122
+    },
+    {
+      "bibcode": "2013JGRE..118.1789Z",
+      "title": "A 3-D numerical study of the thermal evolution of the Moon after cumulate mantle overturn: The importance of rheology and core solidification",
+      "firstAuthor": "Zhang, Nan",
+      "authors": null,
+      "authorCount": null,
+      "year": 2013,
       "citations": 121
     },
     {
@@ -537,6 +537,6 @@
     }
   ],
   "papersFile": {
-    "rows": 192
+    "rows": 193
   }
 }

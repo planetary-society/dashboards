@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 46,
-    "m": 1.022,
-    "i100": 8,
+    "h": 47,
+    "m": 1.044,
+    "i100": 9,
     "g": 70,
-    "tori": 85.785,
-    "riq": 243
+    "tori": 88.987,
+    "riq": 248
   },
   "facts": {
     "papers": 178,
-    "citations": 6191,
+    "citations": 6262,
     "publicationYears": [
       1982,
       2019
@@ -143,33 +143,33 @@
       58,
       91,
       68,
-      134,
-      205,
+      139,
+      207,
       126,
       159,
       172,
-      233,
+      246,
       161,
-      189,
-      205,
+      190,
+      207,
       208,
-      199,
-      228,
+      204,
+      229,
       234,
       185,
       216,
       136,
-      176,
+      199,
       179,
-      106,
-      144,
-      155,
-      134,
-      149,
+      107,
+      145,
+      156,
+      136,
+      152,
       172,
       132,
       122,
-      109,
+      113,
       130,
       75,
       102,
@@ -178,18 +178,18 @@
       126,
       112,
       92,
-      113,
+      114,
       91,
       82,
       125,
-      88,
-      74
+      89,
+      79
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 6191,
-      "observed": 6191,
+      "expected": 6262,
+      "observed": 6262,
       "missing": 0
     }
   },
@@ -279,51 +279,51 @@
     ],
     "authorCount": 4,
     "year": 2000,
-    "citations": 294
+    "citations": 298
   },
   "ranks": {
     "full": {
       "bins": [
-        16.234,
-        7.23,
-        8.65,
-        11.448,
-        6.925,
-        12.78,
-        12.829,
-        12.344,
-        12.559,
+        16.279,
+        7.161,
+        8.469,
+        11.069,
+        7.897,
+        11.674,
+        13.086,
+        12.107,
+        13.258,
         4
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        5.455,
-        0.545,
-        1.795,
-        1.206,
-        2.583,
-        3.416,
-        1.509,
-        6.785,
-        2.706,
+        5.481,
+        0.519,
+        1.836,
+        1.264,
+        2.562,
+        3.338,
+        1.63,
+        6.803,
+        2.568,
         1
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        9.871,
-        9.888,
-        14.972,
-        15.485,
-        22.784,
-        14.058,
-        20.568,
-        21.301,
-        23.07,
-        26.003
+        9.845,
+        10.008,
+        14.032,
+        15.489,
+        23.625,
+        13.329,
+        21.549,
+        21.694,
+        21.892,
+        26.535
       ],
       "top1": 1
     }
@@ -331,7 +331,7 @@
   "full": {
     "papers": 105,
     "outputBasis": "measured",
-    "citations": 1016,
+    "citations": 1032,
     "top10": 4,
     "top10ShareOfDivision": 0.00278,
     "top1": 0,
@@ -353,22 +353,22 @@
       "citationBuckets": 14
     },
     "indices": {
-      "h": 17,
-      "g": 22,
-      "m": 1.79
+      "h": 18,
+      "g": 23,
+      "m": 1.896
     },
     "spread": {
-      "mean": 9.676,
+      "mean": 9.829,
       "median": 8,
       "uncited": 13,
-      "i10": 44,
+      "i10": 45,
       "i100": 0
     }
   },
   "window": {
     "papers": 27,
     "outputBasis": "measured",
-    "citations": 347,
+    "citations": 351,
     "top10": 1,
     "top10ShareOfDivision": 0.00236,
     "top1": 0,
@@ -395,7 +395,7 @@
       "m": 3.999
     },
     "spread": {
-      "mean": 12.852,
+      "mean": 13,
       "median": 11,
       "uncited": 4,
       "i10": 16,
@@ -405,9 +405,9 @@
   "lifetime": {
     "papers": 178,
     "outputBasis": "measured",
-    "citations": 6191,
-    "top10": 26.003,
-    "top10ShareOfDivision": 0.01415,
+    "citations": 6262,
+    "top10": 26.535,
+    "top10ShareOfDivision": 0.01441,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -418,18 +418,18 @@
       "date": "1983-01-00"
     },
     "spread": {
-      "mean": 34.781,
+      "mean": 35.18,
       "median": 21.5,
       "uncited": 7,
-      "i10": 130,
-      "i100": 8
+      "i10": 131,
+      "i100": 9
     }
   },
   "query": {
     "arms": "((=abs:\"Solar Mesosphere Explorer\" OR =abs:\"Solar Mesospheric Explorer\" OR =abs:\"SME satellite\" OR (abs:SME AND (abs:(mesosphere OR mesospheric OR stratosphere OR stratospheric OR airglow OR lyman OR mesopause OR UARS) OR =abs:\"middle atmosphere\" OR =abs:\"polar mesospheric\" OR (=abs:irradiance AND abs:solar) OR (abs:ozone AND abs:(SBUV OR SAGE OR LIMS OR Nimbus OR satellite))))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1981-11 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Solar+Mesosphere+Explorer%22+OR+%3Dabs%3A%22Solar+Mesospheric+Explorer%22+OR+%3Dabs%3A%22SME+satellite%22+OR+%28abs%3ASME+AND+%28abs%3A%28mesosphere+OR+mesospheric+OR+stratosphere+OR+stratospheric+OR+airglow+OR+lyman+OR+mesopause+OR+UARS%29+OR+%3Dabs%3A%22middle+atmosphere%22+OR+%3Dabs%3A%22polar+mesospheric%22+OR+%28%3Dabs%3Airradiance+AND+abs%3Asolar%29+OR+%28abs%3Aozone+AND+abs%3A%28SBUV+OR+SAGE+OR+LIMS+OR+Nimbus+OR+satellite%29%29%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1981-11+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:27:13.371377+00:00",
+    "fetchedAt": "2026-12-04T23:12:23.617067+00:00",
     "reconciliation": {
       "adsReturned": 187,
       "curatedOut": 7,
@@ -509,7 +509,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 294
+      "citations": 298
     },
     {
       "bibcode": "1986JGR....9113613R",
@@ -518,7 +518,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1986,
-      "citations": 249
+      "citations": 252
     },
     {
       "bibcode": "1997JGR...10226019G",
@@ -545,7 +545,16 @@
       "authors": null,
       "authorCount": null,
       "year": 1987,
-      "citations": 111
+      "citations": 113
+    },
+    {
+      "bibcode": "1983GeoRL..10...24L",
+      "title": "Temperature effects on the stratosphere of the April 4, 1982 eruption of El Chichon, Mexico",
+      "firstAuthor": "Labitzke, K.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1983,
+      "citations": 108
     },
     {
       "bibcode": "1994JGR....9916757C",
@@ -557,31 +566,13 @@
       "citations": 107
     },
     {
-      "bibcode": "1983GeoRL..10...24L",
-      "title": "Temperature effects on the stratosphere of the April 4, 1982 eruption of El Chichon, Mexico",
-      "firstAuthor": "Labitzke, K.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1983,
-      "citations": 105
-    },
-    {
       "bibcode": "1988GeoRL..15...92B",
       "title": "Solar-terrestrial coupling: Low-latitude thermospheric nitric oxide",
       "firstAuthor": "Barth, Charles A.",
       "authors": null,
       "authorCount": null,
       "year": 1988,
-      "citations": 102
-    },
-    {
-      "bibcode": "1988JGR....93.2461J",
-      "title": "A growth-sedimentation model of polar mesospheric clouds: Comparison with SME measurements",
-      "firstAuthor": "Jensen, Eric",
-      "authors": null,
-      "authorCount": null,
-      "year": 1988,
-      "citations": 99
+      "citations": 105
     },
     {
       "bibcode": "1989JGR....94.3377C",
@@ -590,6 +581,15 @@
       "authors": null,
       "authorCount": null,
       "year": 1989,
+      "citations": 100
+    },
+    {
+      "bibcode": "1988JGR....93.2461J",
+      "title": "A growth-sedimentation model of polar mesospheric clouds: Comparison with SME measurements",
+      "firstAuthor": "Jensen, Eric",
+      "authors": null,
+      "authorCount": null,
+      "year": 1988,
       "citations": 99
     },
     {
@@ -602,6 +602,15 @@
       "citations": 93
     },
     {
+      "bibcode": "1985P&SS...33.1209T",
+      "title": "On the mean particle size and water content of polar mesospheric clouds",
+      "firstAuthor": "Thomas, G. E.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1985,
+      "citations": 93
+    },
+    {
       "bibcode": "1998SoPh..177..147T",
       "title": "EUV97: Improvements to EUV Irradiance Modeling in the Soft X-Rays and FUV",
       "firstAuthor": "Tobiska, W. Kent",
@@ -611,13 +620,13 @@
       "citations": 93
     },
     {
-      "bibcode": "1985P&SS...33.1209T",
-      "title": "On the mean particle size and water content of polar mesospheric clouds",
-      "firstAuthor": "Thomas, G. E.",
+      "bibcode": "2019E&SS....6.2263M",
+      "title": "An Improved Lyman-Alpha Composite",
+      "firstAuthor": "Machol, J.",
       "authors": null,
       "authorCount": null,
-      "year": 1985,
-      "citations": 91
+      "year": 2019,
+      "citations": 92
     },
     {
       "bibcode": "1987JGR....92..889K",
@@ -629,22 +638,13 @@
       "citations": 91
     },
     {
-      "bibcode": "2019E&SS....6.2263M",
-      "title": "An Improved Lyman-Alpha Composite",
-      "firstAuthor": "Machol, J.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2019,
-      "citations": 91
-    },
-    {
       "bibcode": "1988AdSpR...8g..53R",
       "title": "Observations of solar UV and EUV variability",
       "firstAuthor": "Rottman, G. J.",
       "authors": null,
       "authorCount": null,
       "year": 1988,
-      "citations": 90
+      "citations": 91
     },
     {
       "bibcode": "1991JGR....96.2939C",
@@ -653,7 +653,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1991,
-      "citations": 90
+      "citations": 91
     },
     {
       "bibcode": "1990GeoRL..17..571B",
@@ -662,7 +662,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1990,
-      "citations": 86
+      "citations": 88
     },
     {
       "bibcode": "1990JGR....95.8243T",
@@ -671,7 +671,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1990,
-      "citations": 84
+      "citations": 86
     },
     {
       "bibcode": "1983GeoRL..10..237B",
@@ -680,7 +680,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1983,
-      "citations": 80
+      "citations": 82
     }
   ],
   "papersFile": {

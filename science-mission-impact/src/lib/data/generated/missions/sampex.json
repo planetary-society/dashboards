@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 56,
-    "m": 1.647,
-    "i100": 24,
-    "g": 90,
-    "tori": 60.131,
-    "riq": 228
+    "h": 57,
+    "m": 1.676,
+    "i100": 25,
+    "g": 91,
+    "tori": 62.762,
+    "riq": 233
   },
   "facts": {
-    "papers": 213,
-    "citations": 9547,
+    "papers": 214,
+    "citations": 9743,
     "publicationYears": [
       1993,
       2026
@@ -100,7 +100,7 @@
       1,
       6,
       1,
-      5,
+      6,
       7,
       2,
       6,
@@ -119,49 +119,49 @@
     "citations": [
       31,
       22,
-      78,
+      83,
       133,
       106,
       191,
       193,
       204,
       205,
-      163,
+      176,
       196,
-      131,
-      188,
+      155,
+      202,
       301,
-      339,
-      279,
-      279,
-      298,
-      296,
-      318,
-      377,
-      348,
-      410,
+      363,
+      313,
+      297,
+      310,
+      305,
+      323,
+      376,
+      352,
+      411,
       421,
-      401,
-      410,
+      404,
+      418,
       393,
-      384,
-      483,
+      386,
+      484,
       447,
-      368,
+      370,
       413,
       438,
-      303
+      321
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 9547,
-      "observed": 9547,
+      "expected": 9743,
+      "observed": 9743,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 213,
+    "papers": 214,
     "us": {
       "mapped": 126,
       "top": [
@@ -246,61 +246,61 @@
     ],
     "authorCount": 7,
     "year": 2006,
-    "citations": 337
+    "citations": 341
   },
   "ranks": {
     "full": {
       "bins": [
-        24.391,
-        13.383,
-        12.963,
-        11.794,
-        14.107,
-        9.197,
-        10.81,
-        4.943,
-        14.53,
-        11.882
+        24.465,
+        13.327,
+        11.465,
+        11.003,
+        14.078,
+        11.848,
+        8.354,
+        7.448,
+        14.01,
+        12
       ],
       "top1": 0
     },
     "window": {
       "bins": [
         2,
-        2.354,
-        1.442,
-        2.205,
-        3.169,
-        2.283,
-        0.549,
-        4,
-        5,
+        2.373,
+        1.462,
+        2.164,
+        3.323,
+        2.221,
+        0.456,
+        3.432,
+        5.568,
         0
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        11.594,
-        20.803,
-        19.065,
-        14.2,
-        17.516,
-        17.527,
-        17.92,
-        19.227,
-        38.141,
-        37.006
+        12.551,
+        19.154,
+        20.988,
+        13.087,
+        17.748,
+        16.937,
+        18.973,
+        19.561,
+        37,
+        38
       ],
-      "top1": 3
+      "top1": 4
     }
   },
   "full": {
     "papers": 128,
     "outputBasis": "measured",
-    "citations": 1177,
-    "top10": 9.882,
-    "top10ShareOfDivision": 0.00687,
+    "citations": 1220,
+    "top10": 10,
+    "top10ShareOfDivision": 0.00695,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -321,11 +321,11 @@
     },
     "indices": {
       "h": 20,
-      "g": 25,
+      "g": 26,
       "m": 1.464
     },
     "spread": {
-      "mean": 9.195,
+      "mean": 9.531,
       "median": 6,
       "uncited": 19,
       "i10": 45,
@@ -335,7 +335,7 @@
   "window": {
     "papers": 23,
     "outputBasis": "measured",
-    "citations": 296,
+    "citations": 301,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -362,7 +362,7 @@
       "m": 3.776
     },
     "spread": {
-      "mean": 12.87,
+      "mean": 13.087,
       "median": 10,
       "uncited": 2,
       "i10": 13,
@@ -370,11 +370,11 @@
     }
   },
   "lifetime": {
-    "papers": 213,
+    "papers": 214,
     "outputBasis": "measured",
-    "citations": 9547,
-    "top10": 31.671,
-    "top10ShareOfDivision": 0.01724,
+    "citations": 9743,
+    "top10": 32.667,
+    "top10ShareOfDivision": 0.01774,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -385,26 +385,26 @@
       "date": "1993-05-00"
     },
     "spread": {
-      "mean": 44.822,
+      "mean": 45.528,
       "median": 22,
-      "uncited": 7,
-      "i10": 149,
-      "i100": 24
+      "uncited": 8,
+      "i10": 150,
+      "i100": 25
     }
   },
   "query": {
     "arms": "(((abs:SAMPEX AND abs:(particle OR particles OR electron OR electrons OR proton OR protons OR ion OR ions OR cosmic OR magnetosphere OR magnetospheric OR radiation OR spacecraft OR satellite OR precipitation OR solar)) OR =abs:\"Solar Anomalous and Magnetospheric Particle Explorer\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1992-11 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28abs%3ASAMPEX+AND+abs%3A%28particle+OR+particles+OR+electron+OR+electrons+OR+proton+OR+protons+OR+ion+OR+ions+OR+cosmic+OR+magnetosphere+OR+magnetospheric+OR+radiation+OR+spacecraft+OR+satellite+OR+precipitation+OR+solar%29%29+OR+%3Dabs%3A%22Solar+Anomalous+and+Magnetospheric+Particle+Explorer%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1992-11+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:27:31.069235+00:00",
+    "fetchedAt": "2026-12-04T23:12:34.621550+00:00",
     "reconciliation": {
-      "adsReturned": 219,
+      "adsReturned": 220,
       "curatedOut": 5,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 1,
-      "final": 213
+      "final": 214
     }
   },
   "curation": {
@@ -460,7 +460,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 337
+      "citations": 341
     },
     {
       "bibcode": "2005JGRA..110.9202T",
@@ -469,7 +469,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 306
+      "citations": 310
     },
     {
       "bibcode": "2003GeoRL..30.1527H",
@@ -478,7 +478,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 263
+      "citations": 268
     },
     {
       "bibcode": "1997JGR...10214123L",
@@ -487,7 +487,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1997,
-      "citations": 258
+      "citations": 265
     },
     {
       "bibcode": "2007JGRA..112.8214M",
@@ -496,16 +496,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 244
-    },
-    {
-      "bibcode": "2001JGR...106.6017L",
-      "title": "Observations of relativistic electron microbursts in association with VLF chorus",
-      "firstAuthor": "Lorentzen, K. R.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2001,
-      "citations": 231
+      "citations": 245
     },
     {
       "bibcode": "2003JGRA..108.1329O",
@@ -514,7 +505,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 231
+      "citations": 239
+    },
+    {
+      "bibcode": "2001JGR...106.6017L",
+      "title": "Observations of relativistic electron microbursts in association with VLF chorus",
+      "firstAuthor": "Lorentzen, K. R.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2001,
+      "citations": 234
     },
     {
       "bibcode": "1998GeoRL..25.3701R",
@@ -523,7 +523,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 218
+      "citations": 226
     },
     {
       "bibcode": "1994GeoRL..21..409B",
@@ -532,7 +532,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1994,
-      "citations": 216
+      "citations": 217
     },
     {
       "bibcode": "1993ITGRS..31..531B",
@@ -541,7 +541,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1993,
-      "citations": 209
+      "citations": 215
     },
     {
       "bibcode": "2012SSRv..171...97M",
@@ -550,16 +550,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 175
-    },
-    {
-      "bibcode": "2006JGRA..11112216B",
-      "title": "Observation of two distinct, rapid loss mechanisms during the 20 November 2003 radiation belt dropout event",
-      "firstAuthor": "Bortnik, J.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2006,
-      "citations": 170
+      "citations": 180
     },
     {
       "bibcode": "2005JGRA..110.9S18M",
@@ -568,7 +559,25 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 166
+      "citations": 176
+    },
+    {
+      "bibcode": "2006JGRA..11112216B",
+      "title": "Observation of two distinct, rapid loss mechanisms during the 20 November 2003 radiation belt dropout event",
+      "firstAuthor": "Bortnik, J.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2006,
+      "citations": 171
+    },
+    {
+      "bibcode": "2001GeoRL..28.3827L",
+      "title": "Long term measurements of radiation belts by SAMPEX and their variations",
+      "firstAuthor": "Li, Xinlin",
+      "authors": null,
+      "authorCount": null,
+      "year": 2001,
+      "citations": 157
     },
     {
       "bibcode": "2009JGRA..114.3222M",
@@ -580,22 +589,13 @@
       "citations": 153
     },
     {
-      "bibcode": "2001GeoRL..28.3827L",
-      "title": "Long term measurements of radiation belts by SAMPEX and their variations",
-      "firstAuthor": "Li, Xinlin",
-      "authors": null,
-      "authorCount": null,
-      "year": 2001,
-      "citations": 150
-    },
-    {
       "bibcode": "2008JGRA..113.3S08F",
       "title": "Radiation Belt Environment model: Application to space weather nowcasting",
       "firstAuthor": "Fok, Mei-Ching",
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 135
+      "citations": 137
     },
     {
       "bibcode": "1998JGR...10317279B",
@@ -604,7 +604,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 131
+      "citations": 133
     },
     {
       "bibcode": "2005SpWea...3.1001I",
@@ -613,7 +613,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 122
+      "citations": 127
     },
     {
       "bibcode": "2014JGRA..119.1960T",
@@ -622,7 +622,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 115
+      "citations": 116
     },
     {
       "bibcode": "1998GeoRL..25.2975B",
@@ -631,10 +631,10 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 111
+      "citations": 115
     }
   ],
   "papersFile": {
-    "rows": 213
+    "rows": 214
   }
 }

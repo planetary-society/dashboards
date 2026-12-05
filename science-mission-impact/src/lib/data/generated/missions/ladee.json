@@ -32,12 +32,12 @@
     "m": 1.923,
     "i100": 3,
     "g": 40,
-    "tori": 12.687,
-    "riq": 273
+    "tori": 11.179,
+    "riq": 257
   },
   "facts": {
     "papers": 73,
-    "citations": 1781,
+    "citations": 1784,
     "publicationYears": [
       2014,
       2026
@@ -78,7 +78,7 @@
       9,
       37,
       102,
-      64,
+      65,
       112,
       130,
       138,
@@ -87,13 +87,13 @@
       261,
       206,
       176,
-      184
+      186
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 1781,
-      "observed": 1781,
+      "expected": 1784,
+      "observed": 1784,
       "missing": 0
     }
   },
@@ -188,11 +188,11 @@
   "ranks": {
     "full": {
       "bins": [
-        3.509,
-        2.525,
-        0.966,
-        2.082,
-        2.918,
+        3.511,
+        2.534,
+        0.955,
+        1.207,
+        3.793,
         2,
         2,
         3,
@@ -203,14 +203,14 @@
     },
     "window": {
       "bins": [
-        3.68,
-        2.32,
-        0.367,
-        3.011,
-        2.622,
+        3.666,
+        2.334,
+        0,
+        3.446,
+        2.554,
         2,
-        2.329,
-        3.671,
+        2.431,
+        3.569,
         1,
         0
       ],
@@ -218,16 +218,16 @@
     },
     "lifetime": {
       "bins": [
-        9.157,
-        9.316,
-        8.527,
-        7.641,
-        3.676,
-        10.665,
-        7.017,
-        6.513,
-        6.526,
-        3.962
+        9.123,
+        9.343,
+        8.56,
+        7.661,
+        3.712,
+        10.717,
+        6.884,
+        6.78,
+        7.173,
+        3.047
       ],
       "top1": 0
     }
@@ -235,7 +235,7 @@
   "full": {
     "papers": 23,
     "outputBasis": "measured",
-    "citations": 243,
+    "citations": 244,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -262,7 +262,7 @@
       "m": 4.141
     },
     "spread": {
-      "mean": 10.565,
+      "mean": 10.609,
       "median": 8,
       "uncited": 2,
       "i10": 11,
@@ -272,7 +272,7 @@
   "window": {
     "papers": 21,
     "outputBasis": "measured",
-    "citations": 234,
+    "citations": 235,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -299,7 +299,7 @@
       "m": 4.286
     },
     "spread": {
-      "mean": 11.143,
+      "mean": 11.19,
       "median": 10,
       "uncited": 2,
       "i10": 11,
@@ -309,9 +309,9 @@
   "lifetime": {
     "papers": 73,
     "outputBasis": "measured",
-    "citations": 1781,
-    "top10": 3.295,
-    "top10ShareOfDivision": 0.00209,
+    "citations": 1784,
+    "top10": 2.38,
+    "top10ShareOfDivision": 0.00151,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -322,7 +322,7 @@
       "date": "2014-12-00"
     },
     "spread": {
-      "mean": 24.397,
+      "mean": 24.438,
       "median": 16,
       "uncited": 7,
       "i10": 42,
@@ -333,7 +333,7 @@
     "arms": "((=abs:\"Lunar Atmosphere and Dust Environment Explorer\" OR ((abs:LADEE OR abs:LDEX OR =abs:\"Lunar Dust Experiment\") AND abs:(Moon OR lunar OR dust))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2013-12 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Lunar+Atmosphere+and+Dust+Environment+Explorer%22+OR+%28%28abs%3ALADEE+OR+abs%3ALDEX+OR+%3Dabs%3A%22Lunar+Dust+Experiment%22%29+AND+abs%3A%28Moon+OR+lunar+OR+dust%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2013-12+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:19:16.393381+00:00",
+    "fetchedAt": "2026-12-04T23:04:06.207105+00:00",
     "reconciliation": {
       "adsReturned": 78,
       "curatedOut": 3,
@@ -398,7 +398,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 117
+      "citations": 118
     },
     {
       "bibcode": "2014SSRv..185...93H",
@@ -515,7 +515,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 42
+      "citations": 43
     },
     {
       "bibcode": "2020JGRE..12506282B",
@@ -524,7 +524,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 41
+      "citations": 42
     },
     {
       "bibcode": "2016GeoRL..43.6742H",

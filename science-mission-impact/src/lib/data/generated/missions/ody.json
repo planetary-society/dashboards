@@ -30,14 +30,14 @@
   "indices": {
     "h": 84,
     "m": 3.36,
-    "i100": 60,
+    "i100": 61,
     "g": 140,
-    "tori": 222.961,
-    "riq": 574
+    "tori": 216.791,
+    "riq": 566
   },
   "facts": {
     "papers": 613,
-    "citations": 28528,
+    "citations": 28664,
     "publicationYears": [
       2002,
       2026
@@ -99,37 +99,37 @@
       22
     ],
     "citations": [
-      21,
+      24,
       238,
-      322,
-      541,
-      722,
-      1101,
-      1008,
-      1238,
-      1322,
-      1346,
-      1326,
-      1345,
-      1211,
+      323,
+      542,
+      725,
+      1103,
+      1012,
+      1240,
+      1332,
+      1348,
+      1334,
+      1347,
+      1215,
+      1342,
+      1318,
+      1105,
+      1372,
       1341,
-      1315,
-      1102,
-      1369,
-      1340,
-      1222,
-      1690,
-      1725,
-      1393,
-      1386,
-      1485,
-      1419
+      1224,
+      1692,
+      1728,
+      1394,
+      1390,
+      1496,
+      1479
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 28528,
-      "observed": 28528,
+      "expected": 28664,
+      "observed": 28664,
       "missing": 0
     }
   },
@@ -219,34 +219,34 @@
     ],
     "authorCount": 11,
     "year": 2004,
-    "citations": 892
+    "citations": 898
   },
   "ranks": {
     "full": {
       "bins": [
-        66.667,
-        72.078,
-        67.14,
-        42.748,
-        60.514,
-        41.796,
-        62.206,
-        48.373,
-        46.216,
-        51.262
+        66.473,
+        71.562,
+        68.164,
+        43.015,
+        59.59,
+        40.967,
+        63.455,
+        48.599,
+        46,
+        51.175
       ],
-      "top1": 3.645
+      "top1": 3.34
     },
     "window": {
       "bins": [
-        23.242,
-        26.331,
-        22.261,
-        16.989,
-        8.101,
-        19.118,
-        11.621,
-        11.335,
+        23.165,
+        26.454,
+        22.267,
+        17.175,
+        7.587,
+        19.416,
+        11.651,
+        11.285,
         13,
         16
       ],
@@ -254,16 +254,16 @@
     },
     "lifetime": {
       "bins": [
-        53.821,
-        51.648,
-        63.244,
-        54.341,
-        55.852,
-        46.925,
-        62.446,
-        67.285,
-        81.476,
-        75.962
+        53.572,
+        49.821,
+        64.817,
+        54.663,
+        56.122,
+        46.41,
+        63.951,
+        66.543,
+        81.076,
+        76.024
       ],
       "top1": 11
     }
@@ -271,11 +271,11 @@
   "full": {
     "papers": 559,
     "outputBasis": "measured",
-    "citations": 7212,
-    "top10": 36.806,
-    "top10ShareOfDivision": 0.0339,
-    "top1": 3.645,
-    "top1ShareOfDivision": 0.03357,
+    "citations": 7234,
+    "top10": 36.73,
+    "top10ShareOfDivision": 0.0338,
+    "top1": 3.34,
+    "top1ShareOfDivision": 0.03073,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.361,
@@ -298,21 +298,21 @@
       "m": 1.694
     },
     "spread": {
-      "mean": 12.902,
+      "mean": 12.941,
       "median": 8,
-      "uncited": 38,
-      "i10": 235,
-      "i100": 3
+      "uncited": 37,
+      "i10": 236,
+      "i100": 4
     }
   },
   "window": {
     "papers": 168,
     "outputBasis": "measured",
-    "citations": 2789,
+    "citations": 2799,
     "top10": 16,
-    "top10ShareOfDivision": 0.03409,
+    "top10ShareOfDivision": 0.03402,
     "top1": 2,
-    "top1ShareOfDivision": 0.04261,
+    "top1ShareOfDivision": 0.04253,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.361,
@@ -335,19 +335,19 @@
       "m": 6.217
     },
     "spread": {
-      "mean": 16.601,
+      "mean": 16.661,
       "median": 7.5,
       "uncited": 14,
       "i10": 75,
-      "i100": 2
+      "i100": 3
     }
   },
   "lifetime": {
     "papers": 613,
     "outputBasis": "measured",
-    "citations": 28528,
-    "top10": 49.171,
-    "top10ShareOfDivision": 0.03119,
+    "citations": 28664,
+    "top10": 49.462,
+    "top10ShareOfDivision": 0.03129,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -358,18 +358,18 @@
       "date": "2002-07-00"
     },
     "spread": {
-      "mean": 46.538,
+      "mean": 46.76,
       "median": 22,
       "uncited": 38,
-      "i10": 421,
-      "i100": 60
+      "i10": 423,
+      "i100": 61
     }
   },
   "query": {
     "arms": "((=abs:\"Mars Odyssey\" OR ((abs:Odyssey OR abs:ODY OR abs:THEMIS OR abs:GRS OR =abs:\"Gamma Ray Spectrometer\" OR =abs:\"Thermal Emission Imaging System\") AND (abs:Mars OR abs:Martian)) OR (abs:HEND AND (abs:Mars OR abs:Odyssey)) OR =abs:\"Odyssey data\" OR =abs:\"Odyssey observations\" OR =abs:\"Odyssey spacecraft\" OR =abs:\"Gamma-Ray Spectrometer on Odyssey\" OR =abs:\"Odyssey Gamma-Ray Spectrometer\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2002-03 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Mars+Odyssey%22+OR+%28%28abs%3AOdyssey+OR+abs%3AODY+OR+abs%3ATHEMIS+OR+abs%3AGRS+OR+%3Dabs%3A%22Gamma+Ray+Spectrometer%22+OR+%3Dabs%3A%22Thermal+Emission+Imaging+System%22%29+AND+%28abs%3AMars+OR+abs%3AMartian%29%29+OR+%28abs%3AHEND+AND+%28abs%3AMars+OR+abs%3AOdyssey%29%29+OR+%3Dabs%3A%22Odyssey+data%22+OR+%3Dabs%3A%22Odyssey+observations%22+OR+%3Dabs%3A%22Odyssey+spacecraft%22+OR+%3Dabs%3A%22Gamma-Ray+Spectrometer+on+Odyssey%22+OR+%3Dabs%3A%22Odyssey+Gamma-Ray+Spectrometer%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2002-03+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:16:53.159557+00:00",
+    "fetchedAt": "2026-12-04T23:02:29.244540+00:00",
     "reconciliation": {
       "adsReturned": 631,
       "curatedOut": 17,
@@ -529,7 +529,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 892
+      "citations": 898
     },
     {
       "bibcode": "2002Sci...297...81B",
@@ -538,7 +538,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 815
+      "citations": 821
     },
     {
       "bibcode": "2002Sci...297...75F",
@@ -547,7 +547,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 479
+      "citations": 481
     },
     {
       "bibcode": "2015Icar..251...65M",
@@ -556,7 +556,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 439
+      "citations": 442
     },
     {
       "bibcode": "2008Sci...319.1651O",
@@ -574,7 +574,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 422
+      "citations": 423
     },
     {
       "bibcode": "2004Icar..172..537K",
@@ -583,7 +583,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 419
+      "citations": 422
     },
     {
       "bibcode": "2003Sci...302.1931M",
@@ -601,7 +601,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 340
+      "citations": 342
     },
     {
       "bibcode": "2002Sci...297...78M",
@@ -610,7 +610,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 337
+      "citations": 338
     },
     {
       "bibcode": "2004JGRE..109.9006F",
@@ -619,7 +619,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 336
+      "citations": 337
     },
     {
       "bibcode": "2004Icar..169..324M",
@@ -628,7 +628,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 326
+      "citations": 327
     },
     {
       "bibcode": "2011Icar..211..401K",
@@ -637,7 +637,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 323
+      "citations": 326
     },
     {
       "bibcode": "2006JGRE..11112004F",
@@ -646,7 +646,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 289
+      "citations": 291
     },
     {
       "bibcode": "2004Natur.431..663V",
@@ -655,7 +655,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 279
+      "citations": 282
     },
     {
       "bibcode": "2006Icar..182...23K",
@@ -667,6 +667,15 @@
       "citations": 271
     },
     {
+      "bibcode": "2009Icar..201...44W",
+      "title": "The global martian volcanic evolutionary history",
+      "firstAuthor": "Werner, Stephanie C.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2009,
+      "citations": 264
+    },
+    {
       "bibcode": "2004Natur.428..627B",
       "title": "Perennial water ice identified in the south polar cap of Mars",
       "firstAuthor": "Bibring, Jean-Pierre",
@@ -674,15 +683,6 @@
       "authorCount": null,
       "year": 2004,
       "citations": 263
-    },
-    {
-      "bibcode": "2009Icar..201...44W",
-      "title": "The global martian volcanic evolutionary history",
-      "firstAuthor": "Werner, Stephanie C.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2009,
-      "citations": 262
     },
     {
       "bibcode": "2011JGRE..11610008E",
@@ -700,7 +700,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 249
+      "citations": 250
     }
   ],
   "papersFile": {

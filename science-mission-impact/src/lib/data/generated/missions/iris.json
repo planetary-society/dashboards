@@ -30,14 +30,14 @@
   "indices": {
     "h": 66,
     "m": 4.714,
-    "i100": 27,
+    "i100": 28,
     "g": 99,
-    "tori": 63.282,
-    "riq": 568
+    "tori": 49.699,
+    "riq": 503
   },
   "facts": {
-    "papers": 680,
-    "citations": 19181,
+    "papers": 681,
+    "citations": 19304,
     "publicationYears": [
       2013,
       2026
@@ -74,34 +74,34 @@
       57,
       54,
       36,
-      50
+      51
     ],
     "citations": [
       7,
       82,
       487,
-      810,
+      808,
       1052,
       1346,
-      1675,
-      1456,
-      2114,
-      2021,
-      1841,
-      2064,
-      1910,
-      2316
+      1676,
+      1457,
+      2115,
+      2023,
+      1842,
+      2065,
+      1918,
+      2426
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 19181,
-      "observed": 19181,
+      "expected": 19304,
+      "observed": 19304,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 680,
+    "papers": 681,
     "us": {
       "mapped": 325,
       "top": [
@@ -120,7 +120,7 @@
       ]
     },
     "world": {
-      "mapped": 651,
+      "mapped": 652,
       "top": [
         {
           "name": "University of Oslo, Norway",
@@ -186,51 +186,51 @@
     ],
     "authorCount": 88,
     "year": 2014,
-    "citations": 1304
+    "citations": 1306
   },
   "ranks": {
     "full": {
       "bins": [
-        18.391,
-        23.389,
-        34.922,
-        39.734,
-        50.514,
-        52.819,
-        62.387,
-        90.782,
-        80.357,
-        86.704
+        17.919,
+        24.107,
+        34.657,
+        40.774,
+        50.776,
+        51.877,
+        63.772,
+        90.818,
+        79.903,
+        85.397
       ],
       "top1": 3
     },
     "window": {
       "bins": [
-        5.727,
-        5.657,
-        9.797,
-        15.828,
-        17.497,
-        19.653,
-        28.369,
-        26.766,
-        27.706,
-        31
+        5.741,
+        5.693,
+        9.91,
+        16.452,
+        17.174,
+        19.841,
+        28.078,
+        26.544,
+        27.613,
+        30.955
       ],
       "top1": 1
     },
     "lifetime": {
       "bins": [
-        54.504,
-        57.049,
-        62.304,
-        70.899,
-        70.742,
-        79.029,
-        86.228,
-        77.878,
-        72.367,
-        49
+        53.223,
+        58.856,
+        61.347,
+        71.073,
+        68.734,
+        80.494,
+        86.984,
+        79.721,
+        73.033,
+        47.535
       ],
       "top1": 2
     }
@@ -238,9 +238,9 @@
   "full": {
     "papers": 540,
     "outputBasis": "measured",
-    "citations": 8456,
-    "top10": 65.939,
-    "top10ShareOfDivision": 0.04582,
+    "citations": 8470,
+    "top10": 64.774,
+    "top10ShareOfDivision": 0.04502,
     "top1": 3,
     "top1ShareOfDivision": 0.02085,
     "first": {
@@ -265,21 +265,21 @@
       "m": 3.456
     },
     "spread": {
-      "mean": 15.659,
+      "mean": 15.685,
       "median": 13,
       "uncited": 13,
-      "i10": 331,
+      "i10": 332,
       "i100": 1
     }
   },
   "window": {
     "papers": 188,
     "outputBasis": "measured",
-    "citations": 3947,
-    "top10": 25.5,
-    "top10ShareOfDivision": 0.0601,
+    "citations": 3945,
+    "top10": 25.478,
+    "top10ShareOfDivision": 0.06007,
     "top1": 1,
-    "top1ShareOfDivision": 0.02357,
+    "top1ShareOfDivision": 0.02358,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.041,
@@ -302,7 +302,7 @@
       "m": 7.589
     },
     "spread": {
-      "mean": 20.995,
+      "mean": 20.984,
       "median": 16,
       "uncited": 5,
       "i10": 137,
@@ -310,11 +310,11 @@
     }
   },
   "lifetime": {
-    "papers": 680,
+    "papers": 681,
     "outputBasis": "measured",
-    "citations": 19181,
-    "top10": 38.667,
-    "top10ShareOfDivision": 0.02105,
+    "citations": 19304,
+    "top10": 37.434,
+    "top10ShareOfDivision": 0.02033,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -325,26 +325,26 @@
       "date": "2013-08-00"
     },
     "spread": {
-      "mean": 28.207,
+      "mean": 28.347,
       "median": 16,
       "uncited": 39,
-      "i10": 443,
-      "i100": 27
+      "i10": 446,
+      "i100": 28
     }
   },
   "query": {
     "arms": "((=abs:\"Interface Region Imaging Spectrograph\" OR (abs:\"IRIS\" AND NOT =abs:Voyager AND NOT =abs:\"IRIS rocket\" AND NOT =abs:\"coronas-f\" AND NOT =abs:\"koronas-f\" AND (=abs:sun OR abs:chromosphere OR abs:corona OR abs:flare))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2013-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Interface+Region+Imaging+Spectrograph%22+OR+%28abs%3A%22IRIS%22+AND+NOT+%3Dabs%3AVoyager+AND+NOT+%3Dabs%3A%22IRIS+rocket%22+AND+NOT+%3Dabs%3A%22coronas-f%22+AND+NOT+%3Dabs%3A%22koronas-f%22+AND+%28%3Dabs%3Asun+OR+abs%3Achromosphere+OR+abs%3Acorona+OR+abs%3Aflare%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2013-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:30:27.784231+00:00",
+    "fetchedAt": "2026-12-04T23:15:14.680836+00:00",
     "reconciliation": {
-      "adsReturned": 683,
+      "adsReturned": 684,
       "curatedOut": 2,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 1,
       "duplicates": 0,
-      "final": 680
+      "final": 681
     }
   },
   "curation": {
@@ -376,7 +376,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 1304
+      "citations": 1306
     },
     {
       "bibcode": "2014Sci...346A.315T",
@@ -385,7 +385,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 268
+      "citations": 267
     },
     {
       "bibcode": "2013ApJ...772...90L",
@@ -394,7 +394,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 242
+      "citations": 245
     },
     {
       "bibcode": "2017Sci...356.1269M",
@@ -403,7 +403,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 200
+      "citations": 203
     },
     {
       "bibcode": "2014Sci...346C.315P",
@@ -412,7 +412,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 199
+      "citations": 198
     },
     {
       "bibcode": "2013ApJ...772...89L",
@@ -421,7 +421,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 179
+      "citations": 181
     },
     {
       "bibcode": "2014ApJ...792L..15P",
@@ -430,7 +430,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 163
+      "citations": 162
     },
     {
       "bibcode": "2014Sci...346B.315T",
@@ -466,7 +466,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 139
+      "citations": 140
     },
     {
       "bibcode": "2015ApJ...812...11V",
@@ -484,7 +484,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 134
+      "citations": 133
     },
     {
       "bibcode": "2015ApJ...809...72A",
@@ -502,7 +502,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 126
+      "citations": 127
     },
     {
       "bibcode": "2016ApJ...824...96T",
@@ -520,16 +520,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 120
-    },
-    {
-      "bibcode": "2015ApJ...801...83C",
-      "title": "Homologous Helical Jets: Observations By IRIS, SDO, and Hinode and Magnetic Modeling With Data-Driven Simulations",
-      "firstAuthor": "Cheung, Mark C. M.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2015,
-      "citations": 120
+      "citations": 121
     },
     {
       "bibcode": "2017ApJ...836...12K",
@@ -539,6 +530,15 @@
       "authorCount": null,
       "year": 2017,
       "citations": 120
+    },
+    {
+      "bibcode": "2015ApJ...801...83C",
+      "title": "Homologous Helical Jets: Observations By IRIS, SDO, and Hinode and Magnetic Modeling With Data-Driven Simulations",
+      "firstAuthor": "Cheung, Mark C. M.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2015,
+      "citations": 119
     },
     {
       "bibcode": "2017ApJ...839...22H",
@@ -551,6 +551,6 @@
     }
   ],
   "papersFile": {
-    "rows": 680
+    "rows": 681
   }
 }

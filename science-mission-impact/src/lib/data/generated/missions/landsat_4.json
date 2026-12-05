@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 36,
-    "m": 0.818,
+    "h": 37,
+    "m": 0.841,
     "i100": 16,
-    "g": 79,
-    "tori": 104.78,
-    "riq": 232
+    "g": 80,
+    "tori": 100.569,
+    "riq": 227
   },
   "facts": {
-    "papers": 187,
-    "citations": 6748,
+    "papers": 188,
+    "citations": 6840,
     "publicationYears": [
       1983,
       2026
@@ -134,18 +134,18 @@
       17,
       13,
       12,
-      19
+      20
     ],
     "citations": [
       0,
       11,
-      31,
+      43,
       16,
       45,
       24,
-      25,
+      26,
       36,
-      16,
+      17,
       26,
       42,
       18,
@@ -163,35 +163,35 @@
       43,
       66,
       107,
-      80,
-      80,
+      83,
+      81,
       77,
       78,
       118,
-      112,
-      114,
-      196,
-      212,
-      275,
-      378,
-      502,
-      490,
-      610,
-      581,
-      652,
-      721,
-      689
+      115,
+      115,
+      197,
+      228,
+      279,
+      380,
+      503,
+      492,
+      612,
+      584,
+      671,
+      730,
+      700
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 6748,
-      "observed": 6748,
+      "expected": 6840,
+      "observed": 6840,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 187,
+    "papers": 188,
     "us": {
       "mapped": 56,
       "top": [
@@ -275,18 +275,18 @@
     ],
     "authorCount": 3,
     "year": 2015,
-    "citations": 1237
+    "citations": 1243
   },
   "ranks": {
     "full": {
       "bins": [
-        26.352,
-        9.768,
-        7.396,
-        5.696,
-        3.376,
-        4.02,
-        2.393,
+        26.423,
+        9.021,
+        6.854,
+        4.782,
+        4.543,
+        4.131,
+        3.245,
         0,
         2,
         0
@@ -295,13 +295,13 @@
     },
     "window": {
       "bins": [
-        18.692,
-        6.231,
-        5.467,
-        4.424,
-        2.696,
-        3.608,
-        0.882,
+        18.702,
+        5.28,
+        4.284,
+        5.09,
+        3.216,
+        3.871,
+        1.557,
         0,
         0,
         0
@@ -310,16 +310,16 @@
     },
     "lifetime": {
       "bins": [
-        30.317,
-        26.522,
-        19.083,
-        24.824,
-        20.157,
-        11.621,
-        10.85,
-        17.626,
-        7,
-        19
+        30.881,
+        26.119,
+        19.693,
+        24.024,
+        21.37,
+        11.132,
+        10.78,
+        18,
+        6.667,
+        19.333
       ],
       "top1": 4
     }
@@ -327,7 +327,7 @@
   "full": {
     "papers": 61,
     "outputBasis": "measured",
-    "citations": 181,
+    "citations": 193,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -354,17 +354,17 @@
       "m": 0.392
     },
     "spread": {
-      "mean": 2.967,
+      "mean": 3.164,
       "median": 1,
       "uncited": 23,
-      "i10": 4,
+      "i10": 5,
       "i100": 0
     }
   },
   "window": {
     "papers": 42,
     "outputBasis": "measured",
-    "citations": 112,
+    "citations": 124,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -386,24 +386,24 @@
       "citationBuckets": 8
     },
     "indices": {
-      "h": 6,
+      "h": 7,
       "g": 8,
-      "m": 1.335
+      "m": 1.557
     },
     "spread": {
-      "mean": 2.667,
+      "mean": 2.952,
       "median": 1,
       "uncited": 16,
-      "i10": 2,
+      "i10": 3,
       "i100": 0
     }
   },
   "lifetime": {
-    "papers": 187,
+    "papers": 188,
     "outputBasis": "measured",
-    "citations": 6748,
-    "top10": 9.583,
-    "top10ShareOfDivision": 0.00183,
+    "citations": 6840,
+    "top10": 9.694,
+    "top10ShareOfDivision": 0.00185,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -414,10 +414,10 @@
       "date": "1984-05-00"
     },
     "spread": {
-      "mean": 36.086,
-      "median": 8,
-      "uncited": 26,
-      "i10": 86,
+      "mean": 36.383,
+      "median": 9,
+      "uncited": 27,
+      "i10": 87,
       "i100": 16
     }
   },
@@ -425,15 +425,15 @@
     "arms": "((=abs:\"Landsat-4\" OR =abs:\"Landsat 4-5\" OR =abs:\"Landsats 4\" OR =abs:\"Landsat TM 4 5\" OR =abs:\"Landsat missions 4\" OR =abs:\"Landsat 1 4\" OR =abs:\"Landsat 1 5\" OR =abs:\"Landsats 1 5\" OR =abs:\"Landsat 1 8\" OR =abs:\"Landsat 1 9\" OR =abs:\"Landsat-D\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1983-02 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Landsat-4%22+OR+%3Dabs%3A%22Landsat+4-5%22+OR+%3Dabs%3A%22Landsats+4%22+OR+%3Dabs%3A%22Landsat+TM+4+5%22+OR+%3Dabs%3A%22Landsat+missions+4%22+OR+%3Dabs%3A%22Landsat+1+4%22+OR+%3Dabs%3A%22Landsat+1+5%22+OR+%3Dabs%3A%22Landsats+1+5%22+OR+%3Dabs%3A%22Landsat+1+8%22+OR+%3Dabs%3A%22Landsat+1+9%22+OR+%3Dabs%3A%22Landsat-D%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1983-02+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:21:06.449974+00:00",
+    "fetchedAt": "2026-12-04T23:04:57.375110+00:00",
     "reconciliation": {
-      "adsReturned": 184,
+      "adsReturned": 185,
       "curatedOut": 2,
       "curatedIn": 6,
       "libraryOut": 0,
       "otherOut": 1,
       "duplicates": 0,
-      "final": 187
+      "final": 188
     }
   },
   "curation": {
@@ -514,7 +514,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 1237
+      "citations": 1243
     },
     {
       "bibcode": "2003ITGRS..41.2674C",
@@ -523,7 +523,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 628
+      "citations": 641
     },
     {
       "bibcode": "2009ITGRS..47..339J",
@@ -532,7 +532,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 468
+      "citations": 475
     },
     {
       "bibcode": "2019RSEnv.23111205Q",
@@ -541,7 +541,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 319
+      "citations": 324
     },
     {
       "bibcode": "2004ITGRS..42.2691M",
@@ -550,7 +550,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 243
+      "citations": 245
     },
     {
       "bibcode": "2012RSEnv.122...30M",
@@ -559,7 +559,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 209
+      "citations": 210
     },
     {
       "bibcode": "1985IJRS....6..697M",
@@ -568,7 +568,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1985,
-      "citations": 185
+      "citations": 188
     },
     {
       "bibcode": "2016JPRS..122..206Z",
@@ -595,7 +595,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 134
+      "citations": 145
     },
     {
       "bibcode": "2018RSEnv.214..135Z",
@@ -604,7 +604,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 131
+      "citations": 132
+    },
+    {
+      "bibcode": "1984ITGRS..22..323D",
+      "title": "Snow Reflectance from LANDSAT-4 Thematic Mapper",
+      "firstAuthor": "Dozier, Jeff",
+      "authors": null,
+      "authorCount": null,
+      "year": 1984,
+      "citations": 127
     },
     {
       "bibcode": "2001RSEnv..78...55V",
@@ -616,22 +625,13 @@
       "citations": 126
     },
     {
-      "bibcode": "1984ITGRS..22..323D",
-      "title": "Snow Reflectance from LANDSAT-4 Thematic Mapper",
-      "firstAuthor": "Dozier, Jeff",
-      "authors": null,
-      "authorCount": null,
-      "year": 1984,
-      "citations": 121
-    },
-    {
       "bibcode": "2017RSEnv.199..107Q",
       "title": "Improving Fmask cloud and cloud shadow detection in mountainous area for Landsats 4-8 images",
       "firstAuthor": "Qiu, Shi",
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 116
+      "citations": 117
     },
     {
       "bibcode": "2021EnvCh...400192F",
@@ -640,7 +640,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 110
+      "citations": 117
     },
     {
       "bibcode": "2018RemS...10.1503P",
@@ -676,7 +676,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 81
+      "citations": 80
     },
     {
       "bibcode": "2004ITGRS..42.2777T",
@@ -685,10 +685,10 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 75
+      "citations": 76
     }
   ],
   "papersFile": {
-    "rows": 187
+    "rows": 188
   }
 }

@@ -30,14 +30,14 @@
   "indices": {
     "h": 80,
     "m": 3.81,
-    "i100": 49,
-    "g": 128,
-    "tori": 148.63,
-    "riq": 554
+    "i100": 50,
+    "g": 129,
+    "tori": 141.109,
+    "riq": 539
   },
   "facts": {
-    "papers": 981,
-    "citations": 29539,
+    "papers": 984,
+    "citations": 29707,
     "publicationYears": [
       2006,
       2026
@@ -88,41 +88,41 @@
       53,
       54,
       52,
-      45
+      48
     ],
     "citations": [
       0,
       6,
       127,
       217,
-      432,
+      435,
       551,
       720,
-      864,
-      1056,
-      1263,
-      1204,
-      1605,
-      1876,
-      2026,
-      2301,
-      2620,
-      2507,
-      2481,
-      2603,
-      2744,
-      2336
+      876,
+      1061,
+      1265,
+      1210,
+      1611,
+      1888,
+      2035,
+      2316,
+      2630,
+      2529,
+      2488,
+      2617,
+      2746,
+      2379
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 29539,
-      "observed": 29539,
+      "expected": 29707,
+      "observed": 29707,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 981,
+    "papers": 984,
     "us": {
       "mapped": 467,
       "top": [
@@ -141,7 +141,7 @@
       ]
     },
     "world": {
-      "mapped": 783,
+      "mapped": 785,
       "top": [
         {
           "name": "Jet Propulsion Laboratory",
@@ -207,61 +207,61 @@
     ],
     "authorCount": 19,
     "year": 2010,
-    "citations": 893
+    "citations": 903
   },
   "ranks": {
     "full": {
       "bins": [
-        55.543,
-        77.148,
-        89.018,
-        82.154,
-        109.56,
-        94.782,
-        91.671,
-        94.748,
-        79.807,
-        55.569
+        55.56,
+        77.773,
+        87.583,
+        83.595,
+        110.173,
+        92.699,
+        92.594,
+        95.265,
+        79.59,
+        55.168
       ],
       "top1": 3
     },
     "window": {
       "bins": [
-        3.923,
-        7.884,
-        9.583,
-        9.645,
-        13.986,
-        11.453,
-        15.991,
-        11.514,
-        11.022,
+        3.93,
+        7.982,
+        9.621,
+        9.728,
+        13.884,
+        10.963,
+        16.772,
+        10.551,
+        11.569,
         11
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        73.876,
-        102.065,
-        99.04,
-        110.858,
-        106.724,
-        93.248,
-        111.553,
-        112.758,
-        79.291,
-        91.586
+        75.475,
+        102.748,
+        98.857,
+        111.685,
+        106.587,
+        92.579,
+        113.107,
+        113.779,
+        79.184,
+        89.999
       ],
-      "top1": 10
+      "top1": 9
     }
   },
   "full": {
     "papers": 830,
     "outputBasis": "measured",
-    "citations": 8580,
-    "top10": 34.211,
-    "top10ShareOfDivision": 0.00875,
+    "citations": 8611,
+    "top10": 34.017,
+    "top10ShareOfDivision": 0.0087,
     "top1": 1.333,
     "top1ShareOfDivision": 0.00341,
     "first": {
@@ -286,17 +286,17 @@
       "m": 1.885
     },
     "spread": {
-      "mean": 10.337,
+      "mean": 10.375,
       "median": 7,
       "uncited": 40,
-      "i10": 318,
+      "i10": 320,
       "i100": 2
     }
   },
   "window": {
     "papers": 106,
     "outputBasis": "measured",
-    "citations": 1485,
+    "citations": 1488,
     "top10": 9,
     "top10ShareOfDivision": 0.00923,
     "top1": 0,
@@ -323,7 +323,7 @@
       "m": 5.456
     },
     "spread": {
-      "mean": 14.009,
+      "mean": 14.038,
       "median": 10,
       "uncited": 2,
       "i10": 58,
@@ -331,11 +331,11 @@
     }
   },
   "lifetime": {
-    "papers": 981,
+    "papers": 984,
     "outputBasis": "measured",
-    "citations": 29539,
-    "top10": 54.483,
-    "top10ShareOfDivision": 0.01042,
+    "citations": 29707,
+    "top10": 53.777,
+    "top10ShareOfDivision": 0.01026,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -346,26 +346,26 @@
       "date": "2007-05-00"
     },
     "spread": {
-      "mean": 30.111,
+      "mean": 30.19,
       "median": 14,
-      "uncited": 60,
+      "uncited": 63,
       "i10": 594,
-      "i100": 49
+      "i100": 50
     }
   },
   "query": {
     "arms": "(=abs:\"CloudSat\")",
     "filters": "property:refereed AND doctype:article AND pubdate:[2006-07 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%3Dabs%3A%22CloudSat%22%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2006-07+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-16T17:30:54.601243+00:00",
+    "fetchedAt": "2026-12-04T23:10:10.675658+00:00",
     "reconciliation": {
-      "adsReturned": 986,
+      "adsReturned": 989,
       "curatedOut": 5,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 981
+      "final": 984
     }
   },
   "curation": {
@@ -421,7 +421,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 893
+      "citations": 903
     },
     {
       "bibcode": "2008JGRD..113.0A18S",
@@ -430,7 +430,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 599
+      "citations": 601
     },
     {
       "bibcode": "2010JGRD..11524211S",
@@ -439,7 +439,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 589
+      "citations": 599
     },
     {
       "bibcode": "2008JAtOT..25..519M",
@@ -448,7 +448,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 443
+      "citations": 448
     },
     {
       "bibcode": "2008JGRD..113.0A12S",
@@ -457,7 +457,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 410
+      "citations": 412
     },
     {
       "bibcode": "2018JCli...31.4501K",
@@ -466,7 +466,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 399
+      "citations": 398
     },
     {
       "bibcode": "2009JGRD..114.0A26M",
@@ -475,7 +475,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 369
+      "citations": 371
     },
     {
       "bibcode": "2010JGRD..115.0H29D",
@@ -484,7 +484,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 324
+      "citations": 326
     },
     {
       "bibcode": "2009JGRD..114.0A21W",
@@ -493,7 +493,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 320
+      "citations": 321
     },
     {
       "bibcode": "2015GeoRL..42.6502M",
@@ -511,7 +511,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 296
+      "citations": 297
     },
     {
       "bibcode": "2009JGRD..114.0A22H",
@@ -520,7 +520,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 292
+      "citations": 293
+    },
+    {
+      "bibcode": "2009JGRD..114.0A23A",
+      "title": "Retrieval of ice cloud microphysical parameters using the CloudSat millimeter-wave radar and temperature",
+      "firstAuthor": "Austin, Richard T.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2009,
+      "citations": 277
     },
     {
       "bibcode": "2017JGRD..122.2559M",
@@ -532,22 +541,13 @@
       "citations": 275
     },
     {
-      "bibcode": "2009JGRD..114.0A23A",
-      "title": "Retrieval of ice cloud microphysical parameters using the CloudSat millimeter-wave radar and temperature",
-      "firstAuthor": "Austin, Richard T.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2009,
-      "citations": 273
-    },
-    {
       "bibcode": "2008GeoRL..35.4805S",
       "title": "Classifying clouds around the globe with the CloudSat radar: 1-year of results",
       "firstAuthor": "Sassen, Kenneth",
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 266
+      "citations": 269
     },
     {
       "bibcode": "2011JGRD..11619209K",
@@ -556,7 +556,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 224
+      "citations": 225
     },
     {
       "bibcode": "2018BAMS...99..569S",
@@ -574,7 +574,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 200
+      "citations": 201
     },
     {
       "bibcode": "2007GeoRL..34.9808M",
@@ -583,7 +583,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 166
+      "citations": 168
     },
     {
       "bibcode": "2010JGRD..115.0J15D",
@@ -596,6 +596,6 @@
     }
   ],
   "papersFile": {
-    "rows": 981
+    "rows": 984
   }
 }

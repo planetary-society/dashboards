@@ -32,12 +32,12 @@
     "m": 1.667,
     "i100": 24,
     "g": 81,
-    "tori": 55.027,
-    "riq": 247
+    "tori": 54.219,
+    "riq": 245
   },
   "facts": {
     "papers": 157,
-    "citations": 7324,
+    "citations": 7366,
     "publicationYears": [
       1997,
       2026
@@ -116,35 +116,35 @@
       260,
       434,
       226,
-      293,
-      241,
-      249,
+      294,
+      243,
+      253,
       218,
-      266,
-      263,
-      219,
+      270,
+      264,
+      220,
       252,
       259,
       203,
-      346,
-      379,
-      306,
-      229,
-      259,
+      352,
+      380,
+      307,
+      233,
+      262,
       266,
-      286,
+      287,
       293,
       317,
-      210,
-      255,
-      250,
-      266
+      212,
+      256,
+      251,
+      275
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 7324,
-      "observed": 7324,
+      "expected": 7366,
+      "observed": 7366,
       "missing": 0
     }
   },
@@ -234,50 +234,50 @@
     ],
     "authorCount": 6,
     "year": 2001,
-    "citations": 291
+    "citations": 292
   },
   "ranks": {
     "full": {
       "bins": [
-        19.281,
-        8.821,
-        8.879,
-        3.348,
-        9.889,
-        7.341,
-        7.677,
-        10.684,
-        11.514,
-        11.566
+        19.29,
+        8.845,
+        8.898,
+        3.278,
+        9.942,
+        7.44,
+        7.798,
+        10.481,
+        11.594,
+        11.435
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        19.881,
-        11.774,
-        8.344,
-        8.135,
-        8.02,
-        6.931,
-        11.243,
-        10.276,
-        9.395,
+        19.832,
+        11.842,
+        8.325,
+        8.06,
+        8.175,
+        7.021,
+        11.174,
+        10.335,
+        9.234,
         5
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        16.753,
-        10.141,
-        8.106,
+        16.662,
+        10.203,
+        8.135,
         15,
-        14.636,
-        15.348,
-        15.239,
-        20.29,
-        14.488,
+        14.798,
+        15.318,
+        15.415,
+        19.249,
+        15.22,
         27
       ],
       "top1": 0
@@ -286,9 +286,9 @@
   "full": {
     "papers": 99,
     "outputBasis": "measured",
-    "citations": 1346,
-    "top10": 11.566,
-    "top10ShareOfDivision": 0.01065,
+    "citations": 1348,
+    "top10": 11.435,
+    "top10ShareOfDivision": 0.01052,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -313,7 +313,7 @@
       "m": 3.707
     },
     "spread": {
-      "mean": 13.596,
+      "mean": 13.616,
       "median": 8,
       "uncited": 14,
       "i10": 48,
@@ -323,9 +323,9 @@
   "window": {
     "papers": 99,
     "outputBasis": "measured",
-    "citations": 1346,
+    "citations": 1348,
     "top10": 5,
-    "top10ShareOfDivision": 0.01065,
+    "top10ShareOfDivision": 0.01063,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -350,7 +350,7 @@
       "m": 3.707
     },
     "spread": {
-      "mean": 13.596,
+      "mean": 13.616,
       "median": 8,
       "uncited": 14,
       "i10": 48,
@@ -360,9 +360,9 @@
   "lifetime": {
     "papers": 157,
     "outputBasis": "measured",
-    "citations": 7324,
+    "citations": 7366,
     "top10": 26.25,
-    "top10ShareOfDivision": 0.01665,
+    "top10ShareOfDivision": 0.01661,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -373,10 +373,10 @@
       "date": "1997-12-00"
     },
     "spread": {
-      "mean": 46.65,
+      "mean": 46.917,
       "median": 24,
       "uncited": 11,
-      "i10": 118,
+      "i10": 120,
       "i100": 24
     }
   },
@@ -384,7 +384,7 @@
     "arms": "((=abs:\"NEAR Shoemaker\" OR =abs:\"Near Earth Asteroid Rendezvous\" OR =abs:\"NEAR spacecraft\" OR =abs:\"NEAR mission\" OR =abs:\"NEAR probe\" OR =abs:\"NEAR probes\" OR (=abs:\"NEAR flyby\" AND (title:Mathilde OR abs:Mathilde)) OR =abs:\"NEAR target 253 Mathilde\" OR =abs:\"NEAR observations\" OR =abs:\"NEAR results\" OR =abs:\"NEAR data\" OR =abs:\"NEAR images\" OR =abs:\"NEAR imaging\" OR =abs:\"NEAR found Eros\" OR =abs:\"NEAR space probe\" OR =abs:\"NEAR spacecraft images\" OR =abs:\"NEAR Doppler tracking\" OR =abs:\"NEAR Multispectral Imager\" OR =abs:\"NEAR multispectral imaging\" OR =title:\"NEAR at Eros\" OR =title:\"NEAR at Mathilde\" OR (abs:\"Near-Earth Asteroid Rendezvous\" AND (=title:\"433 Eros\" OR =title:\"253 Mathilde\"))) AND (title:Eros OR title:Mathilde OR =abs:\"433 Eros\" OR =abs:\"253 Mathilde\" OR (abs:Eros AND abs:asteroid) OR (abs:Mathilde AND abs:asteroid)))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1997-07 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22NEAR+Shoemaker%22+OR+%3Dabs%3A%22Near+Earth+Asteroid+Rendezvous%22+OR+%3Dabs%3A%22NEAR+spacecraft%22+OR+%3Dabs%3A%22NEAR+mission%22+OR+%3Dabs%3A%22NEAR+probe%22+OR+%3Dabs%3A%22NEAR+probes%22+OR+%28%3Dabs%3A%22NEAR+flyby%22+AND+%28title%3AMathilde+OR+abs%3AMathilde%29%29+OR+%3Dabs%3A%22NEAR+target+253+Mathilde%22+OR+%3Dabs%3A%22NEAR+observations%22+OR+%3Dabs%3A%22NEAR+results%22+OR+%3Dabs%3A%22NEAR+data%22+OR+%3Dabs%3A%22NEAR+images%22+OR+%3Dabs%3A%22NEAR+imaging%22+OR+%3Dabs%3A%22NEAR+found+Eros%22+OR+%3Dabs%3A%22NEAR+space+probe%22+OR+%3Dabs%3A%22NEAR+spacecraft+images%22+OR+%3Dabs%3A%22NEAR+Doppler+tracking%22+OR+%3Dabs%3A%22NEAR+Multispectral+Imager%22+OR+%3Dabs%3A%22NEAR+multispectral+imaging%22+OR+%3Dtitle%3A%22NEAR+at+Eros%22+OR+%3Dtitle%3A%22NEAR+at+Mathilde%22+OR+%28abs%3A%22Near-Earth+Asteroid+Rendezvous%22+AND+%28%3Dtitle%3A%22433+Eros%22+OR+%3Dtitle%3A%22253+Mathilde%22%29%29%29+AND+%28title%3AEros+OR+title%3AMathilde+OR+%3Dabs%3A%22433+Eros%22+OR+%3Dabs%3A%22253+Mathilde%22+OR+%28abs%3AEros+AND+abs%3Aasteroid%29+OR+%28abs%3AMathilde+AND+abs%3Aasteroid%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1997-07+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-16T17:29:47.836335+00:00",
+    "fetchedAt": "2026-12-04T23:01:30.361286+00:00",
     "reconciliation": {
       "adsReturned": 141,
       "curatedOut": 1,
@@ -561,7 +561,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2001,
-      "citations": 291
+      "citations": 292
     },
     {
       "bibcode": "2004AREPS..32..539C",
@@ -570,7 +570,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 246
+      "citations": 250
     },
     {
       "bibcode": "2000Sci...289.2088V",
@@ -579,7 +579,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 236
+      "citations": 238
     },
     {
       "bibcode": "2005Icar..179..325R",
@@ -588,7 +588,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 194
+      "citations": 195
     },
     {
       "bibcode": "2002Icar..155....3M",
@@ -597,7 +597,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 186
+      "citations": 193
+    },
+    {
+      "bibcode": "2000Sci...289.2085Y",
+      "title": "Radio Science Results During the NEAR-Shoemaker Spacecraft Rendezvous with Eros",
+      "firstAuthor": "Yeomans, D. K.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2000,
+      "citations": 176
     },
     {
       "bibcode": "2001Natur.413..396R",
@@ -607,15 +616,6 @@
       "authorCount": null,
       "year": 2001,
       "citations": 175
-    },
-    {
-      "bibcode": "2000Sci...289.2085Y",
-      "title": "Radio Science Results During the NEAR-Shoemaker Spacecraft Rendezvous with Eros",
-      "firstAuthor": "Yeomans, D. K.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2000,
-      "citations": 173
     },
     {
       "bibcode": "1997Sci...278.2106Y",
@@ -687,7 +687,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 141
+      "citations": 143
     },
     {
       "bibcode": "2008PhRvL.100i1102A",
@@ -708,6 +708,15 @@
       "citations": 130
     },
     {
+      "bibcode": "2000Sci...289.2101T",
+      "title": "The Elemental Composition of Asteroid 433 Eros: Results of the NEAR-Shoemaker X-ray Spectrometer",
+      "firstAuthor": "Trombka, J. I.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2000,
+      "citations": 125
+    },
+    {
       "bibcode": "2002Icar..155..189C",
       "title": "NEAR Infrared Spectrometer Photometry of Asteroid 433 Eros",
       "firstAuthor": "Clark, Beth E.",
@@ -717,22 +726,13 @@
       "citations": 125
     },
     {
-      "bibcode": "2000Sci...289.2101T",
-      "title": "The Elemental Composition of Asteroid 433 Eros: Results of the NEAR-Shoemaker X-ray Spectrometer",
-      "firstAuthor": "Trombka, J. I.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2000,
-      "citations": 124
-    },
-    {
       "bibcode": "1999Icar..140....3V",
       "title": "NEAR Encounter with Asteroid 253 Mathilde: Overview",
       "firstAuthor": "Veverka, J.",
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 123
+      "citations": 124
     }
   ],
   "papersFile": {

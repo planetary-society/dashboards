@@ -31,13 +31,13 @@
     "h": 20,
     "m": 2.857,
     "i100": 1,
-    "g": 31,
-    "tori": 1.837,
-    "riq": 193
+    "g": 32,
+    "tori": 1.475,
+    "riq": 173
   },
   "facts": {
-    "papers": 70,
-    "citations": 1152,
+    "papers": 72,
+    "citations": 1220,
     "publicationYears": [
       2020,
       2026
@@ -60,7 +60,7 @@
       12,
       22,
       17,
-      8
+      10
     ],
     "citations": [
       0,
@@ -69,28 +69,28 @@
       114,
       301,
       402,
-      276
+      344
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 1152,
-      "observed": 1152,
+      "expected": 1220,
+      "observed": 1220,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 70,
+    "papers": 72,
     "us": {
-      "mapped": 69,
+      "mapped": 71,
       "top": [
         {
           "name": "University of California, Los Angeles",
-          "papers": 66
+          "papers": 68
         },
         {
           "name": "University of Texas, Dallas",
-          "papers": 43
+          "papers": 45
         },
         {
           "name": "Boston University, Massachusetts",
@@ -99,19 +99,19 @@
       ]
     },
     "world": {
-      "mapped": 69,
+      "mapped": 71,
       "top": [
         {
           "name": "University of California, Los Angeles",
-          "papers": 66
+          "papers": 68
         },
         {
           "name": "University of Texas, Dallas",
-          "papers": 43
+          "papers": 45
         },
         {
           "name": "Atomic Energy Commission, France",
-          "papers": 18
+          "papers": 20
         }
       ]
     }
@@ -165,23 +165,23 @@
     ],
     "authorCount": 82,
     "year": 2020,
-    "citations": 123
+    "citations": 126
   },
   "ranks": {
     "full": {
       "bins": [
         0,
         0,
-        0.623,
-        1.377,
         0,
-        1,
-        3.096,
-        0.904,
-        3.236,
-        12.764
+        2,
+        0,
+        0.637,
+        3.633,
+        0.729,
+        3.26,
+        12.74
       ],
-      "top1": 1
+      "top1": 0.823
     },
     "window": {
       "bins": [
@@ -200,15 +200,15 @@
     },
     "lifetime": {
       "bins": [
-        8.445,
-        9.434,
-        14.784,
-        7.444,
-        6.07,
-        6.174,
-        5.647,
-        3.927,
-        7.073,
+        8.413,
+        10.402,
+        12.069,
+        9.896,
+        7.484,
+        5.201,
+        5.534,
+        4,
+        8,
         1
       ],
       "top1": 0
@@ -217,11 +217,11 @@
   "full": {
     "papers": 23,
     "outputBasis": "measured",
-    "citations": 669,
-    "top10": 11.598,
-    "top10ShareOfDivision": 0.00806,
-    "top1": 1,
-    "top1ShareOfDivision": 0.00695,
+    "citations": 681,
+    "top10": 11.573,
+    "top10ShareOfDivision": 0.00804,
+    "top1": 0.823,
+    "top1ShareOfDivision": 0.00572,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 1.793,
@@ -244,10 +244,10 @@
       "m": 3.047
     },
     "spread": {
-      "mean": 29.087,
-      "median": 26,
+      "mean": 29.609,
+      "median": 29,
       "uncited": 0,
-      "i10": 20,
+      "i10": 21,
       "i100": 0
     }
   },
@@ -256,7 +256,7 @@
     "outputBasis": "measured",
     "citations": 109,
     "top10": 2,
-    "top10ShareOfDivision": 0.00471,
+    "top10ShareOfDivision": 0.00472,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -289,9 +289,9 @@
     }
   },
   "lifetime": {
-    "papers": 70,
+    "papers": 72,
     "outputBasis": "measured",
-    "citations": 1152,
+    "citations": 1220,
     "top10": 1,
     "top10ShareOfDivision": 0.00054,
     "top1": null,
@@ -304,10 +304,10 @@
       "date": "2020-07-00"
     },
     "spread": {
-      "mean": 16.457,
-      "median": 7.5,
+      "mean": 16.944,
+      "median": 8,
       "uncited": 5,
-      "i10": 31,
+      "i10": 33,
       "i100": 1
     }
   },
@@ -315,15 +315,15 @@
     "arms": "((=abs:\"Electron Losses and Fields Investigation\" OR =abs:\"Electron Loss and Fields Investigation\" OR =abs:\"Electron Losses and Fields Investigations\" OR (abs:ELFIN AND abs:(\"Van Allen\" OR \"magnetic field\" OR \"radiation belt\" OR \"electron precipitation\" OR magnetosphere OR \"energetic particle\" OR CubeSat))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2018-10 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Electron+Losses+and+Fields+Investigation%22+OR+%3Dabs%3A%22Electron+Loss+and+Fields+Investigation%22+OR+%3Dabs%3A%22Electron+Losses+and+Fields+Investigations%22+OR+%28abs%3AELFIN+AND+abs%3A%28%22Van+Allen%22+OR+%22magnetic+field%22+OR+%22radiation+belt%22+OR+%22electron+precipitation%22+OR+magnetosphere+OR+%22energetic+particle%22+OR+CubeSat%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2018-10+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:30:50.602527+00:00",
+    "fetchedAt": "2026-12-04T23:15:36.136037+00:00",
     "reconciliation": {
-      "adsReturned": 71,
+      "adsReturned": 73,
       "curatedOut": 1,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 70
+      "final": 72
     }
   },
   "curation": {
@@ -347,7 +347,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 123
+      "citations": 126
     },
     {
       "bibcode": "2021JGRA..12629757M",
@@ -356,7 +356,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 62
+      "citations": 64
     },
     {
       "bibcode": "2023SSRv..219...37A",
@@ -368,22 +368,22 @@
       "citations": 62
     },
     {
-      "bibcode": "2022JGRA..12730509Z",
-      "title": "Characteristics of Electron Microburst Precipitation Based on High-Resolution ELFIN Measurements",
-      "firstAuthor": "Zhang, Xiao-Jia",
-      "authors": null,
-      "authorCount": null,
-      "year": 2022,
-      "citations": 56
-    },
-    {
       "bibcode": "2023JGRA..12831774W",
       "title": "Statistical Characteristics of the Electron Isotropy Boundary",
       "firstAuthor": "Wilkins, C.",
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 56
+      "citations": 61
+    },
+    {
+      "bibcode": "2022JGRA..12730509Z",
+      "title": "Characteristics of Electron Microburst Precipitation Based on High-Resolution ELFIN Measurements",
+      "firstAuthor": "Zhang, Xiao-Jia",
+      "authors": null,
+      "authorCount": null,
+      "year": 2022,
+      "citations": 58
     },
     {
       "bibcode": "2023GeoRL..5003519C",
@@ -392,16 +392,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 53
-    },
-    {
-      "bibcode": "2022JGRA..12730338T",
-      "title": "Relativistic Electron Precipitation Driven by Nonlinear Resonance With Whistler-Mode Waves",
-      "firstAuthor": "Tsai, Ethan",
-      "authors": null,
-      "authorCount": null,
-      "year": 2022,
-      "citations": 51
+      "citations": 55
     },
     {
       "bibcode": "2022GeoRL..4999994G",
@@ -410,7 +401,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 50
+      "citations": 52
+    },
+    {
+      "bibcode": "2022JGRA..12730338T",
+      "title": "Relativistic Electron Precipitation Driven by Nonlinear Resonance With Whistler-Mode Waves",
+      "firstAuthor": "Tsai, Ethan",
+      "authors": null,
+      "authorCount": null,
+      "year": 2022,
+      "citations": 52
     },
     {
       "bibcode": "2021JGRA..12629851A",
@@ -419,7 +419,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 43
+      "citations": 45
     },
     {
       "bibcode": "2022JGRA..12730705A",
@@ -428,7 +428,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 40
+      "citations": 41
     },
     {
       "bibcode": "2022JGRA..12730310M",
@@ -440,6 +440,15 @@
       "citations": 38
     },
     {
+      "bibcode": "2024GeoRL..5110365K",
+      "title": "The Principal Role of Chorus Ducting for Night-Side Relativistic Electron Precipitation",
+      "firstAuthor": "Kang, Ning",
+      "authors": null,
+      "authorCount": null,
+      "year": 2024,
+      "citations": 32
+    },
+    {
       "bibcode": "2023JGRA..12831087Z",
       "title": "Temporal Scales of Electron Precipitation Driven by Whistler-Mode Waves",
       "firstAuthor": "Zhang, Xiao-Jia",
@@ -449,12 +458,12 @@
       "citations": 31
     },
     {
-      "bibcode": "2024GeoRL..5110365K",
-      "title": "The Principal Role of Chorus Ducting for Night-Side Relativistic Electron Precipitation",
-      "firstAuthor": "Kang, Ning",
+      "bibcode": "2023JGRA..12832200A",
+      "title": "Dispersed Relativistic Electron Precipitation Patterns Between the Ion and Electron Isotropy Boundaries",
+      "firstAuthor": "Artemyev, A. V.",
       "authors": null,
       "authorCount": null,
-      "year": 2024,
+      "year": 2023,
       "citations": 29
     },
     {
@@ -464,16 +473,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 27
-    },
-    {
-      "bibcode": "2023JGRA..12832200A",
-      "title": "Dispersed Relativistic Electron Precipitation Patterns Between the Ion and Electron Isotropy Boundaries",
-      "firstAuthor": "Artemyev, A. V.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2023,
-      "citations": 26
+      "citations": 29
     },
     {
       "bibcode": "2024SpWea..2204062S",
@@ -482,12 +482,21 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 25
+      "citations": 28
     },
     {
       "bibcode": "2024GeoRL..5109227Z",
       "title": "The Key Role of Magnetic Curvature Scattering in Energetic Electron Precipitation During Substorms",
       "firstAuthor": "Zou, Ying",
+      "authors": null,
+      "authorCount": null,
+      "year": 2024,
+      "citations": 26
+    },
+    {
+      "bibcode": "2024JGRA..12933231A",
+      "title": "Categorization of Electron Isotropy Boundary Patterns: ELFIN and POES Observations",
+      "firstAuthor": "Artemyev, A. V.",
       "authors": null,
       "authorCount": null,
       "year": 2024,
@@ -510,18 +519,9 @@
       "authorCount": null,
       "year": 2023,
       "citations": 20
-    },
-    {
-      "bibcode": "2024JGRA..12933231A",
-      "title": "Categorization of Electron Isotropy Boundary Patterns: ELFIN and POES Observations",
-      "firstAuthor": "Artemyev, A. V.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2024,
-      "citations": 20
     }
   ],
   "papersFile": {
-    "rows": 70
+    "rows": 72
   }
 }

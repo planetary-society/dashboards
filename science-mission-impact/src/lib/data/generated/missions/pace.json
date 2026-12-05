@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2032-10-01",
     "basis": "window",
-    "asOf": "2026-11-18"
+    "asOf": "2026-12-05"
   },
   "name": "PACE",
   "fullName": "Plankton, Aerosol, Cloud, ocean Ecosystem",
@@ -37,11 +37,11 @@
     "m": 2.333,
     "i100": 0,
     "g": 9,
-    "tori": 1.44,
-    "riq": 300
+    "tori": 0.569,
+    "riq": 188
   },
   "facts": {
-    "papers": 91,
+    "papers": 93,
     "citations": 190,
     "publicationYears": [
       2024,
@@ -57,7 +57,7 @@
     "papers": [
       16,
       25,
-      50
+      52
     ],
     "citations": [
       2,
@@ -73,7 +73,7 @@
     }
   },
   "affiliations": {
-    "papers": 91,
+    "papers": 93,
     "us": {
       "mapped": 56,
       "top": [
@@ -142,14 +142,14 @@
     },
     "window": {
       "bins": [
-        40.758,
-        18.454,
-        13.841,
-        7.206,
-        4.396,
-        2.776,
-        2.395,
-        1.174,
+        41.902,
+        19.176,
+        13.926,
+        7.274,
+        4.428,
+        2.748,
+        2.426,
+        1.119,
         0,
         0
       ],
@@ -157,11 +157,11 @@
     },
     "lifetime": {
       "bins": [
-        43.912,
-        22.918,
-        14.424,
-        4.998,
-        3.749,
+        45.362,
+        23.107,
+        14.707,
+        5.048,
+        3.776,
         1,
         0,
         0,
@@ -205,7 +205,7 @@
     }
   },
   "window": {
-    "papers": 91,
+    "papers": 93,
     "outputBasis": "measured",
     "citations": 190,
     "top10": 0,
@@ -234,15 +234,15 @@
       "m": 1.4
     },
     "spread": {
-      "mean": 2.088,
+      "mean": 2.043,
       "median": 1,
-      "uncited": 41,
+      "uncited": 43,
       "i10": 4,
       "i100": 0
     }
   },
   "lifetime": {
-    "papers": 91,
+    "papers": 93,
     "outputBasis": "measured",
     "citations": 190,
     "top10": 0,
@@ -257,9 +257,9 @@
       "date": null
     },
     "spread": {
-      "mean": 2.088,
+      "mean": 2.043,
       "median": 1,
-      "uncited": 41,
+      "uncited": 43,
       "i10": 4,
       "i100": 0
     }
@@ -268,15 +268,15 @@
     "arms": "((abs:\"PACE satellite\" OR abs:\"Plankton, Aerosol, Cloud, ocean Ecosystem\" OR ((abs:\"SPEXone\" OR abs:\"HARP2\") AND (abs:\"polarimeter\" OR abs:\"polarimetric\" OR abs:\"polarization\" OR abs:\"aerosol\" OR abs:\"cloud\")) OR (abs:\"PACE\" AND (abs:\"ocean color\" OR abs:\"OCI\" OR abs:\"SPEXone\" OR abs:\"HARP2\" OR abs:\"phytoplankton\" OR abs:\"aerosol\") NOT =abs:\"Pallas Cloud Experiment\")))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2024-05 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28abs%3A%22PACE+satellite%22+OR+abs%3A%22Plankton%2C+Aerosol%2C+Cloud%2C+ocean+Ecosystem%22+OR+%28%28abs%3A%22SPEXone%22+OR+abs%3A%22HARP2%22%29+AND+%28abs%3A%22polarimeter%22+OR+abs%3A%22polarimetric%22+OR+abs%3A%22polarization%22+OR+abs%3A%22aerosol%22+OR+abs%3A%22cloud%22%29%29+OR+%28abs%3A%22PACE%22+AND+%28abs%3A%22ocean+color%22+OR+abs%3A%22OCI%22+OR+abs%3A%22SPEXone%22+OR+abs%3A%22HARP2%22+OR+abs%3A%22phytoplankton%22+OR+abs%3A%22aerosol%22%29+NOT+%3Dabs%3A%22Pallas+Cloud+Experiment%22%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2024-05+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:26:03.046605+00:00",
+    "fetchedAt": "2026-12-04T23:26:34.191392+00:00",
     "reconciliation": {
-      "adsReturned": 88,
+      "adsReturned": 90,
       "curatedOut": 1,
       "curatedIn": 4,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 91
+      "final": 93
     }
   },
   "curation": {
@@ -508,6 +508,6 @@
     }
   ],
   "papersFile": {
-    "rows": 91
+    "rows": 93
   }
 }

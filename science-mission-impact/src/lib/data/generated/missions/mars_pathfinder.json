@@ -30,14 +30,14 @@
   "indices": {
     "h": 55,
     "m": 1.833,
-    "i100": 25,
-    "g": 90,
-    "tori": 75.346,
-    "riq": 289
+    "i100": 26,
+    "g": 91,
+    "tori": 76.647,
+    "riq": 291
   },
   "facts": {
     "papers": 152,
-    "citations": 8830,
+    "citations": 8905,
     "publicationYears": [
       1997,
       2026
@@ -111,40 +111,40 @@
     "citations": [
       13,
       74,
-      250,
+      254,
       391,
-      375,
-      381,
-      435,
-      380,
-      358,
-      476,
-      457,
       376,
+      419,
+      435,
+      382,
+      358,
+      477,
+      457,
+      377,
       328,
       322,
       291,
-      271,
+      272,
       216,
-      262,
-      270,
+      263,
+      272,
       301,
       271,
-      246,
-      253,
       248,
+      253,
+      250,
       318,
-      305,
-      282,
+      309,
+      286,
       243,
-      230,
-      207
+      231,
+      218
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 8830,
-      "observed": 8830,
+      "expected": 8905,
+      "observed": 8905,
       "missing": 0
     }
   },
@@ -234,51 +234,51 @@
     ],
     "authorCount": 9,
     "year": 1997,
-    "citations": 372
+    "citations": 376
   },
   "ranks": {
     "full": {
       "bins": [
-        6.509,
-        3.525,
-        2.702,
-        3.347,
-        7.136,
-        2.635,
-        5.147,
-        7,
-        6.434,
-        10.566
+        6.511,
+        3.534,
+        2.73,
+        3.329,
+        4.402,
+        5.392,
+        4.725,
+        7.378,
+        6,
+        11
       ],
       "top1": 1
     },
     "window": {
       "bins": [
-        4.68,
-        4.451,
-        4.236,
-        5.768,
-        4.25,
-        5.615,
-        6.665,
-        3.335,
-        5,
+        4.666,
+        4.469,
+        4.242,
+        3.792,
+        6.243,
+        4.652,
+        7.651,
+        2.285,
+        6,
         8
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        10.877,
-        6.544,
-        9.54,
-        7.322,
-        17.353,
-        12.314,
-        11.106,
-        21.457,
-        26.526,
-        28.962
+        10.831,
+        6.568,
+        9.68,
+        7.296,
+        17.424,
+        12.202,
+        10.296,
+        21.264,
+        28.393,
+        28.047
       ],
       "top1": 1
     }
@@ -286,11 +286,11 @@
   "full": {
     "papers": 55,
     "outputBasis": "measured",
-    "citations": 1079,
-    "top10": 10.566,
-    "top10ShareOfDivision": 0.00973,
+    "citations": 1104,
+    "top10": 11,
+    "top10ShareOfDivision": 0.01012,
     "top1": 1,
-    "top1ShareOfDivision": 0.00921,
+    "top1ShareOfDivision": 0.0092,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.411,
@@ -313,19 +313,19 @@
       "m": 8.31
     },
     "spread": {
-      "mean": 19.618,
+      "mean": 20.073,
       "median": 12,
       "uncited": 5,
-      "i10": 31,
+      "i10": 33,
       "i100": 1
     }
   },
   "window": {
     "papers": 52,
     "outputBasis": "measured",
-    "citations": 1054,
+    "citations": 1076,
     "top10": 8,
-    "top10ShareOfDivision": 0.01704,
+    "top10ShareOfDivision": 0.01701,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -350,19 +350,19 @@
       "m": 8.637
     },
     "spread": {
-      "mean": 20.269,
+      "mean": 20.692,
       "median": 12.5,
       "uncited": 3,
-      "i10": 30,
+      "i10": 32,
       "i100": 1
     }
   },
   "lifetime": {
     "papers": 152,
     "outputBasis": "measured",
-    "citations": 8830,
-    "top10": 26.554,
-    "top10ShareOfDivision": 0.01684,
+    "citations": 8905,
+    "top10": 25.869,
+    "top10ShareOfDivision": 0.01636,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -373,18 +373,18 @@
       "date": "1997-12-00"
     },
     "spread": {
-      "mean": 58.092,
-      "median": 36,
+      "mean": 58.586,
+      "median": 37,
       "uncited": 8,
       "i10": 121,
-      "i100": 25
+      "i100": 26
     }
   },
   "query": {
     "arms": "((=abs:\"Mars Pathfinder\" OR ((=abs:Sojourner OR =abs:\"Pathfinder rover\" OR =abs:\"Pathfinder microrover\" OR =abs:\"Imager for Pathfinder\") AND abs:Mars)) AND NOT =title:(navigation OR \"orbit determination\" OR heatshield OR \"heat shield\" OR airbag OR aeroheating OR \"gas dynamics\" OR aerothermodynamics OR \"entry vehicles\" OR \"flow field\" OR \"thermal analysis\" OR thermochemical OR dsmc OR \"solar power\" OR \"radioisotope power\" OR \"radioactive sources\" OR \"alpha sources\" OR electronics OR \"force balances\" OR \"chromatic calibration\" OR \"lander cameras\" OR NetLander OR \"Surface Stereo Imager\" OR \"Mars Polar Lander\" OR \"parachute drag\" OR \"entry descent and landing scenario\" OR \"entry descent and landing systems\" OR \"ascent propulsion\" OR \"mission proposal\" OR management OR \"project manager\" OR \"media coverage\" OR \"manage to budget\" OR \"robotic exploration program\" OR \"Mars exploration rover project\" OR \"Mars exploration rover mission\" OR \"lunar base\" OR communications OR \"heat flux\" OR \"flow properties\" OR \"laminar turbulent\" OR \"design approach\" OR \"interaction framework\" OR pseudolite OR localization OR \"motion planning\" OR educator OR \"limited by cost\" OR \"Discovery Program\" OR \"angular rates\" OR Goldstone OR \"superpressure balloon\" OR \"Mars Pathfinder vehicle\" OR proceedings) AND NOT (=title:instruments AND =title:\"Magnetic Properties\") AND NOT (=title:\"solar cells\" AND =title:performance) AND NOT =abs:bibliometric)",
     "filters": "property:refereed AND doctype:article AND pubdate:[1997-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Mars+Pathfinder%22+OR+%28%28%3Dabs%3ASojourner+OR+%3Dabs%3A%22Pathfinder+rover%22+OR+%3Dabs%3A%22Pathfinder+microrover%22+OR+%3Dabs%3A%22Imager+for+Pathfinder%22%29+AND+abs%3AMars%29%29+AND+NOT+%3Dtitle%3A%28navigation+OR+%22orbit+determination%22+OR+heatshield+OR+%22heat+shield%22+OR+airbag+OR+aeroheating+OR+%22gas+dynamics%22+OR+aerothermodynamics+OR+%22entry+vehicles%22+OR+%22flow+field%22+OR+%22thermal+analysis%22+OR+thermochemical+OR+dsmc+OR+%22solar+power%22+OR+%22radioisotope+power%22+OR+%22radioactive+sources%22+OR+%22alpha+sources%22+OR+electronics+OR+%22force+balances%22+OR+%22chromatic+calibration%22+OR+%22lander+cameras%22+OR+NetLander+OR+%22Surface+Stereo+Imager%22+OR+%22Mars+Polar+Lander%22+OR+%22parachute+drag%22+OR+%22entry+descent+and+landing+scenario%22+OR+%22entry+descent+and+landing+systems%22+OR+%22ascent+propulsion%22+OR+%22mission+proposal%22+OR+management+OR+%22project+manager%22+OR+%22media+coverage%22+OR+%22manage+to+budget%22+OR+%22robotic+exploration+program%22+OR+%22Mars+exploration+rover+project%22+OR+%22Mars+exploration+rover+mission%22+OR+%22lunar+base%22+OR+communications+OR+%22heat+flux%22+OR+%22flow+properties%22+OR+%22laminar+turbulent%22+OR+%22design+approach%22+OR+%22interaction+framework%22+OR+pseudolite+OR+localization+OR+%22motion+planning%22+OR+educator+OR+%22limited+by+cost%22+OR+%22Discovery+Program%22+OR+%22angular+rates%22+OR+Goldstone+OR+%22superpressure+balloon%22+OR+%22Mars+Pathfinder+vehicle%22+OR+proceedings%29+AND+NOT+%28%3Dtitle%3Ainstruments+AND+%3Dtitle%3A%22Magnetic+Properties%22%29+AND+NOT+%28%3Dtitle%3A%22solar+cells%22+AND+%3Dtitle%3Aperformance%29+AND+NOT+%3Dabs%3Abibliometric%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1997-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:16:03.988619+00:00",
+    "fetchedAt": "2026-12-04T23:01:43.893756+00:00",
     "reconciliation": {
       "adsReturned": 161,
       "curatedOut": 9,
@@ -497,7 +497,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1997,
-      "citations": 372
+      "citations": 376
     },
     {
       "bibcode": "1999JGR...104.8987T",
@@ -506,7 +506,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 281
+      "citations": 286
     },
     {
       "bibcode": "2006Icar..182...23K",
@@ -524,7 +524,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 268
+      "citations": 269
     },
     {
       "bibcode": "1997Sci...278.1749F",
@@ -533,7 +533,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1997,
-      "citations": 260
+      "citations": 264
     },
     {
       "bibcode": "1997Sci...278.1758S",
@@ -542,7 +542,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1997,
-      "citations": 255
+      "citations": 257
     },
     {
       "bibcode": "2000JGR...105.1721B",
@@ -551,7 +551,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 226
+      "citations": 229
     },
     {
       "bibcode": "1999JGR...104.8679M",
@@ -560,7 +560,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 223
+      "citations": 226
     },
     {
       "bibcode": "1999JGR...104.8957H",
@@ -569,7 +569,16 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 206
+      "citations": 209
+    },
+    {
+      "bibcode": "1997Sci...278.1743G",
+      "title": "Overview of the Mars Pathfinder Mission and Assessment of Landing Site Predictions",
+      "firstAuthor": "Golombek, M. P.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1997,
+      "citations": 194
     },
     {
       "bibcode": "2004JGRE..109.5003T",
@@ -581,22 +590,13 @@
       "citations": 193
     },
     {
-      "bibcode": "1997Sci...278.1743G",
-      "title": "Overview of the Mars Pathfinder Mission and Assessment of Landing Site Predictions",
-      "firstAuthor": "Golombek, M. P.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1997,
-      "citations": 191
-    },
-    {
       "bibcode": "2001Icar..151..228R",
       "title": "The Mars Regional Atmospheric Modeling System: Model Description and Selected Simulations",
       "firstAuthor": "Rafkin, Scot C. R.",
       "authors": null,
       "authorCount": null,
       "year": 2001,
-      "citations": 186
+      "citations": 190
     },
     {
       "bibcode": "2000JGR...105.1841G",
@@ -605,7 +605,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 170
+      "citations": 171
     },
     {
       "bibcode": "1999GeoRL..26.2781M",
@@ -614,7 +614,16 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 162
+      "citations": 165
+    },
+    {
+      "bibcode": "1999JGR...104.8729M",
+      "title": "Soil-like deposits observed by Sojourner, the Pathfinder rover",
+      "firstAuthor": "Moore, Henry J.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1999,
+      "citations": 127
     },
     {
       "bibcode": "1999JGR...104.8943M",
@@ -626,15 +635,6 @@
       "citations": 127
     },
     {
-      "bibcode": "1999JGR...104.8729M",
-      "title": "Soil-like deposits observed by Sojourner, the Pathfinder rover",
-      "firstAuthor": "Moore, Henry J.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1999,
-      "citations": 126
-    },
-    {
       "bibcode": "1997Sci...278.1765M",
       "title": "Characterization of the Martian surface deposits by the Mars Pathfinder rover, Sojourner.",
       "firstAuthor": "Matijevic, J. R.",
@@ -644,6 +644,15 @@
       "citations": 125
     },
     {
+      "bibcode": "1999JGR...104.8975S",
+      "title": "Opacity of the Martian atmosphere measured by the Imager for Mars Pathfinder",
+      "firstAuthor": "Smith, Peter H.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1999,
+      "citations": 122
+    },
+    {
       "bibcode": "2000GeCoA..64.2155M",
       "title": "Mixing relationships in the Martian regolith and the composition of globally homogeneous dust",
       "firstAuthor": "McSween, Harry Y.",
@@ -651,15 +660,6 @@
       "authorCount": null,
       "year": 2000,
       "citations": 122
-    },
-    {
-      "bibcode": "1999JGR...104.8975S",
-      "title": "Opacity of the Martian atmosphere measured by the Imager for Mars Pathfinder",
-      "firstAuthor": "Smith, Peter H.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1999,
-      "citations": 121
     },
     {
       "bibcode": "2003JGRE..108.5135M",

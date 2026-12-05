@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2033-10-01",
     "basis": "window",
-    "asOf": "2026-11-18"
+    "asOf": "2026-12-05"
   },
   "name": "IMAP",
   "fullName": "Interstellar Mapping and Acceleration Probe",
@@ -36,13 +36,13 @@
     "h": 3,
     "m": 3,
     "i100": 0,
-    "g": 3,
-    "tori": 0.038,
-    "riq": 97
+    "g": 4,
+    "tori": 0.009,
+    "riq": 47
   },
   "facts": {
-    "papers": 14,
-    "citations": 16,
+    "papers": 17,
+    "citations": 23,
     "publicationYears": [
       2026,
       2026
@@ -53,70 +53,70 @@
       2026
     ],
     "papers": [
-      14
+      17
     ],
     "citations": [
-      16
+      23
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 16,
-      "observed": 16,
+      "expected": 23,
+      "observed": 23,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 14,
+    "papers": 17,
     "us": {
-      "mapped": 12,
+      "mapped": 15,
       "top": [
         {
           "name": "Princeton University, New Jersey",
-          "papers": 8
-        },
-        {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 8
+          "papers": 11
         },
         {
           "name": "Johns Hopkins University, Applied Physics Laboratory",
-          "papers": 7
+          "papers": 10
+        },
+        {
+          "name": "Los Alamos National Laboratory, New Mexico",
+          "papers": 9
         }
       ]
     },
     "world": {
-      "mapped": 14,
+      "mapped": 17,
       "top": [
         {
           "name": "Princeton University, New Jersey",
-          "papers": 8
-        },
-        {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 8
+          "papers": 11
         },
         {
           "name": "Johns Hopkins University, Applied Physics Laboratory",
-          "papers": 7
+          "papers": 10
+        },
+        {
+          "name": "Los Alamos National Laboratory, New Mexico",
+          "papers": 9
         }
       ]
     }
   },
   "fullAffiliations": null,
   "mostCited": {
-    "bibcode": "2026SSRv..222...47F",
-    "title": "The Interstellar Mapping And Acceleration Probe High Energy (IMAP-Hi) Neutral Atom Imager",
-    "firstAuthor": "Funsten, H. O.",
+    "bibcode": "2026SSRv..222...44H",
+    "title": "The IMAP Magnetometer",
+    "firstAuthor": "Horbury, T. S.",
     "authors": [
-      "Funsten, H. O.",
-      "Allegrini, F.",
-      "Reisenfeld, D. B.",
-      "Cardarelli, G."
+      "Horbury, T. S.",
+      "O'Brien, H. L.",
+      "Greenaway, C.",
+      "Roberts, A."
     ],
-    "authorCount": 63,
+    "authorCount": 19,
     "year": 2026,
-    "citations": 4
+    "citations": 6
   },
   "ranks": {
     "full": {
@@ -136,10 +136,10 @@
     },
     "window": {
       "bins": [
-        8.116,
-        3.874,
-        2.01,
-        0,
+        10.597,
+        3.403,
+        1.602,
+        1.398,
         0,
         0,
         0,
@@ -151,10 +151,10 @@
     },
     "lifetime": {
       "bins": [
-        8.169,
-        4.588,
-        1.243,
-        0,
+        10.616,
+        3.288,
+        2.973,
+        0.123,
         0,
         0,
         0,
@@ -199,9 +199,9 @@
     }
   },
   "window": {
-    "papers": 14,
+    "papers": 17,
     "outputBasis": "measured",
-    "citations": 16,
+    "citations": 22,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -224,21 +224,21 @@
     },
     "indices": {
       "h": 3,
-      "g": 3,
+      "g": 4,
       "m": 0.75
     },
     "spread": {
-      "mean": 1.143,
-      "median": 1,
-      "uncited": 6,
+      "mean": 1.294,
+      "median": 0,
+      "uncited": 9,
       "i10": 0,
       "i100": 0
     }
   },
   "lifetime": {
-    "papers": 14,
+    "papers": 17,
     "outputBasis": "measured",
-    "citations": 16,
+    "citations": 23,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -251,9 +251,9 @@
       "date": null
     },
     "spread": {
-      "mean": 1.143,
-      "median": 1,
-      "uncited": 6,
+      "mean": 1.353,
+      "median": 0,
+      "uncited": 9,
       "i10": 0,
       "i100": 0
     }
@@ -262,15 +262,15 @@
     "arms": "((=abs:\"Interstellar Mapping and Acceleration Probe\" OR (abs:\"IMAP\" AND (abs:\"interstellar\" OR abs:\"heliosphere\" OR abs:\"solar wind\" OR abs:\"CoDICE\" OR abs:\"IDEX\" OR abs:\"GLOWS\"))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2026-03 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Interstellar+Mapping+and+Acceleration+Probe%22+OR+%28abs%3A%22IMAP%22+AND+%28abs%3A%22interstellar%22+OR+abs%3A%22heliosphere%22+OR+abs%3A%22solar+wind%22+OR+abs%3A%22CoDICE%22+OR+abs%3A%22IDEX%22+OR+abs%3A%22GLOWS%22%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2026-03+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:31:15.604007+00:00",
+    "fetchedAt": "2026-12-04T23:27:34.895857+00:00",
     "reconciliation": {
-      "adsReturned": 14,
+      "adsReturned": 17,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 14
+      "final": 17
     }
   },
   "curation": {
@@ -279,13 +279,22 @@
   },
   "topCited": [
     {
+      "bibcode": "2026SSRv..222...44H",
+      "title": "The IMAP Magnetometer",
+      "firstAuthor": "Horbury, T. S.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 6
+    },
+    {
       "bibcode": "2026SSRv..222...47F",
       "title": "The Interstellar Mapping And Acceleration Probe High Energy (IMAP-Hi) Neutral Atom Imager",
       "firstAuthor": "Funsten, H. O.",
       "authors": null,
       "authorCount": null,
       "year": 2026,
-      "citations": 4
+      "citations": 5
     },
     {
       "bibcode": "2026SSRv..222...36S",
@@ -294,15 +303,15 @@
       "authors": null,
       "authorCount": null,
       "year": 2026,
-      "citations": 3
+      "citations": 4
     },
     {
-      "bibcode": "2026SSRv..222...44H",
-      "title": "The IMAP Magnetometer",
-      "firstAuthor": "Horbury, T. S.",
+      "bibcode": "2027ApJS..288....3C",
+      "title": "Correlation of Diffusion Upstream of Shocks with Their Magnetic Compression: An Application of IMAP's Living Catalog of Interplanetary Shocks",
+      "firstAuthor": "Cuesta, M. E.",
       "authors": null,
       "authorCount": null,
-      "year": 2026,
+      "year": 2027,
       "citations": 3
     },
     {
@@ -336,15 +345,6 @@
       "bibcode": "2027ApJS..288....1P",
       "title": "Reconstructed Evolution of Latitudinal Profiles of the Solar Wind during the Past 60 yr",
       "firstAuthor": "Porowski, C.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2027,
-      "citations": 1
-    },
-    {
-      "bibcode": "2027ApJS..288....3C",
-      "title": "Correlation of Diffusion Upstream of Shocks with Their Magnetic Compression: An Application of IMAP's Living Catalog of Interplanetary Shocks",
-      "firstAuthor": "Cuesta, M. E.",
       "authors": null,
       "authorCount": null,
       "year": 2027,
@@ -396,6 +396,15 @@
       "citations": 0
     },
     {
+      "bibcode": "2027ApJS..288....4S",
+      "title": "Similarity of Fluctuations in Correlated Systems: The Case of the Magnetic Field Measured at 1 au by IMAP during Steady Solar Wind",
+      "firstAuthor": "Sarlis, N. V.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2027,
+      "citations": 0
+    },
+    {
       "bibcode": "2027ApJS..288....5Z",
       "title": "Persistent Sub-MeV Ion Enhancement Downstream of an Interplanetary Shock: Multispacecraft Observations near L1",
       "firstAuthor": "Zhao, L.-L.",
@@ -403,9 +412,27 @@
       "authorCount": null,
       "year": 2027,
       "citations": 0
+    },
+    {
+      "bibcode": "2027ApJS..288....6H",
+      "title": "³He-rich Solar Energetic Particle Events at Solar Orbiter and L1: New Results from IMAP/CoDICE",
+      "firstAuthor": "Hart, Samuel T.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2027,
+      "citations": 0
+    },
+    {
+      "bibcode": "2027ApJS..288....7G",
+      "title": "Scale-dependent Statistics of Coherent Magnetic Structures in Early IMAP Observations",
+      "firstAuthor": "Gautam, Sujan Prasad",
+      "authors": null,
+      "authorCount": null,
+      "year": 2027,
+      "citations": 0
     }
   ],
   "papersFile": {
-    "rows": 14
+    "rows": 17
   }
 }

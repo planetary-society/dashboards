@@ -30,14 +30,14 @@
   "indices": {
     "h": 84,
     "m": 3.231,
-    "i100": 67,
-    "g": 148,
-    "tori": 347.851,
-    "riq": 690
+    "i100": 68,
+    "g": 150,
+    "tori": 328.859,
+    "riq": 671
   },
   "facts": {
     "papers": 849,
-    "citations": 33507,
+    "citations": 33880,
     "publicationYears": [
       2001,
       2026
@@ -107,32 +107,32 @@
       39,
       101,
       159,
-      209,
+      210,
       390,
-      390,
-      527,
+      410,
+      533,
       662,
-      860,
-      1204,
-      1398,
-      1572,
-      1832,
-      1690,
-      2111,
-      2541,
-      2459,
-      2745,
-      2909,
-      2536,
-      2554,
-      2620,
-      1949
+      871,
+      1211,
+      1417,
+      1579,
+      1841,
+      1805,
+      2144,
+      2552,
+      2471,
+      2753,
+      2918,
+      2551,
+      2583,
+      2643,
+      1987
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 33507,
-      "observed": 33507,
+      "expected": 33880,
+      "observed": 33880,
       "missing": 0
     }
   },
@@ -221,51 +221,51 @@
     ],
     "authorCount": 3,
     "year": 2009,
-    "citations": 2009
+    "citations": 2039
   },
   "ranks": {
     "full": {
       "bins": [
-        88.419,
-        84.739,
-        82.196,
-        73.238,
-        67.919,
-        66.17,
-        56.858,
-        52.279,
-        52.954,
-        28.228
+        88.539,
+        83.739,
+        83.236,
+        72.364,
+        67.474,
+        66.114,
+        57.58,
+        51.814,
+        54.085,
+        28.056
       ],
       "top1": 3
     },
     "window": {
       "bins": [
-        10.923,
-        7.884,
-        1.388,
-        6.619,
-        6.696,
-        1.608,
+        10.93,
+        7.982,
+        1.355,
+        6.638,
+        6.668,
+        1.649,
         3.498,
-        2.34,
-        2.044,
+        2.28,
+        2,
         0
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        57.642,
-        72.956,
-        64.814,
-        87.789,
-        98.265,
-        91.917,
-        92.477,
-        92.012,
+        56.367,
+        73.078,
+        65.049,
+        88.623,
+        97.322,
+        93.322,
+        92.277,
+        90.892,
         98.404,
-        92.724
+        93.666
       ],
       "top1": 13
     }
@@ -273,9 +273,9 @@
   "full": {
     "papers": 653,
     "outputBasis": "measured",
-    "citations": 5372,
-    "top10": 23.337,
-    "top10ShareOfDivision": 0.00597,
+    "citations": 5410,
+    "top10": 23.209,
+    "top10ShareOfDivision": 0.00593,
     "top1": 2.5,
     "top1ShareOfDivision": 0.00639,
     "first": {
@@ -300,10 +300,10 @@
       "m": 1.473
     },
     "spread": {
-      "mean": 8.227,
+      "mean": 8.285,
       "median": 5,
       "uncited": 68,
-      "i10": 186,
+      "i10": 189,
       "i100": 2
     }
   },
@@ -347,9 +347,9 @@
   "lifetime": {
     "papers": 849,
     "outputBasis": "measured",
-    "citations": 33507,
-    "top10": 78.02,
-    "top10ShareOfDivision": 0.01492,
+    "citations": 33880,
+    "top10": 79.316,
+    "top10ShareOfDivision": 0.01514,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -360,18 +360,18 @@
       "date": "2002-12-00"
     },
     "spread": {
-      "mean": 39.466,
+      "mean": 39.906,
       "median": 17,
       "uncited": 45,
       "i10": 565,
-      "i100": 67
+      "i100": 68
     }
   },
   "query": {
     "arms": "((=abs:\"Earth Observing-1\" OR =abs:\"Earth Observing 1\" OR =abs:\"Earth Observing One\" OR (abs:\"EO-1\" AND (abs:Hyperion OR =abs:\"Advanced Land Imager\" OR abs:Landsat OR abs:hyperspectral OR =abs:\"remote sensing\" OR abs:multispectral OR abs:\"ETM+\" OR abs:satellite OR =abs:\"Earth observation\" OR abs:AVIRIS)) OR (abs:Hyperion AND (abs:hyperspectral OR abs:Landsat OR =abs:\"remote sensing\")) OR =abs:\"Advanced Land Imager\" OR (abs:\"ALI\" AND (=abs:\"Advanced Land Imager\" OR abs:Landsat OR abs:Hyperion))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2000-12 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Earth+Observing-1%22+OR+%3Dabs%3A%22Earth+Observing+1%22+OR+%3Dabs%3A%22Earth+Observing+One%22+OR+%28abs%3A%22EO-1%22+AND+%28abs%3AHyperion+OR+%3Dabs%3A%22Advanced+Land+Imager%22+OR+abs%3ALandsat+OR+abs%3Ahyperspectral+OR+%3Dabs%3A%22remote+sensing%22+OR+abs%3Amultispectral+OR+abs%3A%22ETM%2B%22+OR+abs%3Asatellite+OR+%3Dabs%3A%22Earth+observation%22+OR+abs%3AAVIRIS%29%29+OR+%28abs%3AHyperion+AND+%28abs%3Ahyperspectral+OR+abs%3ALandsat+OR+%3Dabs%3A%22remote+sensing%22%29%29+OR+%3Dabs%3A%22Advanced+Land+Imager%22+OR+%28abs%3A%22ALI%22+AND+%28%3Dabs%3A%22Advanced+Land+Imager%22+OR+abs%3ALandsat+OR+abs%3AHyperion%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2000-12+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:23:14.465093+00:00",
+    "fetchedAt": "2026-12-04T23:07:44.703708+00:00",
     "reconciliation": {
       "adsReturned": 857,
       "curatedOut": 3,
@@ -419,7 +419,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 2009
+      "citations": 2039
     },
     {
       "bibcode": "2005ITGRS..43..492H",
@@ -428,7 +428,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 869
+      "citations": 881
     },
     {
       "bibcode": "2008AgFM..148.1230W",
@@ -437,7 +437,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 612
+      "citations": 621
     },
     {
       "bibcode": "2003ITGRS..41.1388K",
@@ -446,7 +446,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 536
+      "citations": 549
     },
     {
       "bibcode": "2008Geode.146..403G",
@@ -455,7 +455,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 411
+      "citations": 420
     },
     {
       "bibcode": "2003ITGRS..41.1160P",
@@ -464,7 +464,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 378
+      "citations": 383
     },
     {
       "bibcode": "2008RSEnv.112.3846L",
@@ -473,7 +473,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 373
+      "citations": 378
     },
     {
       "bibcode": "2003ITGRS..41.1378B",
@@ -482,7 +482,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 366
+      "citations": 371
     },
     {
       "bibcode": "2014RSEnv.154..102F",
@@ -494,22 +494,22 @@
       "citations": 343
     },
     {
-      "bibcode": "2010ITGRS..48.4099M",
-      "title": "Local Manifold Learning-Based k-Nearest-Neighbor for Hyperspectral Image Classification",
-      "firstAuthor": "Ma, Li",
-      "authors": null,
-      "authorCount": null,
-      "year": 2010,
-      "citations": 337
-    },
-    {
       "bibcode": "2003ITGRS..41.1246D",
       "title": "Preprocessing Eo-1 Hyperion Hyperspectral Data to Support the Application of Agricultural Indexes",
       "firstAuthor": "Datt, Bisun",
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 335
+      "citations": 342
+    },
+    {
+      "bibcode": "2010ITGRS..48.4099M",
+      "title": "Local Manifold Learning-Based k-Nearest-Neighbor for Hyperspectral Image Classification",
+      "firstAuthor": "Ma, Li",
+      "authors": null,
+      "authorCount": null,
+      "year": 2010,
+      "citations": 340
     },
     {
       "bibcode": "2009RSEnv.113..928G",
@@ -518,7 +518,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 334
+      "citations": 335
     },
     {
       "bibcode": "2005JPRS...59..185T",
@@ -527,7 +527,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 314
+      "citations": 319
     },
     {
       "bibcode": "2003ITGRS..41.1355G",
@@ -536,7 +536,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 302
+      "citations": 304
     },
     {
       "bibcode": "2004RSEnv..91..354T",
@@ -545,7 +545,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 289
+      "citations": 296
     },
     {
       "bibcode": "2013RemS....5.5530L",
@@ -554,7 +554,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 285
+      "citations": 287
     },
     {
       "bibcode": "2019IGRSL..16..241Q",
@@ -563,7 +563,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 284
+      "citations": 285
     },
     {
       "bibcode": "2004LimOc..49.2179K",
@@ -572,7 +572,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 276
+      "citations": 278
     },
     {
       "bibcode": "2005RSEnv..94..535K",
@@ -581,7 +581,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 253
+      "citations": 255
     },
     {
       "bibcode": "2014IJAEO..26...49G",
@@ -590,7 +590,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 248
+      "citations": 249
     }
   ],
   "papersFile": {

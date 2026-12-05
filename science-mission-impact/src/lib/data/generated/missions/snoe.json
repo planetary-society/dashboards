@@ -32,12 +32,12 @@
     "m": 1.036,
     "i100": 4,
     "g": 44,
-    "tori": 18.132,
-    "riq": 163
+    "tori": 17.761,
+    "riq": 162
   },
   "facts": {
     "papers": 54,
-    "citations": 2013,
+    "citations": 2040,
     "publicationYears": [
       1999,
       2024
@@ -108,17 +108,17 @@
       1,
       7,
       15,
-      18,
+      25,
       26,
       44,
       31,
       97,
-      79,
-      82,
-      114,
-      73,
       80,
-      95,
+      89,
+      114,
+      74,
+      80,
+      97,
       89,
       55,
       92,
@@ -131,14 +131,14 @@
       78,
       94,
       141,
-      90,
-      124
+      92,
+      131
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 2013,
-      "observed": 2013,
+      "expected": 2040,
+      "observed": 2040,
       "missing": 0
     }
   },
@@ -234,13 +234,13 @@
     "full": {
       "bins": [
         0,
-        3.077,
-        2.791,
-        2.132,
-        3.213,
-        3.354,
-        3.981,
-        2.452,
+        3.088,
+        2.867,
+        1.371,
+        3.21,
+        3.102,
+        4.633,
+        2.729,
         1,
         0
       ],
@@ -251,10 +251,10 @@
         0,
         0,
         0,
-        1,
-        1,
-        2,
-        0,
+        0.099,
+        0.901,
+        2.544,
+        0.456,
         0,
         0,
         0
@@ -265,13 +265,13 @@
       "bins": [
         0,
         4,
-        3.933,
-        4.175,
-        4.07,
-        5.527,
-        5.92,
-        9.301,
-        10.073,
+        3.962,
+        4.226,
+        4.077,
+        5.667,
+        4.386,
+        10.682,
+        10,
         7
       ],
       "top1": 0
@@ -280,7 +280,7 @@
   "full": {
     "papers": 22,
     "outputBasis": "measured",
-    "citations": 185,
+    "citations": 192,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -307,17 +307,17 @@
       "m": 1.161
     },
     "spread": {
-      "mean": 8.409,
-      "median": 7.5,
+      "mean": 8.727,
+      "median": 8,
       "uncited": 0,
-      "i10": 8,
+      "i10": 9,
       "i100": 0
     }
   },
   "window": {
     "papers": 4,
     "outputBasis": "measured",
-    "citations": 39,
+    "citations": 44,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -344,19 +344,19 @@
       "m": 1.333
     },
     "spread": {
-      "mean": 9.75,
-      "median": 10,
+      "mean": 11,
+      "median": 11.5,
       "uncited": 0,
-      "i10": 2,
+      "i10": 3,
       "i100": 0
     }
   },
   "lifetime": {
     "papers": 54,
     "outputBasis": "measured",
-    "citations": 2013,
+    "citations": 2040,
     "top10": 6.5,
-    "top10ShareOfDivision": 0.00354,
+    "top10ShareOfDivision": 0.00353,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -367,8 +367,8 @@
       "date": "2001-06-00"
     },
     "spread": {
-      "mean": 37.278,
-      "median": 29.5,
+      "mean": 37.778,
+      "median": 30,
       "uncited": 0,
       "i10": 43,
       "i100": 4
@@ -378,7 +378,7 @@
     "arms": "((=abs:\"Student Nitric Oxide Explorer\" OR ((abs:SNOE) AND abs:(\"nitric oxide\" OR thermosphere OR mesosphere OR \"soft X-ray\" OR ionosphere OR auroral))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1998-04 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Student+Nitric+Oxide+Explorer%22+OR+%28%28abs%3ASNOE%29+AND+abs%3A%28%22nitric+oxide%22+OR+thermosphere+OR+mesosphere+OR+%22soft+X-ray%22+OR+ionosphere+OR+auroral%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1998-04+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:28:47.626412+00:00",
+    "fetchedAt": "2026-12-04T23:13:13.104552+00:00",
     "reconciliation": {
       "adsReturned": 53,
       "curatedOut": 0,
@@ -428,7 +428,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 104
+      "citations": 107
     },
     {
       "bibcode": "2002JGRA..107.1205B",
@@ -440,22 +440,22 @@
       "citations": 103
     },
     {
-      "bibcode": "2004JGRA..10911310F",
-      "title": "Response of the Martian thermosphere/ionosphere to enhanced fluxes of solar soft X rays",
-      "firstAuthor": "Fox, J. L.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2004,
-      "citations": 93
-    },
-    {
       "bibcode": "2004JGRA..109.7301M",
       "title": "Empirical model of nitric oxide in the lower thermosphere",
       "firstAuthor": "Marsh, D. R.",
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 92
+      "citations": 95
+    },
+    {
+      "bibcode": "2004JGRA..10911310F",
+      "title": "Response of the Martian thermosphere/ionosphere to enhanced fluxes of solar soft X rays",
+      "firstAuthor": "Fox, J. L.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2004,
+      "citations": 94
     },
     {
       "bibcode": "2001GeoRL..28.2149S",
@@ -464,7 +464,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2001,
-      "citations": 75
+      "citations": 76
     },
     {
       "bibcode": "1999GeoRL..26.1259S",
@@ -473,7 +473,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 70
+      "citations": 72
     },
     {
       "bibcode": "2003GeoRL..30.1196M",
@@ -482,7 +482,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 68
+      "citations": 69
+    },
+    {
+      "bibcode": "2000JGR...10527179B",
+      "title": "Measurements of the solar soft X-ray irradiance by the Student Nitric Oxide Explorer: First analysis and underflight calibrations",
+      "firstAuthor": "Bailey, S. M.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2000,
+      "citations": 66
     },
     {
       "bibcode": "2005JGRD..11013203B",
@@ -494,12 +503,12 @@
       "citations": 65
     },
     {
-      "bibcode": "2000JGR...10527179B",
-      "title": "Measurements of the solar soft X-ray irradiance by the Student Nitric Oxide Explorer: First analysis and underflight calibrations",
-      "firstAuthor": "Bailey, S. M.",
+      "bibcode": "1999GeoRL..26.1251B",
+      "title": "Solar-terrestrial coupling: Solar soft X-rays and thermospheric nitric oxide",
+      "firstAuthor": "Barth, Charles A.",
       "authors": null,
       "authorCount": null,
-      "year": 2000,
+      "year": 1999,
       "citations": 63
     },
     {
@@ -512,13 +521,13 @@
       "citations": 63
     },
     {
-      "bibcode": "1999GeoRL..26.1251B",
-      "title": "Solar-terrestrial coupling: Solar soft X-rays and thermospheric nitric oxide",
-      "firstAuthor": "Barth, Charles A.",
+      "bibcode": "2003JGRA..108.1059L",
+      "title": "A new model of solar EUV irradiance variability 2. Comparisons with empirical models and observations and implications for space weather",
+      "firstAuthor": "Lean, J. L.",
       "authors": null,
       "authorCount": null,
-      "year": 1999,
-      "citations": 62
+      "year": 2003,
+      "citations": 55
     },
     {
       "bibcode": "2008GeoRL..3516814O",
@@ -528,15 +537,6 @@
       "authorCount": null,
       "year": 2008,
       "citations": 53
-    },
-    {
-      "bibcode": "2003JGRA..108.1059L",
-      "title": "A new model of solar EUV irradiance variability 2. Comparisons with empirical models and observations and implications for space weather",
-      "firstAuthor": "Lean, J. L.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2003,
-      "citations": 52
     },
     {
       "bibcode": "2008AdSpR..42..895W",
@@ -575,13 +575,13 @@
       "citations": 39
     },
     {
-      "bibcode": "2007JASTP..69.1407B",
-      "title": "Hemispheric differences in Polar Mesospheric Cloud morphology observed by the Student Nitric Oxide Explorer",
-      "firstAuthor": "Bailey, Scott M.",
+      "bibcode": "2012P&SS...67..130P",
+      "title": "Thermospheric density model biases at the 23rd sunspot maximum",
+      "firstAuthor": "Pardini, C.",
       "authors": null,
       "authorCount": null,
-      "year": 2007,
-      "citations": 37
+      "year": 2012,
+      "citations": 38
     }
   ],
   "papersFile": {

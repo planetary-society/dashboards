@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2031-10-01",
     "basis": "window",
-    "asOf": "2026-11-18"
+    "asOf": "2026-12-05"
   },
   "name": "TRACERS",
   "fullName": "Tandem Reconnection and Cusp Electrodynamics Reconnaissance Satellites",
@@ -37,12 +37,12 @@
     "m": 1,
     "i100": 0,
     "g": 1,
-    "tori": 0.007,
-    "riq": 86
+    "tori": 0,
+    "riq": 18
   },
   "facts": {
-    "papers": 8,
-    "citations": 1,
+    "papers": 9,
+    "citations": 3,
     "publicationYears": [
       2026,
       2026
@@ -53,66 +53,66 @@
       2026
     ],
     "papers": [
-      8
+      9
     ],
     "citations": [
-      1
+      3
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 1,
-      "observed": 1,
+      "expected": 3,
+      "observed": 3,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 8,
+    "papers": 9,
     "us": {
-      "mapped": 7,
-      "top": [
-        {
-          "name": "University of California, Los Angeles",
-          "papers": 7
-        },
-        {
-          "name": "University of Iowa",
-          "papers": 7
-        },
-        {
-          "name": "University of California, Berkeley",
-          "papers": 6
-        }
-      ]
-    },
-    "world": {
       "mapped": 8,
       "top": [
         {
           "name": "University of California, Los Angeles",
-          "papers": 7
+          "papers": 8
         },
         {
           "name": "University of Iowa",
-          "papers": 7
+          "papers": 8
         },
         {
           "name": "University of California, Berkeley",
-          "papers": 6
+          "papers": 7
+        }
+      ]
+    },
+    "world": {
+      "mapped": 9,
+      "top": [
+        {
+          "name": "University of California, Los Angeles",
+          "papers": 8
+        },
+        {
+          "name": "University of Iowa",
+          "papers": 8
+        },
+        {
+          "name": "University of California, Berkeley",
+          "papers": 7
         }
       ]
     }
   },
   "fullAffiliations": null,
   "mostCited": {
-    "bibcode": "2026SSRv..222...70M",
-    "title": "The Tandem Reconnection and Cusp Electrodynamics Reconnaissance Satellites (TRACERS) Magnetic Control Plan",
-    "firstAuthor": "Miles, D. M.",
+    "bibcode": "2026GeoRL..5322699H",
+    "title": "Electron Dispersion at the Electron Edge of the Earth's Magnetospheric Cusp",
+    "firstAuthor": "Halekas, J. S.",
     "authors": [
-      "Miles, D. M.",
-      "Lasko, A.",
-      "Blandin, M.",
-      "Bounds, S."
+      "Halekas, J. S.",
+      "Henderson, S. A.",
+      "Bounds, S. R.",
+      "Ruhunusiri, S."
     ],
     "authorCount": 27,
     "year": 2026,
@@ -136,8 +136,8 @@
     },
     "window": {
       "bins": [
-        7.529,
-        0.471,
+        7.597,
+        1.403,
         0,
         0,
         0,
@@ -151,8 +151,8 @@
     },
     "lifetime": {
       "bins": [
-        7.542,
-        0.458,
+        7.616,
+        1.384,
         0,
         0,
         0,
@@ -199,9 +199,9 @@
     }
   },
   "window": {
-    "papers": 8,
+    "papers": 9,
     "outputBasis": "measured",
-    "citations": 1,
+    "citations": 3,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -228,17 +228,17 @@
       "m": 0.333
     },
     "spread": {
-      "mean": 0.125,
+      "mean": 0.333,
       "median": 0,
-      "uncited": 7,
+      "uncited": 6,
       "i10": 0,
       "i100": 0
     }
   },
   "lifetime": {
-    "papers": 8,
+    "papers": 9,
     "outputBasis": "measured",
-    "citations": 1,
+    "citations": 3,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -251,9 +251,9 @@
       "date": null
     },
     "spread": {
-      "mean": 0.125,
+      "mean": 0.333,
       "median": 0,
-      "uncited": 7,
+      "uncited": 6,
       "i10": 0,
       "i100": 0
     }
@@ -262,15 +262,15 @@
     "arms": "((=abs:\"Tandem Reconnection and Cusp Electrodynamics Reconnaissance Satellites\" OR (abs:\"TRACERS\" AND (abs:\"cusp\" OR abs:\"ionosphere\" OR abs:magneto*))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2026-01 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Tandem+Reconnection+and+Cusp+Electrodynamics+Reconnaissance+Satellites%22+OR+%28abs%3A%22TRACERS%22+AND+%28abs%3A%22cusp%22+OR+abs%3A%22ionosphere%22+OR+abs%3Amagneto%2A%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2026-01+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:31:11.975440+00:00",
+    "fetchedAt": "2026-12-04T23:27:27.945214+00:00",
     "reconciliation": {
-      "adsReturned": 8,
+      "adsReturned": 9,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 8
+      "final": 9
     }
   },
   "curation": {
@@ -279,6 +279,24 @@
   },
   "topCited": [
     {
+      "bibcode": "2026GeoRL..5322699H",
+      "title": "Electron Dispersion at the Electron Edge of the Earth's Magnetospheric Cusp",
+      "firstAuthor": "Halekas, J. S.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 1
+    },
+    {
+      "bibcode": "2026JGRA..13135586T",
+      "title": "Cusp Ion Dispersions and Their Relation to the Dayside Magnetic Reconnection Location: TRACERS First Results",
+      "firstAuthor": "Trattner, K. J.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 1
+    },
+    {
       "bibcode": "2026SSRv..222...70M",
       "title": "The Tandem Reconnection and Cusp Electrodynamics Reconnaissance Satellites (TRACERS) Magnetic Control Plan",
       "firstAuthor": "Miles, D. M.",
@@ -286,15 +304,6 @@
       "authorCount": null,
       "year": 2026,
       "citations": 1
-    },
-    {
-      "bibcode": "2026GeoRL..5322699H",
-      "title": "Electron Dispersion at the Electron Edge of the Earth's Magnetospheric Cusp",
-      "firstAuthor": "Halekas, J. S.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
-      "citations": 0
     },
     {
       "bibcode": "2026GeoRL..5323404O",
@@ -333,9 +342,9 @@
       "citations": 0
     },
     {
-      "bibcode": "2026JGRA..13135586T",
-      "title": "Cusp Ion Dispersions and Their Relation to the Dayside Magnetic Reconnection Location: TRACERS First Results",
-      "firstAuthor": "Trattner, K. J.",
+      "bibcode": "2026JGRA..13135648F",
+      "title": "Is Magnetic Reconnection Dominantly Spatially or Temporally Variable: First Results From TRACERS",
+      "firstAuthor": "Fuselier, S. A.",
       "authors": null,
       "authorCount": null,
       "year": 2026,
@@ -352,6 +361,6 @@
     }
   ],
   "papersFile": {
-    "rows": 8
+    "rows": 9
   }
 }

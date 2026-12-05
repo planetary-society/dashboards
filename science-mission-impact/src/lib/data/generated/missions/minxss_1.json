@@ -32,12 +32,12 @@
     "m": 0.8,
     "i100": 0,
     "g": 11,
-    "tori": 1.27,
-    "riq": 125
+    "tori": 1.152,
+    "riq": 119
   },
   "facts": {
     "papers": 11,
-    "citations": 235,
+    "citations": 237,
     "publicationYears": [
       2017,
       2025
@@ -69,7 +69,7 @@
       0
     ],
     "citations": [
-      5,
+      6,
       10,
       9,
       23,
@@ -78,13 +78,13 @@
       27,
       23,
       39,
-      42
+      43
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 235,
-      "observed": 235,
+      "expected": 237,
+      "observed": 237,
       "missing": 0
     }
   },
@@ -180,14 +180,14 @@
     "full": {
       "bins": [
         0,
-        0.077,
-        0.923,
+        0.088,
+        0.912,
         0,
         0,
-        1,
-        0,
-        0.147,
-        1.853,
+        0.637,
+        0.363,
+        0.247,
+        1.753,
         0
       ],
       "top1": 0
@@ -195,11 +195,11 @@
     "window": {
       "bins": [
         0,
-        0.677,
-        0.323,
+        0.687,
+        0.313,
         0,
-        1,
-        0,
+        0.662,
+        0.338,
         0,
         2,
         0,
@@ -209,13 +209,13 @@
     },
     "lifetime": {
       "bins": [
-        0.574,
-        0.426,
+        0.569,
+        0.431,
         1,
         1,
-        1.178,
-        3.174,
-        1.647,
+        1.265,
+        2.667,
+        2.068,
         0,
         2,
         0
@@ -226,7 +226,7 @@
   "full": {
     "papers": 4,
     "outputBasis": "measured",
-    "citations": 49,
+    "citations": 50,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -253,17 +253,17 @@
       "m": 1.001
     },
     "spread": {
-      "mean": 12.25,
-      "median": 13.5,
+      "mean": 12.5,
+      "median": 14,
       "uncited": 0,
-      "i10": 2,
+      "i10": 3,
       "i100": 0
     }
   },
   "window": {
     "papers": 4,
     "outputBasis": "measured",
-    "citations": 49,
+    "citations": 50,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -290,17 +290,17 @@
       "m": 1.001
     },
     "spread": {
-      "mean": 12.25,
-      "median": 13.5,
+      "mean": 12.5,
+      "median": 14,
       "uncited": 0,
-      "i10": 2,
+      "i10": 3,
       "i100": 0
     }
   },
   "lifetime": {
     "papers": 11,
     "outputBasis": "measured",
-    "citations": 235,
+    "citations": 237,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -313,7 +313,7 @@
       "date": null
     },
     "spread": {
-      "mean": 21.364,
+      "mean": 21.545,
       "median": 16,
       "uncited": 0,
       "i10": 8,
@@ -324,7 +324,7 @@
     "arms": "((((abs:minXSS AND abs:(solar OR \"X-ray\")) OR =abs:\"Miniature X-ray Solar Spectrometer\") AND NOT abs:(DAXSS OR \"MinXSS-3\" OR INSPIRESat)))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2016-06 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%28abs%3AminXSS+AND+abs%3A%28solar+OR+%22X-ray%22%29%29+OR+%3Dabs%3A%22Miniature+X-ray+Solar+Spectrometer%22%29+AND+NOT+abs%3A%28DAXSS+OR+%22MinXSS-3%22+OR+INSPIRESat%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2016-06+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:30:36.779676+00:00",
+    "fetchedAt": "2026-12-04T23:15:31.646315+00:00",
     "reconciliation": {
       "adsReturned": 11,
       "curatedOut": 1,
@@ -383,7 +383,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 27
+      "citations": 28
+    },
+    {
+      "bibcode": "2020ApJ...895...30R",
+      "title": "Simulating Solar Flare Irradiance with Multithreaded Models of Flare Arcades",
+      "firstAuthor": "Reep, Jeffrey W.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2020,
+      "citations": 21
     },
     {
       "bibcode": "2022ApJ...933..173N",
@@ -393,15 +402,6 @@
       "authorCount": null,
       "year": 2022,
       "citations": 21
-    },
-    {
-      "bibcode": "2020ApJ...895...30R",
-      "title": "Simulating Solar Flare Irradiance with Multithreaded Models of Flare Arcades",
-      "firstAuthor": "Reep, Jeffrey W.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2020,
-      "citations": 20
     },
     {
       "bibcode": "2023ApJ...948...71M",

@@ -31,13 +31,13 @@
     "h": 32,
     "m": 1.778,
     "i100": 3,
-    "g": 47,
-    "tori": 9.552,
-    "riq": 171
+    "g": 48,
+    "tori": 8.818,
+    "riq": 164
   },
   "facts": {
-    "papers": 157,
-    "citations": 3364,
+    "papers": 155,
+    "citations": 3372,
     "publicationYears": [
       2009,
       2026
@@ -76,44 +76,44 @@
       12,
       13,
       8,
-      3,
+      2,
       9,
       6,
-      9,
+      8,
       8,
       3,
       3
     ],
     "citations": [
-      105,
+      106,
       89,
       104,
       105,
-      147,
+      148,
       147,
       223,
       187,
-      221,
+      222,
       280,
       240,
-      161,
-      261,
-      228,
-      223,
-      270,
-      179,
-      194
+      160,
+      262,
+      226,
+      221,
+      268,
+      177,
+      207
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 3364,
-      "observed": 3364,
+      "expected": 3372,
+      "observed": 3372,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 157,
+    "papers": 155,
     "us": {
       "mapped": 104,
       "top": [
@@ -132,7 +132,7 @@
       ]
     },
     "world": {
-      "mapped": 124,
+      "mapped": 123,
       "top": [
         {
           "name": "GATS Inc., United States",
@@ -150,7 +150,7 @@
     }
   },
   "fullAffiliations": {
-    "papers": 143,
+    "papers": 141,
     "us": {
       "mapped": 99,
       "top": [
@@ -169,7 +169,7 @@
       ]
     },
     "world": {
-      "mapped": 115,
+      "mapped": 114,
       "top": [
         {
           "name": "GATS Inc., United States",
@@ -198,34 +198,34 @@
     ],
     "authorCount": 16,
     "year": 2009,
-    "citations": 185
+    "citations": 186
   },
   "ranks": {
     "full": {
       "bins": [
-        11.547,
-        16.227,
-        17.946,
-        14.936,
-        20.407,
-        16.772,
-        17.81,
-        12.943,
-        10.412,
+        11.652,
+        16.229,
+        16.938,
+        14.42,
+        20.1,
+        16.848,
+        17.719,
+        13.084,
+        10.01,
         4
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        2.182,
-        3.495,
-        2.118,
-        4.205,
-        1.584,
-        5.867,
-        1.058,
-        6.491,
+        2.222,
+        3.465,
+        2.149,
+        4.164,
+        1.662,
+        5.883,
+        1.085,
+        6.37,
         1,
         3
       ],
@@ -233,24 +233,24 @@
     },
     "lifetime": {
       "bins": [
-        10.871,
-        14.888,
-        17.905,
-        18.444,
-        15.606,
-        19.403,
-        24.884,
-        17,
-        11,
+        10.845,
+        15.008,
+        15.994,
+        18.34,
+        15.077,
+        19.462,
+        24.713,
+        18.133,
+        10.427,
         7
       ],
       "top1": 0
     }
   },
   "full": {
-    "papers": 143,
+    "papers": 141,
     "outputBasis": "measured",
-    "citations": 1225,
+    "citations": 1221,
     "top10": 3.5,
     "top10ShareOfDivision": 0.00243,
     "top1": 0,
@@ -277,7 +277,7 @@
       "m": 1.025
     },
     "spread": {
-      "mean": 8.566,
+      "mean": 8.66,
       "median": 7,
       "uncited": 4,
       "i10": 48,
@@ -287,7 +287,7 @@
   "window": {
     "papers": 31,
     "outputBasis": "measured",
-    "citations": 427,
+    "citations": 428,
     "top10": 3,
     "top10ShareOfDivision": 0.00707,
     "top1": 0,
@@ -314,7 +314,7 @@
       "m": 2.88
     },
     "spread": {
-      "mean": 13.774,
+      "mean": 13.806,
       "median": 11,
       "uncited": 0,
       "i10": 18,
@@ -322,11 +322,11 @@
     }
   },
   "lifetime": {
-    "papers": 157,
+    "papers": 155,
     "outputBasis": "measured",
-    "citations": 3364,
+    "citations": 3372,
     "top10": 6,
-    "top10ShareOfDivision": 0.00327,
+    "top10ShareOfDivision": 0.00326,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -337,8 +337,8 @@
       "date": "2009-03-00"
     },
     "spread": {
-      "mean": 21.427,
-      "median": 15,
+      "mean": 21.755,
+      "median": 16,
       "uncited": 8,
       "i10": 96,
       "i100": 3
@@ -348,15 +348,15 @@
     "arms": "((=abs:\"Aeronomy of Ice in the Mesosphere\" OR =abs:\"Cloud Imaging and Particle Size\" OR =abs:\"Solar Occultation for Ice Experiment\" OR (abs:CIPS AND (abs:(mesosphere OR noctilucent) OR =abs:\"gravity wave\" OR =abs:\"gravity waves\")) OR (abs:SOFIE AND (abs:(mesosphere OR stratosphere OR thermosphere OR occultation OR meteoric) OR =abs:\"middle atmospheric\" OR =abs:\"middle atmosphere\")) OR (abs:AIM AND (abs:noctilucent OR =abs:\"polar mesospheric\") AND abs:(satellite OR spacecraft))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2007-06 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Aeronomy+of+Ice+in+the+Mesosphere%22+OR+%3Dabs%3A%22Cloud+Imaging+and+Particle+Size%22+OR+%3Dabs%3A%22Solar+Occultation+for+Ice+Experiment%22+OR+%28abs%3ACIPS+AND+%28abs%3A%28mesosphere+OR+noctilucent%29+OR+%3Dabs%3A%22gravity+wave%22+OR+%3Dabs%3A%22gravity+waves%22%29%29+OR+%28abs%3ASOFIE+AND+%28abs%3A%28mesosphere+OR+stratosphere+OR+thermosphere+OR+occultation+OR+meteoric%29+OR+%3Dabs%3A%22middle+atmospheric%22+OR+%3Dabs%3A%22middle+atmosphere%22%29%29+OR+%28abs%3AAIM+AND+%28abs%3Anoctilucent+OR+%3Dabs%3A%22polar+mesospheric%22%29+AND+abs%3A%28satellite+OR+spacecraft%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2007-06+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:29:57.048499+00:00",
+    "fetchedAt": "2026-12-04T23:14:22.997967+00:00",
     "reconciliation": {
-      "adsReturned": 157,
+      "adsReturned": 155,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 157
+      "final": 155
     }
   },
   "curation": {
@@ -371,7 +371,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 185
+      "citations": 186
     },
     {
       "bibcode": "2009JASTP..71..300G",
@@ -389,7 +389,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 108
+      "citations": 109
     },
     {
       "bibcode": "2009JASTP..71..316H",
@@ -398,7 +398,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 85
+      "citations": 86
     },
     {
       "bibcode": "2009JASTP..71..340M",
@@ -407,7 +407,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 82
+      "citations": 83
     },
     {
       "bibcode": "2009GeoRL..3618805H",
@@ -416,7 +416,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 80
+      "citations": 81
     },
     {
       "bibcode": "2013JGRD..118.5803S",
@@ -443,7 +443,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 66
+      "citations": 67
     },
     {
       "bibcode": "2013JASTP.104..167L",
@@ -546,6 +546,6 @@
     }
   ],
   "papersFile": {
-    "rows": 157
+    "rows": 155
   }
 }

@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2028-10-01",
     "basis": "window",
-    "asOf": "2026-11-18"
+    "asOf": "2026-12-05"
   },
   "name": "CIRBE",
   "fullName": "Colorado Inner Radiation Belt Experiment",
@@ -37,12 +37,12 @@
     "m": 2.333,
     "i100": 0,
     "g": 12,
-    "tori": 0.468,
-    "riq": 227
+    "tori": 0.442,
+    "riq": 221
   },
   "facts": {
     "papers": 19,
-    "citations": 149,
+    "citations": 161,
     "publicationYears": [
       2024,
       2026
@@ -62,13 +62,13 @@
     "citations": [
       16,
       55,
-      78
+      90
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 149,
-      "observed": 149,
+      "expected": 161,
+      "observed": 161,
       "missing": 0
     }
   },
@@ -122,7 +122,7 @@
     ],
     "authorCount": 11,
     "year": 2024,
-    "citations": 39
+    "citations": 42
   },
   "ranks": {
     "full": {
@@ -143,12 +143,12 @@
     "window": {
       "bins": [
         0,
-        0.495,
-        2.078,
-        1.28,
-        1.148,
-        0.423,
-        1.577,
+        0.505,
+        1.098,
+        2.332,
+        1.066,
+        0.486,
+        1.514,
         1,
         1,
         1
@@ -157,14 +157,14 @@
     },
     "lifetime": {
       "bins": [
-        7.542,
-        1.336,
-        2.968,
-        2.154,
-        1,
+        5.539,
+        3.365,
+        2.096,
+        3,
+        1.062,
+        1.938,
+        0,
         2,
-        0.969,
-        1.031,
         0,
         0
       ],
@@ -211,7 +211,7 @@
   "window": {
     "papers": 10,
     "outputBasis": "measured",
-    "citations": 142,
+    "citations": 150,
     "top10": 1,
     "top10ShareOfDivision": 0.00188,
     "top1": 0,
@@ -238,7 +238,7 @@
       "m": 2.794
     },
     "spread": {
-      "mean": 14.2,
+      "mean": 15,
       "median": 10.5,
       "uncited": 0,
       "i10": 5,
@@ -248,7 +248,7 @@
   "lifetime": {
     "papers": 19,
     "outputBasis": "measured",
-    "citations": 149,
+    "citations": 161,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -261,9 +261,9 @@
       "date": null
     },
     "spread": {
-      "mean": 7.842,
-      "median": 4,
-      "uncited": 7,
+      "mean": 8.474,
+      "median": 5,
+      "uncited": 5,
       "i10": 5,
       "i100": 0
     }
@@ -272,7 +272,7 @@
     "arms": "((=abs:\"Colorado Inner Radiation Belt Experiment\" OR ((abs:CIRBE OR =abs:\"REPTile-2\") AND (abs:electron OR abs:proton OR abs:radiation OR abs:magnetosphere OR abs:cubesat))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2023-05 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Colorado+Inner+Radiation+Belt+Experiment%22+OR+%28%28abs%3ACIRBE+OR+%3Dabs%3A%22REPTile-2%22%29+AND+%28abs%3Aelectron+OR+abs%3Aproton+OR+abs%3Aradiation+OR+abs%3Amagnetosphere+OR+abs%3Acubesat%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2023-05+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:31:01.481755+00:00",
+    "fetchedAt": "2026-12-04T23:27:20.057475+00:00",
     "reconciliation": {
       "adsReturned": 19,
       "curatedOut": 1,
@@ -321,7 +321,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 39
+      "citations": 42
     },
     {
       "bibcode": "2025JGRA..13033504L",
@@ -330,7 +330,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 29
+      "citations": 31
     },
     {
       "bibcode": "2024AGUA....501256L",
@@ -339,7 +339,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 19
+      "citations": 20
     },
     {
       "bibcode": "2024AGUA....501354X",
@@ -369,6 +369,15 @@
       "citations": 8
     },
     {
+      "bibcode": "2025GeoRL..5213280Z",
+      "title": "Relativistic and Ultra-Relativistic Electron Bursts in Earth's Magnetotail Observed by Low-Altitude Satellites",
+      "firstAuthor": "Zhang, Xiao-Jia",
+      "authors": null,
+      "authorCount": null,
+      "year": 2025,
+      "citations": 7
+    },
+    {
       "bibcode": "2025GeoRL..5217988X",
       "title": "Fine Structure of Relativistic Electron Precipitation Driven by EMIC Waves: CIRBE/REPTile-2 Measurements and Physical Implications",
       "firstAuthor": "Xiang, Zheng",
@@ -378,13 +387,13 @@
       "citations": 7
     },
     {
-      "bibcode": "2025GeoRL..5213280Z",
-      "title": "Relativistic and Ultra-Relativistic Electron Bursts in Earth's Magnetotail Observed by Low-Altitude Satellites",
-      "firstAuthor": "Zhang, Xiao-Jia",
+      "bibcode": "2025JGRA..13034181S",
+      "title": "Upper Limit of Electron Energization in the Near-Earth Plasma Sheet During Substorm Injections",
+      "firstAuthor": "Sun, Weiqin",
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 6
+      "citations": 5
     },
     {
       "bibcode": "2026AGUA....701913X",
@@ -394,15 +403,6 @@
       "authorCount": null,
       "year": 2026,
       "citations": 5
-    },
-    {
-      "bibcode": "2025JGRA..13034181S",
-      "title": "Upper Limit of Electron Energization in the Near-Earth Plasma Sheet During Substorm Injections",
-      "firstAuthor": "Sun, Weiqin",
-      "authors": null,
-      "authorCount": null,
-      "year": 2025,
-      "citations": 4
     },
     {
       "bibcode": "2024JGRA..12933051Z",
@@ -420,7 +420,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 1
+      "citations": 2
+    },
+    {
+      "bibcode": "2026SpWea..2404682H",
+      "title": "Combining Van Allen Probes and CubeSat Observations to Estimate Storm-Time Maximum Outer Radiation Belt Electron Fluxes",
+      "firstAuthor": "Hua, Man",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 2
     },
     {
       "bibcode": "2026GeoRL..5323209X",
@@ -429,7 +438,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2026,
-      "citations": 0
+      "citations": 1
     },
     {
       "bibcode": "2026GeoRL..5324551G",
@@ -471,15 +480,6 @@
       "bibcode": "2026JGRA..13135619C",
       "title": "Energy-Dependent Inward Transport of Storm-Time Radiation Belt Electrons Observed By CIRBE/REPTile-2",
       "firstAuthor": "Chien, Misty",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
-      "citations": 0
-    },
-    {
-      "bibcode": "2026SpWea..2404682H",
-      "title": "Combining Van Allen Probes and CubeSat Observations to Estimate Storm-Time Maximum Outer Radiation Belt Electron Fluxes",
-      "firstAuthor": "Hua, Man",
       "authors": null,
       "authorCount": null,
       "year": 2026,

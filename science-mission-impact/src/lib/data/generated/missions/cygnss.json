@@ -31,13 +31,13 @@
     "h": 46,
     "m": 4.6,
     "i100": 15,
-    "g": 71,
-    "tori": 34.701,
-    "riq": 589
+    "g": 72,
+    "tori": 28.715,
+    "riq": 535
   },
   "facts": {
-    "papers": 488,
-    "citations": 8360,
+    "papers": 489,
+    "citations": 8379,
     "publicationYears": [
       2017,
       2026
@@ -66,30 +66,30 @@
       72,
       71,
       74,
-      79
+      80
     ],
     "citations": [
-      0,
+      1,
       26,
       160,
       431,
       614,
       1082,
       1154,
-      1422,
-      1792,
-      1679
+      1423,
+      1801,
+      1687
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 8360,
-      "observed": 8360,
+      "expected": 8379,
+      "observed": 8379,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 488,
+    "papers": 489,
     "us": {
       "mapped": 154,
       "top": [
@@ -108,7 +108,7 @@
       ]
     },
     "world": {
-      "mapped": 396,
+      "mapped": 397,
       "top": [
         {
           "name": "University of Michigan",
@@ -172,50 +172,50 @@
     ],
     "authorCount": 2,
     "year": 2018,
-    "citations": 283
+    "citations": 284
   },
   "ranks": {
     "full": {
       "bins": [
-        5.829,
-        11.944,
-        17.517,
-        19.031,
-        19.791,
-        23.317,
-        43.243,
-        36.341,
-        33.873,
-        53.114
+        5.867,
+        12.077,
+        17.549,
+        19.29,
+        19.584,
+        23.651,
+        43.299,
+        36.065,
+        33.589,
+        53.028
       ],
       "top1": 2
     },
     "window": {
       "bins": [
-        2.385,
-        4.461,
-        2.752,
-        9.03,
-        4.882,
-        14.845,
-        7.261,
-        9.362,
-        13.924,
-        27.098
+        2.386,
+        4.543,
+        2.704,
+        9.175,
+        4.764,
+        15.092,
+        7.055,
+        9.711,
+        14.85,
+        25.719
       ],
       "top1": 1
     },
     "lifetime": {
       "bins": [
-        88.025,
-        67.157,
-        61.132,
-        58.251,
-        53.096,
-        57.007,
-        30.454,
-        26.253,
-        26.626,
+        87.812,
+        67.633,
+        61.618,
+        58.514,
+        54.253,
+        56.441,
+        30.376,
+        26.058,
+        26.296,
         20
       ],
       "top1": 0
@@ -224,9 +224,9 @@
   "full": {
     "papers": 264,
     "outputBasis": "measured",
-    "citations": 4495,
-    "top10": 42.697,
-    "top10ShareOfDivision": 0.01092,
+    "citations": 4497,
+    "top10": 42.611,
+    "top10ShareOfDivision": 0.01089,
     "top1": 1,
     "top1ShareOfDivision": 0.00256,
     "first": {
@@ -251,7 +251,7 @@
       "m": 5.036
     },
     "spread": {
-      "mean": 17.027,
+      "mean": 17.034,
       "median": 11.5,
       "uncited": 4,
       "i10": 165,
@@ -261,9 +261,9 @@
   "window": {
     "papers": 96,
     "outputBasis": "measured",
-    "citations": 2198,
-    "top10": 21.975,
-    "top10ShareOfDivision": 0.02254,
+    "citations": 2199,
+    "top10": 21.212,
+    "top10ShareOfDivision": 0.02175,
     "top1": 0.5,
     "top1ShareOfDivision": 0.00513,
     "first": {
@@ -288,7 +288,7 @@
       "m": 7.5
     },
     "spread": {
-      "mean": 22.896,
+      "mean": 22.906,
       "median": 16,
       "uncited": 2,
       "i10": 67,
@@ -296,9 +296,9 @@
     }
   },
   "lifetime": {
-    "papers": 488,
+    "papers": 489,
     "outputBasis": "measured",
-    "citations": 8360,
+    "citations": 8379,
     "top10": 15.083,
     "top10ShareOfDivision": 0.00288,
     "top1": null,
@@ -311,9 +311,9 @@
       "date": "2018-05-00"
     },
     "spread": {
-      "mean": 17.131,
+      "mean": 17.135,
       "median": 8,
-      "uncited": 76,
+      "uncited": 77,
       "i10": 213,
       "i100": 15
     }
@@ -322,15 +322,15 @@
     "arms": "((=abs:\"Cyclone Global Navigation Satellite System\" OR (abs:CYGNSS AND (abs:satellite OR abs:GNSS OR abs:reflectometry OR abs:wind OR abs:soil OR abs:ocean OR abs:surface OR abs:data OR abs:retrieval OR abs:observations OR abs:cyclone OR abs:land OR abs:simulator OR abs:constellation OR abs:flood)) OR ((=abs:\"Delay Doppler Mapping Instrument\" OR abs:DDMI) AND (abs:CYGNSS OR abs:GNSS OR abs:reflectometry))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2017-04 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Cyclone+Global+Navigation+Satellite+System%22+OR+%28abs%3ACYGNSS+AND+%28abs%3Asatellite+OR+abs%3AGNSS+OR+abs%3Areflectometry+OR+abs%3Awind+OR+abs%3Asoil+OR+abs%3Aocean+OR+abs%3Asurface+OR+abs%3Adata+OR+abs%3Aretrieval+OR+abs%3Aobservations+OR+abs%3Acyclone+OR+abs%3Aland+OR+abs%3Asimulator+OR+abs%3Aconstellation+OR+abs%3Aflood%29%29+OR+%28%28%3Dabs%3A%22Delay+Doppler+Mapping+Instrument%22+OR+abs%3ADDMI%29+AND+%28abs%3ACYGNSS+OR+abs%3AGNSS+OR+abs%3Areflectometry%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2017-04+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-16T17:31:08.403478+00:00",
+    "fetchedAt": "2026-12-04T23:11:24.118546+00:00",
     "reconciliation": {
-      "adsReturned": 489,
+      "adsReturned": 490,
       "curatedOut": 1,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 488
+      "final": 489
     }
   },
   "curation": {
@@ -354,7 +354,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 283
+      "citations": 284
     },
     {
       "bibcode": "2019IJSTA..12.2227C",
@@ -399,7 +399,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 155
+      "citations": 158
     },
     {
       "bibcode": "2019IJSTA..12...66R",
@@ -411,6 +411,15 @@
       "citations": 145
     },
     {
+      "bibcode": "2020RSEnv.24711944Y",
+      "title": "Pan-tropical soil moisture mapping based on a three-layer model from CYGNSS GNSS-R data",
+      "firstAuthor": "Yan, Qingyun",
+      "authors": null,
+      "authorCount": null,
+      "year": 2020,
+      "citations": 140
+    },
+    {
       "bibcode": "2020RemS...12.1558C",
       "title": "Description of the UCAR/CU Soil Moisture Product",
       "firstAuthor": "Chew, Clara",
@@ -418,15 +427,6 @@
       "authorCount": null,
       "year": 2020,
       "citations": 138
-    },
-    {
-      "bibcode": "2020RSEnv.24711944Y",
-      "title": "Pan-tropical soil moisture mapping based on a three-layer model from CYGNSS GNSS-R data",
-      "firstAuthor": "Yan, Qingyun",
-      "authors": null,
-      "authorCount": null,
-      "year": 2020,
-      "citations": 137
     },
     {
       "bibcode": "2020ITGRS..58..238L",
@@ -444,7 +444,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 123
+      "citations": 124
     },
     {
       "bibcode": "2019IJSTA..12...87R",
@@ -529,6 +529,6 @@
     }
   ],
   "papersFile": {
-    "rows": 488
+    "rows": 489
   }
 }

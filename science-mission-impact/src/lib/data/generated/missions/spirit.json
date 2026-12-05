@@ -30,14 +30,14 @@
   "indices": {
     "h": 84,
     "m": 3.652,
-    "i100": 65,
-    "g": 130,
-    "tori": 113.326,
-    "riq": 443
+    "i100": 66,
+    "g": 131,
+    "tori": 109.43,
+    "riq": 435
   },
   "facts": {
     "papers": 454,
-    "citations": 22544,
+    "citations": 22653,
     "publicationYears": [
       2004,
       2026
@@ -97,33 +97,33 @@
     "citations": [
       101,
       375,
-      929,
+      939,
       680,
-      1047,
-      731,
-      953,
+      1049,
+      732,
+      954,
       925,
-      891,
-      1236,
-      1202,
-      1173,
+      892,
+      1238,
+      1204,
+      1175,
       1181,
-      1063,
-      1099,
-      997,
-      1134,
-      1385,
-      1318,
-      1035,
-      1083,
-      1054,
-      952
+      1071,
+      1110,
+      999,
+      1143,
+      1386,
+      1320,
+      1046,
+      1088,
+      1058,
+      987
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 22544,
-      "observed": 22544,
+      "expected": 22653,
+      "observed": 22653,
       "missing": 0
     }
   },
@@ -213,34 +213,34 @@
     ],
     "authorCount": 11,
     "year": 2015,
-    "citations": 439
+    "citations": 442
   },
   "ranks": {
     "full": {
       "bins": [
-        51.334,
-        28.836,
-        24.754,
-        25.817,
-        16.097,
-        29.134,
-        19.265,
-        25.445,
-        28.188,
-        44.131
+        51.114,
+        29.111,
+        23.907,
+        26.801,
+        16.101,
+        28.351,
+        20.105,
+        25.393,
+        28.247,
+        43.87
       ],
-      "top1": 6.29
+      "top1": 5
     },
     "window": {
       "bins": [
-        12.041,
-        6.959,
-        5.367,
-        3.322,
-        5.696,
-        3.615,
-        2.658,
-        4.342,
+        11.999,
+        7.001,
+        4.754,
+        3.969,
+        5.277,
+        4,
+        2.861,
+        4.139,
         11,
         25
       ],
@@ -248,16 +248,16 @@
     },
     "lifetime": {
       "bins": [
-        31.192,
-        37.437,
-        52.163,
-        37.415,
-        36.7,
-        38.026,
-        47.901,
-        47.192,
-        46.975,
-        79
+        30.37,
+        36.225,
+        52.536,
+        39.305,
+        35.958,
+        38.895,
+        47.241,
+        47.029,
+        47.393,
+        79.047
       ],
       "top1": 5
     }
@@ -265,11 +265,11 @@
   "full": {
     "papers": 293,
     "outputBasis": "measured",
-    "citations": 4826,
-    "top10": 27.791,
-    "top10ShareOfDivision": 0.02559,
-    "top1": 4.467,
-    "top1ShareOfDivision": 0.04114,
+    "citations": 4839,
+    "top10": 27.693,
+    "top10ShareOfDivision": 0.02548,
+    "top1": 3.5,
+    "top1ShareOfDivision": 0.0322,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.408,
@@ -292,21 +292,21 @@
       "m": 4.655
     },
     "spread": {
-      "mean": 16.471,
+      "mean": 16.515,
       "median": 9,
-      "uncited": 37,
-      "i10": 136,
+      "uncited": 36,
+      "i10": 137,
       "i100": 5
     }
   },
   "window": {
     "papers": 80,
     "outputBasis": "measured",
-    "citations": 2430,
+    "citations": 2439,
     "top10": 18,
-    "top10ShareOfDivision": 0.03835,
+    "top10ShareOfDivision": 0.03827,
     "top1": 0.5,
-    "top1ShareOfDivision": 0.01065,
+    "top1ShareOfDivision": 0.01063,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.408,
@@ -329,7 +329,7 @@
       "m": 13.808
     },
     "spread": {
-      "mean": 30.375,
+      "mean": 30.488,
       "median": 19,
       "uncited": 7,
       "i10": 49,
@@ -339,9 +339,9 @@
   "lifetime": {
     "papers": 454,
     "outputBasis": "measured",
-    "citations": 22544,
-    "top10": 45.7,
-    "top10ShareOfDivision": 0.02899,
+    "citations": 22653,
+    "top10": 45.731,
+    "top10ShareOfDivision": 0.02893,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -352,18 +352,18 @@
       "date": "2004-06-00"
     },
     "spread": {
-      "mean": 49.656,
+      "mean": 49.896,
       "median": 24,
       "uncited": 24,
       "i10": 320,
-      "i100": 65
+      "i100": 66
     }
   },
   "query": {
     "arms": "(((=abs:\"Mars Exploration Rover\" OR =abs:\"Mars Exploration Rovers\" OR =abs:\"Spirit rover\" OR =abs:\"Opportunity rover\" OR (abs:Spirit AND (abs:\"MER-A\" OR =abs:\"Mars Rover\" OR =abs:\"Mars Rovers\" OR =abs:\"Mars roving\" OR abs:Gusev)) OR (abs:Opportunity AND (abs:\"MER-B\" OR =abs:\"Mars Rover\" OR =abs:\"Mars Rovers\" OR =abs:\"Mars roving\" OR =abs:\"Meridiani Planum\")) OR (((abs:Pancam AND NOT abs:ExoMars) OR =abs:\"Mini-TES\" OR =abs:\"Microscopic Imager\" OR =abs:\"Rock Abrasion Tool\") AND (abs:Gusev OR =abs:Meridiani OR =abs:\"Columbia Hills\" OR =abs:\"Home Plate\" OR =abs:\"Victoria crater\" OR =abs:\"Endeavour crater\" OR =abs:\"Endurance crater\"))) AND (((abs:Spirit AND NOT =abs:\"Spirit of St. Louis\") OR abs:\"MER-A\" OR abs:Gusev OR =abs:\"Columbia Hills\" OR =abs:\"Husband Hill\" OR =abs:\"Home Plate\" OR abs:Wishstone OR =abs:\"Columbia Memorial Station\") OR (=abs:\"Mars Exploration Rovers\" AND NOT (=abs:\"Opportunity rover\" OR =abs:\"Opportunity rovers\" OR =abs:\"rover Opportunity\" OR =abs:\"rovers Opportunity\" OR =abs:\"Spirit and Opportunity\" OR =abs:\"Opportunity and Spirit\" OR =abs:\"MER Opportunity\" OR =abs:\"Opportunity Mars Exploration Rover\" OR =abs:\"Opportunity Mars Exploration Rovers\" OR =abs:\"Opportunity Mars rover\" OR =abs:\"Opportunity MER\" OR =abs:\"Opportunity tracking\" OR abs:\"MER-B\" OR =abs:\"Opportunity site\" OR =abs:\"Opportunity landing\" OR =abs:\"Opportunity mission\" OR =abs:\"Opportunity missions\" OR =abs:\"Opportunity traverse\" OR =abs:\"Opportunity data\" OR =abs:\"Opportunity Mini-TES\" OR =abs:\"Opportunity Mössbauer\" OR =abs:Meridiani OR =abs:\"Burns formation\" OR =abs:\"Endeavour crater\" OR =abs:\"Eagle crater\" OR =abs:\"Endurance crater\" OR =abs:\"Victoria crater\" OR =abs:\"hematite spherules\" OR =abs:\"Marathon Valley\" OR =abs:\"Perseverance Valley\" OR =abs:\"Erebus crater\" OR =abs:\"Bounce Rock\" OR =abs:\"Cape York\")))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2004-02 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Mars+Exploration+Rover%22+OR+%3Dabs%3A%22Mars+Exploration+Rovers%22+OR+%3Dabs%3A%22Spirit+rover%22+OR+%3Dabs%3A%22Opportunity+rover%22+OR+%28abs%3ASpirit+AND+%28abs%3A%22MER-A%22+OR+%3Dabs%3A%22Mars+Rover%22+OR+%3Dabs%3A%22Mars+Rovers%22+OR+%3Dabs%3A%22Mars+roving%22+OR+abs%3AGusev%29%29+OR+%28abs%3AOpportunity+AND+%28abs%3A%22MER-B%22+OR+%3Dabs%3A%22Mars+Rover%22+OR+%3Dabs%3A%22Mars+Rovers%22+OR+%3Dabs%3A%22Mars+roving%22+OR+%3Dabs%3A%22Meridiani+Planum%22%29%29+OR+%28%28%28abs%3APancam+AND+NOT+abs%3AExoMars%29+OR+%3Dabs%3A%22Mini-TES%22+OR+%3Dabs%3A%22Microscopic+Imager%22+OR+%3Dabs%3A%22Rock+Abrasion+Tool%22%29+AND+%28abs%3AGusev+OR+%3Dabs%3AMeridiani+OR+%3Dabs%3A%22Columbia+Hills%22+OR+%3Dabs%3A%22Home+Plate%22+OR+%3Dabs%3A%22Victoria+crater%22+OR+%3Dabs%3A%22Endeavour+crater%22+OR+%3Dabs%3A%22Endurance+crater%22%29%29%29+AND+%28%28%28abs%3ASpirit+AND+NOT+%3Dabs%3A%22Spirit+of+St.+Louis%22%29+OR+abs%3A%22MER-A%22+OR+abs%3AGusev+OR+%3Dabs%3A%22Columbia+Hills%22+OR+%3Dabs%3A%22Husband+Hill%22+OR+%3Dabs%3A%22Home+Plate%22+OR+abs%3AWishstone+OR+%3Dabs%3A%22Columbia+Memorial+Station%22%29+OR+%28%3Dabs%3A%22Mars+Exploration+Rovers%22+AND+NOT+%28%3Dabs%3A%22Opportunity+rover%22+OR+%3Dabs%3A%22Opportunity+rovers%22+OR+%3Dabs%3A%22rover+Opportunity%22+OR+%3Dabs%3A%22rovers+Opportunity%22+OR+%3Dabs%3A%22Spirit+and+Opportunity%22+OR+%3Dabs%3A%22Opportunity+and+Spirit%22+OR+%3Dabs%3A%22MER+Opportunity%22+OR+%3Dabs%3A%22Opportunity+Mars+Exploration+Rover%22+OR+%3Dabs%3A%22Opportunity+Mars+Exploration+Rovers%22+OR+%3Dabs%3A%22Opportunity+Mars+rover%22+OR+%3Dabs%3A%22Opportunity+MER%22+OR+%3Dabs%3A%22Opportunity+tracking%22+OR+abs%3A%22MER-B%22+OR+%3Dabs%3A%22Opportunity+site%22+OR+%3Dabs%3A%22Opportunity+landing%22+OR+%3Dabs%3A%22Opportunity+mission%22+OR+%3Dabs%3A%22Opportunity+missions%22+OR+%3Dabs%3A%22Opportunity+traverse%22+OR+%3Dabs%3A%22Opportunity+data%22+OR+%3Dabs%3A%22Opportunity+Mini-TES%22+OR+%3Dabs%3A%22Opportunity+M%C3%B6ssbauer%22+OR+%3Dabs%3AMeridiani+OR+%3Dabs%3A%22Burns+formation%22+OR+%3Dabs%3A%22Endeavour+crater%22+OR+%3Dabs%3A%22Eagle+crater%22+OR+%3Dabs%3A%22Endurance+crater%22+OR+%3Dabs%3A%22Victoria+crater%22+OR+%3Dabs%3A%22hematite+spherules%22+OR+%3Dabs%3A%22Marathon+Valley%22+OR+%3Dabs%3A%22Perseverance+Valley%22+OR+%3Dabs%3A%22Erebus+crater%22+OR+%3Dabs%3A%22Bounce+Rock%22+OR+%3Dabs%3A%22Cape+York%22%29%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2004-02+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:17:16.811425+00:00",
+    "fetchedAt": "2026-12-04T23:02:38.830331+00:00",
     "reconciliation": {
       "adsReturned": 461,
       "curatedOut": 7,
@@ -451,7 +451,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 439
+      "citations": 442
     },
     {
       "bibcode": "2004Sci...306.1698S",
@@ -460,7 +460,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 426
+      "citations": 430
     },
     {
       "bibcode": "2008Sci...320.1063S",
@@ -469,7 +469,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 377
+      "citations": 380
     },
     {
       "bibcode": "2005Natur.436...49Y",
@@ -487,7 +487,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 343
+      "citations": 344
     },
     {
       "bibcode": "2008JGRE..113.0A24K",
@@ -496,7 +496,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 332
+      "citations": 333
     },
     {
       "bibcode": "2004Sci...305..829G",
@@ -514,7 +514,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 304
+      "citations": 306
+    },
+    {
+      "bibcode": "2006JGRE..111.2S05G",
+      "title": "Alpha Particle X-Ray Spectrometer (APXS): Results from Gusev crater and calibration report",
+      "firstAuthor": "Gellert, R.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2006,
+      "citations": 284
     },
     {
       "bibcode": "2004Sci...305..794S",
@@ -526,22 +535,13 @@
       "citations": 281
     },
     {
-      "bibcode": "2006JGRE..111.2S05G",
-      "title": "Alpha Particle X-Ray Spectrometer (APXS): Results from Gusev crater and calibration report",
-      "firstAuthor": "Gellert, R.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2006,
-      "citations": 281
-    },
-    {
       "bibcode": "2006JGRE..111.2S13M",
       "title": "Mössbauer mineralogy of rock, soil, and dust at Gusev crater, Mars: Spirit's journey through weakly altered olivine basalt on the plains and pervasively altered basalt in the Columbia Hills",
       "firstAuthor": "Morris, R. V.",
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 262
+      "citations": 263
     },
     {
       "bibcode": "2004Sci...305..833M",
@@ -550,7 +550,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 248
+      "citations": 250
+    },
+    {
+      "bibcode": "2013Sci...341E...5B",
+      "title": "Curiosity at Gale Crater, Mars: Characterization and Analysis of the Rocknest Sand Shadow",
+      "firstAuthor": "Blake, D. F.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2013,
+      "citations": 244
     },
     {
       "bibcode": "2004Sci...305..842M",
@@ -562,31 +571,13 @@
       "citations": 243
     },
     {
-      "bibcode": "2013Sci...341E...5B",
-      "title": "Curiosity at Gale Crater, Mars: Characterization and Analysis of the Rocknest Sand Shadow",
-      "firstAuthor": "Blake, D. F.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 243
-    },
-    {
       "bibcode": "2005E&PSL.240..122T",
       "title": "Geochemical modeling of evaporation processes on Mars: Insight from the sedimentary record at Meridiani Planum",
       "firstAuthor": "Tosca, N. J.",
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 232
-    },
-    {
-      "bibcode": "2005Natur.436...58S",
-      "title": "Aeolian processes at the Mars Exploration Rover Meridiani Planum landing site",
-      "firstAuthor": "Sullivan, R.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2005,
-      "citations": 228
+      "citations": 234
     },
     {
       "bibcode": "2006AREPS..34...83D",
@@ -595,7 +586,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 228
+      "citations": 231
+    },
+    {
+      "bibcode": "2005Natur.436...58S",
+      "title": "Aeolian processes at the Mars Exploration Rover Meridiani Planum landing site",
+      "firstAuthor": "Sullivan, R.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2005,
+      "citations": 229
     },
     {
       "bibcode": "2008JGRE..113.6S07S",
@@ -604,7 +604,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 224
+      "citations": 225
     },
     {
       "bibcode": "2005Natur.436...66H",

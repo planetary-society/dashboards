@@ -31,13 +31,13 @@
     "h": 54,
     "m": 1.8,
     "i100": 23,
-    "g": 86,
-    "tori": 56.439,
-    "riq": 250
+    "g": 87,
+    "tori": 58.049,
+    "riq": 253
   },
   "facts": {
     "papers": 283,
-    "citations": 9727,
+    "citations": 9864,
     "publicationYears": [
       1997,
       2026
@@ -111,40 +111,40 @@
     "citations": [
       1,
       18,
-      105,
+      107,
       165,
       301,
-      384,
+      458,
       261,
       247,
       354,
       367,
-      434,
-      497,
+      438,
+      501,
       326,
       388,
-      446,
+      447,
       497,
       388,
-      366,
-      383,
+      373,
+      399,
       403,
-      348,
-      320,
+      349,
+      324,
       264,
       391,
-      432,
-      374,
-      259,
-      371,
+      439,
+      376,
+      260,
+      372,
       330,
-      307
+      320
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 9727,
-      "observed": 9727,
+      "expected": 9864,
+      "observed": 9864,
       "missing": 0
     }
   },
@@ -234,50 +234,50 @@
     ],
     "authorCount": 19,
     "year": 1998,
-    "citations": 518
+    "citations": 522
   },
   "ranks": {
     "full": {
       "bins": [
-        35.008,
-        27.385,
-        27.195,
-        27.505,
-        25.182,
-        17.693,
-        18.677,
-        7.502,
-        14.089,
-        11.764
+        35.105,
+        27.481,
+        26.84,
+        25.814,
+        24.636,
+        18.587,
+        19.444,
+        7.341,
+        14.013,
+        12.74
       ],
       "top1": 2
     },
     "window": {
       "bins": [
-        5.727,
-        1.626,
-        4.237,
-        1.411,
-        3.583,
-        5.867,
-        2.549,
+        5.741,
+        1.633,
+        3.462,
+        2.264,
+        2.901,
+        6,
+        3,
         2,
-        3.954,
-        5.046
+        3,
+        6
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        22.742,
-        18.534,
-        32.984,
-        27.28,
-        28.423,
-        35.037,
-        29.252,
-        25.748,
-        31,
+        21.689,
+        19.869,
+        32.059,
+        27.726,
+        29.038,
+        34.619,
+        28.318,
+        26.968,
+        30.714,
         32
       ],
       "top1": 4
@@ -286,9 +286,9 @@
   "full": {
     "papers": 212,
     "outputBasis": "measured",
-    "citations": 1710,
-    "top10": 11.764,
-    "top10ShareOfDivision": 0.00817,
+    "citations": 1754,
+    "top10": 12.24,
+    "top10ShareOfDivision": 0.00851,
     "top1": 2,
     "top1ShareOfDivision": 0.0139,
     "first": {
@@ -308,24 +308,24 @@
       "citationBuckets": 19
     },
     "indices": {
-      "h": 20,
-      "g": 28,
-      "m": 1.356
+      "h": 21,
+      "g": 29,
+      "m": 1.424
     },
     "spread": {
-      "mean": 8.066,
+      "mean": 8.274,
       "median": 5,
       "uncited": 28,
-      "i10": 56,
+      "i10": 58,
       "i100": 0
     }
   },
   "window": {
     "papers": 36,
     "outputBasis": "measured",
-    "citations": 608,
-    "top10": 5.046,
-    "top10ShareOfDivision": 0.01189,
+    "citations": 621,
+    "top10": 6,
+    "top10ShareOfDivision": 0.01415,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -345,12 +345,12 @@
       "citationBuckets": 7
     },
     "indices": {
-      "h": 13,
+      "h": 14,
       "g": 24,
-      "m": 4.336
+      "m": 4.67
     },
     "spread": {
-      "mean": 16.889,
+      "mean": 17.25,
       "median": 11,
       "uncited": 5,
       "i10": 20,
@@ -360,9 +360,9 @@
   "lifetime": {
     "papers": 283,
     "outputBasis": "measured",
-    "citations": 9727,
+    "citations": 9864,
     "top10": 28.833,
-    "top10ShareOfDivision": 0.0157,
+    "top10ShareOfDivision": 0.01566,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -373,9 +373,9 @@
       "date": "1998-06-00"
     },
     "spread": {
-      "mean": 34.371,
+      "mean": 34.855,
       "median": 16,
-      "uncited": 17,
+      "uncited": 16,
       "i10": 187,
       "i100": 23
     }
@@ -384,7 +384,7 @@
     "arms": "((=abs:\"Fast Auroral Snapshot\" OR =abs:\"Fast Auroral Snapshots\" OR (abs:FAST AND (abs:satellite OR abs:spacecraft OR abs:mission OR abs:probe) AND (abs:aurora OR abs:auroral)) OR (abs:FAST AND (abs:satellite OR abs:spacecraft) AND (abs:ionospher* OR abs:magnetospher* OR abs:photoelectron*))) AND NOT =abs:\"Aperture Spherical\" AND NOT =abs:\"FAST events\" AND NOT =abs:\"FAST perturbations\" AND NOT =abs:\"Swarm FAST\")",
     "filters": "property:refereed AND doctype:article AND pubdate:[1996-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Fast+Auroral+Snapshot%22+OR+%3Dabs%3A%22Fast+Auroral+Snapshots%22+OR+%28abs%3AFAST+AND+%28abs%3Asatellite+OR+abs%3Aspacecraft+OR+abs%3Amission+OR+abs%3Aprobe%29+AND+%28abs%3Aaurora+OR+abs%3Aauroral%29%29+OR+%28abs%3AFAST+AND+%28abs%3Asatellite+OR+abs%3Aspacecraft%29+AND+%28abs%3Aionospher%2A+OR+abs%3Amagnetospher%2A+OR+abs%3Aphotoelectron%2A%29%29%29+AND+NOT+%3Dabs%3A%22Aperture+Spherical%22+AND+NOT+%3Dabs%3A%22FAST+events%22+AND+NOT+%3Dabs%3A%22FAST+perturbations%22+AND+NOT+%3Dabs%3A%22Swarm+FAST%22%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1996-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:28:31.026105+00:00",
+    "fetchedAt": "2026-12-04T23:13:02.990395+00:00",
     "reconciliation": {
       "adsReturned": 287,
       "curatedOut": 4,
@@ -440,7 +440,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 518
+      "citations": 522
     },
     {
       "bibcode": "1998GeoRL..25.2017C",
@@ -449,7 +449,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 279
+      "citations": 284
     },
     {
       "bibcode": "1998GeoRL..25.2025E",
@@ -458,7 +458,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 267
+      "citations": 271
     },
     {
       "bibcode": "1999GeoRL..26.2629P",
@@ -467,7 +467,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 264
+      "citations": 270
     },
     {
       "bibcode": "2005JGRA..110.3221S",
@@ -476,7 +476,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 251
+      "citations": 256
     },
     {
       "bibcode": "1998GeoRL..25.2013C",
@@ -485,7 +485,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 236
+      "citations": 244
     },
     {
       "bibcode": "2000ApJ...538..456E",
@@ -494,7 +494,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 194
+      "citations": 197
     },
     {
       "bibcode": "1998GeoRL..25.2061E",
@@ -503,7 +503,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 182
+      "citations": 185
     },
     {
       "bibcode": "2003AnGeo..21.1121M",
@@ -512,7 +512,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 172
+      "citations": 174
     },
     {
       "bibcode": "2006JGRA..11112216B",
@@ -521,7 +521,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 170
+      "citations": 171
     },
     {
       "bibcode": "2003JGRA..108.8003C",
@@ -530,7 +530,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 158
+      "citations": 159
     },
     {
       "bibcode": "1999GeoRL..26.1821G",
@@ -548,7 +548,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 136
+      "citations": 137
     },
     {
       "bibcode": "1999JGR...10414453M",
@@ -557,7 +557,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 127
+      "citations": 130
     },
     {
       "bibcode": "2002PhPl....9.3685E",
@@ -566,7 +566,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 125
+      "citations": 126
     },
     {
       "bibcode": "2002GeoRL..29.1535C",
@@ -578,6 +578,24 @@
       "citations": 120
     },
     {
+      "bibcode": "2006AdSpR..37..315R",
+      "title": "HEUVAC: A new high resolution solar EUV proxy model",
+      "firstAuthor": "Richards, Philip G.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2006,
+      "citations": 118
+    },
+    {
+      "bibcode": "2000GeoRL..27.4053E",
+      "title": "parallel electric fields in discrete arcs",
+      "firstAuthor": "Ergun, R. E.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2000,
+      "citations": 117
+    },
+    {
       "bibcode": "2005JGRA..110.2211C",
       "title": "Energy deposition by Alfvén waves into the dayside auroral oval: Cluster and FAST observations",
       "firstAuthor": "Chaston, C. C.",
@@ -587,31 +605,13 @@
       "citations": 117
     },
     {
-      "bibcode": "2000GeoRL..27.4053E",
-      "title": "parallel electric fields in discrete arcs",
-      "firstAuthor": "Ergun, R. E.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2000,
-      "citations": 115
-    },
-    {
-      "bibcode": "2006AdSpR..37..315R",
-      "title": "HEUVAC: A new high resolution solar EUV proxy model",
-      "firstAuthor": "Richards, Philip G.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2006,
-      "citations": 115
-    },
-    {
       "bibcode": "1998GeoRL..25.2065S",
       "title": "FAST observations of VLF waves in the auroral zone: Evidence of very low plasma densities",
       "firstAuthor": "Strangeway, R. J.",
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 106
+      "citations": 110
     }
   ],
   "papersFile": {

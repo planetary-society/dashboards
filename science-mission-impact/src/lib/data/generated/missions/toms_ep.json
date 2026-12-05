@@ -32,12 +32,12 @@
     "m": 1.333,
     "i100": 13,
     "g": 70,
-    "tori": 38.565,
-    "riq": 238
+    "tori": 38.62,
+    "riq": 239
   },
   "facts": {
     "papers": 141,
-    "citations": 5412,
+    "citations": 5463,
     "publicationYears": [
       1997,
       2022
@@ -114,37 +114,37 @@
       42,
       27,
       71,
-      96,
+      99,
       167,
       121,
       141,
       185,
       250,
-      209,
+      210,
       232,
-      237,
-      300,
-      244,
+      238,
+      302,
+      245,
       259,
-      256,
-      231,
-      213,
-      229,
-      258,
+      262,
+      244,
+      218,
+      232,
+      260,
       213,
       224,
-      263,
-      207,
-      182,
-      215,
+      266,
+      208,
       184,
-      146
+      218,
+      186,
+      149
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 5412,
-      "observed": 5412,
+      "expected": 5463,
+      "observed": 5463,
       "missing": 0
     }
   },
@@ -234,51 +234,51 @@
     ],
     "authorCount": 6,
     "year": 2002,
-    "citations": 424
+    "citations": 426
   },
   "ranks": {
     "full": {
       "bins": [
-        21.438,
-        14.041,
-        15.295,
-        8.175,
-        6.401,
-        7.519,
-        5.733,
-        3.801,
-        8.484,
-        7.114
+        21.49,
+        13.455,
+        15.952,
+        8.185,
+        6.415,
+        7.422,
+        5.877,
+        3.681,
+        8.495,
+        7.028
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        3.385,
-        3.5,
-        1.116,
+        3.386,
+        3.561,
+        1.053,
         0,
         1,
-        1.118,
-        1.882,
-        1,
-        2,
+        1.222,
+        1.778,
+        1.108,
+        1.892,
         1
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        7.542,
-        11.378,
-        12.041,
-        22.676,
-        9.79,
-        10.621,
-        14.326,
-        15.626,
-        15,
-        22
+        7.386,
+        11.392,
+        12.069,
+        22.8,
+        8.919,
+        10.654,
+        15.329,
+        15.451,
+        14.667,
+        22.333
       ],
       "top1": 1
     }
@@ -286,9 +286,9 @@
   "full": {
     "papers": 98,
     "outputBasis": "measured",
-    "citations": 801,
-    "top10": 5.724,
-    "top10ShareOfDivision": 0.00146,
+    "citations": 802,
+    "top10": 5.681,
+    "top10ShareOfDivision": 0.00145,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -313,7 +313,7 @@
       "m": 1.288
     },
     "spread": {
-      "mean": 8.173,
+      "mean": 8.184,
       "median": 3,
       "uncited": 19,
       "i10": 25,
@@ -360,9 +360,9 @@
   "lifetime": {
     "papers": 141,
     "outputBasis": "measured",
-    "citations": 5412,
-    "top10": 14.617,
-    "top10ShareOfDivision": 0.0028,
+    "citations": 5463,
+    "top10": 14.95,
+    "top10ShareOfDivision": 0.00285,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -373,8 +373,8 @@
       "date": "1997-11-00"
     },
     "spread": {
-      "mean": 38.383,
-      "median": 17,
+      "mean": 38.745,
+      "median": 18,
       "uncited": 6,
       "i10": 87,
       "i100": 13
@@ -384,7 +384,7 @@
     "arms": "(((=abs:\"Earth Probe\" AND (abs:TOMS OR =abs:\"Total Ozone Mapping Spectrometer\")) OR ((abs:\"TOMS-EP\" OR abs:\"EP-TOMS\" OR abs:EPTOMS) AND abs:(ozone OR aerosol OR ultraviolet OR UV OR SO2 OR volcanic OR satellite))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1996-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Earth+Probe%22+AND+%28abs%3ATOMS+OR+%3Dabs%3A%22Total+Ozone+Mapping+Spectrometer%22%29%29+OR+%28%28abs%3A%22TOMS-EP%22+OR+abs%3A%22EP-TOMS%22+OR+abs%3AEPTOMS%29+AND+abs%3A%28ozone+OR+aerosol+OR+ultraviolet+OR+UV+OR+SO2+OR+volcanic+OR+satellite%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1996-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-11-18T18:21:55.314012+00:00",
+    "fetchedAt": "2026-12-04T23:05:43.028875+00:00",
     "reconciliation": {
       "adsReturned": 140,
       "curatedOut": 0,
@@ -416,7 +416,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 424
+      "citations": 426
     },
     {
       "bibcode": "2003JGRD..108.8238T",
@@ -425,7 +425,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 284
+      "citations": 285
     },
     {
       "bibcode": "2004ACP.....4.1311D",
@@ -434,7 +434,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 194
+      "citations": 195
     },
     {
       "bibcode": "2001Sci...291.2128T",
@@ -461,7 +461,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1997,
-      "citations": 149
+      "citations": 150
     },
     {
       "bibcode": "2005JGRD..11020307L",
@@ -479,16 +479,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 139
-    },
-    {
-      "bibcode": "1998JGR...10322115Z",
-      "title": "Two new methods for deriving tropospheric column ozone from TOMS measurements: Assimilated UARS MLS/HALOE and convective-cloud differential techniques",
-      "firstAuthor": "Ziemke, J. R.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1998,
-      "citations": 118
+      "citations": 142
     },
     {
       "bibcode": "2005ACP.....5.2603B",
@@ -497,7 +488,25 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 118
+      "citations": 122
+    },
+    {
+      "bibcode": "1998JGR...10322115Z",
+      "title": "Two new methods for deriving tropospheric column ozone from TOMS measurements: Assimilated UARS MLS/HALOE and convective-cloud differential techniques",
+      "firstAuthor": "Ziemke, J. R.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1998,
+      "citations": 120
+    },
+    {
+      "bibcode": "2003JGRD..108.4320M",
+      "title": "Organic nitrogen in rain and aerosol in the eastern Mediterranean atmosphere: An association with atmospheric dust",
+      "firstAuthor": "Mace, Kimberly A.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2003,
+      "citations": 114
     },
     {
       "bibcode": "2010ACP....1011277V",
@@ -509,22 +518,31 @@
       "citations": 113
     },
     {
-      "bibcode": "2003JGRD..108.4320M",
-      "title": "Organic nitrogen in rain and aerosol in the eastern Mediterranean atmosphere: An association with atmospheric dust",
-      "firstAuthor": "Mace, Kimberly A.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2003,
-      "citations": 111
-    },
-    {
       "bibcode": "2004EcoH....1..284G",
       "title": "Dust storms and their impact on ocean and human health: dust in Earth's atmosphere",
       "firstAuthor": "Griffin, Dale W.",
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 104
+      "citations": 105
+    },
+    {
+      "bibcode": "2000GeoRL..27.3317T",
+      "title": "A tropical Atlantic Paradox: Shipboard and satellite views of a tropospheric ozone maximum and wave-one in January-February 1999",
+      "firstAuthor": "Thompson, Anne M.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2000,
+      "citations": 99
+    },
+    {
+      "bibcode": "2003JGRD..108.4237E",
+      "title": "Tropospheric ozone over the tropical Atlantic: A satellite perspective",
+      "firstAuthor": "Edwards, D. P.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2003,
+      "citations": 98
     },
     {
       "bibcode": "2016ACP....16.8609G",
@@ -534,24 +552,6 @@
       "authorCount": null,
       "year": 2016,
       "citations": 98
-    },
-    {
-      "bibcode": "2000GeoRL..27.3317T",
-      "title": "A tropical Atlantic Paradox: Shipboard and satellite views of a tropospheric ozone maximum and wave-one in January-February 1999",
-      "firstAuthor": "Thompson, Anne M.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2000,
-      "citations": 97
-    },
-    {
-      "bibcode": "2003JGRD..108.4237E",
-      "title": "Tropospheric ozone over the tropical Atlantic: A satellite perspective",
-      "firstAuthor": "Edwards, D. P.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2003,
-      "citations": 96
     },
     {
       "bibcode": "2006ACP.....6.4057S",

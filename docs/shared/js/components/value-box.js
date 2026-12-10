@@ -168,7 +168,6 @@ export function createSpendingValueBoxes(stats) {
 /**
  * Create value box configurations for NASA Science dashboard
  * @param {Object} stats - Statistics object
- * @param {string} stats.totalSpending - Formatted total spending amount
  * @param {number} stats.districtsReached - Number of congressional districts with spending
  * @param {number} stats.statesCount - Number of states with spending
  * @param {number} [stats.totalDistrictGeographies=435] - Total district geographies in the dataset

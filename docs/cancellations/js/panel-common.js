@@ -21,8 +21,8 @@ const USASPENDING_AWARD_BASE = 'https://www.usaspending.gov/award/';
 /**
  * Placeholder for a value that is absent
  *
- * Deliberately not 'N/A': `formatCurrency` returns 'N/A' for negative input, so
- * reusing it here would make "no data" and "negative dollars" indistinguishable.
+ * Deliberately not 'N/A': `formatCurrency` returns 'N/A' for unparseable input,
+ * so reusing it here would make "no data" and "bad data" indistinguishable.
  *
  * @type {string}
  */

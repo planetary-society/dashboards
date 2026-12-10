@@ -129,7 +129,7 @@ export const MAP_CONFIG = {
 // Data URLs - relative to dashboard location
 export const DATA_URLS = {
     districts: '../data/us_congressional_districts.geojson',
-    states: '../data/gz_2010_us_040_00_5m.json',
+    states: '../data/us_states_simple.geojson',
     terminations: '../data/cancellations/terminations.csv',
     // Awards whose scope was cut but which continue; same schema as
     // terminations.csv. Optional at runtime — a deploy predating this file
@@ -140,6 +140,8 @@ export const DATA_URLS = {
     // NASA Science spending data
     scienceDistrict: '../data/science/NASA-district-Science-summary.csv',
     scienceState: '../data/science/NASA-state-Science-summary.csv',
+    // Written by sync-spending-data.yml only when the science CSVs change
+    scienceMetadata: '../data/science/metadata.json',
     // Member sentiment report index (Day of Action page)
     sentimentManifest: '../data/sentiment/manifest.json'
 };

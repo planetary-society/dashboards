@@ -108,7 +108,7 @@ function tokenizeCSV(csvText) {
 export function formatCurrency(value, abbreviated = true, decimals = 1) {
     const num = typeof value === 'string' ? parseCurrency(value) : value;
 
-    if (num === null || isNaN(num) || num < 0) {
+    if (num === null || isNaN(num)) {
         return 'N/A';
     }
 
@@ -116,21 +116,24 @@ export function formatCurrency(value, abbreviated = true, decimals = 1) {
         return '$0';
     }
 
+    const prefix = num < 0 ? '-$' : '$';
+    const abs = Math.abs(num);
+
     if (abbreviated) {
-        if (num >= 1_000_000_000) {
-            return `$${(num / 1_000_000_000).toFixed(decimals)}B`;
+        if (abs >= 1_000_000_000) {
+            return `${prefix}${(abs / 1_000_000_000).toFixed(decimals)}B`;
         }
-        if (num >= 1_000_000) {
-            return `$${(num / 1_000_000).toFixed(decimals)}M`;
+        if (abs >= 1_000_000) {
+            return `${prefix}${(abs / 1_000_000).toFixed(decimals)}M`;
         }
-        if (num >= 1_000) {
-            return `$${(num / 1_000).toFixed(decimals)}K`;
+        if (abs >= 1_000) {
+            return `${prefix}${(abs / 1_000).toFixed(decimals)}K`;
         }
-        return `$${num.toFixed(0)}`;
+        return `${prefix}${abs.toFixed(0)}`;
     }
 
     // Full format with commas
-    return '$' + num.toLocaleString('en-US', {
+    return prefix + abs.toLocaleString('en-US', {
         minimumFractionDigits: 0,
         maximumFractionDigits: 0
     });
@@ -290,36 +293,76 @@ export function getGeoidFromDistrict(districtStr) {
 /** Where the per-state and per-district NASA Science impact report PDFs live */
 export const IMPACT_REPORT_BASE_URL = 'https://planetary.s3.amazonaws.com/assets/impact-reports';
 
-/** A geography gets a report when any fiscal year reaches this many dollars */
-export const IMPACT_REPORT_MIN_SPENDING = 50000;
+/** A geography gets a report when net obligations across the 3 most recent completed FYs reach this many dollars */
+export const IMPACT_REPORT_MIN_SPENDING = 300000;
 
 /**
  * Build the impact report PDF URL for a state or district.
  * No district, '' or '00' (at-large) gives the statewide report.
+ * When `congress` is supplied (e.g. from `docs/data/science/metadata.json`),
+ * the PDF filename is prefixed with `${congress}-` (e.g. `119-CA-NASA-Science.pdf`).
  * @param {string} stateAbbr - Two-letter state abbreviation (e.g., 'CA')
  * @param {string|number} [districtNum] - District number, padded to 2 digits
  * @param {string} [baseUrl] - Report base URL
+ * @param {number|string|null} [congress] - Optional Congress number prefix (e.g., 119)
  * @returns {string} PDF URL
  */
-export function impactReportUrl(stateAbbr, districtNum, baseUrl = IMPACT_REPORT_BASE_URL) {
+export function impactReportUrl(
+    stateAbbr,
+    districtNum,
+    baseUrl = IMPACT_REPORT_BASE_URL,
+    congress = null
+) {
     const num = String(districtNum ?? '').padStart(2, '0');
+    const prefix = congress != null && congress !== '' ? `${congress}-` : '';
     return num === '00'
-        ? `${baseUrl}/${stateAbbr}/${stateAbbr}-NASA-Science.pdf`
-        : `${baseUrl}/${stateAbbr}/${num}/${stateAbbr}-${num}-NASA-Science.pdf`;
+        ? `${baseUrl}/${stateAbbr}/${prefix}${stateAbbr}-NASA-Science.pdf`
+        : `${baseUrl}/${stateAbbr}/${num}/${prefix}${stateAbbr}-${num}-NASA-Science.pdf`;
 }
 
 /**
+ * Prefix a file URL's basename with the Congress number when given
+ * (e.g., `../data/us_congressional_districts.geojson` →
+ * `../data/119-us_congressional_districts.geojson`).
+ * @param {string} url - Base file URL
+ * @param {number|string|null} [congress] - Optional Congress number prefix (e.g., 119)
+ * @returns {string} Prefixed URL, or `url` unchanged when `congress` is null/empty
+ */
+export function congressFileUrl(url, congress = null) {
+    if (congress == null || congress === '') return url;
+    const slash = url.lastIndexOf('/');
+    return slash === -1
+        ? `${congress}-${url}`
+        : `${url.slice(0, slash + 1)}${congress}-${url.slice(slash + 1)}`;
+}
+
+/** Alias for congressFileUrl, used for science summary CSV paths */
+export const scienceCsvUrl = congressFileUrl;
+
+/**
  * Whether a state/district row has enough spending for an impact report.
- * Reads every fiscal-year value on the row: `fyYYYY` (processed rows) or
- * `fy_YYYY_obligations` (raw CSV rows), as numbers or numeric strings.
+ * Requires at least `minSpending` in total net obligations across the three
+ * most recent fiscal-year columns on the row (`fyYYYY` on processed rows or
+ * `fy_YYYY_obligations` on raw CSV rows). Negative values (deobligations)
+ * reduce the net total.
  * @param {Object} row - State or district data row
- * @param {number} [minSpending] - Threshold any one fiscal year must reach
+ * @param {number} [minSpending] - Minimum 3-year net total (default: $300,000)
  * @returns {boolean}
  */
 export function hasImpactReport(row, minSpending = IMPACT_REPORT_MIN_SPENDING) {
-    return Object.keys(row)
-        .filter(key => /^fy(\d{4}|_\d{4}_obligations)$/.test(key))
-        .some(key => row[key] >= minSpending);
+    const fyEntries = [];
+    for (const key of Object.keys(row)) {
+        const match = /^fy(?:(\d{4})|_(\d{4})_obligations)$/.exec(key);
+        if (!match) continue;
+        const year = parseInt(match[1] || match[2], 10);
+        const val = Number(row[key]);
+        fyEntries.push({ year, value: Number.isFinite(val) ? val : 0 });
+    }
+    if (fyEntries.length === 0) return false;
+
+    fyEntries.sort((a, b) => b.year - a.year);
+    const netTotal = fyEntries.slice(0, 3).reduce((sum, entry) => sum + entry.value, 0);
+    return netTotal >= minSpending;
 }
 
 /**
@@ -479,16 +522,25 @@ export function htmlToElement(html) {
 }
 
 /**
+ * Fetch a URL, throwing on a non-2xx status
+ * @param {string} url - URL to fetch
+ * @returns {Promise<Response>}
+ */
+async function fetchOk(url) {
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return response;
+}
+
+/**
  * Fetch JSON with error handling
  * @param {string} url - URL to fetch
  * @returns {Promise<Object>} Parsed JSON response
  */
 export async function fetchJSON(url) {
-    const response = await fetch(url);
-    if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    return response.json();
+    return (await fetchOk(url)).json();
 }
 
 /**
@@ -497,9 +549,5 @@ export async function fetchJSON(url) {
  * @returns {Promise<string>} Text response
  */
 export async function fetchText(url) {
-    const response = await fetch(url);
-    if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    return response.text();
+    return (await fetchOk(url)).text();
 }

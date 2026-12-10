@@ -468,8 +468,8 @@ class CancellationsDashboard {
     /**
      * Show or hide the whole map + summary-tables row
      *
-     * [hidden] is authoritative (base.css), so the row can't be resurrected
-     * by the page's mobile .map-container display override.
+     * [hidden] is authoritative (base.css), so no display rule on the row or
+     * its children can resurrect it.
      */
     setMainContentVisibility(visible) {
         const row = document.getElementById('main-content-row');

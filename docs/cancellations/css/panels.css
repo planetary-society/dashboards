@@ -130,12 +130,10 @@
   margin: 0 0 var(--space-3, 0.75rem);
 }
 
-/* --- Map on mobile: shared layout.css hides .map-container below 1024px,
-       but this dashboard keeps a 300px map (zoom is disabled in JS) --- */
+/* --- Map on mobile: a fixed 300px map below 1024px (zoom is disabled in JS) --- */
 
 @media (max-width: 1024px) {
   .map-container {
-    display: block;
     height: 300px;
     min-height: 300px;
   }

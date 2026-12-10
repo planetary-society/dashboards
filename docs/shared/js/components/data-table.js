@@ -46,6 +46,12 @@ export class DataTable {
         // Destroy existing grid if present
         this.destroy();
 
+        if (typeof gridjs === 'undefined') {
+            console.error('Grid.js is not loaded');
+            this.container.innerHTML = '<div class="error-message"><p>Table library failed to load. Please refresh the page.</p></div>';
+            return;
+        }
+
         // Configure grid options
         const gridConfig = {
             columns: this.processColumns(columns),
@@ -88,16 +94,8 @@ export class DataTable {
      * @returns {Array} Processed columns for Grid.js
      */
     processColumns(columns) {
-        return columns.map(col => {
-            if (typeof col === 'string') {
-                const colId = col.toLowerCase().replace(/\s+/g, '_');
-                return {
-                    name: col,
-                    id: colId,
-                    attributes: (cell) => ({ 'data-column-id': colId })
-                };
-            }
-
+        return columns.map(column => {
+            const col = typeof column === 'string' ? { name: column } : column;
             const colId = col.id || col.name?.toLowerCase().replace(/\s+/g, '_');
             const processedCol = {
                 name: col.name || col.label,
@@ -135,14 +133,17 @@ export class DataTable {
                 };
             }
 
-            // Add data-column-id attribute for mobile card labels.
+            // data-label carries the mobile card label (tables.css).
             // hideOnMobile rides as a data attribute, NOT a class: a class
             // set through Grid.js attributes collides with Grid.js's own
             // className handling (which version-dependently clobbers one or
             // the other), stripping gridjs-td styling from exactly those
             // columns. A data attribute cannot collide.
-            processedCol.attributes = (cell) => {
+            processedCol.attributes = () => {
                 const attrs = { 'data-column-id': colId };
+                if (processedCol.name) {
+                    attrs['data-label'] = processedCol.name;
+                }
                 if (col.hideOnMobile) {
                     attrs['data-hide-mobile'] = '';
                 }

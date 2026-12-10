@@ -16,7 +16,7 @@ import DOMPurify from '../vendor/purify.es.mjs';
 import { VERSION, deriveCredentials, unlock, toBase64, fromBase64 } from './vault.js';
 import * as V from './views.js';
 import { registerWorker, forgetOffline } from './offline.js';
-import { fetchJSON, fetchText, parseCSV, escapeHtml } from '../../shared/js/utils.js';
+import { fetchJSON, fetchText, parseCSV, escapeHtml, scienceCsvUrl } from '../../shared/js/utils.js';
 import { DATA_URLS } from '../../shared/js/constants.js';
 
 const URLS = { event: 'event.json', data: 'data.json', members: 'members.csv' };
@@ -368,8 +368,13 @@ const LOADERS = {
         return entries;
     },
     science: async () => {
-        const [d, s] = await Promise.all([fetchText(DATA_URLS.scienceDistrict), fetchText(DATA_URLS.scienceState)]);
-        return { districtRows: parseCSV(d), stateRows: parseCSV(s) };
+        const meta = await fetchJSON(DATA_URLS.scienceMetadata).catch(() => null);
+        const congress = meta?.congress ?? null;
+        const [d, s] = await Promise.all([
+            fetchText(scienceCsvUrl(DATA_URLS.scienceDistrict, congress)),
+            fetchText(scienceCsvUrl(DATA_URLS.scienceState, congress))
+        ]);
+        return { districtRows: parseCSV(d), stateRows: parseCSV(s), congress };
     }
 };
 
@@ -840,6 +845,7 @@ function buildDelegation(s, { people }) {
             sentiment: src.sentiment.value,
             districtRows: src.science.value?.districtRows ?? null,
             stateRows: src.science.value?.stateRows ?? null,
+            congress: src.science.value?.congress ?? null,
             contactEmail: V.contactEmail(S.event)
         });
         for (const g of view.groups) {

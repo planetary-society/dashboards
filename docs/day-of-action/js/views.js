@@ -646,7 +646,7 @@ export function delegationView(people, sources) {
 }
 
 /** `firstInState` false: an earlier group on this email already shows this state's senators and report. */
-function delegationFor(state, district, { members, sentiment, districtRows, stateRows, contactEmail: email }, firstInState) {
+function delegationFor(state, district, { members, sentiment, districtRows, stateRows, congress = null, contactEmail: email }, firstInState) {
     if (!state) return { place: null, rows: [], reports: [], notes: [contactLine(email, COPY.noState)] };
     const num = district?.slice(3) ?? null;
     const name = STATE_NAMES[state] ?? state;
@@ -685,15 +685,15 @@ function delegationFor(state, district, { members, sentiment, districtRows, stat
     if (num && num !== '00') {
         const row = districtRows?.find((r) => r.district === district);
         if (row && hasImpactReport(row)) {
-            reports.push({ label: `NASA Science in ${placeName(state, district)} (PDF)`, href: impactReportUrl(state, num) });
+            reports.push({ label: `NASA Science in ${placeName(state, district)} (PDF)`, href: impactReportUrl(state, num, undefined, congress) });
         } else if (row) {
             notes.push({
-                text: `No NASA Science report for ${placeName(state, district)}: under $${formatCount(IMPACT_REPORT_MIN_SPENDING)} a year.`,
+                text: `No NASA Science report for ${placeName(state, district)}: under $${formatCount(IMPACT_REPORT_MIN_SPENDING)} over three years.`,
                 link: null
             });
         }
     }
-    if (stateReport && firstInState) reports.push({ label: `NASA Science in ${name} (PDF)`, href: impactReportUrl(state) });
+    if (stateReport && firstInState) reports.push({ label: `NASA Science in ${name} (PDF)`, href: impactReportUrl(state, undefined, undefined, congress) });
     if (!stateRows || (num && num !== '00' && !districtRows)) notes.push({ text: COPY.scienceFailed, link: null, retry: 'science' });
 
     return { place: placeName(state, district), rows: rows.map(({ named, ...r }) => r), reports, notes };

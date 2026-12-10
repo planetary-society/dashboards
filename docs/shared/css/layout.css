@@ -70,7 +70,7 @@
 
 .main-content-row {
     display: grid;
-    grid-template-columns: 60% 40%;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: var(--space-md);
     padding: var(--space-md);
     min-height: 500px;
@@ -94,11 +94,9 @@
 }
 
 #choropleth-map,
-#state-map,
-#district-map {
+#unified-map {
     width: 100%;
-    min-height: 400px;
-    max-height: 600px;
+    min-height: 300px;
     position: relative;
 }
 
@@ -292,9 +290,15 @@
         min-height: auto;
     }
 
-    /* Hide map on mobile by default */
+    /* Stack map gracefully with fluid SVG height on tablet/mobile */
     .map-container {
-        display: none;
+        height: auto;
+        min-height: 0;
+    }
+
+    #choropleth-map,
+    #unified-map {
+        min-height: 0;
     }
 
     .tables-container {
@@ -318,11 +322,6 @@
         padding: var(--space-sm);
     }
 
-    .map-container {
-        height: 350px;
-        min-height: 350px;
-    }
-
     .dashboard-content {
         padding: var(--space-sm);
     }
@@ -332,11 +331,6 @@
 }
 
 @media (max-width: 480px) {
-    .map-container {
-        height: 300px;
-        min-height: 300px;
-    }
-
     .container,
     .container-fluid {
         padding: 0 var(--space-sm);

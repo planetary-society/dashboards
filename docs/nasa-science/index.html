@@ -132,9 +132,16 @@
       }
     </script>
 
-    <!-- Fonts -->
+    <!-- Preconnects & Preloads -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="preload"
+      href="../data/science/metadata.json"
+      as="fetch"
+      crossorigin
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap"
       rel="stylesheet"
@@ -146,11 +153,19 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
 
-    <!-- Grid.js CSS -->
+    <!-- Grid.js CSS (non-blocking: only used on Raw Data tab) -->
     <link
       href="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/theme/mermaid.min.css"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/theme/mermaid.min.css"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <!-- Tom Select CSS -->
     <link
@@ -178,6 +193,7 @@
         <a
           href="https://planetary.org"
           target="_blank"
+          rel="noopener noreferrer"
           class="navbar-logo-link"
           title="The Planetary Society"
         >
@@ -254,8 +270,9 @@
       <section id="data-tab" class="tab-content">
         <div class="info-bar">
           <span class="info-bar-text">
-            Data last updated <span id="last-updated"></span>. Source:
-            USASpending.gov
+            <span id="last-updated-wrapper" hidden
+              >Data last updated <span id="last-updated"></span>.
+            </span>Source: USASpending.gov
           </span>
         </div>
         <div class="data-tables-row">
@@ -284,7 +301,7 @@
                 This dashboard displays average annual NASA Science Mission
                 Directorate contract obligations by congressional district and
                 state for fiscal years
-                <span id="fiscal-year-range">2023-2025</span>. The data includes
+                <span id="fiscal-year-range">2024-2026</span>. The data includes
                 research grants, contracts, and cooperative agreements
                 supporting NASA's science programs including Earth Science,
                 Planetary Science, Astrophysics, and Heliophysics.
@@ -329,16 +346,11 @@
               </p>
 
               <p>
-                The White House's FY 2026 budget request for NASA proposes to
-                cut NASA's science program by 47%, which would result in its
-                smallest budget since 1984, when adjusted for inflation.
-              </p>
-
-              <p>
-                To learn more, visit The Planetary Society's
+                The Planetary Society is advocating to support NASA's science programs. Learn more at:
                 <a
                   href="https://planetary.org/save-nasa-science"
                   target="_blank"
+                  rel="noopener noreferrer"
                   >Save NASA Science Action Hub</a
                 >.
               </p>
@@ -352,7 +364,10 @@
 
               <h3>About The Planetary Society</h3>
               <p>
-                <a href="https://planetary.org" target="_blank"
+                <a
+                  href="https://planetary.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >The Planetary Society</a
                 >
                 is an independent, member-supported nonprofit organization that
@@ -380,7 +395,7 @@
         <a href="../">Dashboards home</a>
         <span aria-current="page">NASA Science Spending</span>
         <a href="../cancellations/">NASA Cancellations Tracker</a>
-        <a href="../appropriations-guide/">FY2027 Appropriations Guide</a>
+        <a href="../science-mission-impact/">Impact and Productivity of NASA's Science Missions</a>
         <a href="https://planetary.org" target="_blank" rel="noopener"
           >The Planetary Society</a
         >
@@ -393,16 +408,13 @@
     </footer>
 
     <!-- D3.js -->
-    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-
-    <!-- TopoJSON client for state map -->
-    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7" defer></script>
 
     <!-- Grid.js -->
-    <script src="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/gridjs.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/gridjs.production.min.js" defer></script>
 
     <!-- Tom Select -->
-    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js" defer></script>
 
     <!-- Dashboard Application -->
     <script type="module" src="js/app.js"></script>

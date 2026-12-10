@@ -38,5 +38,5 @@ just test     # root suite (node --test tests/*.test.mjs); gates the daily deplo
 - Parse CSV with `parseCSV()` from `utils.js` (it handles quoted commas), and add runtime data paths to `DATA_URLS` in `constants.js`.
 - Districts are keyed by 4-digit GEOID (`"0637"` is CA-37): use `getGeoidFromDistrict()` and `STATE_FIPS_MAP`.
 - `data/` is the dated source archive. A file is live only once it is copied to `docs/data/`.
-- Generated, never hand-edit: `docs/sitemap.xml`, `docs/cancellations/districts/`, `docs/science-mission-impact/`, `docs/day-of-action/data.json`, and the synced CSVs under `docs/data/cancellations/` and `docs/data/science/`. The guides say how to regenerate each.
+- Generated, never hand-edit: `docs/sitemap.xml`, `docs/cancellations/districts/`, `docs/science-mission-impact/`, `docs/day-of-action/data.json`, and the synced CSVs and `metadata.json` under `docs/data/cancellations/` and `docs/data/science/`. The guides say how to regenerate each.
 - New district boundaries from the Census Bureau must go through `scripts/clean_census_geojson.py`, or D3 renders every district invisible. Then update the district property name in `choropleth-map.js` (`CD119FP` → `CD120FP`).

@@ -17,6 +17,7 @@ const TIMEOUT_MS = 3000;
 
 const here = (path) => new URL(path, self.location).href;
 const SCOPE = here('./');
+const SCIENCE_DATA = here('../data/science/');
 const INDEX = here('index.html');
 const NEVER = new Set([here('data.json'), here('sw.js')]);
 
@@ -30,7 +31,8 @@ const OUTSIDE = [
     '../shared/img/TPS_Logo_3Stack-White.png',
     '../data/sentiment/manifest.json',
     '../data/science/NASA-district-Science-summary.csv',
-    '../data/science/NASA-state-Science-summary.csv'
+    '../data/science/NASA-state-Science-summary.csv',
+    '../data/science/metadata.json'
 ].map(here);
 
 // Stored on install, so one online visit is enough.
@@ -59,7 +61,7 @@ function keyOf(request) {
     if (url.origin !== self.location.origin) return null;
     const key = url.origin + url.pathname;
     if (NEVER.has(key)) return null;
-    return key.startsWith(SCOPE) || OUTSIDE.includes(key) ? key : null;
+    return key.startsWith(SCOPE) || key.startsWith(SCIENCE_DATA) || OUTSIDE.includes(key) ? key : null;
 }
 
 const storable = (r) => r.ok && r.type === 'basic' && !r.redirected;

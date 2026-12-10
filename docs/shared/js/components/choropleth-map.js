@@ -16,8 +16,14 @@
  * See that script for detailed documentation.
  */
 
-import { COLORS, MAP_CONFIG, STATE_FIPS_MAP, FIPS_STATE_MAP } from '../constants.js';
-import { debounce } from '../utils.js';
+import { COLORS, DATA_URLS, MAP_CONFIG, STATE_FIPS_MAP, FIPS_STATE_MAP } from '../constants.js';
+import { escapeHtml, fetchJSON } from '../utils.js';
+
+// Fixed logical coordinate space for Albers USA projection.
+// SVG viewBox + preserveAspectRatio handles all viewport resizing smoothly
+// without re-projecting polygons or invalidating zoom transforms.
+const MAP_VIEWBOX_WIDTH = 960;
+const MAP_VIEWBOX_HEIGHT = 580;
 
 // Module-level shared tooltip for all map instances
 let sharedTooltip = null;
@@ -36,6 +42,8 @@ export class ChoroplethMap {
      * @param {Function} options.legendValueFormat - Formats bubble-legend values (default: toLocaleString)
      * @param {boolean} options.interactive - Whether map is interactive
      * @param {boolean} options.preProjected - Whether the data is pre-projected (skip projection)
+     * @param {boolean} options.showStateBoundaries - Whether to overlay state boundary outlines (DATA_URLS.states)
+     * @param {string} options.ariaLabel - Accessible label for the map SVG
      */
     constructor(containerId, options = {}) {
         this.container = document.getElementById(containerId);
@@ -51,13 +59,15 @@ export class ChoroplethMap {
             maxRadius: options.maxRadius || 20,
             minRadius: options.minRadius || 3,
             preProjected: options.preProjected || false,
-            showStateBoundaries: options.showStateBoundaries || false
+            showStateBoundaries: options.showStateBoundaries || false,
+            ariaLabel: options.ariaLabel || 'Map of United States congressional districts'
         };
 
         this.svg = null;
         this.projection = null;
         this.path = null;
         this.tooltip = null;
+        this.tooltipSize = null; // [width, height], measured once per show
         this.legendContainer = null;
         this.geojsonData = null;
         this.dataMap = {};
@@ -65,20 +75,21 @@ export class ChoroplethMap {
         this.maxValue = 1;
         this.minValue = 0;
 
-        this.width = 0;
-        this.height = 0;
+        this.width = MAP_VIEWBOX_WIDTH;
+        this.height = MAP_VIEWBOX_HEIGHT;
 
         // Zoom-related properties
         this.zoom = null;
         this.currentZoomState = null;
-        this.districtLabelsGroup = null;
-        this.stateOutlineGroup = null; // Group for state boundary outline when zoomed
-        this.stateBoundaryGroup = null; // Group for permanent state boundaries
-        this.onDistrictClick = null; // Callback for bidirectional selection
-        this.onStateClick = null; // Callback for state click (zoom to state)
+        this.stateOutlineGroup = null;
+        this.stateBoundaryGroup = null;
+        this.onDistrictClick = null;
+        this.onStateClick = null;
 
-        // Mobile detection for tooltip behavior
-        this.isMobileView = window.matchMedia('(max-width: 767px)').matches;
+        // Mobile detection for tooltip and zoom behavior
+        this._mobileQuery = window.matchMedia('(max-width: 767px)');
+        this._mobileHandler = null;
+        this.isMobileView = this._mobileQuery.matches;
 
         // Get color configuration
         this.colors = this.options.customColors ||
@@ -100,7 +111,6 @@ export class ChoroplethMap {
         }
 
         if (!this.steppedScale) {
-            // Fallback to simple low/high if no stepped scale defined
             return this.colors.high || '#037CC2';
         }
 
@@ -130,33 +140,12 @@ export class ChoroplethMap {
     }
 
     /**
-     * Normalize GeoJSON coordinates by stripping elevation (3rd coordinate)
-     * Census Bureau KML exports include elevation values that D3 projections don't handle
-     * @param {Object} geojson - GeoJSON FeatureCollection
-     */
-    normalizeCoordinates(geojson) {
-        if (!geojson?.features) return;
-
-        const stripElevation = (coords) => {
-            if (!Array.isArray(coords)) return coords;
-            // Check if this is a coordinate pair [lon, lat] or [lon, lat, elevation]
-            if (typeof coords[0] === 'number') {
-                return coords.slice(0, 2);
-            }
-            // Recurse for nested arrays
-            return coords.map(stripElevation);
-        };
-
-        for (const feature of geojson.features) {
-            if (feature.geometry?.coordinates) {
-                feature.geometry.coordinates = stripElevation(feature.geometry.coordinates);
-            }
-        }
-    }
-
-    /**
-     * Initialize the map with GeoJSON or TopoJSON data
-     * @param {string|Object} geojsonSource - URL or GeoJSON/TopoJSON object
+     * Initialize the map with GeoJSON data
+     *
+     * Geometry must already be 2D with D3 winding (see the file header). Data
+     * set with setData() before this resolves is drawn in the first render.
+     *
+     * @param {string|Object} geojsonSource - URL or GeoJSON FeatureCollection
      */
     async init(geojsonSource) {
         if (!this.container) {
@@ -164,120 +153,85 @@ export class ChoroplethMap {
             return;
         }
 
-        // Load data if URL provided
-        let rawData;
-        if (typeof geojsonSource === 'string') {
-            try {
-                const response = await fetch(geojsonSource);
-                rawData = await response.json();
-            } catch (error) {
-                console.error('Failed to load map data:', error);
-                this.showError('Failed to load map data');
-                return;
-            }
-        } else {
-            rawData = geojsonSource;
+        if (typeof d3 === 'undefined') {
+            console.error('D3.js is not loaded');
+            this.showError('Map visualization library failed to load. Please refresh the page.');
+            return;
         }
 
-        // Handle TopoJSON format - convert to GeoJSON
-        if (rawData.type === 'Topology') {
-            const objectName = Object.keys(rawData.objects)[0];
-            this.geojsonData = topojson.feature(rawData, rawData.objects[objectName]);
-        } else {
-            this.geojsonData = rawData;
+        // Fetch primary map geometry and optional state boundaries in parallel
+        const primary = typeof geojsonSource === 'string'
+            ? fetchJSON(geojsonSource)
+            : geojsonSource;
+
+        const states = this.options.showStateBoundaries
+            ? fetchJSON(DATA_URLS.states).catch(error => {
+                console.warn('Failed to load state boundaries:', error);
+                return null;
+            })
+            : null;
+
+        let stateGeoJSON;
+        try {
+            [this.geojsonData, stateGeoJSON] = await Promise.all([primary, states]);
+        } catch (error) {
+            console.error('Failed to load map data:', error);
+            this.showError('Failed to load map data. Please try refreshing the page.');
+            return;
         }
 
-        // Normalize GeoJSON coordinates (handle 3D coordinates from Census Bureau KML exports)
-        this.normalizeCoordinates(this.geojsonData);
-
-        this.setupDimensions();
         this.createSvg();
         this.createTooltip();
         this.setupProjection();
         this.setupZoom();
-        this.render();  // also renders the legend
-        this.setupResizeHandler();
+        this.render();
+        this.renderStateBoundaries(stateGeoJSON);
         this.setupMobileDetection();
-
-        // Load and render state boundaries if enabled
-        if (this.options.showStateBoundaries) {
-            await this.loadAndRenderStateBoundaries();
-        }
-    }
-
-    /**
-     * Load state boundaries GeoJSON and render them
-     */
-    async loadAndRenderStateBoundaries() {
-        try {
-            // Determine the base path from the current page
-            const basePath = window.location.pathname.includes('/nasa-science/')
-                ? '../data/gz_2010_us_040_00_5m.json'
-                : './data/gz_2010_us_040_00_5m.json';
-
-            const response = await fetch(basePath);
-            const stateGeoJSON = await response.json();
-            this.renderStateBoundaries(stateGeoJSON);
-        } catch (error) {
-            console.warn('Failed to load state boundaries:', error);
-        }
     }
 
     /**
      * Render state boundary outlines
+     *
+     * Drawn as one unbound path so the parsed GeoJSON isn't retained on the DOM.
+     *
      * @param {Object} stateGeoJSON - GeoJSON FeatureCollection of state boundaries
      */
     renderStateBoundaries(stateGeoJSON) {
-        if (!this.stateBoundaryGroup || !stateGeoJSON) return;
+        if (!this.stateBoundaryGroup || !stateGeoJSON?.features) return;
 
-        const self = this;
-
-        this.stateBoundaryGroup.selectAll('path')
-            .data(stateGeoJSON.features)
-            .join('path')
-            .attr('d', this.path)
+        this.stateBoundaryGroup.append('path')
+            .attr('d', this.path(stateGeoJSON))
             .attr('fill', 'none')
             .attr('stroke', MAP_CONFIG.stateBorderColor)
             .attr('stroke-width', MAP_CONFIG.stateBorderWidth)
             .attr('stroke-linejoin', 'round')
-            .attr('pointer-events', 'none'); // Don't capture mouse events
+            .attr('pointer-events', 'none');
     }
 
     /**
-     * Set up dimensions based on container size
-     * Uses a fixed aspect ratio to prevent resize loops
-     */
-    setupDimensions() {
-        const rect = this.container.getBoundingClientRect();
-        this.width = rect.width || 800;
-        // Use a fixed aspect ratio (roughly matches US map proportions)
-        this.height = Math.min(this.width * 0.6, 500);
-    }
-
-    /**
-     * Create the SVG element
+     * Create the SVG element using a fixed logical viewBox
      */
     createSvg() {
-        // Clear existing content
         this.container.innerHTML = '';
 
         this.svg = d3.select(this.container)
             .append('svg')
             .attr('viewBox', `0 0 ${this.width} ${this.height}`)
             .attr('preserveAspectRatio', 'xMidYMid meet')
+            .attr('role', 'img')
+            .attr('aria-label', this.options.ariaLabel)
             .attr('class', 'bubble-map-svg')
             .style('width', '100%')
             .style('height', 'auto')
             .style('display', 'block');
 
-        // Create groups for layering (base map behind bubbles, state boundaries on top)
+        // Layering: base map behind bubbles, state boundaries on top
         this.baseGroup = this.svg.append('g')
             .attr('class', 'base-map');
 
         this.bubbleGroup = this.svg.append('g')
             .attr('class', 'bubbles');
 
-        // State boundary layer (rendered on top of districts)
         this.stateBoundaryGroup = this.svg.append('g')
             .attr('class', 'state-boundaries');
     }
@@ -286,13 +240,11 @@ export class ChoroplethMap {
      * Create or reuse the shared tooltip element
      */
     createTooltip() {
-        // Reuse existing shared tooltip if it exists in the DOM
         if (sharedTooltip && document.body.contains(sharedTooltip.node())) {
             this.tooltip = sharedTooltip;
             return;
         }
 
-        // Create new shared tooltip
         sharedTooltip = d3.select('body')
             .append('div')
             .attr('class', 'map-tooltip')
@@ -308,8 +260,6 @@ export class ChoroplethMap {
      */
     setupProjection() {
         if (this.options.preProjected) {
-            // Pre-projected data (like US Atlas TopoJSON) - use identity transform
-            // Scale to fit the container
             const bounds = d3.geoPath().bounds(this.geojsonData);
             const dx = bounds[1][0] - bounds[0][0];
             const dy = bounds[1][1] - bounds[0][1];
@@ -324,7 +274,6 @@ export class ChoroplethMap {
                 .translate(translate);
             this.path = d3.geoPath().projection(this.projection);
         } else {
-            // Use Albers USA projection for proper continental US + Alaska/Hawaii
             this.projection = d3.geoAlbersUsa()
                 .fitSize([this.width, this.height], this.geojsonData);
             this.path = d3.geoPath().projection(this.projection);
@@ -332,7 +281,7 @@ export class ChoroplethMap {
     }
 
     /**
-     * Set data for the map
+     * Set data for the map and re-render (only stores it if called before init renders)
      * @param {Object} dataMap - Map of GEOID to value
      * @param {Object} hoverInfo - Map of GEOID to hover HTML
      * @param {number} maxValue - Maximum value for scaling
@@ -343,7 +292,6 @@ export class ChoroplethMap {
         this.hoverInfo = hoverInfo;
         this.minValue = minValue;
 
-        // Calculate max value if not provided
         if (maxValue === null) {
             const values = Object.values(dataMap).filter(v => v > 0);
             this.maxValue = values.length > 0 ? Math.max(...values) : 1;
@@ -395,74 +343,66 @@ export class ChoroplethMap {
         const self = this;
 
         if (this.options.mapType === 'choropleth') {
-            // ===== CHOROPLETH MODE: Fill polygons with stepped colors =====
+            // Compute expensive 169K-vertex path `d` and bind listeners only on enter;
+            // subsequent setData() calls only update fill colors.
             this.baseGroup.selectAll('path.district')
                 .data(this.geojsonData.features, d => this.getFeatureId(d))
-                .join('path')
-                .attr('class', 'district')
-                .attr('d', this.path)
+                .join(enter => enter.append('path')
+                    .attr('class', 'district')
+                    .attr('d', this.path)
+                    .attr('stroke', MAP_CONFIG.districtBorderColor)
+                    .attr('stroke-width', MAP_CONFIG.districtBorderWidth)
+                    .attr('fill-opacity', MAP_CONFIG.fillOpacity || 0.85)
+                    .style('cursor', 'pointer')
+                    .on('mouseover', function(event, d) {
+                        if (self.options.interactive) {
+                            self.handleChoroplethMouseOver(event, d, this);
+                        }
+                    })
+                    .on('mousemove', function(event) {
+                        if (self.options.interactive) {
+                            self.handleMouseMove(event);
+                        }
+                    })
+                    .on('mouseout', function(event, d) {
+                        if (self.options.interactive) {
+                            self.handleChoroplethMouseOut(event, d, this);
+                        }
+                    })
+                    .on('click', function(event, d) {
+                        if (!self.options.interactive) return;
+
+                        const stateFips = d.properties?.STATEFP;
+                        const stateAbbr = FIPS_STATE_MAP[stateFips];
+
+                        if (self.onStateClick && stateAbbr && !self.currentZoomState) {
+                            self.onStateClick(stateAbbr);
+                        } else if (self.onDistrictClick) {
+                            const districtCode = self.getDistrictCode(d);
+                            if (districtCode) {
+                                self.onDistrictClick(districtCode);
+                            }
+                        }
+                    }))
                 .attr('fill', d => {
                     const geoid = this.getFeatureId(d);
                     const value = this.dataMap[geoid] || 0;
                     return this.getSteppedColor(value);
-                })
-                .attr('stroke', MAP_CONFIG.districtBorderColor)
-                .attr('stroke-width', MAP_CONFIG.districtBorderWidth)
-                .attr('fill-opacity', MAP_CONFIG.fillOpacity || 0.85)
-                .style('cursor', 'pointer')
-                .on('mouseover', function(event, d) {
-                    if (self.options.interactive) {
-                        self.handleChoroplethMouseOver(event, d, this);
-                    }
-                })
-                .on('mousemove', function(event) {
-                    if (self.options.interactive) {
-                        self.handleMouseMove(event);
-                    }
-                })
-                .on('mouseout', function(event, d) {
-                    if (self.options.interactive) {
-                        self.handleChoroplethMouseOut(event, d, this);
-                    }
-                })
-                .on('click', function(event, d) {
-                    if (!self.options.interactive) return;
-
-                    // Get state from feature for state click handler
-                    const stateFips = d.properties?.STATEFP;
-                    const stateAbbr = FIPS_STATE_MAP[stateFips];
-
-                    // If we have a state click handler and we're at national view, trigger state zoom
-                    if (self.onStateClick && stateAbbr && !self.currentZoomState) {
-                        self.onStateClick(stateAbbr);
-                    }
-                    // If we're already zoomed to a state, trigger district click
-                    else if (self.onDistrictClick) {
-                        const districtCode = self.getDistrictCode(d);
-                        if (districtCode) {
-                            self.onDistrictClick(districtCode);
-                        }
-                    }
                 });
 
-            // Clear any bubbles in choropleth mode
             this.bubbleGroup.selectAll('circle.bubble').remove();
-
         } else {
-            // ===== BUBBLE MODE: Base map + bubbles at centroids =====
-
-            // Draw base map (district/state outlines)
+            // Base district paths are static in bubble mode — only project on enter
             this.baseGroup.selectAll('path.district')
                 .data(this.geojsonData.features, d => this.getFeatureId(d))
-                .join('path')
-                .attr('class', 'district')
-                .attr('d', this.path)
-                .attr('fill', this.colors.zero)
-                .attr('stroke', MAP_CONFIG.districtBorderColor)
-                .attr('stroke-width', MAP_CONFIG.districtBorderWidth)
-                .attr('fill-opacity', 1);
+                .join(enter => enter.append('path')
+                    .attr('class', 'district')
+                    .attr('d', this.path)
+                    .attr('fill', this.colors.zero)
+                    .attr('stroke', MAP_CONFIG.districtBorderColor)
+                    .attr('stroke-width', MAP_CONFIG.districtBorderWidth)
+                    .attr('fill-opacity', 1));
 
-            // Prepare bubble data
             const radiusScale = this.createRadiusScale();
 
             // Filter before computing centroids: path.centroid() walks the
@@ -477,10 +417,8 @@ export class ChoroplethMap {
                 })
                 .filter(d => !isNaN(d.centroid[0]) && !isNaN(d.centroid[1]));
 
-            // Sort by value descending so smaller bubbles render on top
             bubbleData.sort((a, b) => b.value - a.value);
 
-            // Draw bubbles
             this.bubbleGroup.selectAll('circle.bubble')
                 .data(bubbleData, d => d.geoid)
                 .join('circle')
@@ -527,86 +465,94 @@ export class ChoroplethMap {
     }
 
     /**
+     * Fill and show the tooltip (desktop only), measuring it once so
+     * handleMouseMove can clamp without a layout read on every move
+     */
+    showTooltip(content, event) {
+        if (this.isMobileView) return;
+
+        this.tooltip
+            .html(content)
+            .style('opacity', 1);
+        const node = this.tooltip.node();
+        this.tooltipSize = [node.offsetWidth, node.offsetHeight];
+        this.handleMouseMove(event);
+    }
+
+    /**
      * Handle mouse over event on bubble
      */
     handleMouseOver(event, d, element) {
-        const content = this.hoverInfo[d.geoid] || `Value: ${d.value}`;
-
-        // Highlight the bubble
         d3.select(element)
             .attr('fill-opacity', 0.9)
             .attr('stroke-width', 2);
 
-        // Show tooltip ONLY if not mobile
-        if (!this.isMobileView) {
-            this.tooltip
-                .html(content)
-                .style('opacity', 1);
-        }
+        this.showTooltip(this.hoverInfo[d.geoid] || `Value: ${d.value}`, event);
     }
 
     /**
      * Handle mouse over event on choropleth polygon
      */
     handleChoroplethMouseOver(event, d, element) {
-        const geoid = this.getFeatureId(d);
-        const content = this.hoverInfo[geoid] || '';
-
+        const content = this.hoverInfo[this.getFeatureId(d)];
         if (!content) return;
 
-        // Get current zoom scale to adjust stroke width
-        const transform = this.svg ? d3.zoomTransform(this.svg.node()) : { k: 1 };
-        const hoverStrokeWidth = 0.75 / transform.k;
-
-        // Highlight the polygon
+        // non-scaling-stroke keeps stroke-width in screen pixels at all zoom levels
         d3.select(element)
             .attr('stroke', '#333')
-            .attr('stroke-width', hoverStrokeWidth);
+            .attr('stroke-width', 1);
 
-        // Show tooltip ONLY if not mobile
-        if (!this.isMobileView) {
-            this.tooltip
-                .html(content)
-                .style('opacity', 1);
-        }
+        this.showTooltip(content, event);
     }
 
     /**
      * Handle mouse out event on choropleth polygon
+     *
+     * A highlighted district keeps its outline: .highlighted styles it in CSS,
+     * which overrides these presentation attributes.
      */
     handleChoroplethMouseOut(event, d, element) {
-        // Get current zoom scale to adjust stroke width
-        const transform = this.svg ? d3.zoomTransform(this.svg.node()) : { k: 1 };
-        const baseStrokeWidth = MAP_CONFIG.districtBorderWidth / transform.k;
-
-        // Reset polygon styling
         d3.select(element)
             .attr('stroke', MAP_CONFIG.districtBorderColor)
-            .attr('stroke-width', baseStrokeWidth);
+            .attr('stroke-width', MAP_CONFIG.districtBorderWidth);
 
-        // Hide tooltip
         this.tooltip.style('opacity', 0);
     }
 
     /**
-     * Handle mouse move event
+     * Handle mouse move event, clamping tooltip inside the viewport
      */
     handleMouseMove(event) {
+        if (this.isMobileView || !this.tooltipSize) return;
+
+        const pad = 12;
+        const offset = 15;
+        const [tipWidth, tipHeight] = this.tooltipSize;
+
+        const minLeft = window.scrollX + pad;
+        const maxLeft = window.scrollX + window.innerWidth - tipWidth - pad;
+        let left = event.pageX + offset;
+        if (left > maxLeft) {
+            left = Math.max(minLeft, event.pageX - tipWidth - offset);
+        }
+
+        const minTop = window.scrollY + pad;
+        const maxTop = window.scrollY + window.innerHeight - tipHeight - pad;
+        const top = Math.max(minTop, Math.min(maxTop, event.pageY - 10));
+
         this.tooltip
-            .style('left', (event.pageX + 15) + 'px')
-            .style('top', (event.pageY - 10) + 'px');
+            .style('left', `${left}px`)
+            .style('top', `${top}px`);
     }
 
     /**
-     * Handle mouse out event
+     * Handle mouse out event on bubble
      */
     handleMouseOut(event, d, element) {
-        // Reset bubble styling
         d3.select(element)
             .attr('fill-opacity', 0.6)
             .attr('stroke-width', 1);
 
-        // Hide tooltip
         this.tooltip.style('opacity', 0);
     }
 
@@ -616,13 +562,9 @@ export class ChoroplethMap {
     renderLegend() {
         if (!this.steppedScale || !this.container) return;
 
-        // Remove existing legend
-        const existingLegend = this.container.querySelector('.map-legend');
-        if (existingLegend) {
-            existingLegend.remove();
-        }
+        // Choropleth legend is static for a given scale — skip rebuilding if present
+        if (this.container.querySelector('.map-legend')) return;
 
-        // Create legend container
         this.legendContainer = document.createElement('div');
         this.legendContainer.className = 'map-legend';
 
@@ -634,7 +576,7 @@ export class ChoroplethMap {
         `).join('');
 
         this.legendContainer.innerHTML = `
-            <div class="legend-title">${this.options.legendTitle}</div>
+            <div class="legend-title">${escapeHtml(this.options.legendTitle)}</div>
             <div class="legend-items">${legendItems}</div>
         `;
 
@@ -672,7 +614,6 @@ export class ChoroplethMap {
     renderBubbleLegend() {
         if (!this.container) return;
 
-        // Remove existing legend
         const existingLegend = this.container.querySelector('.map-legend');
         if (existingLegend) {
             existingLegend.remove();
@@ -709,7 +650,7 @@ export class ChoroplethMap {
         this.legendContainer.style.pointerEvents = 'none';
 
         this.legendContainer.innerHTML = `
-            <div class="legend-title">${this.options.legendTitle}</div>
+            <div class="legend-title">${escapeHtml(this.options.legendTitle)}</div>
             <div class="legend-bubbles">${legendItems}</div>
         `;
 
@@ -717,64 +658,27 @@ export class ChoroplethMap {
     }
 
     /**
-     * Set up resize handler
-     */
-    setupResizeHandler() {
-        let lastWidth = this.width;
-
-        const handleResize = debounce(() => {
-            // Skip hidden containers. A display:none card measures width 0, and
-            // re-projecting ~440 district polygons into a phantom width is pure
-            // waste (and would cache a bogus projection for when it reappears).
-            // Same idiom as the cancellations chart resize guards.
-            if (!this.container || this.container.offsetParent === null) return;
-
-            const rect = this.container.getBoundingClientRect();
-            const newWidth = rect.width || 800;
-
-            // Only update if width actually changed
-            if (Math.abs(newWidth - lastWidth) > 5) {
-                lastWidth = newWidth;
-                this.setupDimensions();
-                this.svg
-                    .attr('viewBox', `0 0 ${this.width} ${this.height}`);
-                this.setupProjection();
-                this.render();
-            }
-        }, 250);
-
-        // Use ResizeObserver for better performance
-        if (window.ResizeObserver) {
-            const resizeObserver = new ResizeObserver(handleResize);
-            resizeObserver.observe(this.container);
-        } else {
-            window.addEventListener('resize', handleResize);
-        }
-    }
-
-    /**
-     * Set up mobile detection listener
+     * Set up mobile detection listener and sync zoom/tooltip behavior across resizes
      */
     setupMobileDetection() {
-        const mobileQuery = window.matchMedia('(max-width: 767px)');
-
-        // Update on resize
-        const handleMobileChange = (e) => {
+        this._mobileHandler = (e) => {
             this.isMobileView = e.matches;
 
-            // Hide tooltip if switching to mobile
             if (this.isMobileView && this.tooltip) {
                 this.tooltip.style('opacity', 0);
             }
+
+            // Dynamically attach/detach wheel/drag zoom when crossing the mobile breakpoint
+            if (this.svg && this.zoom) {
+                if (this.isMobileView) {
+                    this.svg.on('.zoom', null);
+                } else {
+                    this.svg.call(this.zoom);
+                }
+            }
         };
 
-        // Modern browsers
-        if (mobileQuery.addEventListener) {
-            mobileQuery.addEventListener('change', handleMobileChange);
-        } else {
-            // Fallback for older browsers
-            mobileQuery.addListener(handleMobileChange);
-        }
+        this._mobileQuery.addEventListener('change', this._mobileHandler);
     }
 
     /**
@@ -782,9 +686,10 @@ export class ChoroplethMap {
      * @param {string} message - Error message
      */
     showError(message) {
+        if (!this.container) return;
         this.container.innerHTML = `
             <div class="error-message">
-                <p>${message}</p>
+                <p>${escapeHtml(message)}</p>
             </div>
         `;
     }
@@ -793,31 +698,15 @@ export class ChoroplethMap {
      * Set up D3 zoom behavior
      */
     setupZoom() {
-        const self = this;
-
         this.zoom = d3.zoom()
             .scaleExtent([1, 8])
             .on('zoom', (event) => {
                 const { transform } = event;
-                self.baseGroup.attr('transform', transform);
-                self.bubbleGroup.attr('transform', transform);
-                if (self.stateBoundaryGroup) {
-                    self.stateBoundaryGroup.attr('transform', transform);
+                this.baseGroup.attr('transform', transform);
+                this.bubbleGroup.attr('transform', transform);
+                if (this.stateBoundaryGroup) {
+                    this.stateBoundaryGroup.attr('transform', transform);
                 }
-                if (self.districtLabelsGroup) {
-                    self.districtLabelsGroup.attr('transform', transform);
-                }
-                // Keep stroke widths constant during zoom
-                self.baseGroup.selectAll('path.district')
-                    .attr('stroke-width', MAP_CONFIG.districtBorderWidth / transform.k);
-                // State boundaries
-                if (self.stateBoundaryGroup) {
-                    self.stateBoundaryGroup.selectAll('path')
-                        .attr('stroke-width', MAP_CONFIG.stateBorderWidth / transform.k);
-                }
-                // State outline when zoomed (inside baseGroup)
-                self.baseGroup.selectAll('.state-outline path')
-                    .attr('stroke-width', 2 / transform.k);
             });
 
         // Only apply zoom behavior on non-mobile to prevent scroll hijacking
@@ -835,7 +724,6 @@ export class ChoroplethMap {
         const stateFips = STATE_FIPS_MAP[stateAbbr];
         if (!stateFips || !this.geojsonData || !this.zoom) return;
 
-        // Filter features for this state
         const stateFeatures = this.geojsonData.features.filter(
             f => f.properties.STATEFP === stateFips
         );
@@ -844,14 +732,12 @@ export class ChoroplethMap {
 
         this.currentZoomState = stateAbbr;
 
-        // Calculate bounding box of state's districts
         const stateGeoJSON = { type: 'FeatureCollection', features: stateFeatures };
         const [[x0, y0], [x1, y1]] = this.path.bounds(stateGeoJSON);
 
-        // Calculate zoom transform
-        const padding = 0.9; // 10% padding
+        const padding = 0.9;
         const scale = Math.min(
-            8, // Max zoom from scaleExtent
+            8,
             padding / Math.max((x1 - x0) / this.width, (y1 - y0) / this.height)
         );
 
@@ -860,15 +746,12 @@ export class ChoroplethMap {
             .scale(scale)
             .translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
 
-        // Animate the zoom
         this.svg.transition()
             .duration(duration)
             .call(this.zoom.transform, transform);
 
-        // Render state outline after a short delay to let zoom start
-        setTimeout(() => {
-            this.renderStateOutline(stateFeatures);
-        }, 100);
+        // Render outline immediately (no setTimeout race with resetZoom)
+        this.renderStateOutline(stateFeatures);
     }
 
     /**
@@ -876,40 +759,23 @@ export class ChoroplethMap {
      * @param {Array} features - GeoJSON features for the state's districts
      */
     renderStateOutline(features) {
-        // Skip outline for Alaska and Hawaii - geoAlbersUsa inset projection causes offset issues
-        // These are single at-large districts, so the filled shape is sufficient
-        if (features.length > 0) {
-            const stateFips = features[0].properties.STATEFP;
-            if (stateFips === '02' || stateFips === '15') {
-                // Remove any existing outline and return early
-                if (this.stateOutlineGroup) {
-                    this.stateOutlineGroup.remove();
-                    this.stateOutlineGroup = null;
-                }
-                return;
-            }
-        }
-
-        // Remove existing outline
         if (this.stateOutlineGroup) {
             this.stateOutlineGroup.remove();
+            this.stateOutlineGroup = null;
         }
 
-        // Create outline group inside baseGroup so it inherits the same transform
+        // Skip outline for Alaska and Hawaii - geoAlbersUsa inset projection causes offset issues
+        const stateFips = features[0]?.properties.STATEFP;
+        if (stateFips === '02' || stateFips === '15') return;
+
         this.stateOutlineGroup = this.baseGroup.insert('g', ':first-child')
             .attr('class', 'state-outline');
 
-        // Get current zoom scale for stroke width
-        const currentTransform = d3.zoomTransform(this.svg.node());
-
-        // Draw all district paths as outline (overlapping internal edges form state boundary)
-        this.stateOutlineGroup.selectAll('path')
-            .data(features)
-            .join('path')
-            .attr('d', this.path)
+        this.stateOutlineGroup.append('path')
+            .attr('d', this.path({ type: 'FeatureCollection', features }))
             .attr('fill', 'none')
             .attr('stroke', '#333')
-            .attr('stroke-width', 2 / currentTransform.k) // Scale-adjusted
+            .attr('stroke-width', 2)
             .attr('stroke-linejoin', 'round')
             .attr('pointer-events', 'none')
             .attr('opacity', 0)
@@ -919,92 +785,12 @@ export class ChoroplethMap {
     }
 
     /**
-     * Render numerical labels on each district
-     * @param {Array} features - GeoJSON features to label
-     */
-    renderDistrictLabels(features) {
-        // Remove existing labels
-        if (this.districtLabelsGroup) {
-            this.districtLabelsGroup.remove();
-        }
-
-        // Create labels group - add to SVG directly so it transforms with zoom
-        this.districtLabelsGroup = this.svg.append('g')
-            .attr('class', 'district-labels');
-
-        // Apply current transform if zoomed
-        const currentTransform = d3.zoomTransform(this.svg.node());
-        this.districtLabelsGroup.attr('transform', currentTransform);
-
-        // Calculate appropriate font size based on district count
-        const fontSize = this.calculateLabelFontSize(features.length);
-
-        const self = this;
-
-        this.districtLabelsGroup.selectAll('text')
-            .data(features)
-            .join('text')
-            .attr('class', 'district-label')
-            .attr('x', d => this.path.centroid(d)[0])
-            .attr('y', d => this.path.centroid(d)[1])
-            .attr('text-anchor', 'middle')
-            .attr('dominant-baseline', 'central')
-            .attr('font-size', fontSize)
-            .attr('font-weight', 500)
-            .attr('fill', d => this.getLabelColor(d))
-            .attr('pointer-events', 'none')
-            .attr('opacity', 0)
-            .text(d => {
-                // Support both 118th and 119th Congress property names
-                const districtNum = d.properties.CD119FP || d.properties.CD118FP || d.properties.CDTYP || '00';
-                return districtNum === '00' ? 'AL' : parseInt(districtNum, 10);
-            })
-            .transition()
-            .duration(300)
-            .attr('opacity', 1);
-    }
-
-    /**
-     * Calculate appropriate font size based on number of districts
-     * @param {number} districtCount - Number of districts
-     * @returns {string} Font size with unit
-     */
-    calculateLabelFontSize(districtCount) {
-        if (districtCount <= 3) return '16px';
-        if (districtCount <= 10) return '14px';
-        if (districtCount <= 20) return '12px';
-        if (districtCount <= 40) return '10px';
-        return '9px'; // Large states like CA with 52 districts
-    }
-
-    /**
-     * Get contrasting label color based on fill color
-     * @param {Object} feature - GeoJSON feature
-     * @returns {string} Color for label text
-     */
-    getLabelColor(feature) {
-        const geoid = this.getFeatureId(feature);
-        const value = this.dataMap[geoid] || 0;
-        const fillColor = this.getSteppedColor(value);
-
-        // Simple luminance check - light fills get dark labels, dark fills get white labels
-        const hex = fillColor.replace('#', '');
-        const r = parseInt(hex.substr(0, 2), 16);
-        const g = parseInt(hex.substr(2, 2), 16);
-        const b = parseInt(hex.substr(4, 2), 16);
-        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-
-        return luminance > 0.5 ? '#333' : '#fff';
-    }
-
-    /**
      * Highlight a specific district
      * @param {string} districtCode - District code (e.g., 'CA-37')
      */
     highlightDistrict(districtCode) {
-        if (!districtCode) return;
+        if (!districtCode || !this.baseGroup) return;
 
-        // Parse district code to get GEOID
         const parts = districtCode.split('-');
         if (parts.length !== 2) return;
 
@@ -1015,26 +801,20 @@ export class ChoroplethMap {
 
         const geoid = stateFips + districtNum;
 
-        // Reset all districts
-        this.baseGroup.selectAll('path.district')
-            .classed('highlighted', false)
-            .attr('stroke', MAP_CONFIG.districtBorderColor);
+        this.clearHighlight();
 
-        // Find and highlight the selected district
         this.baseGroup.selectAll('path.district')
             .filter(d => this.getFeatureId(d) === geoid)
-            .raise() // Bring to front
-            .classed('highlighted', true)
-            .attr('stroke', '#000');
+            .raise()
+            .classed('highlighted', true);
     }
 
     /**
      * Clear district highlight
      */
     clearHighlight() {
-        this.baseGroup.selectAll('path.district')
-            .classed('highlighted', false)
-            .attr('stroke', MAP_CONFIG.districtBorderColor);
+        this.baseGroup?.selectAll('path.district.highlighted')
+            .classed('highlighted', false);
     }
 
     /**
@@ -1042,21 +822,10 @@ export class ChoroplethMap {
      * @param {number} duration - Animation duration in ms (default: 750)
      */
     resetZoom(duration = 750) {
-        if (!this.zoom) return;
+        if (!this.zoom || !this.svg) return;
 
         this.currentZoomState = null;
 
-        // Remove district labels
-        if (this.districtLabelsGroup) {
-            this.districtLabelsGroup
-                .transition()
-                .duration(duration / 2)
-                .attr('opacity', 0)
-                .remove();
-            this.districtLabelsGroup = null;
-        }
-
-        // Remove state outline
         if (this.stateOutlineGroup) {
             this.stateOutlineGroup
                 .transition()
@@ -1066,10 +835,8 @@ export class ChoroplethMap {
             this.stateOutlineGroup = null;
         }
 
-        // Clear any highlight
         this.clearHighlight();
 
-        // Reset zoom transform
         this.svg.transition()
             .duration(duration)
             .call(this.zoom.transform, d3.zoomIdentity);
@@ -1084,19 +851,9 @@ export class ChoroplethMap {
     }
 
     /**
-     * Get state abbreviation from a district GEOID
-     * @param {string} geoid - District GEOID (e.g., '0637')
-     * @returns {string} State abbreviation (e.g., 'CA')
-     */
-    getStateFromGeoid(geoid) {
-        const stateFips = geoid.substring(0, 2);
-        return FIPS_STATE_MAP[stateFips] || null;
-    }
-
-    /**
      * Get district code from a feature
      * @param {Object} feature - GeoJSON feature
-     * @returns {string} District code (e.g., 'CA-37')
+     * @returns {string|null} District code (e.g., 'CA-37')
      */
     getDistrictCode(feature) {
         const geoid = this.getFeatureId(feature);
@@ -1111,49 +868,22 @@ export class ChoroplethMap {
     }
 
     /**
-     * Destroy the map and clean up
+     * Destroy the map and clean up listeners
      */
     destroy() {
+        if (this._mobileHandler) {
+            this._mobileQuery.removeEventListener('change', this._mobileHandler);
+            this._mobileHandler = null;
+        }
         if (this.tooltip) {
-            this.tooltip.remove();
+            this.tooltip.style('opacity', 0);
         }
         if (this.legendContainer) {
             this.legendContainer.remove();
+            this.legendContainer = null;
         }
         if (this.container) {
             this.container.innerHTML = '';
         }
     }
-}
-
-/**
- * Create a district-level bubble map
- * @param {string} containerId - Container element ID
- * @param {string} geojsonUrl - URL to GeoJSON file
- * @param {string} colorScale - Color scale name
- * @returns {ChoroplethMap} Map instance
- */
-export async function createDistrictMap(containerId, geojsonUrl, colorScale = 'spending') {
-    const map = new ChoroplethMap(containerId, {
-        colorScale,
-        level: 'district'
-    });
-    await map.init(geojsonUrl);
-    return map;
-}
-
-/**
- * Create a state-level bubble map
- * @param {string} containerId - Container element ID
- * @param {string} geojsonUrl - URL to GeoJSON file
- * @param {string} colorScale - Color scale name
- * @returns {ChoroplethMap} Map instance
- */
-export async function createStateMap(containerId, geojsonUrl, colorScale = 'spending') {
-    const map = new ChoroplethMap(containerId, {
-        colorScale,
-        level: 'state'
-    });
-    await map.init(geojsonUrl);
-    return map;
 }

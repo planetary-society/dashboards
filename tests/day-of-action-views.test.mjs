@@ -720,7 +720,7 @@ test('each load failure shows a retry for that part only', () => {
 test('below-threshold district says why it has no report; the state report is listed', () => {
     const g = only(deleg([P('CA', 'CA-04')]));
     assert.deepEqual(g.reports.map((r) => r.label), ['NASA Science in California (PDF)']);
-    assert.deepEqual(notes(g), ['No NASA Science report for California, district 4: under $50,000 a year.']);
+    assert.deepEqual(notes(g), ['No NASA Science report for California, district 4: under $300,000 over three years.']);
 });
 
 test('several ticket holders: one group per distinct place, named', () => {
@@ -735,7 +735,7 @@ test('household in one state: senators and state report shown once', () => {
     assert.deepEqual(first.reports.map((r) => r.label), ['NASA Science in California, district 12 (PDF)', 'NASA Science in California (PDF)']);
     assert.deepEqual(second.rows.map((r) => r.label), ['Representative Mike Thompson']);
     assert.deepEqual(second.reports, []);
-    assert.deepEqual(notes(second), ['No NASA Science report for California, district 4: under $50,000 a year.']);
+    assert.deepEqual(notes(second), ['No NASA Science report for California, district 4: under $300,000 over three years.']);
     // Fixture household: Ann (no district) then Carl (NY-19).
     const [ann, carl] = deleg(peopleOf('sagan@example.org')).groups;
     assert.deepEqual([ann.heading, ann.rows.map((r) => r.label.split(' ')[0])], ['Ann', ['Senator', 'Senator']]);
@@ -819,7 +819,7 @@ test('slug rule', () => {
 test('frozen science rows: below-threshold district, at-large, territory', () => {
     const ca45 = only(deleg([P('CA', 'CA-45')], REAL));
     assert.deepEqual(ca45.reports.map((r) => r.label), ['NASA Science in California (PDF)']);
-    assert.ok(notes(ca45).includes('No NASA Science report for California, district 45: under $50,000 a year.'));
+    assert.ok(notes(ca45).includes('No NASA Science report for California, district 45: under $300,000 over three years.'));
     const wy = only(deleg([P('WY', 'WY-00')], REAL));
     assert.deepEqual(wy.reports.map((r) => r.href), ['https://planetary.s3.amazonaws.com/assets/impact-reports/WY/WY-NASA-Science.pdf']);
     assert.ok(notes(wy).includes('Representative not yet listed.'));

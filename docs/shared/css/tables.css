@@ -349,9 +349,9 @@ th.gridjs-th {
     border-bottom: none;
   }
 
-  /* Add label before each cell value */
+  /* Label each cell with its column name (data-label, set by DataTable) */
   .gridjs-td::before {
-    content: attr(data-column-id);
+    content: attr(data-label);
     font-weight: var(--font-weight-semibold);
     font-size: var(--text-xs);
     text-transform: uppercase;
@@ -360,40 +360,6 @@ th.gridjs-th {
     text-align: left;
     flex-shrink: 0;
     margin-right: var(--space-4);
-  }
-
-  /* Human-readable labels for each column */
-  .gridjs-td[data-column-id="award_id"]::before {
-    content: "Award ID";
-  }
-  .gridjs-td[data-column-id="source"]::before {
-    content: "Source";
-  }
-  .gridjs-td[data-column-id="district"]::before {
-    content: "District";
-  }
-  .gridjs-td[data-column-id="recipient"]::before {
-    content: "Recipient";
-  }
-  .gridjs-td[data-column-id="start_date"]::before {
-    content: "Start Date";
-  }
-  .gridjs-td[data-column-id="end_date"]::before {
-    content: "End Date";
-  }
-  .gridjs-td[data-column-id="obligations"]::before {
-    content: "Total Obligations";
-  }
-  .gridjs-td[data-column-id="outlays"]::before {
-    content: "Total Outlays";
-  }
-  .gridjs-td[data-column-id="description"]::before {
-    content: "Description";
-  }
-
-  /* For districts/recipients summary tables */
-  .gridjs-td[data-column-id="contracts"]::before {
-    content: "# of Contracts";
   }
 
   /* First cell styled as card header */

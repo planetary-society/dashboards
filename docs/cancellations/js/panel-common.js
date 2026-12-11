@@ -8,8 +8,7 @@
  * Every panel reads a different upstream CSV, but they share these problems:
  *   - a column the code wants may be missing from the file entirely, which must
  *     degrade to a single warning rather than a thrown error or a wall of noise
- *   - congressional districts arrive as a state column plus a bare zero-padded
- *     district number, in two flavours (place of performance, recipient)
+ *   - each Congress has separate work site and recipient district assignments
  *   - both carry a USAspending `generated_award_id` that links to the award page
  */
 
@@ -180,25 +179,32 @@ function districtFromPair(row, stateKey, districtKey) {
     return `${state}-${number.padStart(2, '0')}`;
 }
 
-/**
- * Derive a congressional district code for a row
- *
- * Prefers place of performance — where the work happened is the question the
- * map answers — and falls back to the recipient's own address. Returns '' when
- * neither pair is complete, which is a real state of the data (1 termination
- * row and 4 DOGE claims carry no district at all).
- *
- * District numbers arrive as bare zero-padded strings ('11', '98', '00'); DC's
- * 98 is what the districts geojson uses, so no special-casing is needed.
- *
- * @param {Object} row - Parsed CSV row
- * @returns {string} District code such as 'VA-11' or 'DC-98', or ''
- */
-export function districtOf(row) {
+export function hasNumberedDistricts(headers) {
+    return headers.some(key => /^\d+(st|nd|rd|th)_(pop|recipient)_district$/.test(key));
+}
+
+// Only legacy files lack Congress-specific columns. Never substitute a different
+// map's assignments when a selected pair is incomplete or a location is blank.
+export function districtColumns(headers, congress) {
+    if (!hasNumberedDistricts(headers)) return null;
+    if (!Number.isSafeInteger(congress) || congress < 1) throw new Error('Missing or invalid Congress');
+    const suffix = new Intl.PluralRules('en', { type: 'ordinal' }).select(congress);
+    const prefix = congress + ({ one: 'st', two: 'nd', few: 'rd', other: 'th' })[suffix];
+    const pop = `${prefix}_pop_district`;
+    const recipient = `${prefix}_recipient_district`;
+    if (!headers.includes(pop) || !headers.includes(recipient)) {
+        throw new Error(`Missing district columns for Congress ${congress}`);
+    }
+    return { pop, recipient };
+}
+
+/** Prefer the work site, then the recipient. Both numbered fields contain full codes. */
+export function districtOf(row, columns) {
     if (!row) {
         return '';
     }
 
+    if (columns) return field(row, columns.pop) || field(row, columns.recipient);
     return (
         districtFromPair(row, 'pop_state', 'pop_district') ||
         districtFromPair(row, 'recipient_state', 'recipient_district')

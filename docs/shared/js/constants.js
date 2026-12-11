@@ -130,10 +130,10 @@ export const MAP_CONFIG = {
 export const DATA_URLS = {
     districts: '../data/us_congressional_districts.geojson',
     states: '../data/us_states_simple.geojson',
+    cancellationsMetadata: '../data/cancellations/metadata.json',
     terminations: '../data/cancellations/terminations.csv',
     // Awards whose scope was cut but which continue; same schema as
-    // terminations.csv. Optional at runtime — a deploy predating this file
-    // must still render (see loadData in cancellations/js/app.js).
+    // terminations.csv. The map and award tables use Congress-numbered copies.
     descoped: '../data/cancellations/descoped.csv',
     dogeClaims: '../data/cancellations/doge_claims.csv',
     fyAwards: '../data/cancellations/cancellations_for_convenience_awards_by_fiscal_year.csv',

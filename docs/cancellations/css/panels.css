@@ -130,13 +130,10 @@
   margin: 0 0 var(--space-3, 0.75rem);
 }
 
-/* --- Map on mobile: a fixed 300px map below 1024px (zoom is disabled in JS) --- */
-
-@media (max-width: 1024px) {
-  .map-container {
-    height: 300px;
-    min-height: 300px;
-  }
+#map-congress {
+  text-align: center;
+  font-size: var(--text-xs);
+  margin: var(--space-2) 0;
 }
 
 /* --- Rollup tables on phones ---
@@ -149,8 +146,7 @@
    Scoped to this file because .tables-container is shared markup: the
    nasa-science dashboard uses it too and keeps its tables at every width.
 
-   display:none rather than removing the markup: the tables are still built, so
-   turning a phone to landscape shows them with no re-render. */
+   The dashboard builds each rollup when its tab first becomes visible. */
 
 @media (max-width: 768px) {
   .tables-container {

@@ -126,9 +126,11 @@ export class DataTable {
             if (col.currency) {
                 processedCol.sort = {
                     compare: (a, b) => {
-                        const numA = this.parseCurrencyValue(a);
-                        const numB = this.parseCurrencyValue(b);
-                        return numA - numB;
+                        const numA = parseCurrency(a) ?? -Infinity;
+                        const numB = parseCurrency(b) ?? -Infinity;
+                        // Grid.js coerces the result to a 32-bit integer. Return
+                        // a direction so cents and large differences both sort.
+                        return numA === numB ? 0 : Math.sign(numA - numB);
                     }
                 };
             }
@@ -152,15 +154,6 @@ export class DataTable {
 
             return processedCol;
         });
-    }
-
-    /**
-     * Parse a currency string to number for sorting
-     * @param {string} value - Currency string
-     * @returns {number} Numeric value
-     */
-    parseCurrencyValue(value) {
-        return parseCurrency(value) || 0;
     }
 
     /**

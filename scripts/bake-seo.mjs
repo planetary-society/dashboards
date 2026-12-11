@@ -30,7 +30,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-import { escapeHtml, groupBy, parseCSV } from '../docs/shared/js/utils.js';
+import { congressFileUrl, escapeHtml, groupBy, parseCSV } from '../docs/shared/js/utils.js';
 import {
     normalizeAwards,
     splitByStatus,
@@ -107,6 +107,10 @@ function districtsOnDisk() {
 // --- Load ---------------------------------------------------------------
 
 const metadata = JSON.parse(readFileSync(path('docs/data/cancellations/metadata.json'), 'utf8'));
+if (!Number.isSafeInteger(metadata.congress) || metadata.congress < 1) {
+    throw new Error('Missing or invalid Congress in cancellations metadata');
+}
+const awardFile = name => congressFileUrl(path('docs/data/cancellations/' + name + '.csv'), metadata.congress);
 const lastUpdated = metadata.lastUpdated;
 if (!/^\d{4}-\d{2}-\d{2}$/.test(lastUpdated ?? '')) {
     throw new Error(`metadata.json lastUpdated is not an ISO date: ${lastUpdated}`);
@@ -116,11 +120,13 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(lastUpdated ?? '')) {
 // what every baked headline figure is computed from, so a descoped award can
 // never move the count a crawler reads out of the meta description.
 const awards = normalizeAwards(
-    parseCSV(readFileSync(path('docs/data/cancellations/terminations.csv'), 'utf8')),
-    parseCSV(readOptional(path('docs/data/cancellations/descoped.csv')))
+    parseCSV(readFileSync(awardFile('terminations'), 'utf8')),
+    parseCSV(readOptional(awardFile('descoped'))),
+    metadata.congress
 );
 const doge = normalizeDogeClaims(
-    parseCSV(readFileSync(path('docs/data/cancellations/doge_claims.csv'), 'utf8'))
+    parseCSV(readFileSync(awardFile('doge_claims'), 'utf8')),
+    metadata.congress
 );
 
 // descoped.csv is deliberately not in this guard: it is optional and legitimately

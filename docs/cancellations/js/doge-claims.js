@@ -22,7 +22,7 @@
  */
 
 import { parseCurrency, parseIsoDateUTC } from '../../shared/js/utils.js';
-import { districtOf, field, hasColumn } from './panel-common.js';
+import { districtColumns, districtOf, field, hasColumn } from './panel-common.js';
 
 /**
  * The four claim outcomes, in display order
@@ -254,15 +254,17 @@ function outcomeOf(row) {
  * in place; the underscore prefix marks fields that are ours, not upstream's.
  *
  * @param {Array<Object>} rawRows - Rows from `parseCSV`
+ * @param {number} [congress] - Release Congress for numbered district columns
  * @returns {{rows: Array<Object>, columns: {popDistrict: boolean,
  *   recipientDistrict: boolean, district: boolean, totalPotentialValue: boolean}}}
  *   Normalized rows plus availability flags for the optional columns
  */
-export function normalizeDogeClaims(rawRows) {
+export function normalizeDogeClaims(rawRows, congress) {
     const list = Array.isArray(rawRows) ? rawRows : [];
 
-    const popDistrict = hasColumn(list, 'pop_state') && hasColumn(list, 'pop_district');
-    const recipientDistrict = hasColumn(list, 'recipient_state') && hasColumn(list, 'recipient_district');
+    const selected = districtColumns(Object.keys(list[0] ?? {}), congress);
+    const popDistrict = Boolean(selected) || (hasColumn(list, 'pop_state') && hasColumn(list, 'pop_district'));
+    const recipientDistrict = Boolean(selected) || (hasColumn(list, 'recipient_state') && hasColumn(list, 'recipient_district'));
 
     const rows = list.map((row) => ({
         ...row,
@@ -270,7 +272,7 @@ export function normalizeDogeClaims(rawRows) {
         _value: parseCurrency(field(row, 'doge_value')),
         _obligation: parseCurrency(field(row, 'current_obligation')),
         _potential: parseCurrency(field(row, 'total_potential_value')),
-        _district: districtOf(row),
+        _district: districtOf(row, selected),
         _recipient: field(row, 'recipient'),
         _statusLabel: statusLabel(row),
         _outcome: claimOutcome(row)
@@ -318,17 +320,12 @@ export function outcomeMix(rows) {
  * for a claim DOGE published without a savings number, and treating that as a
  * real $0 saving would put 62 of 112 claims into an average that means nothing.
  *
- * `calculatedSavings` is the independent figure DOGE's claims are measured
- * against: the award's ceiling less what it had already obligated, which is the
- * money the cancellation actually took off the table. It is summed only over
- * claims whose award stopped spending — terminated or expired — since an award
- * still inside its period of performance has saved nothing yet, and an unmatched
- * claim has no federal figures to subtract. `calculatedSavingsCount` says how
- * many claims carried both figures, so the display can qualify the total.
+ * `unobligatedValue` sums award ceiling less obligations for terminated or
+ * expired awards with both figures. `unobligatedValueCount` records coverage.
  *
  * @param {Array<Object>} rows - DOGE claim rows
  * @returns {{count: number, claimedSavings: number, claimedOnActive: number,
- *   noFigureCount: number, calculatedSavings: number, calculatedSavingsCount: number,
+ *   noFigureCount: number, unobligatedValue: number, unobligatedValueCount: number,
  *   terminated: number, unmatched: number, expiredButTerminated: number,
  *   checkedDate: string}} Summary statistics
  */
@@ -337,8 +334,8 @@ export function dogeStats(rows) {
     let claimedSavings = 0;
     let claimedOnActive = 0;
     let noFigureCount = 0;
-    let calculatedSavings = 0;
-    let calculatedSavingsCount = 0;
+    let unobligatedValue = 0;
+    let unobligatedValueCount = 0;
     let terminated = 0;
     let unmatched = 0;
     let expiredButTerminated = 0;
@@ -366,15 +363,13 @@ export function dogeStats(rows) {
         }
         if (outcome === 'unmatched') unmatched++;
 
-        // Only an award that stopped spending can have saved anything, so a
-        // still-active award contributes nothing however DOGE scored it.
         if (outcome === 'terminated' || outcome === 'ended') {
             const potential = row?._potential ?? parseCurrency(field(row, 'total_potential_value'));
             const obligation = row?._obligation ?? parseCurrency(field(row, 'current_obligation'));
 
             if (Number.isFinite(potential) && Number.isFinite(obligation)) {
-                calculatedSavings += potential - obligation;
-                calculatedSavingsCount++;
+                unobligatedValue += potential - obligation;
+                unobligatedValueCount++;
             }
         }
 
@@ -390,8 +385,8 @@ export function dogeStats(rows) {
         claimedSavings,
         claimedOnActive,
         noFigureCount,
-        calculatedSavings,
-        calculatedSavingsCount,
+        unobligatedValue,
+        unobligatedValueCount,
         terminated,
         unmatched,
         expiredButTerminated,

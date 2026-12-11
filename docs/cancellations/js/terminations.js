@@ -22,7 +22,7 @@
  */
 
 import { getGeoidFromDistrict, parseCurrency, parseIsoDateUTC } from '../../shared/js/utils.js';
-import { districtOf, field, hasColumn, usaspendingUrl, warnOnce } from './panel-common.js';
+import { districtColumns, districtOf, field, hasColumn, hasNumberedDistricts, usaspendingUrl, warnOnce } from './panel-common.js';
 
 // Re-exported so panel code can treat the URL builder as part of this
 // dataset's API; the definition lives in panel-common (both datasets use it).
@@ -60,7 +60,8 @@ export const AWARD_STATUS = {
  */
 function detectColumns(rows) {
     return {
-        districts: hasColumn(rows, 'pop_district') || hasColumn(rows, 'recipient_district'),
+        districts: hasNumberedDistricts(Object.keys(rows[0] ?? {})) ||
+            hasColumn(rows, 'pop_district') || hasColumn(rows, 'recipient_district'),
         obligated: hasColumn(rows, 'total_obligated'),
         potential: hasColumn(rows, 'total_potential_value')
     };
@@ -98,11 +99,13 @@ function detectColumns(rows) {
  *
  * @param {Array<Object>} rawRows - Rows from `parseCSV`
  * @param {string} [status] - `AWARD_STATUS` tag stamped on every row
+ * @param {number} [congress] - Release Congress for numbered district columns
  * @returns {{rows: Array<Object>, columns: {districts: boolean, obligated: boolean,
  *   potential: boolean}}} Normalized rows and column availability flags
  */
-export function normalizeTerminations(rawRows, status = AWARD_STATUS.terminated) {
+export function normalizeTerminations(rawRows, status = AWARD_STATUS.terminated, congress) {
     const list = Array.isArray(rawRows) ? rawRows : [];
+    const selected = districtColumns(Object.keys(list[0] ?? {}), congress);
     const columns = detectColumns(list);
 
     // An empty file is not a schema change, so it warns about nothing: with no
@@ -129,7 +132,7 @@ export function normalizeTerminations(rawRows, status = AWARD_STATUS.terminated)
     }
 
     const rows = list.map((row) => {
-        const district = districtOf(row);
+        const district = districtOf(row, selected);
         const obligated = parseCurrency(row.total_obligated);
         const potential = parseCurrency(row.total_potential_value);
 
@@ -175,13 +178,14 @@ export function normalizeTerminations(rawRows, status = AWARD_STATUS.terminated)
  *
  * @param {Array<Object>} terminationRows - Rows from `parseCSV` of terminations.csv
  * @param {Array<Object>} [descopedRows] - Rows from `parseCSV` of descoped.csv
+ * @param {number} [congress] - Release Congress for numbered district columns
  * @returns {{rows: Array<Object>, terminated: Array<Object>, descoped: Array<Object>,
  *   columns: {districts: boolean, obligated: boolean, potential: boolean}}} Union,
  *   its two halves, and the terminated file's column availability flags
  */
-export function normalizeAwards(terminationRows, descopedRows) {
-    const terminations = normalizeTerminations(terminationRows);
-    const descoped = normalizeTerminations(descopedRows, AWARD_STATUS.descoped);
+export function normalizeAwards(terminationRows, descopedRows, congress) {
+    const terminations = normalizeTerminations(terminationRows, AWARD_STATUS.terminated, congress);
+    const descoped = normalizeTerminations(descopedRows, AWARD_STATUS.descoped, congress);
 
     return {
         rows: [...terminations.rows, ...descoped.rows],

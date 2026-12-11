@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dogeClaimRow, loadCsv, withoutColumns } from './fixtures.mjs';
+import { congress, dogeClaimRow, loadCsv, withoutColumns } from './fixtures.mjs';
 import {
     BAR_SEGMENTS,
     OUTCOME_META,
@@ -362,8 +362,8 @@ test('dogeStats summarizes claims, savings and outcomes', () => {
         // The terminated row and the expired row; the still-active row and both
         // unmatched rows contribute nothing. Each fixture award has a $2,000,000
         // ceiling against $149,834.25 obligated.
-        calculatedSavings: 3_700_331.5,
-        calculatedSavingsCount: 2,
+        unobligatedValue: 3_700_331.5,
+        unobligatedValueCount: 2,
         terminated: 1,
         unmatched: 2,
         expiredButTerminated: 0,
@@ -371,15 +371,15 @@ test('dogeStats summarizes claims, savings and outcomes', () => {
     });
 });
 
-test('dogeStats counts no calculated savings for an award still running', () => {
+test('dogeStats counts no unobligated value from an award still running', () => {
     const { rows } = normalizeDogeClaims([
         dogeClaimRow({ has_explicit_termination: 'false', current_end_date: '2030-01-01' })
     ]);
 
     const stats = dogeStats(rows);
 
-    assert.equal(stats.calculatedSavings, 0);
-    assert.equal(stats.calculatedSavingsCount, 0);
+    assert.equal(stats.unobligatedValue, 0);
+    assert.equal(stats.unobligatedValueCount, 0);
 });
 
 test('dogeStats skips a claim missing either figure it would subtract', () => {
@@ -391,8 +391,8 @@ test('dogeStats skips a claim missing either figure it would subtract', () => {
 
     const stats = dogeStats(rows);
 
-    assert.equal(stats.calculatedSavingsCount, 1, 'only the complete row is counted');
-    assert.ok(stats.calculatedSavings > 0);
+    assert.equal(stats.unobligatedValueCount, 1, 'only the complete row is counted');
+    assert.ok(stats.unobligatedValue > 0);
 });
 
 test('dogeStats counts DOGE-"Expired" claims whose record shows a termination', () => {
@@ -436,8 +436,8 @@ test('dogeStats returns zeros for an empty set', () => {
         claimedSavings: 0,
         claimedOnActive: 0,
         noFigureCount: 0,
-        calculatedSavings: 0,
-        calculatedSavingsCount: 0,
+        unobligatedValue: 0,
+        unobligatedValueCount: 0,
         terminated: 0,
         unmatched: 0,
         expiredButTerminated: 0,
@@ -505,7 +505,7 @@ test('overlapWithTerminations returns 0 for empty or missing input', () => {
 // ---------------------------------------------------------------------------
 
 const liveRaw = loadCsv(CLAIMS_PATH);
-const live = normalizeDogeClaims(liveRaw);
+const live = normalizeDogeClaims(liveRaw, congress);
 const liveStats = dogeStats(live.rows);
 
 test('live doge_claims.csv partitions cleanly across the four outcomes', () => {

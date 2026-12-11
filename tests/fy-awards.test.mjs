@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { parseFyAwards, currentFederalFy } from '../docs/cancellations/js/fy-awards.js';
 import { captureWarnings, loadCsv } from './fixtures.mjs';
@@ -41,7 +42,7 @@ test('currentFederalFy keeps December in the next fiscal year', () => {
 test('parseFyAwards keeps only fiscal years at or after fromFy', () => {
     const rows = [2018, 2019, 2020, 2021, 2022].map((fy) => fyRow(fy, fy - 2000));
 
-    const series = parseFyAwards(rows, { fromFy: 2020, now: new Date('2026-08-21T00:00:00Z') });
+    const series = parseFyAwards(rows, { fromFy: 2020, asOf: '2026-08-21' });
 
     assert.equal(series.length, 3);
     assert.deepEqual(
@@ -57,7 +58,7 @@ test('parseFyAwards keeps only fiscal years at or after fromFy', () => {
 test('parseFyAwards defaults fromFy to 2020', () => {
     const rows = [2018, 2019, 2020, 2021, 2022].map((fy) => fyRow(fy, 1));
 
-    const series = parseFyAwards(rows, { now: new Date('2026-08-21T00:00:00Z') });
+    const series = parseFyAwards(rows, { asOf: '2026-08-21' });
 
     assert.deepEqual(
         series.map((entry) => entry.fy),
@@ -68,7 +69,7 @@ test('parseFyAwards defaults fromFy to 2020', () => {
 test('parseFyAwards returns the series ascending regardless of file order', () => {
     const rows = [fyRow(2022, 3), fyRow(2020, 1), fyRow(2021, 2)];
 
-    const series = parseFyAwards(rows, { fromFy: 2020, now: new Date('2026-08-21T00:00:00Z') });
+    const series = parseFyAwards(rows, { fromFy: 2020, asOf: '2026-08-21' });
 
     assert.deepEqual(
         series.map((entry) => entry.fy),
@@ -82,7 +83,7 @@ test('parseFyAwards keeps a zero-filled fiscal year as a real zero', () => {
     // its slot on the x-axis.
     const rows = [fyRow(2020, 0), fyRow(2021, 4)];
 
-    const series = parseFyAwards(rows, { fromFy: 2020, now: new Date('2026-08-21T00:00:00Z') });
+    const series = parseFyAwards(rows, { fromFy: 2020, asOf: '2026-08-21' });
 
     assert.deepEqual(
         series.map((entry) => entry.count),
@@ -92,10 +93,14 @@ test('parseFyAwards keeps a zero-filled fiscal year as a real zero', () => {
 
 // --- partial flag ------------------------------------------------------------
 
+test('a series without a source date cannot silently use the viewer’s clock', () => {
+    assert.throws(() => parseFyAwards([{ fiscal_year: '2026', terminated_awards: '26' }]), /source date/i);
+});
+
 test('parseFyAwards marks only the in-progress fiscal year partial', () => {
     const rows = [2020, 2021, 2022].map((fy) => fyRow(fy, 5));
 
-    const series = parseFyAwards(rows, { fromFy: 2020, now: new Date('2022-08-21T00:00:00Z') });
+    const series = parseFyAwards(rows, { fromFy: 2020, asOf: '2022-08-21' });
 
     assert.deepEqual(
         series.map((entry) => entry.partial),
@@ -106,8 +111,8 @@ test('parseFyAwards marks only the in-progress fiscal year partial', () => {
 test('parseFyAwards moves the partial flag when the injected date crosses October 1', () => {
     const rows = [2021, 2022, 2023].map((fy) => fyRow(fy, 5));
 
-    const before = parseFyAwards(rows, { fromFy: 2020, now: new Date('2022-09-30T00:00:00Z') });
-    const after = parseFyAwards(rows, { fromFy: 2020, now: new Date('2022-10-01T00:00:00Z') });
+    const before = parseFyAwards(rows, { fromFy: 2020, asOf: '2022-09-30' });
+    const after = parseFyAwards(rows, { fromFy: 2020, asOf: '2022-10-01' });
 
     assert.deepEqual(
         before.filter((entry) => entry.partial).map((entry) => entry.fy),
@@ -122,7 +127,7 @@ test('parseFyAwards moves the partial flag when the injected date crosses Octobe
 test('parseFyAwards flags nothing partial when the current FY is absent', () => {
     const rows = [2020, 2021].map((fy) => fyRow(fy, 5));
 
-    const series = parseFyAwards(rows, { fromFy: 2020, now: new Date('2026-08-21T00:00:00Z') });
+    const series = parseFyAwards(rows, { fromFy: 2020, asOf: '2026-08-21' });
 
     assert.ok(series.every((entry) => entry.partial === false));
 });
@@ -134,7 +139,7 @@ test('parseFyAwards skips an unparseable row with exactly one warning', () => {
     let series;
 
     const warnings = captureWarnings(() => {
-        series = parseFyAwards(rows, { fromFy: 2020, now: new Date('2026-08-21T00:00:00Z') });
+        series = parseFyAwards(rows, { fromFy: 2020, asOf: '2026-08-21' });
     });
 
     assert.deepEqual(
@@ -150,7 +155,7 @@ test('parseFyAwards counts multiple bad rows in a single warning', () => {
     let series;
 
     const warnings = captureWarnings(() => {
-        series = parseFyAwards(rows, { fromFy: 2020, now: new Date('2026-08-21T00:00:00Z') });
+        series = parseFyAwards(rows, { fromFy: 2020, asOf: '2026-08-21' });
     });
 
     assert.deepEqual(
@@ -166,7 +171,7 @@ test('parseFyAwards drops a fully blank row without warning', () => {
     let series;
 
     const warnings = captureWarnings(() => {
-        series = parseFyAwards(rows, { fromFy: 2020, now: new Date('2026-08-21T00:00:00Z') });
+        series = parseFyAwards(rows, { fromFy: 2020, asOf: '2026-08-21' });
     });
 
     assert.deepEqual(
@@ -183,7 +188,7 @@ test('parseFyAwards returns [] with one warning when the count column is renamed
     let series;
 
     const warnings = captureWarnings(() => {
-        series = parseFyAwards(rows, { now: new Date('2026-08-21T00:00:00Z') });
+        series = parseFyAwards(rows, { asOf: '2026-08-21' });
     });
 
     assert.deepEqual(series, []);
@@ -196,7 +201,7 @@ test('parseFyAwards returns [] with one warning when the FY column is renamed', 
     let series;
 
     const warnings = captureWarnings(() => {
-        series = parseFyAwards(rows, { now: new Date('2026-08-21T00:00:00Z') });
+        series = parseFyAwards(rows, { asOf: '2026-08-21' });
     });
 
     assert.deepEqual(series, []);
@@ -207,7 +212,7 @@ test('parseFyAwards returns [] without warning for empty input', () => {
     let series;
 
     const warnings = captureWarnings(() => {
-        series = parseFyAwards([], { now: new Date('2026-08-21T00:00:00Z') });
+        series = parseFyAwards([], { asOf: '2026-08-21' });
     });
 
     assert.deepEqual(series, []);
@@ -221,7 +226,8 @@ test('parseFyAwards returns [] without warning for empty input', () => {
 // rollup is regenerated, so nothing below pins one. A data refresh must never
 // look like a bug.
 
-const LIVE_OPTS = { fromFy: 2020, now: new Date('2026-08-21T00:00:00Z') };
+const release = JSON.parse(readFileSync(new URL('../docs/data/cancellations/metadata.json', import.meta.url), 'utf8'));
+const LIVE_OPTS = { fromFy: 2020, asOf: release.files.cancellations_for_convenience_awards_by_fiscal_year.lastUpdated };
 const liveRows = loadCsv(DEPLOYED_PATH);
 const liveSeries = parseFyAwards(liveRows, LIVE_OPTS);
 
@@ -256,7 +262,7 @@ test('live CSV is zero-filled, with no gap between its first and last fiscal yea
     // Upstream writes every year from FY2010 to the current one, quiet years
     // included. A missing year would leave a hole in the x-axis that reads as
     // "no data" rather than "no terminations".
-    const years = parseFyAwards(liveRows, { fromFy: 0, now: LIVE_OPTS.now }).map((entry) => entry.fy);
+    const years = parseFyAwards(liveRows, { fromFy: 0, asOf: LIVE_OPTS.asOf }).map((entry) => entry.fy);
 
     assert.ok(years.length > 1);
     assert.equal(years[years.length - 1] - years[0] + 1, years.length, `FY${years[0]}–FY${years[years.length - 1]} has a gap`);
@@ -286,6 +292,6 @@ test('live CSV marks the in-progress fiscal year partial and nothing else', () =
 
     assert.ok(partial.length <= 1);
     for (const fy of partial) {
-        assert.equal(fy, currentFederalFy(LIVE_OPTS.now));
+        assert.equal(fy, currentFederalFy(new Date(LIVE_OPTS.asOf)));
     }
 });

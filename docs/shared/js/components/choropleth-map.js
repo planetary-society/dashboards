@@ -72,7 +72,8 @@ export class ChoroplethMap {
         this.geojsonData = null;
         this.dataMap = {};
         this.hoverInfo = {};
-        this.maxValue = 1;
+        this.maxValue = 0;
+        this.maxValueOverride = null;
         this.minValue = 0;
 
         this.width = MAP_VIEWBOX_WIDTH;
@@ -213,6 +214,7 @@ export class ChoroplethMap {
      */
     createSvg() {
         this.container.innerHTML = '';
+        this.container.classList.toggle('map-with-bubbles', this.options.mapType === 'bubble');
 
         this.svg = d3.select(this.container)
             .append('svg')
@@ -292,12 +294,7 @@ export class ChoroplethMap {
         this.hoverInfo = hoverInfo;
         this.minValue = minValue;
 
-        if (maxValue === null) {
-            const values = Object.values(dataMap).filter(v => v > 0);
-            this.maxValue = values.length > 0 ? Math.max(...values) : 1;
-        } else {
-            this.maxValue = maxValue;
-        }
+        this.maxValueOverride = maxValue;
 
         this.render();
     }
@@ -403,8 +400,6 @@ export class ChoroplethMap {
                     .attr('stroke-width', MAP_CONFIG.districtBorderWidth)
                     .attr('fill-opacity', 1));
 
-            const radiusScale = this.createRadiusScale();
-
             // Filter before computing centroids: path.centroid() walks the
             // whole polygon ring, and only ~a quarter of districts carry data.
             const bubbleData = this.geojsonData.features
@@ -418,6 +413,10 @@ export class ChoroplethMap {
                 .filter(d => !isNaN(d.centroid[0]) && !isNaN(d.centroid[1]));
 
             bubbleData.sort((a, b) => b.value - a.value);
+            // Albers USA omits some territories. Scale the key to the marks
+            // actually on screen and leave it empty when none can be drawn.
+            this.maxValue = bubbleData.length ? (this.maxValueOverride ?? bubbleData[0].value) : 0;
+            const radiusScale = this.createRadiusScale();
 
             this.bubbleGroup.selectAll('circle.bubble')
                 .data(bubbleData, d => d.geoid)
@@ -426,6 +425,7 @@ export class ChoroplethMap {
                 .attr('cx', d => d.centroid[0])
                 .attr('cy', d => d.centroid[1])
                 .attr('r', d => radiusScale(d.value))
+                .style('--bubble-radius', d => `${radiusScale(d.value)}px`)
                 .attr('fill', this.colors.high)
                 .attr('fill-opacity', 0.6)
                 .attr('stroke', this.colors.high)
@@ -632,7 +632,7 @@ export class ChoroplethMap {
             const size = Math.ceil(r * 2) + 2;
             return `
             <div class="legend-bubble-item">
-                <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true" focusable="false">
+                <svg width="${size}" height="${size}" style="width:${100 * size / this.width}cqw;height:auto" viewBox="0 0 ${size} ${size}" aria-hidden="true" focusable="false">
                     <circle cx="${size / 2}" cy="${size / 2}" r="${r}"
                         fill="${this.colors.high}" fill-opacity="0.6"
                         stroke="${this.colors.high}" stroke-width="1" stroke-opacity="0.8"></circle>
@@ -703,7 +703,7 @@ export class ChoroplethMap {
             .on('zoom', (event) => {
                 const { transform } = event;
                 this.baseGroup.attr('transform', transform);
-                this.bubbleGroup.attr('transform', transform);
+                this.bubbleGroup.attr('transform', transform).style('--map-zoom', transform.k);
                 if (this.stateBoundaryGroup) {
                     this.stateBoundaryGroup.attr('transform', transform);
                 }

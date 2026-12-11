@@ -14,6 +14,8 @@ import { readFileSync } from 'node:fs';
 import { resetWarnings } from '../docs/cancellations/js/panel-common.js';
 import { parseCSV } from '../docs/shared/js/utils.js';
 
+export const { congress } = JSON.parse(readFileSync(new URL('../docs/data/cancellations/metadata.json', import.meta.url), 'utf8'));
+
 let awardSeq = 0;
 
 /**

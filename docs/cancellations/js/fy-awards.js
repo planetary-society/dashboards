@@ -3,7 +3,7 @@
  *
  * Pure reader for `cancellations_for_convenience_awards_by_fiscal_year.csv`, a
  * rollup of NASA awards terminated for convenience across all of NASA, one row
- * per federal fiscal year, zero-filled from FY2010 to the current one.
+ * per federal fiscal year, zero-filled from FY2010 through the source date.
  *
  * The file carries a single count column: distinct awards the tracker has
  * adjudicated as terminated for convenience — reversed and vacated terminations
@@ -22,6 +22,7 @@
  */
 
 import { warnOnce, hasColumn } from './panel-common.js';
+import { parseIsoDateUTC } from '../../shared/js/utils.js';
 
 /**
  * Fiscal-year column header, exactly as upstream writes it
@@ -88,13 +89,13 @@ function isBlankRow(row) {
  * are used throughout: the answer must not depend on the reader's time zone, and
  * tests must be able to pin it.
  *
- * @param {Date} [now] - Date to place; defaults to the current moment
+ * @param {Date} [date] - Date to place in a fiscal year (defaults to today)
  * @returns {number} Federal fiscal year, e.g. 2027 for 2026-10-01
  */
-export function currentFederalFy(now = new Date()) {
-    const year = now.getUTCFullYear();
+export function currentFederalFy(date = new Date()) {
+    const year = date.getUTCFullYear();
 
-    return now.getUTCMonth() >= FY_START_MONTH ? year + 1 : year;
+    return date.getUTCMonth() >= FY_START_MONTH ? year + 1 : year;
 }
 
 /**
@@ -108,10 +109,10 @@ export function currentFederalFy(now = new Date()) {
  * @param {Array<Object>} rawRows - Rows from `parseCSV`
  * @param {Object} [options] - Reader options
  * @param {number} [options.fromFy] - Earliest fiscal year to keep (inclusive)
- * @param {Date} [options.now] - Date used to decide which FY is still in progress
+ * @param {string} options.asOf - ISO date of the published fiscal-year series
  * @returns {Array<{fy: number, count: number, partial: boolean}>} Ascending by fy
  */
-export function parseFyAwards(rawRows, { fromFy = 2020, now = new Date() } = {}) {
+export function parseFyAwards(rawRows, { fromFy = 2020, asOf } = {}) {
     if (!Array.isArray(rawRows) || rawRows.length === 0) {
         return [];
     }
@@ -125,7 +126,9 @@ export function parseFyAwards(rawRows, { fromFy = 2020, now = new Date() } = {})
         return [];
     }
 
-    const activeFy = currentFederalFy(now);
+    const timestamp = parseIsoDateUTC(asOf);
+    if (timestamp === null) throw new Error('Fiscal-year source date unavailable.');
+    const activeFy = currentFederalFy(new Date(timestamp));
     const parsed = [];
     let skipped = 0;
 

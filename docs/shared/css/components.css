@@ -515,7 +515,6 @@ p.summary-text {
    headers (which own their spacing via padding) need no margin override. */
 
 .evidence-heading,
-.spotlight-heading,
 .timeline-subtitle {
   display: block;
   margin: 0;
@@ -526,8 +525,7 @@ p.summary-text {
   color: var(--gray-500);
 }
 
-.evidence-heading,
-.spotlight-heading {
+.evidence-heading {
   margin-bottom: var(--space-3);
 }
 
@@ -665,108 +663,6 @@ p.summary-text {
   font-variant-numeric: tabular-nums;
 }
 
-.timeline-tooltip-top {
-  list-style: none;
-  margin: var(--space-2) 0 0;
-  padding: var(--space-2) 0 0;
-  border-top: 1px solid var(--gray-200);
-  font-size: var(--text-xs);
-}
-
-.timeline-tooltip-top-item {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.timeline-tooltip-top-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--gray-600);
-}
-
-.timeline-tooltip-top-amount {
-  flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
-  color: var(--gray-700);
-}
-
-/* ============================================
-   SPOTLIGHT STRIP (Representative Awards)
-   ============================================ */
-
-.spotlight-strip {
-  padding: 0 var(--space-4) var(--space-4);
-}
-
-.spotlight-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4);
-}
-
-.spotlight-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
-}
-
-.spotlight-eyebrow {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-wider);
-  color: var(--gray-500);
-}
-
-.spotlight-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.spotlight-head a {
-  color: var(--blue-500);
-  text-decoration: none;
-  font-size: var(--text-sm);
-}
-
-.spotlight-head a:hover {
-  text-decoration: underline;
-}
-
-.spotlight-recipient {
-  font-weight: var(--font-weight-semibold);
-  color: var(--gray-900);
-}
-
-.spotlight-meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  font-size: var(--text-sm);
-  color: var(--gray-700);
-}
-
-.spotlight-amount {
-  font-variant-numeric: tabular-nums;
-}
-
-.spotlight-district {
-  flex-shrink: 0;
-  font-size: var(--text-xs);
-}
-
-.spotlight-desc {
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--gray-600);
-}
-
 /* ============================================
    INFO BAR
    ============================================ */
@@ -868,6 +764,18 @@ p.summary-text {
   display: flex;
   align-items: flex-end;
   gap: var(--space-3);
+}
+
+/* Legend circles and map symbols share the SVG's responsive units. Zoom
+   moves the symbols with their districts while preserving the size key. */
+.map-with-bubbles {
+  container-type: inline-size;
+}
+
+.map-with-bubbles circle.bubble {
+  r: calc(var(--bubble-radius) / var(--map-zoom, 1));
+  /* The radius is counter-scaled, so the outline must not grow with zoom */
+  vector-effect: non-scaling-stroke;
 }
 
 .legend-bubble-item {
@@ -1741,11 +1649,6 @@ path.district.highlighted {
   .page-tab {
     padding: var(--space-3) var(--space-4);
     font-size: var(--text-sm);
-  }
-
-  /* Three spotlight cards do not fit side by side below the md breakpoint */
-  .spotlight-grid {
-    grid-template-columns: 1fr;
   }
 
   /* Heading and subtitle stack rather than crowd each other */

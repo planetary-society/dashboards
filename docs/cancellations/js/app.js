@@ -17,10 +17,8 @@
  * screenshot would show two addable numbers side by side. The overlap itself is
  * explained in the About tab.
  *
- * Architecture: one DOM skeleton shared by both panels; applyPanel() re-renders
- * the shared containers and hides the cards a panel doesn't use. Pure data
- * logic lives in terminations.js / doge-claims.js / fy-awards.js (Node-tested);
- * display copy in panel-views.js; this file owns the DOM and the routing.
+ * Routes load their own award data and keep rendered tables and charts for
+ * later visits. Pure data logic and display models also serve the static bake.
  *
  * Routes: #cancellations (default) · #doge · #about · bare district codes
  * (#CA-37). District pages are dataset-independent — one URL means one thing —
@@ -32,7 +30,10 @@
 import {
     parseCSV,
     formatCurrency,
-    formatDate,
+    congressFileUrl,
+    parseIsoDateUTC,
+    prefixFileUrl,
+    fetchJSON,
     fetchText,
     groupBy,
     escapeHtml,
@@ -79,8 +80,8 @@ import {
     renderOutcomeLegend,
     renderOutcomeDefinitions
 } from './panel-views.js';
-import { TimelineChart } from './timeline-chart.js';
-import { FyChart } from './fy-chart.js';
+import { CountChart } from './count-chart.js';
+import { formatIsoDayLong, formatIsoMonthLong, formatIsoMonthShort } from './chart-common.js';
 
 /** Matches district codes such as CA-37 or NY-01 */
 const DISTRICT_CODE_RE = /^[A-Z]{2}-\d+$/;
@@ -88,31 +89,45 @@ const DISTRICT_CODE_RE = /^[A-Z]{2}-\d+$/;
 /** Characters shown before a table description truncates */
 const TABLE_DESCRIPTION_CHARS = 140;
 
-/**
- * Hidden data-carrier column indexes, assigned where each table declares its
- * columns (findIndex on the column id — never a hardcoded position)
- */
-const URL_COL = { terminations: -1, doge: -1 };
-
 /** Characters shown before an award card's description clamps */
 const CARD_DESCRIPTION_CHARS = 400;
 
-/**
- * Routes that no longer exist; all redirect to the default panel
- *
- * Redirected with {replace: true} so the dead route never enters history —
- * otherwise Back would bounce the visitor straight back onto the redirect.
- */
-const LEGACY_ROUTES = new Set(['summary', 'raw-data', 'cancelled', 'suspicious', 'reversed']);
+const MONEY_COLUMN = {
+    formatter: value => value == null ? MISSING : formatCurrency(value, false),
+    currency: true
+};
+
+const libraryUrls = {
+    gridjs: 'https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/gridjs.production.min.js',
+    d3: 'https://cdn.jsdelivr.net/npm/d3@7'
+};
+const libraryRequests = new Map();
+
+function loadLibrary(name) {
+    if (window[name]) return Promise.resolve();
+    if (!libraryRequests.has(name)) {
+        const request = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = libraryUrls[name];
+            script.onload = resolve;
+            script.onerror = () => {
+                script.remove();
+                reject(new Error(`Could not load ${name}`));
+            };
+            document.head.append(script);
+        }).catch(error => {
+            libraryRequests.delete(name);
+            throw error;
+        });
+        libraryRequests.set(name, request);
+    }
+    return libraryRequests.get(name);
+}
 
 /**
  * Fetch a CSV the page can do without, degrading to an empty file
  *
- * Only descoped.csv is loaded this way. It shipped after the dashboard did, so
- * a Pages deploy or a cached tree that predates it answers 404 — and losing the
- * descoped awards must cost the visitor those rows, not the whole page. Every
- * other CSV stays on `fetchText`, whose throw is caught by init() and shown as
- * an error: a page missing its terminations is not a page.
+ * A release predating the optional descoped list can still show terminations.
  *
  * @param {string} url - CSV URL
  * @returns {Promise<string>} File text, or '' when it could not be read
@@ -178,262 +193,171 @@ function stackedCellFormatter(cell) {
     );
 }
 
-class CancellationsDashboard {
+export class CancellationsDashboard {
     constructor() {
-        /**
-         * Per-panel data, filled by loadData():
-         * {cancellations: {rows, stats, columns}, doge: {rows, stats, columns}}
-         */
-        this.panels = null;
         this.activePanel = 'cancellations';
-
-        /** Parsed FY awards series for the static FY chart */
-        this.fyItems = [];
-
-        /** Map data (confirmed panel only) */
-        this.districtCounts = {};
-        this.hoverInfo = {};
-        this.maxAwards = 1;
-
-        // Component handles
-        this.map = null;
-        this.timeline = null;
-        this.fyChart = null;
-        this.pageTabs = null;
-        this.router = null;
-        this.districtsTable = null;
-        this.recipientsTable = null;
-        this.panelTable = null;
+        this.routeVersion = 0;
+        this.panelRequests = new Map();
+        this.renderedPanels = new Set();
     }
 
     async init() {
-        try {
-            this.initTabs();
-            this.updateLastUpdated();
-
-            // The 900 KB district geojson downloads in parallel with the CSVs
-            // and is awaited only after the panels have rendered — the map is
-            // below the fold and must not delay the headline numbers.
-            const mapReady = this.initMap();
-            await this.loadData();
-
-            this.initSummaryTables();
-            this.initCharts();
-            this.initAwardCardInteractions();
-
-            // First render. Any deep-linked tab was already activated by the
-            // router pre-load (its applyPanel no-opped on empty panels), so a
-            // single explicit apply here renders exactly once.
-            this.applyPanel(this.activePanel);
-
-            await mapReady;
-            this.map.setData(this.districtCounts, this.hoverInfo, this.maxAwards);
-
-            // Replay a district deep link now that there is data to show
-            const route = this.router.getCurrentRoute();
-            if (this.isDistrictRoute(route)) {
-                this.showDistrictSummary(route);
-            }
-        } catch (error) {
-            console.error('Dashboard initialization failed:', error);
-            this.showError(error.message);
-        }
+        this.initAwardCardInteractions();
+        this.initTabs();
     }
 
-    /* ------------------------------------------------------------------ *
-     *  Data loading
-     * ------------------------------------------------------------------ */
-
-    /**
-     * Fetch and normalize both datasets plus the FY series
-     *
-     * All four files load in parallel; each panel keeps its rows, its stats,
-     * and its column-availability flags.
-     *
-     * The confirmed panel's `rows` are the union of terminations.csv and
-     * descoped.csv — everything the table, map and district pages list — while
-     * `stats` is computed from the terminated half alone, so no headline figure
-     * moves because an award was descoped. `stats.descoped` carries the other
-     * half's size for the value box's note; it is a caveat, never an addend.
-     */
-    async loadData() {
-        const [terminationsText, descopedText, dogeText, fyText] = await Promise.all([
-            fetchText(DATA_URLS.terminations),
-            fetchOptionalText(DATA_URLS.descoped),
-            fetchText(DATA_URLS.dogeClaims),
-            fetchText(DATA_URLS.fyAwards)
-        ]);
-
-        const awards = normalizeAwards(parseCSV(terminationsText), parseCSV(descopedText));
-        const doge = normalizeDogeClaims(parseCSV(dogeText));
-
-        this.panels = {
-            cancellations: {
-                rows: awards.rows,
-                terminated: awards.terminated,
-                columns: awards.columns,
-                stats: {
-                    ...terminationStats(awards.terminated, awards.columns),
-                    descoped: awards.descoped.length
-                }
-            },
-            doge: {
-                rows: doge.rows,
-                columns: doge.columns,
-                stats: dogeStats(doge.rows)
+    // Keep one release for the lifetime of the page. Every assignment URL and
+    // the boundary URL come from this same Congress, including after navigation.
+    getRelease() {
+        this.releaseRequest ??= fetchJSON(DATA_URLS.cancellationsMetadata).then(release => {
+            if (!Number.isSafeInteger(release.congress) || release.congress < 1) {
+                throw new Error('Missing or invalid Congress in cancellations metadata');
             }
-        };
-
-        this.fyItems = parseFyAwards(parseCSV(fyText));
-
-        this.calculateDistrictData();
-    }
-
-    /**
-     * District counts and hover info for the map (every affected award)
-     *
-     * Counts the union: a descoped award is real impact in the district that
-     * holds it, and so is a closed-out or annotated-partial one. That makes the
-     * map's total deliberately larger than the panel headline, which counts
-     * terminations only — hence "affected", not "terminated", in the hover.
-     */
-    calculateDistrictData() {
-        const located = this.panels.cancellations.rows.filter((row) => row._geoid);
-        const byGeoid = groupBy(located, '_geoid');
-
-        this.districtCounts = {};
-        this.hoverInfo = {};
-        this.maxAwards = 1;
-
-        Object.entries(byGeoid).forEach(([geoid, rows]) => {
-            const count = rows.length;
-            this.districtCounts[geoid] = count;
-            this.maxAwards = Math.max(this.maxAwards, count);
-
-            const district = rows[0]._district;
-            this.hoverInfo[geoid] = `
-                <strong>${escapeHtml(district)}</strong><br>
-                ${pluralCount(count, 'affected award')}
-            `;
+            if (release.lastUpdated) {
+                document.getElementById('last-updated').textContent = formatIsoDayLong(release.lastUpdated);
+            }
+            return release;
+        }).catch(error => {
+            this.releaseRequest = null;
+            throw error;
         });
+        return this.releaseRequest;
     }
 
-    /* ------------------------------------------------------------------ *
-     *  Tabs and routing
-     * ------------------------------------------------------------------ */
+    loadPanel(id, congress) {
+        if (!this.panelRequests.has(id)) {
+            const request = this.fetchPanel(id, congress).catch(error => {
+                this.panelRequests.delete(id);
+                throw error;
+            });
+            this.panelRequests.set(id, request);
+        }
+        return this.panelRequests.get(id);
+    }
+
+    async fetchPanel(id, congress) {
+        if (id === 'doge') {
+            const csv = await fetchText(congressFileUrl(DATA_URLS.dogeClaims, congress));
+            const doge = normalizeDogeClaims(parseCSV(csv), congress);
+            return { rows: doge.rows, stats: dogeStats(doge.rows) };
+        }
+        const [terminated, descoped] = await Promise.all([
+            fetchText(congressFileUrl(DATA_URLS.terminations, congress)),
+            fetchOptionalText(congressFileUrl(DATA_URLS.descoped, congress))
+        ]);
+        const awards = normalizeAwards(parseCSV(terminated), parseCSV(descoped), congress);
+        return {
+            rows: awards.rows,
+            terminated: awards.terminated,
+            hasDescopedFile: Boolean(descoped),
+            stats: { ...terminationStats(awards.terminated, awards.columns), descoped: awards.descoped.length }
+        };
+    }
 
     initTabs() {
-        // No contentClass: the two dataset tabs share one section, so tab→
-        // section mapping is managed here (showSection), not by the component.
-        this.pageTabs = new TabNavigation('page-tabs', {
-            tabClass: 'page-tab',
-            onTabChange: (tabId) => {
-                if (tabId === 'about') {
-                    this.showSection('about-tab');
-                } else {
-                    this.showSection('summary-tab');
-                    this.applyPanel(tabId);
-                }
-                if (this.router && tabId !== this.router.getCurrentRoute()) {
-                    this.router.navigate(tabId, false);
-                }
-            }
-        });
-        this.pageTabs.init();
-
         this.router = new HashRouter({
             defaultRoute: 'cancellations',
-            onRouteChange: (route) => this.handleRoute(route)
+            onRouteChange: route => this.handleRoute(route)
+        });
+        this.pageTabs = new TabNavigation('page-tabs', {
+            tabClass: 'page-tab',
+            onTabChange: id => this.router.navigate(id)
+        });
+        this.pageTabs.init();
+        document.getElementById('back-to-summary').addEventListener('click', () => {
+            this.router.navigate(this.activePanel);
         });
         this.router.init();
-
-        new CardTabs('table-tabs').init();
-
-        // Back from a district page returns to the panel the visitor left
-        const backBtn = document.getElementById('back-to-summary');
-        if (backBtn) {
-            backBtn.addEventListener('click', () => {
-                this.router.navigate(this.activePanel);
-            });
-        }
     }
 
-    /**
-     * Route dispatch: legacy redirects, district pages, panels, about
-     * @param {string} route - Current route (without '#')
-     */
-    handleRoute(route) {
-        if (LEGACY_ROUTES.has(route)) {
-            // replace, not push: the dead route must not survive in history,
-            // or Back becomes a redirect loop
+    async handleRoute(route) {
+        const district = DISTRICT_CODE_RE.test(route);
+        if (!district && route !== 'about' && !Object.hasOwn(PANEL_META, route)) {
             this.router.navigate('cancellations', { replace: true });
             return;
         }
-
-        if (this.isDistrictRoute(route)) {
-            this.showDistrictSummary(route);
-            return;
+        const version = ++this.routeVersion;
+        const section = district ? 'district-summary' : route === 'about' ? 'about-tab' : 'summary-tab';
+        for (const id of ['summary-tab', 'about-tab', 'district-summary']) {
+            document.getElementById(id).classList.toggle('active', id === section);
         }
+        document.getElementById('page-tabs').hidden = district;
+        if (!district && this.pageTabs.currentTab !== route) this.pageTabs.activateTab(route);
+        if (route === 'about') return;
 
-        this.hideDistrictSummary();
-
-        if (route !== 'about') {
-            this.activePanel = PANEL_META[route] ? route : 'cancellations';
-        }
-        const tabId = route === 'about' ? 'about' : this.activePanel;
-
-        if (this.pageTabs.currentTab !== tabId) {
-            // Tab change: the onTabChange callback shows the section, applies
-            // the panel, and syncs the route (guarded against loops).
-            this.pageTabs.activateTab(tabId);
+        const status = document.getElementById(district ? 'district-summary-stats' : 'panel-status');
+        const content = document.getElementById('panel-content');
+        if (district) {
+            window.scrollTo(0, 0);
+            document.getElementById('district-title').textContent = `Congressional District ${route}`;
+            document.getElementById('district-groups').replaceChildren();
+            document.getElementById('district-static-link').hidden = true;
         } else {
-            // Same tab (e.g. returning from a district page, which hid every
-            // section): restore visibility without a full panel re-render.
-            this.showSection(tabId === 'about' ? 'about-tab' : 'summary-tab');
+            this.activePanel = route;
+            content.hidden = true;
+        }
+        status.textContent = 'Loading awards…';
+        status.hidden = false;
+
+        try {
+            const release = await this.getRelease();
+            if (version !== this.routeVersion) return;
+            if (district) {
+                const [awards, claims] = await Promise.all([
+                    this.loadPanel('cancellations', release.congress),
+                    this.loadPanel('doge', release.congress)
+                ]);
+                if (version === this.routeVersion) this.renderDistrictPage(route, awards, claims);
+            } else {
+                const theme = document.getElementById('grid-theme');
+                if (!theme.href) theme.href = theme.dataset.href;
+                const [panel] = await Promise.all([
+                    this.loadPanel(route, release.congress), loadLibrary('gridjs')
+                ]);
+                if (version !== this.routeVersion) return;
+                content.hidden = false;
+                this.applyPanel(route, panel, release);
+                status.hidden = true;
+            }
+        } catch (error) {
+            if (version !== this.routeVersion) return;
+            if (!district) content.hidden = true;
+            const label = district ? `awards for ${route}` : PANEL_META[route].label;
+            status.textContent = `Could not load ${label}. Please refresh to try again.`;
+            console.error(`Error loading ${label}`, error);
         }
     }
 
-    /**
-     * Show one of the two page sections, hiding the other
-     * @param {'summary-tab'|'about-tab'} sectionId - Section to show
-     */
-    showSection(sectionId) {
-        for (const id of ['summary-tab', 'about-tab']) {
-            const el = document.getElementById(id);
-            if (el) el.classList.toggle('active', id === sectionId);
-        }
-    }
-
-    isDistrictRoute(route) {
-        return DISTRICT_CODE_RE.test(route);
-    }
-
-    /* ------------------------------------------------------------------ *
-     *  Panel switching
-     * ------------------------------------------------------------------ */
-
-    /**
-     * Switch the active panel and re-render everything driven by it
-     * @param {'cancellations'|'doge'} panelId - Panel to activate
-     */
-    applyPanel(panelId) {
-        if (!this.panels) return;
-
-        this.activePanel = panelId;
-        const panel = this.panels[panelId];
+    applyPanel(panelId, panel, release) {
         const meta = PANEL_META[panelId];
+        for (const id of ['main-content-row', 'timeline-card', 'fy-card']) {
+            document.getElementById(id).hidden = !meta.hasMap;
+        }
+        for (const id of Object.keys(PANEL_META)) {
+            document.getElementById(id + '-table').hidden = id !== panelId;
+        }
+        if (this.displayedPanel !== panelId) {
+            this.renderValueBoxes(panelId, panel);
+            this.renderOutcomePanel(panelId, panel);
+            document.getElementById('panel-table-heading').textContent = meta.tableHeading;
+            this.updateDownloads(meta, panel, release.congress);
+            this.displayedPanel = panelId;
+        }
 
-        this.renderValueBoxes(panelId, panel);
-        this.renderOutcomePanel(panelId, panel);
-
-        // The map + districts/recipients row belongs to the confirmed panel;
-        // the DOGE panel is just the claims record (outcome bar + table).
-        this.setMainContentVisibility(meta.hasMap);
-        if (meta.hasMap) this.renderSummaryTables(panelId, panel);
-
-        this.setChartVisibility(panelId);
-        this.renderPanelTable(panelId, panel);
-        this.updateDownloadLink(meta);
+        if (!this.renderedPanels.has(panelId)) {
+            const table = new DataTable(panelId + '-table', { pageSize: 25, pagination: true, className: 'table' });
+            if (meta.hasMap) {
+                this.renderTerminationsTable(table, panel);
+                this.initSummaryTables(panel);
+            } else {
+                this.renderDogeTable(table, panel);
+            }
+            this.renderedPanels.add(panelId);
+        }
+        if (meta.hasMap) {
+            this.showMapAndTimeline(panel, release.congress);
+            this.showFyChart(release);
+        }
         this.announcePanel(meta, panel);
     }
 
@@ -465,170 +389,120 @@ class CancellationsDashboard {
         }
     }
 
-    /**
-     * Show or hide the whole map + summary-tables row
-     *
-     * [hidden] is authoritative (base.css), so no display rule on the row or
-     * its children can resurrect it.
-     */
-    setMainContentVisibility(visible) {
-        const row = document.getElementById('main-content-row');
-        if (row) row.hidden = !visible;
+    initSummaryTables(panel) {
+        const rendered = new Set();
+        const show = id => {
+            if (!document.getElementById(id).offsetWidth || rendered.has(id)) return;
+            const byDistrict = id === 'districts-panel';
+            const key = byDistrict ? '_district' : '_recipient';
+            const groups = groupBy(panel.rows.filter(row => row[key]), key);
+            const pairs = Object.entries(groups).map(([name, rows]) => [
+                byDistrict ? name : recipientCellText(name, placeLine(rows[0])), rows.length
+            ]);
+            const column = byDistrict ? {
+                name: 'District', id: 'district',
+                formatter: cell => DISTRICT_CODE_RE.test(cell)
+                    ? gridjs.html(`<a href="#${cell}" class="district-link">${cell}</a>`)
+                    : cell
+            } : {
+                name: 'Recipient', id: 'recipient', width: '70%', formatter: stackedCellFormatter
+            };
+            const table = new DataTable(byDistrict ? 'districts-table' : 'recipients-table', {
+                pagination: false, height: 400, fixedHeader: true
+            });
+            table.render([column, { name: PANEL_META.cancellations.unitLabel, id: 'count' }], sortGroupedCounts(pairs));
+            rendered.add(id);
+        };
+        const tabs = new CardTabs('table-tabs', { onTabChange: show });
+        tabs.init();
+        show(tabs.currentTab);
+        // The rollups also become visible when a narrow screen is widened.
+        this.summaryResize = new ResizeObserver(() => show(tabs.currentTab));
+        this.summaryResize.observe(document.getElementById('table-tabs'));
     }
 
-    /**
-     * Districts/Recipients summary tables over the active panel's rows
-     *
-     * Both normalizers emit `_district`/`_recipient`, so the aggregation is
-     * panel-agnostic; only the count column's unit label differs.
-     */
-    renderSummaryTables(panelId, panel) {
-        const unitHeader = PANEL_META[panelId].unitLabel;
-
-        // Sorted [key, count] pairs for a derived field
-        const countBy = (rows, key) => Object.entries(groupBy(rows.filter((r) => r[key]), key))
-            .map(([k, group]) => [k, group.length]);
-
-        this.districtsTable.render(
-            [
-                {
-                    name: 'District',
-                    id: 'district',
-                    formatter: (cell) => {
-                        if (!DISTRICT_CODE_RE.test(cell)) return cell;
-                        return gridjs.html(`<a href="#${cell}" class="district-link">${cell}</a>`);
-                    }
-                },
-                { name: unitHeader, id: 'count' }
-            ],
-            sortGroupedCounts(countBy(panel.rows, '_district'))
-        );
-
-        // Recipients aggregate by name but display the two-line NAME +
-        // CITY, ST cell; an organization's location comes from its first row.
-        const recipientData = Object.entries(groupBy(panel.rows.filter((r) => r._recipient), '_recipient'))
-            .map(([name, group]) => [recipientCellText(name, placeLine(group[0])), group.length])
-            .sort((a, b) => b[1] - a[1]);
-
-        this.recipientsTable.render(
-            [
-                {
-                    name: 'Recipient',
-                    id: 'recipient',
-                    width: '70%',
-                    formatter: stackedCellFormatter
-                },
-                { name: unitHeader, id: 'count' }
-            ],
-            recipientData
-        );
-    }
-
-    /**
-     * The monthly timeline and FY chart belong to the confirmed panel only
-     */
-    setChartVisibility(panelId) {
-        const isConfirmed = panelId === 'cancellations';
-
-        const timelineCard = document.getElementById('timeline-card');
-        if (timelineCard) timelineCard.hidden = !isConfirmed;
-
-        const fyCard = document.getElementById('fy-card');
-        if (fyCard) fyCard.hidden = !isConfirmed;
-
-        if (isConfirmed) {
-            this.renderTimeline();
-            // Re-render, not just unhide: a chart first drawn into a hidden
-            // container measured a fallback width, so its band scale is laid
-            // out for the wrong size until it is redrawn at the real one.
-            this.renderFyChart();
+    async showMapAndTimeline(panel, congress) {
+        if (this.timeline) return;
+        try {
+            await loadLibrary('d3');
+            if (this.router.getCurrentRoute() !== 'cancellations' || this.timeline) return;
+            this.initTimeline(panel.terminated);
+            await this.initMap(panel.rows, congress);
+        } catch (error) {
+            console.warn('Chart library unavailable:', error.message);
+            document.getElementById('choropleth-map').textContent = 'District map unavailable.';
+            document.getElementById('timeline-chart').textContent = 'Monthly chart unavailable.';
         }
     }
 
-    /* ------------------------------------------------------------------ *
-     *  Charts
-     * ------------------------------------------------------------------ */
-
-    initCharts() {
-        this.timeline = new TimelineChart('timeline-chart', {
-            ariaLabel: 'Confirmed termination actions by month'
-        });
-        this.fyChart = new FyChart('fy-chart', {
-            ariaLabel: 'NASA awards terminated for convenience by fiscal year, all NASA',
-            barColor: 'var(--red-500)'
+    initTimeline(terminated) {
+        const { months } = monthlyCounts(terminated);
+        const items = months.map(({ month, count }) => ({
+            key: month, count, label: formatIsoMonthShort(month), title: formatIsoMonthLong(month)
+        }));
+        this.timeline = new CountChart('timeline', items, {
+            ariaLabel: 'Confirmed termination actions by month', countLabel: 'Actions',
+            minLabelSpace: 46, emptyMessage: 'No dated actions in this view.'
         });
     }
 
-    renderTimeline() {
-        if (!this.timeline) return;
-
-        // Terminated rows only: the chart's subject is termination actions, so
-        // a descoped award has no month to contribute to it.
-        const { months } = monthlyCounts(this.panels.cancellations.terminated);
-        this.timeline.render(months, {
-            metric: 'count',
-            barColor: 'var(--red-500)',
-            countLabel: 'Actions'
-        });
+    async showFyChart(release) {
+        if (this.fyChart) return;
+        const asOf = release.files?.cancellations_for_convenience_awards_by_fiscal_year?.lastUpdated;
+        const dateLabel = document.getElementById('fy-as-of');
+        const sourceDate = parseIsoDateUTC(asOf) === null ? '' : formatIsoDayLong(asOf);
+        dateLabel.textContent = sourceDate ? `Series updated ${sourceDate}.` : 'Source date unavailable.';
+        const container = document.getElementById('fy-chart');
+        try {
+            if (!sourceDate) throw new Error('Missing fiscal-year source date');
+            this.fyRequest ??= fetchText(prefixFileUrl(DATA_URLS.fyAwards, asOf))
+                .then(csv => parseFyAwards(parseCSV(csv), { asOf }));
+            const [series] = await Promise.all([this.fyRequest, loadLibrary('d3')]);
+            if (this.router.getCurrentRoute() !== 'cancellations' || this.fyChart) return;
+            const partial = series.find(item => item.partial);
+            if (partial) dateLabel.textContent += ` FY ${partial.fy} is partial.`;
+            const items = series.map(({ fy, count, partial }) => ({
+                key: fy, label: String(fy), count, partial,
+                title: `FY ${fy}` + (partial ? ` (partial as of ${sourceDate})` : '')
+            }));
+            this.fyChart = new CountChart('fy', items, {
+                ariaLabel: 'NASA awards terminated for convenience by fiscal year, all NASA. ' + dateLabel.textContent,
+                countLabel: 'Awards terminated', minLabelSpace: 34,
+                emptyMessage: 'Fiscal-year award counts are unavailable.'
+            });
+        } catch (error) {
+            this.fyRequest = null;
+            if (this.router.getCurrentRoute() === 'cancellations') {
+                container.textContent = 'Fiscal-year award counts are unavailable.';
+                console.warn('Fiscal-year chart unavailable:', error.message);
+            }
+        }
     }
 
-    /**
-     * FY chart is static (one series, one file) — rendered once at init
-     */
-    renderFyChart() {
-        if (!this.fyChart) return;
-        this.fyChart.render(this.fyItems, { countLabel: 'Awards terminated' });
-    }
-
-    /* ------------------------------------------------------------------ *
-     *  Map
-     * ------------------------------------------------------------------ */
-
-    /**
-     * Construct the map and start its geojson download
-     *
-     * Deliberately does NOT set data — init() awaits the returned promise
-     * after the panels are on screen, then calls setData once. Bubble clicks
-     * route to the district page through the component's own click contract.
-     *
-     * @returns {Promise<void>} Resolves when the base map has rendered
-     */
-    initMap() {
-        this.map = new ChoroplethMap('choropleth-map', {
-            colorScale: 'cancellations',
-            level: 'district',
-            showLegend: false
+    async initMap(rows, congress) {
+        const map = new ChoroplethMap('choropleth-map', {
+            colorScale: 'cancellations', level: 'district', showStateBoundaries: true,
+            showLegend: false,
+            ariaLabel: 'Affected NASA awards by U.S. congressional district, sized by award count'
         });
-        this.map.setDistrictClickHandler((districtCode) => {
-            this.router.navigate(districtCode);
-        });
-
-        return this.map.init(DATA_URLS.districts);
-    }
-
-    /* ------------------------------------------------------------------ *
-     *  Tables
-     * ------------------------------------------------------------------ */
-
-    initSummaryTables() {
-        const options = { pagination: false, height: 400, fixedHeader: true };
-        this.districtsTable = new DataTable('districts-table', options);
-        this.recipientsTable = new DataTable('recipients-table', options);
-        this.panelTable = new DataTable('panel-table', {
-            pageSize: 25,
-            pagination: true,
-            className: 'table'
-        });
-    }
-
-    renderPanelTable(panelId, panel) {
-        const headingEl = document.getElementById('panel-table-heading');
-        if (headingEl) headingEl.textContent = PANEL_META[panelId].tableHeading;
-
-        if (panelId === 'doge') {
-            this.renderDogeTable(panel);
-        } else {
-            this.renderTerminationsTable(panel);
+        map.setDistrictClickHandler(code => this.router.navigate(code));
+        const counts = {};
+        const hoverInfo = {};
+        for (const [geoid, awards] of Object.entries(groupBy(rows.filter(row => row._geoid), '_geoid'))) {
+            counts[geoid] = awards.length;
+            hoverInfo[geoid] = `<strong>${escapeHtml(awards[0]._district)}</strong><br>${pluralCount(awards.length, 'affected award')}`;
+        }
+        map.setData(counts, hoverInfo);
+        try {
+            await map.init(congressFileUrl(DATA_URLS.districts, congress));
+            if (map.svg) {
+                const caption = document.getElementById('map-congress');
+                caption.textContent = `District boundaries for Congress ${congress}`;
+                caption.hidden = false;
+            }
+        } catch (error) {
+            console.error('Cancellations map unavailable:', error);
+            map.showError('District boundaries are unavailable. Please try refreshing the page.');
         }
     }
 
@@ -640,13 +514,13 @@ class CancellationsDashboard {
      *    id; its link URL rides in a hidden data-carrier column, located by
      *    id (never by a hardcoded index)
      */
-    renderTerminationsTable(panel) {
+    renderTerminationsTable(table, panel) {
         const columns = [
             {
                 name: 'Award ID',
                 id: 'award_id',
                 formatter: (cell, row) => gridjs.html(
-                    renderAwardLink(cell, row.cells[URL_COL.terminations].data)
+                    renderAwardLink(cell, row.cells[urlColumn].data)
                 )
             },
             {
@@ -661,7 +535,7 @@ class CancellationsDashboard {
                 formatter: (cell) => gridjs.html(cell)
             },
             { name: 'District', id: 'district', hideOnMobile: true },
-            { name: 'Obligated', id: 'obligated', hideOnMobile: true },
+            { name: 'Obligated', id: 'obligated', hideOnMobile: true, ...MONEY_COLUMN },
             { name: 'url', id: 'url', hidden: true },
             {
                 name: 'Description',
@@ -670,22 +544,22 @@ class CancellationsDashboard {
                 width: '30%'
             }
         ];
-        URL_COL.terminations = columns.findIndex((c) => c.id === 'url');
+        const urlColumn = columns.findIndex((c) => c.id === 'url');
 
         const data = sortAwardsByActionDateDesc(panel.rows).map((row) => [
             row.award_id,
             recipientCellText(row._recipient, placeLine(row)),
             renderBadgeCell(terminationBadgeModel(row), row.action_date),
             row._district || MISSING,
-            row._obligated !== null ? formatCurrency(row._obligated, false) : MISSING,
+            row._obligated,
             usaspendingUrl(row),
             truncateText(row.transaction_description || row.award_description || '', TABLE_DESCRIPTION_CHARS)
         ]);
 
-        this.panelTable.render(columns, data);
+        table.render(columns, data);
     }
 
-    renderDogeTable(panel) {
+    renderDogeTable(table, panel) {
         const columns = [
             {
                 name: 'Recipient',
@@ -693,7 +567,7 @@ class CancellationsDashboard {
                 width: '22%',
                 formatter: stackedCellFormatter
             },
-            { name: 'Claimed savings', id: 'savings' },
+            { name: 'Claimed savings', id: 'savings', ...MONEY_COLUMN },
             {
                 // What the federal record shows, on the same four-way rubric as
                 // the summary bar. DOGE's own label for the award is not a
@@ -708,11 +582,11 @@ class CancellationsDashboard {
                 id: 'awardId',
                 hideOnMobile: true,
                 formatter: (cell, row) => gridjs.html(
-                    cell === MISSING ? cell : renderAwardLink(cell, row.cells[URL_COL.doge].data)
+                    cell === MISSING ? cell : renderAwardLink(cell, row.cells[urlColumn].data)
                 )
             },
             { name: 'url', id: 'url', hidden: true },
-            { name: 'Current obligation', id: 'obligation', hideOnMobile: true },
+            { name: 'Current obligation', id: 'obligation', hideOnMobile: true, ...MONEY_COLUMN },
             {
                 name: 'Description',
                 id: 'description',
@@ -720,26 +594,32 @@ class CancellationsDashboard {
                 width: '25%'
             }
         ];
-        URL_COL.doge = columns.findIndex((c) => c.id === 'url');
+        const urlColumn = columns.findIndex((c) => c.id === 'url');
 
         const data = panel.rows.map((row) => [
             recipientCellText(row._recipient, placeLine(row)),
-            row._savings !== null && row._savings !== 0
-                ? formatCurrency(row._savings, false)
-                : MISSING,
+            row._savings || null,
             renderBadgeCell(claimBadgeModel(row), row.latest_action_date),
             row.generated_award_id ? (row.doge_award_id || row.generated_award_id) : MISSING,
             usaspendingUrl(row),
-            row._obligation !== null ? formatCurrency(row._obligation, false) : MISSING,
+            row._obligation,
             truncateText(row.latest_description || '', TABLE_DESCRIPTION_CHARS)
         ]);
 
-        this.panelTable.render(columns, data);
+        table.render(columns, data);
     }
 
-    updateDownloadLink(meta) {
-        const link = document.getElementById('panel-download');
-        if (link) link.href = meta.downloadUrl;
+    updateDownloads(meta, panel, congress) {
+        const links = meta.downloads
+            .filter(({ url }) => url !== DATA_URLS.descoped || panel.hasDescopedFile)
+            .map(({ label, url }) => {
+                const link = document.createElement('a');
+                link.textContent = label;
+                link.href = congressFileUrl(url, congress);
+                link.download = '';
+                return link;
+            });
+        document.getElementById('panel-downloads').replaceChildren(...links);
     }
 
     announcePanel(meta, panel) {
@@ -753,59 +633,20 @@ class CancellationsDashboard {
      *  District pages (dataset-independent)
      * ------------------------------------------------------------------ */
 
-    showDistrictSummary(districtCode) {
-        window.scrollTo(0, 0);
-
-        const pageTabs = document.getElementById('page-tabs');
-        if (pageTabs) pageTabs.style.display = 'none';
-
-        document.querySelectorAll('.tab-content').forEach((el) => {
-            el.classList.remove('active');
-        });
-
-        const districtSummary = document.getElementById('district-summary');
-        if (districtSummary) districtSummary.classList.add('active');
-
-        this.renderDistrictPage(districtCode);
-    }
-
-    hideDistrictSummary() {
-        const pageTabs = document.getElementById('page-tabs');
-        if (pageTabs) pageTabs.style.display = '';
-
-        const districtSummary = document.getElementById('district-summary');
-        if (districtSummary) districtSummary.classList.remove('active');
-    }
-
     /**
      * Render one district's page: both datasets, as labelled groups
      *
      * One URL means one thing: a #CA-37 link shows the same page no matter
      * which panel the sharer was on.
      */
-    renderDistrictPage(districtCode) {
-        const titleEl = document.getElementById('district-title');
+    renderDistrictPage(districtCode, awards, claims) {
         const statsEl = document.getElementById('district-summary-stats');
         const staticLink = document.getElementById('district-static-link');
         const container = document.getElementById('district-groups');
-        if (!titleEl || !container) return;
-
-        titleEl.textContent = `Congressional District ${districtCode}`;
-
-        // Data may not be loaded yet on a cold deep link; init() replays.
-        if (!this.panels) {
-            container.innerHTML = '';
-            if (statsEl) statsEl.textContent = 'Loading…';
-            if (staticLink) staticLink.hidden = true;
-            return;
-        }
-
-        const inDistrict = (panelId) => this.panels[panelId].rows.filter(
-            (row) => row._district === districtCode
-        );
+        const inDistrict = panel => panel.rows.filter(row => row._district === districtCode);
         const groupSpecs = [
-            ['cancellations', inDistrict('cancellations'), (row) => this.renderTerminationCard(row)],
-            ['doge', inDistrict('doge'), (row) => this.renderClaimCard(row)]
+            ['cancellations', inDistrict(awards), row => this.renderTerminationCard(row)],
+            ['doge', inDistrict(claims), row => this.renderClaimCard(row)]
         ];
 
         if (statsEl) {
@@ -950,52 +791,8 @@ class CancellationsDashboard {
         });
     }
 
-    /* ------------------------------------------------------------------ *
-     *  Chrome
-     * ------------------------------------------------------------------ */
-
-    /**
-     * Fill the persistent freshness line from metadata.json
-     *
-     * Reads only the top-level `lastUpdated`, which both the new per-file
-     * shape and the legacy flat shape carry. On failure the date reads as
-     * absent — never today's date, which would fake freshness.
-     */
-    async updateLastUpdated() {
-        const el = document.getElementById('last-updated');
-        if (!el) return;
-
-        try {
-            const response = await fetch('../data/cancellations/metadata.json');
-            if (response.ok) {
-                const metadata = await response.json();
-                if (metadata.lastUpdated) {
-                    const date = new Date(metadata.lastUpdated + 'T00:00:00');
-                    el.textContent = formatDate(date, 'long');
-                    return;
-                }
-            }
-        } catch (e) {
-            console.warn('Could not fetch metadata.json:', e);
-        }
-
-        el.textContent = MISSING;
-    }
-
-    showError(message) {
-        const mapContainer = document.getElementById('choropleth-map');
-        if (mapContainer) {
-            mapContainer.innerHTML = `
-                <div class="error-message">
-                    <p><strong>Error loading dashboard:</strong></p>
-                    <p>${escapeHtml(message)}</p>
-                    <p>Please try refreshing the page.</p>
-                </div>
-            `;
-        }
-    }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+globalThis.document?.addEventListener('DOMContentLoaded', () => {
     new CancellationsDashboard().init();
 });

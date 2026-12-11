@@ -7,19 +7,9 @@ import {
     yTicks
 } from '../docs/cancellations/js/chart-common.js';
 
-// These four helpers were lifted out of timeline-chart.js and fy-chart.js, which
-// had grown near-verbatim copies of each of them. The charts themselves need a
-// DOM and the `d3` global to exercise, so these tests pin the extracted geometry
-// directly — that is where the duplication used to drift.
-//
-// The two call sites differ in exactly one argument: the minimum horizontal
-// space an x-axis label needs. fy-chart passes 34 ('YYYY'), timeline-chart
-// passes 46 ('Feb ’25'). Both values are covered below.
-
-/** Minimum label space used by fy-chart.js */
+// Axis labels need different widths for fiscal years and calendar months.
 const FY_LABEL_SPACE = 34;
 
-/** Minimum label space used by timeline-chart.js */
 const TIMELINE_LABEL_SPACE = 46;
 
 /**

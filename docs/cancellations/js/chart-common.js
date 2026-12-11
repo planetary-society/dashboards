@@ -1,12 +1,7 @@
 /**
  * Shared Chart Helpers
  *
- * The pieces the dashboard's D3 bar charts (timeline-chart.js, fy-chart.js)
- * have in common: timezone-safe date-label formatting, the bar/axis geometry
- * both charts compute identically, and the container-scoped hover tooltip.
- * Each chart keeps its own scales, marks, axes, and tooltip *content*; only the
- * machinery lives here. A full base class would be over-abstraction — the
- * render pipelines genuinely differ.
+ * Calendar labels, geometry and hover tooltips for the monthly and fiscal-year count charts.
  *
  * Formatters split date strings rather than handing them to `new Date`, whose
  * local-timezone parsing of date-only strings shifts them by a day.
@@ -74,17 +69,6 @@ export function formatIsoDayLong(value) {
     if (!index || !Number.isInteger(day)) return String(value || '');
 
     return `${MONTH_NAMES[index]} ${day}, ${year}`;
-}
-
-/**
- * Format a Date (e.g. a D3 tick) as 'Feb ’25' using its UTC parts
- * @param {Date} date - Tick date
- * @returns {string} Abbreviated month and two-digit year
- */
-export function formatUtcMonthShort(date) {
-    const year = String(date.getUTCFullYear());
-
-    return `${MONTH_ABBR[date.getUTCMonth() + 1]} ’${year.slice(-2)}`;
 }
 
 /** Default minimum horizontal gap between bars, in px */

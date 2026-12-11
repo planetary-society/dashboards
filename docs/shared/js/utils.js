@@ -13,10 +13,13 @@ import { STATE_FIPS_MAP } from './constants.js';
  * @returns {Array<Object>} Array of row objects with header keys
  */
 export function parseCSV(csvText) {
-    const records = tokenizeCSV(csvText);
-    if (records.length === 0) return [];
+    return parseCSVWithHeaders(csvText).rows;
+}
 
-    const headers = records[0].map(header => header.trim());
+/** Preserve a CSV's schema even when the producer publishes zero data rows. */
+export function parseCSVWithHeaders(csvText) {
+    const records = tokenizeCSV(csvText);
+    const headers = (records[0] || []).map(header => header.trim());
     const rows = [];
 
     for (let i = 1; i < records.length; i++) {
@@ -30,7 +33,7 @@ export function parseCSV(csvText) {
         rows.push(row);
     }
 
-    return rows;
+    return { headers, rows };
 }
 
 /**
@@ -321,22 +324,23 @@ export function impactReportUrl(
 }
 
 /**
- * Prefix a file URL's basename with the Congress number when given
+ * Prefix a file URL's basename with a release identifier when given
  * (e.g., `../data/us_congressional_districts.geojson` →
  * `../data/119-us_congressional_districts.geojson`).
  * @param {string} url - Base file URL
- * @param {number|string|null} [congress] - Optional Congress number prefix (e.g., 119)
- * @returns {string} Prefixed URL, or `url` unchanged when `congress` is null/empty
+ * @param {number|string|null} [prefix] - Congress number or source date
+ * @returns {string} Prefixed URL, or the original URL when no prefix is given
  */
-export function congressFileUrl(url, congress = null) {
-    if (congress == null || congress === '') return url;
+export function prefixFileUrl(url, prefix = null) {
+    if (prefix == null || prefix === '') return url;
     const slash = url.lastIndexOf('/');
     return slash === -1
-        ? `${congress}-${url}`
-        : `${url.slice(0, slash + 1)}${congress}-${url.slice(slash + 1)}`;
+        ? `${prefix}-${url}`
+        : `${url.slice(0, slash + 1)}${prefix}-${url.slice(slash + 1)}`;
 }
 
-/** Alias for congressFileUrl, used for science summary CSV paths */
+export const congressFileUrl = prefixFileUrl;
+/** Alias used for science summary CSV paths */
 export const scienceCsvUrl = congressFileUrl;
 
 /**

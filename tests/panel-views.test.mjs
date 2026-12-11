@@ -58,8 +58,8 @@ function dogeStatsFixture(overrides = {}) {
         claimedSavings: 78_600_000,
         claimedOnActive: 11_800_000,
         noFigureCount: 62,
-        calculatedSavings: 16_400_000,
-        calculatedSavingsCount: 71,
+        unobligatedValue: 16_400_000,
+        unobligatedValueCount: 71,
         terminated: 89,
         unmatched: 4,
         checkedDate: '2026-08-20',
@@ -119,7 +119,7 @@ function textOf(html) {
 test('PANEL_META entries are complete', () => {
     for (const [id, meta] of Object.entries(PANEL_META)) {
         // A panel must always name itself, its row unit and its download.
-        for (const key of ['label', 'unitLabel', 'downloadUrl']) {
+        for (const key of ['label', 'unitLabel']) {
             assert.equal(typeof meta[key], 'string', `${id}.${key} should be a string`);
             assert.ok(meta[key].length > 0, `${id}.${key} should be non-empty`);
         }
@@ -130,9 +130,10 @@ test('PANEL_META entries are complete', () => {
     }
 });
 
-test('PANEL_META download URLs point at the two source files', () => {
-    assert.ok(PANEL_META.cancellations.downloadUrl.endsWith('terminations.csv'));
-    assert.ok(PANEL_META.doge.downloadUrl.endsWith('doge_claims.csv'));
+test('each table offers a labelled download for every source it displays', () => {
+    const downloads = id => PANEL_META[id].downloads.map(({ label, url }) => [label, url.split('/').pop()]);
+    assert.deepEqual(downloads('cancellations'), [['Terminations CSV', 'terminations.csv'], ['Descoped CSV', 'descoped.csv']]);
+    assert.deepEqual(downloads('doge'), [['DOGE claims CSV', 'doge_claims.csv']]);
 });
 
 test('PANEL_META gives a map to the confirmed panel only', () => {
@@ -314,10 +315,11 @@ test('the claimed-savings caveat survives even with nothing else to say', () => 
     assert.ok(note.length > 0, 'the caveat must never disappear entirely');
 });
 
-test('the calculated-savings note says how it is derived and how many claims it covers', () => {
+test('the unobligated-value note says how it is derived and how many claims it covers', () => {
     const note = dogeNoteFor('$16.4M');
 
     // Named by what it subtracts, not by a sentence this suite pins
+    assert.match(note, /expired on schedule/i, note);
     assert.match(note, /ceiling/i, note);
     assert.match(note, /obligat/i, note);
     assert.ok(note.includes('71'), note);

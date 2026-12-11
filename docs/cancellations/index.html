@@ -8,7 +8,7 @@
     </title>
     <meta
       name="description"
-      content="179 NASA awards terminated since January 2025 — $2.8B across 79 congressional districts, plus 112 DOGE claims checked against the federal record."
+      content="180 NASA awards terminated since January 2025 — $2.8B across 81 congressional districts, plus 112 DOGE claims checked against the federal record."
     />
     <meta name="author" content="Casey Dreier/The Planetary Society" />
     <meta name="theme-color" content="#037cc2" />
@@ -51,7 +51,7 @@
     />
     <meta
       name="twitter:description"
-      content="179 NASA awards terminated since January 2025 — $2.8B across 79 congressional districts, plus 112 DOGE claims checked against the federal record."
+      content="180 NASA awards terminated since January 2025 — $2.8B across 81 congressional districts, plus 112 DOGE claims checked against the federal record."
     />
     <meta
       name="twitter:image"
@@ -71,7 +71,7 @@
     />
     <meta
       property="og:description"
-      content="179 NASA awards terminated since January 2025 — $2.8B across 79 congressional districts, plus 112 DOGE claims checked against the federal record."
+      content="180 NASA awards terminated since January 2025 — $2.8B across 81 congressional districts, plus 112 DOGE claims checked against the federal record."
     />
     <meta
       property="og:image"
@@ -231,7 +231,8 @@
 
     <!-- Grid.js CSS -->
     <link
-      href="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/theme/mermaid.min.css"
+      id="grid-theme"
+      data-href="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/theme/mermaid.min.css"
       rel="stylesheet"
     />
 
@@ -242,8 +243,7 @@
     <link rel="stylesheet" href="../shared/css/layout.css" />
     <link rel="stylesheet" href="../shared/css/tables.css" />
 
-    <!-- Cancellations-specific styles (panel layout, outcome bar, FY chart,
-         mobile map override) -->
+    <!-- Cancellations-specific panel, chart and table styles -->
     <link rel="stylesheet" href="css/panels.css" />
 
     <!-- Fathom Analytics -->
@@ -299,110 +299,105 @@
       <section id="summary-tab" class="tab-content active">
         <!-- Screen-reader announcement of panel switches -->
         <p id="panel-announcer" class="sr-only" aria-live="polite"></p>
+        <p id="panel-status" role="status">Loading awards…</p>
+        <div id="panel-content" hidden>
 
-        <!-- Value Boxes -->
-        <div id="value-boxes" class="value-boxes-row">
-          <!-- Populated by JavaScript -->
-        </div>
+          <!-- Value Boxes -->
+          <div id="value-boxes" class="value-boxes-row">
+            <!-- Populated by JavaScript -->
+          </div>
 
-        <!-- DOGE claims vs outcomes (DOGE panel only) -->
-        <div id="outcome-card" class="card evidence-card" hidden>
-          <div class="card-body">
-            <h2 id="outcome-heading" class="evidence-heading">
-              What became of DOGE's claims
-            </h2>
-            <div id="outcome-body">
-              <!-- Populated by JavaScript (renderOutcomePanel) -->
+          <!-- DOGE claims vs outcomes (DOGE panel only) -->
+          <div id="outcome-card" class="card evidence-card" hidden>
+            <div class="card-body">
+              <h2 id="outcome-heading" class="evidence-heading">
+                What became of DOGE's claims
+              </h2>
+              <div id="outcome-body">
+                <!-- Populated by JavaScript (renderOutcomePanel) -->
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Main Content: Map + Tables -->
-        <div id="main-content-row" class="main-content-row">
-          <!-- Map Column -->
-          <div class="map-container">
-            <div class="card card--transparent">
-              <div class="card-body">
-                <div id="choropleth-map">
-                  <div class="loading">
-                    <div class="loading-spinner"></div>
+          <!-- Main Content: Map + Tables -->
+          <div id="main-content-row" class="main-content-row">
+            <!-- Map Column -->
+            <div class="map-container">
+              <div class="card card--transparent">
+                <div class="card-body">
+                  <div id="choropleth-map">
+                    <div class="loading">
+                      <div class="loading-spinner"></div>
+                    </div>
+                  </div>
+                  <p id="map-congress" class="text-muted" hidden></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tables Column -->
+            <div class="tables-container">
+              <div class="card">
+                <nav id="table-tabs" class="card-tabs">
+                  <button class="card-tab active" data-tab="districts-panel">
+                    By Congressional District
+                  </button>
+                  <button class="card-tab" data-tab="recipients-panel">
+                    By Recipient
+                  </button>
+                </nav>
+                <div class="card-body">
+                  <div id="districts-panel" class="card-tab-content active">
+                    <div id="districts-table"></div>
+                  </div>
+                  <div id="recipients-panel" class="card-tab-content">
+                    <div id="recipients-table"></div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Tables Column -->
-          <div class="tables-container">
-            <div class="card">
-              <nav id="table-tabs" class="card-tabs">
-                <button class="card-tab active" data-tab="districts-panel">
-                  By Congressional District
-                </button>
-                <button class="card-tab" data-tab="recipients-panel">
-                  By Recipient
-                </button>
-              </nav>
-              <div class="card-body">
-                <div id="districts-panel" class="card-tab-content active">
-                  <div id="districts-table"></div>
-                </div>
-                <div id="recipients-panel" class="card-tab-content">
-                  <div id="recipients-table"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Monthly timeline (Confirmed panel): when the terminations landed -->
-        <div id="timeline-card" class="card timeline-card">
-          <div class="timeline-header">
-            <span id="timeline-subtitle" class="timeline-subtitle">
-              Award terminations by month since January 2025
-            </span>
-          </div>
-          <div class="card-body">
-            <div id="timeline-chart"></div>
-          </div>
-        </div>
-
-        <!-- Awards terminated for convenience by fiscal year (Confirmed panel).
-             One adjudicated count per year, each award counted once. The chart
-             itself draws no title; the heading below labels it, and the
-             reconciliation with the panel's award list — wider universe, all
-             administrations, October–September years — lives in About. -->
-        <div id="fy-card" class="card timeline-card">
-          <div class="card-body">
+          <!-- Monthly timeline (Confirmed panel): when the terminations landed -->
+          <div id="timeline-card" class="card timeline-card">
             <div class="timeline-header">
-              <span id="fy-subtitle" class="timeline-subtitle">
-                Annual NASA terminations for convenience, by fiscal year
+              <span id="timeline-subtitle" class="timeline-subtitle">
+                Award terminations by month since January 2025
               </span>
             </div>
-            <div id="fy-chart"></div>
-          </div>
-        </div>
-
-        <!-- Representative awards (enabled in a later polish phase) -->
-        <section id="spotlight-strip" class="spotlight-strip" hidden>
-          <h2 class="spotlight-heading">Representative awards</h2>
-          <div id="spotlight-cards" class="spotlight-grid">
-            <!-- Populated by JavaScript (renderSpotlights) -->
-          </div>
-        </section>
-
-        <!-- Per-panel data table -->
-        <div id="panel-table-card" class="card">
-          <div class="info-bar">
-            <span id="panel-table-heading" class="info-bar-text"></span>
-            <div class="info-bar-links">
-              Download as
-              <a id="panel-download" href="#" download>CSV</a>
+            <div class="card-body">
+              <div id="timeline-chart"></div>
             </div>
           </div>
-          <div class="card-body">
-            <div class="contracts-table-container">
-              <div id="panel-table"></div>
+
+          <!-- Awards terminated for convenience by fiscal year (Confirmed panel).
+               One adjudicated count per year, each award counted once. The chart
+               itself draws no title; the heading below labels it, and the
+               reconciliation with the panel's award list — wider universe, all
+               administrations, October–September years — lives in About. -->
+          <div id="fy-card" class="card timeline-card">
+            <div class="card-body">
+              <div class="timeline-header">
+                <span id="fy-subtitle" class="timeline-subtitle">
+                  Annual NASA terminations for convenience, by fiscal year
+                </span>
+                <span id="fy-as-of" class="text-muted"></span>
+              </div>
+              <div id="fy-chart"></div>
+            </div>
+          </div>
+
+          <!-- Per-panel data table -->
+          <div id="panel-table-card" class="card">
+            <div class="info-bar">
+              <span id="panel-table-heading" class="info-bar-text"></span>
+              <div id="panel-downloads" class="info-bar-links"></div>
+            </div>
+            <div class="card-body">
+              <div class="contracts-table-container">
+                <div id="cancellations-table" hidden></div>
+                <div id="doge-table" hidden></div>
+              </div>
             </div>
           </div>
         </div>
@@ -428,7 +423,7 @@
             <h2 class="district-title" id="district-title"></h2>
           </div>
           <div class="info-bar">
-            <p id="district-summary-stats" class="district-summary-stats"></p>
+            <p id="district-summary-stats" class="district-summary-stats" role="status"></p>
             <!-- Reciprocal of the baked district pages' "interactive
                  dashboard" link; JS fills the href and unhides it only for
                  districts that have a generated page. -->
@@ -501,6 +496,10 @@
               <p>
                 Claimed savings figures sum DOGE's own reported savings numbers.
                 Not all terminations reported savings.
+                Unobligated value measures the difference between award ceilings
+                and recorded obligations. Awards that expired on schedule also
+                contribute to that difference. Actual savings would require knowing
+                what NASA would have spent if an award had continued.
               </p>
 
               <h3>What's an Award?</h3>
@@ -548,15 +547,26 @@
                 Each award is counted once, in the federal fiscal year the
                 termination was issued. Terminations later reversed or vacated
                 are removed, and terminations for cause are not counted.
+                This historical series covers full federal fiscal years starting
+                October 1, including dates before tracking began in January 2025.
+                The chart shows the date of its own source file, which is
+                refreshed separately from the award list.
               </p>
 
               <h3>Data Sources &amp; Downloads</h3>
               <ul>
                 <li>
                   <strong>USAspending.gov</strong> &mdash; The authoritative
-                  federal spending database. All award details (recipient names,
-                  funding amounts, dates, locations, congressional districts)
-                  come from this source.
+                  federal spending database provides recipient names, funding
+                  amounts, dates and reported locations.
+                </li>
+                <li>
+                  <strong>Congressional districts</strong> &mdash; The tracker
+                  matches locations to Census district boundaries. For the
+                  Congress selected in the dashboard metadata, the map uses
+                  the work site&rsquo;s district when available, then the
+                  recipient&rsquo;s district. Awards with neither district
+                  remain in the totals but do not appear on the map.
                 </li>
                 <li>
                   <strong>DOGE's published list</strong> &mdash; The savings
@@ -640,12 +650,6 @@
         nonprofit. For questions, contact casey.dreier@planetary.org.
       </p>
     </footer>
-
-    <!-- D3.js -->
-    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-
-    <!-- Grid.js -->
-    <script src="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/gridjs.production.min.js"></script>
 
     <!-- Dashboard Application -->
     <script type="module" src="js/app.js"></script>

@@ -1,9 +1,11 @@
 # GitHub Action Workflow: Daily Dashboard Update
 #
 # This workflow runs daily to:
-# 1. Download the cancellations dashboard CSVs (see DATA_FILES below).
-# 2. Compare them against the deployed copies and update only what changed.
-# 3. Rewrite docs/data/cancellations/metadata.json when data changed.
+# 1. Download the cancellations dashboard CSVs (see DATA_FILES below), all
+#    pinned to one upstream commit, plus its optional output/congress.json.
+# 2. Validate and sync them with scripts/ci/sync-cancellations.mjs, which
+#    writes the changed CSVs, their Congress- or date-prefixed copies, and
+#    docs/data/cancellations/metadata.json.
 # 4. Run the Node test suite, then bake static SEO content (the headline figures
 #    in index.html, per-district pages, sitemap) via scripts/bake-seo.mjs.
 # 5. Commit and push whatever changed.
@@ -15,7 +17,7 @@
 #
 # Every file the dashboard reads is generated upstream, so they are all synced
 # the same way. Adding another means adding one line to DATA_FILES -- the
-# download, compare and metadata steps all iterate that list.
+# download step and the sync script both iterate that list.
 
 name: Daily Dashboard Update
 
@@ -23,7 +25,16 @@ on:
   schedule:
     # runs every day at 10:00 AM Pacific Time (17:00 UTC)
     - cron: '0 17 * * *'
-  workflow_dispatch: # Allows manual triggering
+  workflow_dispatch:
+    inputs:
+      congress:
+        description: 'Congress to publish (blank keeps the deployed selection)'
+        type: string
+        required: false
+
+concurrency:
+  group: cancellations-data-release
+  cancel-in-progress: false
 
 env:
   # Every CSV the dashboard reads, all published to output/ upstream. The
@@ -46,18 +57,27 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Download cancellations CSVs from GitHub
-        id: download
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p tmp_data
           : > tmp_data/dates.tsv
+          SHA=$(gh api "repos/${UPSTREAM_REPO}/commits/main" --jq .sha)
+          BASE="https://raw.githubusercontent.com/${UPSTREAM_REPO}/${SHA}/output"
+          status=$(curl -sSL -o tmp_data/marker-response -w '%{http_code}' "${BASE}/congress.json")
+          case "$status" in
+            200) mv tmp_data/marker-response tmp_data/congress.json ;;
+            404) echo 'Unmarked legacy feed' ;;
+            *) echo "::error::Congress marker download failed (HTTP ${status})"; exit 1 ;;
+          esac
 
           for f in $DATA_FILES; do
             # Date comes from the most recent commit that touched this file upstream
-            DATE=$(gh api "repos/${UPSTREAM_REPO}/commits?path=output/${f}.csv&per_page=1" \
+            DATE=$(gh api "repos/${UPSTREAM_REPO}/commits?sha=${SHA}&path=output/${f}.csv&per_page=1" \
               --jq '.[0].commit.committer.date | split("T")[0]')
 
             if [[ -z "$DATE" ]]; then
@@ -66,80 +86,20 @@ jobs:
             fi
 
             echo "${f}.csv last updated: ${DATE}"
-            # A TSV rather than per-file step outputs: the metadata step reads
+            # A TSV rather than per-file step outputs: the sync script reads
             # this back, so adding a file needs no new plumbing.
             printf '%s\t%s\n' "$f" "$DATE" >> tmp_data/dates.tsv
 
             # curl -f makes a 404 fail the job: a file that vanished upstream
             # must stop the deploy, not quietly ship yesterday's copy.
             curl -fL -o "tmp_data/${f}.csv" \
-              "https://raw.githubusercontent.com/${UPSTREAM_REPO}/main/output/${f}.csv"
+              "${BASE}/${f}.csv"
           done
 
-      - name: Compare and update if changed
-        id: compare
-        run: |
-          mkdir -p docs/data/cancellations
-          CHANGED=false
-
-          for f in $DATA_FILES; do
-            SRC="tmp_data/${f}.csv"
-            DEST="docs/data/cancellations/${f}.csv"
-
-            if [[ -f "$DEST" ]] && cmp -s "$SRC" "$DEST"; then
-              echo "${f}.csv: no changes detected - files are identical"
-            else
-              echo "${f}.csv: changes detected, updating"
-              cp -v "$SRC" "$DEST"
-              CHANGED=true
-            fi
-          done
-
-          echo "changed=${CHANGED}" >> "$GITHUB_OUTPUT"
-          ls -la docs/data/cancellations/
-
-      - name: Update metadata
-        if: steps.compare.outputs.changed == 'true'
-        run: |
-          # Written with json.dump rather than shell string interpolation so the
-          # file is always valid JSON regardless of what the values contain.
-          # Row counts are CSV-aware: the files have CRLF endings and quoted
-          # embedded newlines, so wc -l overcounts.
-          python3 - <<'PY'
-          import csv
-          import json
-          import os
-
-          # The date the page states -- "Data updated {date}" and the JSON-LD
-          # dateModified -- describes the award records behind the headline
-          # figures. The descoped file and the fiscal-year rollup are
-          # regenerated on their own cadences and drive no headline number, so
-          # neither must make the page claim newer award data than it has.
-          HEADLINE_FILES = ("terminations", "doge_claims")
-
-          with open("tmp_data/dates.tsv") as fh:
-              dates = dict(line.rstrip("\n").split("\t") for line in fh if line.strip())
-
-          files = {}
-          for name in os.environ["DATA_FILES"].split():
-              path = f"docs/data/cancellations/{name}.csv"
-              with open(path, newline="") as fh:
-                  rows = sum(1 for _ in csv.reader(fh)) - 1
-              files[name] = {"lastUpdated": dates[name], "rowCount": rows}
-              print(f"{name}: {rows} rows ({dates[name]})")
-
-          headline = [files[n]["lastUpdated"] for n in HEADLINE_FILES if n in files]
-          if not headline:
-              raise SystemExit("no headline data file present -- refusing to write metadata")
-
-          metadata = {"lastUpdated": max(headline), "files": files}
-
-          with open("docs/data/cancellations/metadata.json", "w") as fh:
-              json.dump(metadata, fh, indent=2)
-              fh.write("\n")
-
-          print(json.dumps(metadata, indent=2))
-          PY
+      - name: Validate and sync the selected Congress
+        env:
+          REQUESTED_CONGRESS: ${{ inputs.congress }}
+        run: node scripts/ci/sync-cancellations.mjs
 
       # Gate the bake on the full suite (known-broken cases are skipped inside
       # their test files, so this is the same command a developer runs locally).

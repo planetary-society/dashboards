@@ -25,7 +25,7 @@ import {
     renderSitemap,
     FIXED_URLS
 } from '../scripts/bake/templates.mjs';
-import { districtOf, placeLine } from '../docs/cancellations/js/panel-common.js';
+import { placeLine } from '../docs/cancellations/js/panel-common.js';
 import {
     normalizeAwards,
     overrideMeta,
@@ -33,7 +33,7 @@ import {
 } from '../docs/cancellations/js/terminations.js';
 import { OUTCOME_META, normalizeDogeClaims } from '../docs/cancellations/js/doge-claims.js';
 import { districtEmptyNote, metaDescription } from '../docs/cancellations/js/panel-views.js';
-import { dogeClaimRow, loadCsv, terminationRow } from './fixtures.mjs';
+import { congress, dogeClaimRow, loadCsv, terminationRow } from './fixtures.mjs';
 
 const TERMINATIONS_PATH = 'docs/data/cancellations/terminations.csv';
 const DESCOPED_PATH = 'docs/data/cancellations/descoped.csv';
@@ -598,8 +598,8 @@ test('placeLine drops the missing half rather than emitting a stray comma', () =
 // district is resolved once into `byDistrict` — the same single grouping pass
 // the bake itself makes, rather than a filter per district code.
 
-const liveAwards = normalizeAwards(loadCsv(TERMINATIONS_PATH), loadCsv(DESCOPED_PATH)).rows;
-const liveClaims = normalizeDogeClaims(loadCsv(DOGE_PATH)).rows;
+const liveAwards = normalizeAwards(loadCsv(TERMINATIONS_PATH), loadCsv(DESCOPED_PATH), congress).rows;
+const liveClaims = normalizeDogeClaims(loadCsv(DOGE_PATH), congress).rows;
 
 /** District code → {awards, claims} rows, built in one pass over each file */
 const byDistrict = new Map();
@@ -617,7 +617,7 @@ function bucket(code, key, row) {
 }
 
 for (const row of liveAwards) bucket(row._district, 'awards', row);
-for (const row of liveClaims) bucket(districtOf(row), 'claims', row);
+for (const row of liveClaims) bucket(row._district, 'claims', row);
 
 test('renderDistrictPage builds the busiest live district without throwing', () => {
     assert.ok(byDistrict.size > 0, 'live files carry no districts');

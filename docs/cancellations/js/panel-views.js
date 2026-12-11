@@ -32,7 +32,10 @@ export const PANEL_META = {
     cancellations: {
         label: 'Confirmed Cancellations',
         unitLabel: 'Awards',
-        downloadUrl: DATA_URLS.terminations,
+        downloads: [
+            { label: 'Terminations CSV', url: DATA_URLS.terminations },
+            { label: 'Descoped CSV', url: DATA_URLS.descoped }
+        ],
         tableHeading: 'All awards explicitly terminated for "convenience" since January 2025, '
             + 'plus awards NASA descoped without ending.',
         hasMap: true
@@ -40,7 +43,7 @@ export const PANEL_META = {
     doge: {
         label: 'DOGE Claims',
         unitLabel: 'Claims',
-        downloadUrl: DATA_URLS.dogeClaims,
+        downloads: [{ label: 'DOGE claims CSV', url: DATA_URLS.dogeClaims }],
         tableHeading: 'Award terminations claimed by DOGE.',
         hasMap: false
     }
@@ -132,11 +135,11 @@ export function createPanelValueBoxes(panelId, stats) {
                 type: 'recipients'
             },
             {
-                title: 'Calculated savings from confirmed terminations',
-                value: formatCurrency(stats.calculatedSavings),
+                title: 'Unobligated value on terminated or expired awards',
+                value: formatCurrency(stats.unobligatedValue),
                 icon: 'scissors',
                 type: 'districts',
-                note: calculatedSavingsNote(stats)
+                note: unobligatedValueNote(stats)
             }
         ];
     }
@@ -238,21 +241,16 @@ function claimedSavingsNote(stats) {
 }
 
 /**
- * The caveat riding the calculated-savings box
- *
- * Says what the figure is (ceiling less what was already obligated) and which
- * claims it covers, since the awards still inside their period of performance
- * are deliberately excluded — nothing has been saved on those yet.
+ * Formula and coverage for the unobligated-value box.
  *
  * @param {Object} stats - dogeStats() result
  * @returns {string} Plain-text note
  */
-function calculatedSavingsNote(stats) {
-    const base = 'Award ceilings less what they had already obligated, for the claims whose awards stopped';
-
-    return Number.isFinite(stats.calculatedSavingsCount)
-        ? `${base} — ${pluralCount(stats.calculatedSavingsCount, 'claim')} of ${formatCount(stats.count)}.`
-        : `${base}.`;
+function unobligatedValueNote(stats) {
+    const base = 'Award ceilings less recorded obligations, including awards that expired on schedule.';
+    return Number.isFinite(stats.unobligatedValueCount)
+        ? `${base} Both figures were available for ${pluralCount(stats.unobligatedValueCount, 'claim')} of ${formatCount(stats.count)}.`
+        : base;
 }
 
 /**

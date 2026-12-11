@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseCSVWithHeaders } from '../docs/shared/js/utils.js';
 import {
     AWARD_STATUS,
     OVERRIDE_META,
@@ -16,6 +18,7 @@ import {
 import {
     captureWarnings,
     descopedRow,
+    congress,
     loadCsv,
     terminationRow,
     withoutColumns
@@ -612,7 +615,7 @@ test('usaspendingUrl is null when the row carries no id', () => {
 // assert invariants that survive data growth rather than the day's figures.
 // Each test names the value observed on 2026-08-21 so drift stays visible.
 
-const liveAwards = normalizeAwards(loadCsv(TERMINATIONS_PATH), loadCsv(DESCOPED_PATH));
+const liveAwards = normalizeAwards(loadCsv(TERMINATIONS_PATH), loadCsv(DESCOPED_PATH), congress);
 const live = { rows: liveAwards.terminated, columns: liveAwards.columns };
 const liveStats = terminationStats(live.rows, live.columns);
 
@@ -703,10 +706,8 @@ test('every deployed row links to a USAspending award page', () => {
 // is synced daily like every other file. 2026-08-25: 6 rows.
 
 test('the deployed descoped file carries the same columns the terminations file does', () => {
-    const descoped = normalizeTerminations(loadCsv(DESCOPED_PATH), AWARD_STATUS.descoped);
-
-    assert.ok(descoped.rows.length > 0, 'descoped.csv parsed to zero rows');
-    assert.deepEqual(descoped.columns, live.columns);
+    const headers = path => parseCSVWithHeaders(readFileSync(new URL('../' + path, import.meta.url), 'utf8')).headers;
+    assert.deepEqual(headers(DESCOPED_PATH).sort(), headers(TERMINATIONS_PATH).sort());
 });
 
 test('every deployed descoped row is tagged and badged as descoped', () => {
@@ -745,7 +746,7 @@ test('the deployed union is exactly its two halves and no headline figure moves'
 
     // The stats the value boxes render are computed from the terminated half,
     // so they match a run that never saw descoped.csv at all
-    const withoutDescoped = normalizeAwards(loadCsv(TERMINATIONS_PATH), []);
+    const withoutDescoped = normalizeAwards(loadCsv(TERMINATIONS_PATH), [], congress);
 
     assert.deepEqual(
         terminationStats(liveAwards.terminated, liveAwards.columns),

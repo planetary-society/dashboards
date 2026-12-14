@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 16,
-    "m": 0.593,
-    "i100": 5,
+    "h": 14,
+    "m": 0.519,
+    "i100": 4,
     "g": 24,
-    "tori": 5.228,
-    "riq": 91
+    "tori": 3.378,
+    "riq": 73
   },
   "facts": {
     "papers": 25,
-    "citations": 1122,
+    "citations": 861,
     "publicationYears": [
       2000,
       2024
@@ -103,39 +103,93 @@
       0
     ],
     "citations": [
-      5,
+      3,
+      6,
       12,
       17,
-      19,
-      23,
-      20,
-      40,
-      68,
-      71,
-      64,
-      106,
-      71,
-      54,
-      59,
-      55,
-      61,
-      41,
-      40,
-      43,
-      40,
-      30,
-      49,
-      23,
       16,
+      17,
+      20,
+      54,
+      54,
+      48,
+      80,
+      57,
+      35,
+      46,
+      38,
+      41,
+      31,
+      32,
+      36,
+      37,
+      16,
+      44,
+      22,
+      14,
+      24,
       25,
-      29,
-      41
+      36
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 1122,
-      "observed": 1122,
+      "expected": 861,
+      "observed": 861,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011
+    ],
+    "papers": [
+      0,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      4,
+      3,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      3,
+      6,
+      12,
+      17,
+      11,
+      9,
+      8,
+      33,
+      36,
+      26,
+      23,
+      7
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 191,
+      "observed": 191,
       "missing": 0
     }
   },
@@ -225,20 +279,20 @@
     ],
     "authorCount": 4,
     "year": 2001,
-    "citations": 145
+    "citations": 119
   },
   "ranks": {
     "full": {
       "bins": [
+        0.098,
+        2.206,
+        2.696,
+        3.623,
+        2.963,
+        1.414,
+        1.928,
+        3.072,
         0,
-        2.873,
-        0.127,
-        3.196,
-        2.804,
-        3.194,
-        0.806,
-        4.783,
-        0.217,
         0
       ],
       "top1": 0
@@ -247,12 +301,12 @@
       "bins": [
         0,
         0,
-        0,
-        3.479,
-        0.521,
-        0,
+        1,
+        2.649,
+        0.351,
         0,
         1,
+        0,
         0,
         0
       ],
@@ -260,16 +314,16 @@
     },
     "lifetime": {
       "bins": [
-        1.653,
-        2.347,
+        1.045,
+        2.955,
+        2.899,
+        4.101,
         2,
-        3,
-        2.809,
-        1.191,
-        4,
-        3,
-        1,
-        4
+        2.727,
+        2.273,
+        2,
+        1.029,
+        3.971
       ],
       "top1": 0
     }
@@ -277,7 +331,7 @@
   "full": {
     "papers": 18,
     "outputBasis": "measured",
-    "citations": 265,
+    "citations": 191,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -299,22 +353,22 @@
       "citationBuckets": 13
     },
     "indices": {
-      "h": 11,
-      "g": 16,
-      "m": 1.168
+      "h": 9,
+      "g": 13,
+      "m": 0.955
     },
     "spread": {
-      "mean": 14.722,
-      "median": 12.5,
+      "mean": 10.611,
+      "median": 8.5,
       "uncited": 0,
-      "i10": 12,
+      "i10": 8,
       "i100": 0
     }
   },
   "window": {
     "papers": 5,
     "outputBasis": "measured",
-    "citations": 66,
+    "citations": 47,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -341,19 +395,19 @@
       "m": 1.499
     },
     "spread": {
-      "mean": 13.2,
-      "median": 10,
+      "mean": 9.4,
+      "median": 8,
       "uncited": 0,
-      "i10": 3,
+      "i10": 1,
       "i100": 0
     }
   },
   "lifetime": {
     "papers": 25,
     "outputBasis": "measured",
-    "citations": 1122,
-    "top10": 4,
-    "top10ShareOfDivision": 0.00063,
+    "citations": 861,
+    "top10": 3.971,
+    "top10ShareOfDivision": 0.00062,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -364,18 +418,18 @@
       "date": "2001-12-00"
     },
     "spread": {
-      "mean": 44.88,
-      "median": 26,
+      "mean": 34.44,
+      "median": 20,
       "uncited": 1,
-      "i10": 19,
-      "i100": 5
+      "i10": 18,
+      "i100": 4
     }
   },
   "query": {
     "arms": "((((=abs:\"Wide-Field Infrared Explorer\" OR =abs:\"Wide Field Infrared Explorer\") AND (abs:(asteroseismology OR oscillations OR pulsating) OR =abs:\"star camera\" OR =abs:\"star tracker\")) OR (abs:WIRE AND abs:(star OR stellar) AND (abs:(photometry OR photometric OR asteroseismology OR helioseismology OR oscillations OR pulsating) OR =abs:\"star tracker\" OR =abs:\"star camera\" OR =abs:\"eclipsing binary\" OR =abs:\"eclipsing binaries\"))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1999-06 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%28%3Dabs%3A%22Wide-Field+Infrared+Explorer%22+OR+%3Dabs%3A%22Wide+Field+Infrared+Explorer%22%29+AND+%28abs%3A%28asteroseismology+OR+oscillations+OR+pulsating%29+OR+%3Dabs%3A%22star+camera%22+OR+%3Dabs%3A%22star+tracker%22%29%29+OR+%28abs%3AWIRE+AND+abs%3A%28star+OR+stellar%29+AND+%28abs%3A%28photometry+OR+photometric+OR+asteroseismology+OR+helioseismology+OR+oscillations+OR+pulsating%29+OR+%3Dabs%3A%22star+tracker%22+OR+%3Dabs%3A%22star+camera%22+OR+%3Dabs%3A%22eclipsing+binary%22+OR+%3Dabs%3A%22eclipsing+binaries%22%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1999-06+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:19:09.490496+00:00",
+    "fetchedAt": "2026-12-08T18:26:04.801116+00:00",
     "reconciliation": {
       "adsReturned": 28,
       "curatedOut": 3,
@@ -423,7 +477,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2001,
-      "citations": 145
+      "citations": 119
     },
     {
       "bibcode": "2007A&A...467.1215S",
@@ -432,7 +486,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 136
+      "citations": 110
     },
     {
       "bibcode": "2008ApJ...687.1180A",
@@ -441,7 +495,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 130
+      "citations": 104
     },
     {
       "bibcode": "2008ApJ...674L..53S",
@@ -450,7 +504,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 121
+      "citations": 102
     },
     {
       "bibcode": "2000ApJ...532L.133B",
@@ -459,16 +513,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 102
-    },
-    {
-      "bibcode": "2006MNRAS.371..935F",
-      "title": "Frequency, splitting, linewidth and amplitude estimates of low-ℓ p modes of α Cen A: analysis of Wide-Field Infrared Explorer photometry",
-      "firstAuthor": "Fletcher, S. T.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2006,
-      "citations": 64
+      "citations": 73
     },
     {
       "bibcode": "2005ApJ...619.1072B",
@@ -477,7 +522,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 56
+      "citations": 45
+    },
+    {
+      "bibcode": "2006MNRAS.371..935F",
+      "title": "Frequency, splitting, linewidth and amplitude estimates of low-ℓ p modes of α Cen A: analysis of Wide-Field Infrared Explorer photometry",
+      "firstAuthor": "Fletcher, S. T.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2006,
+      "citations": 45
     },
     {
       "bibcode": "2005ApJ...633..440B",
@@ -486,16 +540,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 49
-    },
-    {
-      "bibcode": "2003ApJ...591L.151R",
-      "title": "Oscillations in Arcturus from WIRE Photometry",
-      "firstAuthor": "Retter, Alon",
-      "authors": null,
-      "authorCount": null,
-      "year": 2003,
-      "citations": 41
+      "citations": 32
     },
     {
       "bibcode": "2008ApJ...683..433B",
@@ -504,7 +549,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 41
+      "citations": 30
+    },
+    {
+      "bibcode": "2003ApJ...591L.151R",
+      "title": "Oscillations in Arcturus from WIRE Photometry",
+      "firstAuthor": "Retter, Alon",
+      "authors": null,
+      "authorCount": null,
+      "year": 2003,
+      "citations": 29
     },
     {
       "bibcode": "2006A&A...456..651B",
@@ -513,7 +567,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 38
+      "citations": 28
     },
     {
       "bibcode": "2009MNRAS.396.1189B",
@@ -522,7 +576,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 38
+      "citations": 26
     },
     {
       "bibcode": "2000ApJ...530L..45G",
@@ -531,7 +585,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 26
+      "citations": 20
     },
     {
       "bibcode": "2007A&A...461..619B",
@@ -540,16 +594,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 24
-    },
-    {
-      "bibcode": "2007CoAst.150..326B",
-      "title": "Asteroseismology with the WIRE satellite",
-      "firstAuthor": "Bruntt, H.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2007,
-      "citations": 21
+      "citations": 16
     },
     {
       "bibcode": "2002A&A...392..599C",
@@ -558,16 +603,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 18
+      "citations": 14
     },
     {
-      "bibcode": "2002A&A...382..157P",
-      "title": "Asteroseismology from space: The delta Scuti star theta ² Tauri monitored by the WIRE satellite",
-      "firstAuthor": "Poretti, E.",
+      "bibcode": "2007CoAst.150..326B",
+      "title": "Asteroseismology with the WIRE satellite",
+      "firstAuthor": "Bruntt, H.",
       "authors": null,
       "authorCount": null,
-      "year": 2002,
-      "citations": 16
+      "year": 2007,
+      "citations": 13
     },
     {
       "bibcode": "2016A&A...588A..54W",
@@ -576,7 +621,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 16
+      "citations": 13
     },
     {
       "bibcode": "2014MNRAS.440.1674H",
@@ -585,16 +630,25 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 15
+      "citations": 10
     },
     {
-      "bibcode": "2004ApJ...601L..95R",
-      "title": "A Tight Upper Limit on Oscillations in the Ap Star ∊ Ursae Majoris from WIRE Photometry",
-      "firstAuthor": "Retter, Alon",
+      "bibcode": "2002A&A...382..157P",
+      "title": "Asteroseismology from space: The delta Scuti star theta ² Tauri monitored by the WIRE satellite",
+      "firstAuthor": "Poretti, E.",
       "authors": null,
       "authorCount": null,
-      "year": 2004,
-      "citations": 8
+      "year": 2002,
+      "citations": 9
+    },
+    {
+      "bibcode": "2020A&A...642A..64W",
+      "title": "New BRITE-Constellation observations of the roAp star α Cir",
+      "firstAuthor": "Weiss, W. W.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2020,
+      "citations": 7
     }
   ],
   "papersFile": {

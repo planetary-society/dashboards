@@ -25,8 +25,10 @@ const VIEWS = [
 	['lifetime', 10]
 ];
 
-test('accumulation preserves source totals, explicit citation gaps and actual mission windows', opts, () => {
-	const { citationHistory } = read('site.json');
+test('accumulation preserves source totals, complete citation timelines and actual mission windows', opts, () => {
+	const site = read('site.json');
+	assert.equal(site.citationPolicy, 'refereed_articles_v1');
+	const snapshotYear = Number(site.asOf.slice(0, 4));
 	for (const file of readdirSync(join(generated, 'divisions'))) {
 		const d = read('divisions/' + file);
 		const life = lifetimeModel(d.lifetimeSeries);
@@ -34,12 +36,23 @@ test('accumulation preserves source totals, explicit citation gaps and actual mi
 		const coverage = life.citationCoverage;
 		assert.equal(coverage.expected, d.facts.citations, d.slug);
 		assert.equal(coverage.observed, life.citeTotal, d.slug);
-		assert.equal(coverage.missing, coverage.expected - coverage.observed, d.slug);
-		assert.ok(coverage.missing >= 0 && coverage.missing <= Math.max(citationHistory.maxMissing, Math.floor(coverage.expected * citationHistory.maxMissingFraction)));
-		assert.equal(coverage.status, coverage.missing ? 'incomplete' : 'complete');
+		assert.equal(coverage.missing, 0);
+		assert.equal(coverage.status, 'complete');
 		assert.ok(life.partialIndex === -1 || life.partialIndex === life.years.length - 1, d.slug);
 		for (const row of d.missions) {
 			const m = read('missions/' + row.id + '.json');
+			const active = lifetimeModel(m.fullSeries);
+			if (m.full.papers > 0) assert.ok(active, m.id);
+			if (active) {
+				const { start, end } = m.full.bounds;
+				const finalPublicationYear = new Date(Date.parse(end) - 1).getUTCFullYear();
+				const lastYear = Math.min(snapshotYear, finalPublicationYear + site.fullPolicy.citationYears);
+				assert.equal(active.years[0], Number(start.slice(0, 4)), m.id);
+				assert.equal(active.years.at(-1), lastYear, m.id);
+				assert.equal(m.fullSeries.partialFromYear, lastYear === snapshotYear ? snapshotYear : null, m.id);
+				assert.equal(active.citeTotal, m.full.citations, m.id);
+				assert.equal(active.citationCoverage.expected, m.full.citations, m.id);
+			}
 			if (m.lifetimeSeries) {
 				const model = lifetimeModel(m.lifetimeSeries);
 				assert.equal(model.pubTotal, m.facts.papers, m.id);

@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2027-10-01",
     "basis": "window",
-    "asOf": "2026-12-05"
+    "asOf": "2026-12-14"
   },
   "name": "CUTE",
   "fullName": "Colorado Ultraviolet Transit Experiment",
@@ -36,13 +36,13 @@
     "h": 5,
     "m": 1,
     "i100": 0,
-    "g": 9,
-    "tori": 0.098,
-    "riq": 62
+    "g": 6,
+    "tori": 0.053,
+    "riq": 46
   },
   "facts": {
     "papers": 9,
-    "citations": 89,
+    "citations": 75,
     "publicationYears": [
       2022,
       2026
@@ -66,18 +66,19 @@
     "citations": [
       0,
       12,
-      19,
-      25,
-      33
+      18,
+      23,
+      22
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 89,
-      "observed": 89,
+      "expected": 75,
+      "observed": 75,
       "missing": 0
     }
   },
+  "fullSeries": null,
   "affiliations": {
     "papers": 9,
     "us": {
@@ -128,7 +129,7 @@
     ],
     "authorCount": 15,
     "year": 2023,
-    "citations": 32
+    "citations": 26
   },
   "ranks": {
     "full": {
@@ -136,23 +137,23 @@
         1,
         0,
         0,
+        1.908,
+        0.092,
+        0,
+        0,
         2,
         0,
-        0,
-        0,
-        1,
-        1,
         0
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        1.976,
-        0.024,
-        1,
         2,
         0,
+        1,
+        1.917,
+        0.083,
         0,
         0,
         2,
@@ -164,9 +165,9 @@
     "lifetime": {
       "bins": [
         3,
-        2,
-        2,
-        0,
+        1.153,
+        2.103,
+        0.744,
         0,
         2,
         0,
@@ -180,7 +181,7 @@
   "full": {
     "papers": 5,
     "outputBasis": "measured",
-    "citations": 78,
+    "citations": 67,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -203,13 +204,13 @@
     },
     "indices": {
       "h": 4,
-      "g": 5,
+      "g": 4,
       "m": 2.177
     },
     "spread": {
-      "mean": 15.6,
-      "median": 9,
-      "uncited": 0,
+      "mean": 13.4,
+      "median": 8,
+      "uncited": 1,
       "i10": 2,
       "i100": 0
     }
@@ -217,7 +218,7 @@
   "window": {
     "papers": 7,
     "outputBasis": "measured",
-    "citations": 84,
+    "citations": 72,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -240,13 +241,13 @@
     },
     "indices": {
       "h": 5,
-      "g": 7,
+      "g": 5,
       "m": 1.871
     },
     "spread": {
-      "mean": 12,
+      "mean": 10.286,
       "median": 8,
-      "uncited": 0,
+      "uncited": 2,
       "i10": 2,
       "i100": 0
     }
@@ -254,7 +255,7 @@
   "lifetime": {
     "papers": 9,
     "outputBasis": "measured",
-    "citations": 89,
+    "citations": 75,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -267,9 +268,9 @@
       "date": null
     },
     "spread": {
-      "mean": 9.889,
+      "mean": 8.333,
       "median": 5,
-      "uncited": 0,
+      "uncited": 3,
       "i10": 2,
       "i100": 0
     }
@@ -278,7 +279,7 @@
     "arms": "((=abs:\"Colorado Ultraviolet Transit Experiment\" OR (abs:CUTE AND (abs:exoplanet OR abs:transit OR abs:\"hot Jupiter\" OR abs:CubeSat OR abs:\"near-ultraviolet\" OR abs:\"ultraviolet spectrograph\" OR abs:\"atmospheric escape\"))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2022-03 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Colorado+Ultraviolet+Transit+Experiment%22+OR+%28abs%3ACUTE+AND+%28abs%3Aexoplanet+OR+abs%3Atransit+OR+abs%3A%22hot+Jupiter%22+OR+abs%3ACubeSat+OR+abs%3A%22near-ultraviolet%22+OR+abs%3A%22ultraviolet+spectrograph%22+OR+abs%3A%22atmospheric+escape%22%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2022-03+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:28:04.181259+00:00",
+    "fetchedAt": "2026-12-08T18:31:32.562808+00:00",
     "reconciliation": {
       "adsReturned": 10,
       "curatedOut": 1,
@@ -310,7 +311,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 32
+      "citations": 26
     },
     {
       "bibcode": "2023AJ....165...63F",
@@ -319,7 +320,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 28
+      "citations": 25
     },
     {
       "bibcode": "2022PASP..134k4506S",
@@ -337,7 +338,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 9
+      "citations": 8
     },
     {
       "bibcode": "2024AJ....168..108E",
@@ -355,7 +356,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 3
+      "citations": 2
     },
     {
       "bibcode": "2023Ap&SS.368...31S",
@@ -364,7 +365,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 1
+      "citations": 0
     },
     {
       "bibcode": "2024JATIS..10c0301P",
@@ -373,7 +374,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 1
+      "citations": 0
     },
     {
       "bibcode": "2026AJ....172...27B",
@@ -382,7 +383,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2026,
-      "citations": 1
+      "citations": 0
     }
   ],
   "papersFile": {

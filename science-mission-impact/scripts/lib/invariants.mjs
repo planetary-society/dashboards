@@ -100,10 +100,7 @@ export class Warnings {
 }
 
 /**
- * The citation edge sum and `citations_total` are two independent counts of the
- * same thing: ADS reports a citation_count per paper, and the citing-bibcode
- * lists are the edges behind it. They reconcile exactly, so this reports the
- * (expected zero) difference for the refresh report.
+ * Compare the dated pairs with the filtered statistics total for the refresh report.
  */
 export function citationGap({ edges, citationsTotal }) {
 	const total = num(citationsTotal);

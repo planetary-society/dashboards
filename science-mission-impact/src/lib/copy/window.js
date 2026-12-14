@@ -17,12 +17,12 @@ export function ordinal(n) {
 export const calendarYears = (p) => p.citationYears + 1;
 
 /** The window caps each paper's citations; the number comes from the run, not copy. */
-const citationClause = (p) => `Citations are counted through the ${ordinal(p.citationYears)} calendar year after each paper appears.`;
+const citationClause = (p) => `Citations from peer-reviewed articles count through the ${ordinal(p.citationYears)} calendar year after each paper appears.`;
 
 /** Two sentences on what a scope covers, for the hint beside each scope option. */
 export function scopeGloss(scope, { fullPolicy } = {}) {
 	if (scope === 'full') return `Papers published from the first full month after science operations begin through ${spell(fullPolicy.postEndYears)} years after the mission ends. ${citationClause(fullPolicy)}`;
-	return 'Every tracked publication to date, with every citation to date.';
+	return 'All tracked publications and their citations from qualifying peer-reviewed articles through the snapshot date.';
 }
 
 /** Display name of a scope; the window is a proper noun. */

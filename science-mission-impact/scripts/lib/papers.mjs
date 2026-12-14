@@ -10,9 +10,9 @@ import { weight } from './util.mjs';
 /** The production dictionary: the field definitions, scopes, license and source terms these files share. */
 export const DICTIONARY_URL = 'https://dashboards.planetary.org/science-mission-impact/data/exports/dictionary.json';
 export const PAPERS_ABOUT = 'Tracked peer-reviewed publications of one NASA science mission (id is the site mission ID), from Science Mission Impact by The Planetary Society. '
-	+ 'Columnar: each key in columns is an array of rows values, and one index is one paper in every column. Sorted by lifetime citations, most cited first, then bibcode. '
+	+ 'Each column is an array with one value per paper, sorted by lifetime citations and then bibcode. Citations count only qualifying peer-reviewed articles. '
 	+ 'null means unavailable or outside the Active Mission Window, never zero; curated is 1 for a paper added by human-reviewed curation rather than returned by the query. '
-	+ 'The dictionary defines every column the CSV exports share; citations is exported as lifetime_citations.';
+	+ 'The publication CSV exports citations as lifetime_citations. The JSON column full_window_citations counts qualifying citations within each active-window paper’s citation window. See the dictionary for scope definitions.';
 
 /**
  * Top-1% tie weight of a single paper against the division's pooled window

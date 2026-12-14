@@ -43,7 +43,7 @@ import { fileURLToPath } from 'node:url';
 
 import { fullMissionPolicy, missionWindow, windowPolicy } from './lib/windows.mjs';
 import { assertKnownIds, displayNames, loadConfig, resolveRawDir, tierBounds } from './lib/config.mjs';
-import { citationCoverage, citationRepresentatives } from './lib/citations.mjs';
+import { assertScopeCitations, citationCoverage, citationRepresentatives } from './lib/citations.mjs';
 import { buildCostCurve } from './lib/costcurve.mjs';
 import { formatReport } from './lib/report.mjs';
 import { buildIndexCorrelation } from './lib/stats.mjs';
@@ -96,7 +96,7 @@ import { affiliationMaps, collectAffiliations } from './lib/affiliations.mjs';
 import { underThreshold } from './lib/public.mjs';
 import { managementOf, selectionOf } from './lib/analysis.mjs';
 import { cleanTitle } from './lib/text.mjs';
-import { groupBy, int, num, weight, yearOf } from './lib/util.mjs';
+import { groupBy, int, num, plural, weight, yearOf } from './lib/util.mjs';
 
 const APP_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const GENERATED_REL = join('src', 'lib', 'data', 'generated');
@@ -219,7 +219,7 @@ function paperRefFromTopCited(entry, authors = new Map()) {
 		firstAuthor: cleanTitle(entry.first_author ?? null),
 		...byline(authors.get(entry.bibcode)),
 		year: num(entry.year),
-		citations: num(entry.citation_count) ?? 0
+		citations: entry.refereed_citations
 	};
 }
 
@@ -295,6 +295,9 @@ export function loadRuns(rawDir, config, warnings, source = loadSourceCatalog(ra
 	}
 
 	for (const run of runs) {
+		for (const warning of run.stats.citation_warnings ?? []) {
+			warnings.add(`${run.division.name} (${warning.scope}): ${int(warning.unresolved)} unresolved citation ${plural(warning.unresolved, 'pair')} excluded, ${int(warning.unresolved_targets)} unresolved targets, ${int(warning.invalid_histories)} invalid histories, ${int(warning.missing_references)} missing reference counts.`);
+		}
 		if (run.stats.provenance?.code?.working_tree_dirty) {
 			warnings.add(
 				`stats run "${run.division.statsLabel}" was produced from a dirty working tree ` +
@@ -325,6 +328,8 @@ export function loadRuns(rawDir, config, warnings, source = loadSourceCatalog(ra
 		snapshot: {
 			asOf,
 			asOfYear: Number(asOf.slice(0, 4)),
+			citationPolicy: source.citationPolicy,
+			filterFingerprint: source.filterFingerprint,
 			windowPolicy: policies[0],
 			fullPolicy: fullPolicies[0],
 			codeRevision: revisions.join('+'),
@@ -336,6 +341,21 @@ export function loadRuns(rawDir, config, warnings, source = loadSourceCatalog(ra
 			filters
 		}
 	};
+}
+
+// The active chart includes recent papers past the maturity ceiling as bars only.
+// Only the eligible cohort contributes citations, dated by the year of the citing paper.
+function activeSeries({ rows, citations, pastCeiling, snapshot, expected, missionBounds }) {
+	if (expected === null) return null;
+	const { asOfYear, fullPolicy } = snapshot;
+	const { series, edges } = buildWindowSeries({
+		rows, citations, asOfYear, missionBounds,
+		citationYears: fullPolicy.citationYears,
+		laterPapers: papersPastCeiling(pastCeiling, fullPolicy.postEndYears, `${asOfYear}-01-01`)
+	});
+	const coverage = citationCoverage({ expected, observed: edges });
+	if (series) series.citationCoverage = coverage;
+	return series;
 }
 
 // ----------------------------------------------------------- mission stage
@@ -407,6 +427,10 @@ export function buildMissionDoc({
 	const fullName = display.fullName ?? name;
 
 	const lifetimeRows = run.rowsByMission.get(shortTitle) ?? [];
+	const top = corpus.corpus?.top_cited?.[0];
+	if (top && lifetimeRows.find((row) => row.bibcode === top.bibcode)?.citations !== top.refereed_citations) {
+		throw new PackagingError(`${id}/${top.bibcode}: most-cited paper disagrees with lifetime statistics`);
+	}
 	assertMissionPaperRows({
 		id,
 		shortTitle,
@@ -453,8 +477,7 @@ export function buildMissionDoc({
 
 	if (missionCitations(statsMission, 'lifetime') !== null) {
 		const coverage = citationCoverage({
-			expected: missionCitations(statsMission, 'lifetime'), observed: [...missionCitationYears.values()].reduce((a, b) => a + b, 0),
-			historyStatus: run.historyStatus, limits: config.citationHistory
+			expected: missionCitations(statsMission, 'lifetime'), observed: [...missionCitationYears.values()].reduce((a, b) => a + b, 0)
 		});
 		if (lifetimeSeries) lifetimeSeries.citationCoverage = coverage;
 	}
@@ -501,7 +524,7 @@ export function buildMissionDoc({
 	// the overview's time to science: only papers published once science began
 	const firstAfterScience = buildFirstAfterScience({ rows: lifetimeRows, pubdates, scienceStart, formulation, failed, papers: lifetimeStats.papers });
 	const windowStats = { ...scopeStats('window'), status: windowStatus, bounds, indices: windowIndices(windowRows.values(), bounds) };
-	// The full-mission window has no month-by-month companions: its cohort dates and measures only.
+	// The active timeline uses the full-mission cohort, independent of the prime window.
 	const fullCohort = statsMission.full_mission_cohort;
 	const fullStats = {
 		...scopeStats('full'),
@@ -509,6 +532,11 @@ export function buildMissionDoc({
 		bounds: missionWindow(fullCohort, snapshot.fullPolicy, `${id} (full-mission window)`)
 	};
 	fullStats.indices = windowIndices(fullRows.values(), fullStats.bounds);
+	const fullSeries = inclusion || fullStats.status !== 'available' ? null : activeSeries({
+		rows: fullRows.values(), citations: citationOverrides, snapshot, expected: fullStats.citations,
+		missionBounds: fullStats.bounds,
+		pastCeiling: ownCitations.pastCeiling ? [ownCitations.pastCeiling] : []
+	});
 	// The focus chart's measure: full-scope top-10% papers a year over the full window's years
 	const top10PerYear = yearlyTopRate({ top10: missionTop10(statsMission, 'full'), status: fullStats.status, bounds: fullStats.bounds });
 
@@ -530,8 +558,8 @@ export function buildMissionDoc({
 		i100: num(corpus.metrics?.lifetime?.thresholds?.i100?.count),
 		g: num(corpus.metrics?.lifetime?.local?.g_index),
 		// No citation graph for some missions: null, not zero.
-		tori: weight(corpus.metrics?.lifetime?.graph?.tori_index),
-		riq: num(corpus.metrics?.lifetime?.graph?.riq_index)
+		tori: weight(corpus.metrics?.lifetime?.citations?.tori_index),
+		riq: num(corpus.metrics?.lifetime?.citations?.riq_index)
 	};
 
 	// --- the mission's paper table ---------------------------------------------
@@ -641,9 +669,10 @@ export function buildMissionDoc({
 			publicationYears: publicationYearsPair(byMissionSummary?.publication_years, asOfYear)
 		},
 		lifetimeSeries,
+		fullSeries,
 		affiliations: ownCitations.maps?.summary ?? null,
 		fullAffiliations: ownCitations.fullMaps?.summary ?? null,
-		mostCited: paperRefFromTopCited(corpus.corpus?.top_cited?.[0], ownCitations.authors),
+		mostCited: paperRefFromTopCited(top, ownCitations.authors),
 		ranks,
 		full: { ...fullStats, spread: spreads.full },
 		window: { ...windowStats, spread: spreads.window },
@@ -896,12 +925,15 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 			const records = paths.source.readMission(id, 'records').records ?? [];
 			const own = records.filter((r) => included.has(r.bibcode));
 			const cohort = statsMission.full_mission_cohort;
+			let span = null;
 			if (cohort?.status === 'available' && cohort.end_date_source === 'maturity_ceiling') {
 				const missionEnd = paths.source.readMission(id).mission?.mission_end_date || null;
 				if (missionEnd !== null && !/^\d{4}-\d{2}-\d{2}$/.test(missionEnd)) throw new PackagingError(`${id}: unreadable mission_end_date ${JSON.stringify(missionEnd)}`);
-				pastCeiling.push({ records: own, from: cohort.publication_end_date, missionEnd });
+				span = { records: own, from: cohort.publication_end_date, missionEnd };
+				pastCeiling.push(span);
 			}
-			const citations = paths.source.readMission(id, 'citations').citations ?? {};
+			const citations = paths.source.readMission(id, 'citations').refereed_citing_bibcodes;
+			if (own.length !== included.size) throw new PackagingError(`${id}: mission records do not match the lifetime paper table`);
 			const institutions = new Map((paths.source.readMission(id, 'institutions').institutions ?? []).map((inst) => [inst.id, inst]));
 			// A preview run maps only its awaiting missions, and only in lifetime (their pages have no active view).
 			const affiliations = !inclusions || inclusions.has(id) ? collectAffiliations(rowsByMission.get(shortTitle) ?? [], records, divisionAffiliations) : null;
@@ -914,8 +946,8 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 				...Object.values(topByScope).flatMap((list) => list.map((p) => p.bibcode))
 			]);
 			ownCitations.set(id, {
-				// Every packaged paper, not only those with a list in this file: ADS can give one mission's
-				// copy of a shared paper no citations while another's has some, and the statistics count the larger.
+				pastCeiling: span,
+				// Use the division representative's history for each shared paper.
 				cited: [...included],
 				curated: new Set(records.filter((r) => r?.source && r.source !== 'query').map((r) => r.bibcode)),
 				pubdates: new Map(records.map((r) => [r.bibcode, r.pubdate])),
@@ -927,8 +959,15 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 			yield { name: shortTitle, records: own, citations };
 		}
 	}
-	const citationAudit = citationRepresentatives(citationSources(), divisionBest, { historyStatus: scopeLifetime.history_status, limits: config.citationHistory });
-	const citationOverrides = citationAudit.lists;
+	const citationOverrides = citationRepresentatives(citationSources(), divisionBest);
+	// Check every scope before limiting the latest dataset to missions awaiting inclusion.
+	for (const [scope, grouped, summary, years] of [
+		['lifetime', rowsByMission, summaryLifetime, null],
+		['window', windowRowsByMission, summaryWindow, snapshot.windowPolicy.citationYears],
+		['full', fullRowsByMission, summaryFull, snapshot.fullPolicy.citationYears]
+	]) {
+		assertScopeCitations({ slug: division.slug, scope, grouped, summary, years, resolved, lists: citationOverrides });
+	}
 
 	// Accumulators for the division's own series.
 	const citationSink = { into: new Map(), seen: new Set() };
@@ -952,8 +991,7 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 		windowRowsByMission,
 		fullRowsByMission,
 		ranks,
-		rankable,
-		historyStatus: scopeLifetime.history_status
+		rankable
 	};
 
 	for (const mission of resolved) {
@@ -984,8 +1022,7 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 	// Reuse the same mission packaging for previews without publishing this broader cohort's totals.
 	if (inclusions) return { missionRows, indexEntries, bytes };
 
-	const coverage = citationCoverage({ expected: summaryLifetime.citations_total, observed: divisionEdges,
-		historyStatus: scopeLifetime.history_status, limits: config.citationHistory });
+	const coverage = citationCoverage({ expected: summaryLifetime.citations_total, observed: divisionEdges });
 
 	// Continuous costs and per-mission credit over the upstream fixed set; upstream bins are not consumed.
 	const costCurves = rankable
@@ -1011,20 +1048,10 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 	});
 
 	if (divisionLifetimeSeries) divisionLifetimeSeries.citationCoverage = coverage;
-	// The same chart in the Active Mission Window: its papers, and each paper's citations through its
-	// citation window. Checked against the scope's reported total like the lifetime series.
-	// Papers past the maturity ceiling still show, through the last completed year, without citations.
-	const { series: divisionFullSeries, edges: fullEdges } = buildWindowSeries({
-		rows: fullPapersJson.papers,
-		citations: citationOverrides,
-		citationYears: snapshot.fullPolicy.citationYears,
-		asOfYear,
-		laterPapers: papersPastCeiling(pastCeiling, snapshot.fullPolicy.postEndYears, `${asOfYear}-01-01`)
+	const divisionFullSeries = activeSeries({
+		rows: fullPapersJson.papers, citations: citationOverrides, pastCeiling, snapshot,
+		expected: summaryFull.citations_total
 	});
-	if (divisionFullSeries) {
-		divisionFullSeries.citationCoverage = citationCoverage({ expected: summaryFull.citations_total, observed: fullEdges,
-			historyStatus: scopeFull.history_status, limits: config.citationHistory });
-	}
 	const divisionMaps = affiliationMaps(divisionAffiliations, divisionInstitutions, division.slug, placed);
 	if (divisionMaps) writeJson(join(paths.mapsDir, 'divisions', `${division.slug}.json`), divisionMaps.file, { pretty: false });
 	const divisionFullMaps = affiliationMaps(divisionFullAffiliations, divisionInstitutions, division.slug, placed);
@@ -1122,8 +1149,7 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 		citationGap: {
 			slug: division.slug,
 			...citationGap({ edges: divisionEdges, citationsTotal: summaryLifetime.citations_total }),
-			coverage,
-			papers: citationAudit.gaps
+			coverage
 		},
 		unbalanced,
 		missionsWithoutQuery,
@@ -1145,7 +1171,7 @@ function consoleSummary({ site, bytes, citationGaps, unbalanced, warnings, repor
 			`scrolly.json ${formatBytes(bytes.scrolly)} · divisions ${formatBytes(bytes.divisions)} · ` +
 			`missions ${formatBytes(bytes.missions)} · papers ${formatBytes(bytes.papers)} ` +
 			`(total ${formatBytes(total)})`,
-		'citation lists vs ADS citation_count, by division:',
+		'dated citing pairs vs refereed citations, by division:',
 		...citationGaps.map(
 			(g) =>
 				`  ${g.slug.padEnd(20)} edges ${String(g.edges).padStart(9)} vs ` +
@@ -1191,6 +1217,9 @@ function main() {
 	// CLPS and missions awaiting inclusion share the explicitly configured latest dataset.
 	const latestDir = resolve(APP_ROOT, config.clps.rawDir);
 	const latest = loadSourceCatalog(latestDir, config);
+	if (latest.filterFingerprint !== source.filterFingerprint) {
+		throw new PackagingError('Main and latest datasets disagree on citation filter_fingerprint');
+	}
 	const latestWarnings = new Warnings();
 	const latestRuns = loadRuns(latestDir, config, latestWarnings, latest);
 	for (const warning of latestWarnings.items) warnings.add(`latest dataset: ${warning}`);
@@ -1278,7 +1307,6 @@ function main() {
 
 	if (opts.check) {
 		console.log('Source check passed: ' + source.missions.size + ' missions across ' + runs.length + ' divisions; all packaging calculations validated. No files written.');
-		for (const gap of citationGaps.filter((g) => g.coverage.missing > 0)) console.log(`${gap.slug}: incomplete citation timeline, ${gap.coverage.missing} missing of ${gap.coverage.expected} reported citations.`);
 		return;
 	}
 	const previous = readPreviousPackage();

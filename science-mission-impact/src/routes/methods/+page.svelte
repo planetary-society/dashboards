@@ -125,6 +125,19 @@
 				datasets or data catalogs. We have additional mission-by-mission exclusions and additions based on known false positives reviewed with AI and human oversight.</p>
 		</section>
 
+		<section id="citations">
+			<h2>Which citations count?</h2>
+			<p>We count a citation when a peer-reviewed research article cites a tracked paper. We apply the same
+				publication filters to the citing article that we use in our searches. SciX must identify it as
+				refereed and classify it as an article. We exclude news and magazine sources and meeting abstracts.
+				The citing article can come from any field and need not mention the mission.</p>
+			<p>One article citing the same paper several times adds one citation. If it cites two tracked papers,
+				it adds one citation to each. We include self-citations in these counts.</p>
+			<p>We exclude citations when we can’t verify that the citing article's status. Counts can therefore
+				understate the number of qualifying citations and differ from the totals on SciX. This also removes
+				arXiv preprints, lowering the overall citation counts for more recent publications.</p>
+		</section>
+
 		<section id="windows">
 			<h2>Citation comparison windows</h2>
 			<p>Older papers have had more time to collect citations, which would artificially inflate their metrics compared to more recent ones. To account for this, all metrics in this dashboard (except for the explicit lifetime metrics) use windowed citation counts over {spell(calendarYears(fullPolicy))} calendar years: each paper’s publication year and the {spell(fullPolicy.citationYears)} years after it.</p>

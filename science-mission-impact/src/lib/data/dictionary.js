@@ -25,11 +25,11 @@ export function dataDictionary(site) {
 		active_window_start: 'Exported start boundary of the mission-specific Active Mission Window, YYYY-MM-DD.',
 		active_window_end: 'Exported end boundary of the mission-specific Active Mission Window, YYYY-MM-DD.',
 		active_papers: 'Tracked publications in the Active Mission Window.',
-		active_citations: `Citations to active-window publications over each paper’s publication year and the following ${site.fullPolicy.citationYears} calendar years.`,
+		active_citations: `Citations from qualifying peer-reviewed articles to active-window publications during each paper’s publication year and the following ${site.fullPolicy.citationYears} calendar years.`,
 		active_top10: 'Active-window top-10% publication credit within the division. Fractional credit accounts for ties and papers shared by missions.',
 		active_top1: 'Active-window top-1% publication credit within the division. Fractional credit accounts for ties and papers shared by missions.',
 		lifetime_papers: 'Every tracked publication associated with the mission as of the snapshot.',
-		lifetime_citations: 'All recorded citations as of the snapshot: to the mission’s tracked publications in mission summaries, or to the one publication in publication exports.',
+		lifetime_citations: 'Citations from qualifying peer-reviewed articles through the snapshot date, summed across tracked papers in mission summaries and reported per paper in publication exports.',
 		h_index: 'Lifetime h-index: the largest h for which h tracked papers each have at least h citations.',
 		g_index: 'Lifetime g-index: the largest g for which the g most-cited tracked papers have at least g² citations in total.',
 		url: 'Canonical active-window mission page URL.',
@@ -45,11 +45,15 @@ export function dataDictionary(site) {
 	};
 	return {
 		asOf: site.asOf,
+		citationPolicy: site.citationPolicy,
+		filterFingerprint: site.filterFingerprint,
 		costBaseYear: site.costBaseYear,
 		license: LICENSE,
 		rights: RIGHTS,
 		sourceTerms: site.attribution.adsTermsUrl,
 		notes: [
+			'All citation counts, rankings and indices use citations from confirmed refereed articles, excluding news and magazine sources and meeting abstracts. Each citing article counts once per cited paper. Counts include self-citations.',
+			'Unresolved citations are excluded. Counts can understate qualifying citations and differ from unrestricted SciX totals. Changes in coverage can affect rankings and thresholds.',
 			'CSV files use UTF-8, a header row, and comma-separated fields with standard CSV quoting. Row counts exclude the header.',
 			'The all-publications file is a ZIP holding one CSV. Its manifest row count describes that CSV; its size and checksum describe the ZIP.',
 			'Mission summaries have one row per mission. Publication exports have one row per mission and paper: a paper associated with two missions appears twice. Within a mission, bibcode identifies a publication.',
@@ -60,7 +64,7 @@ export function dataDictionary(site) {
 		],
 		scopes: {
 			active: `${fullWindowText(site.fullPolicy, site.asOf)} Each paper’s citations cover its publication year and the following ${site.fullPolicy.citationYears} calendar years. Internal JSON uses “full” for this scope.`,
-			lifetime: `Every tracked publication and every recorded citation through the ${site.asOf} snapshot. The lifetime scope reports papers and citations only, with no top-10% or top-1% measure: lifetime counts favor older papers, so high-impact comparisons use the Active Mission Window.`
+			lifetime: `All tracked publications and their qualifying citations through the ${site.asOf} snapshot. Lifetime counts favor older papers, so this scope has no top-10% or top-1% measure. Use the Active Mission Window for high-impact comparisons.`
 		},
 		schemas: {
 			missions: missionColumns,

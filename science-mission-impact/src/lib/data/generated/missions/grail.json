@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 46,
-    "m": 3.067,
-    "i100": 22,
-    "g": 84,
-    "tori": 27.485,
-    "riq": 349
+    "h": 45,
+    "m": 3,
+    "i100": 20,
+    "g": 80,
+    "tori": 20.745,
+    "riq": 303
   },
   "facts": {
     "papers": 193,
-    "citations": 7767,
+    "citations": 7025,
     "publicationYears": [
       2012,
       2026
@@ -80,26 +80,59 @@
     ],
     "citations": [
       1,
-      136,
-      286,
-      323,
-      395,
-      333,
-      498,
-      503,
-      510,
-      549,
-      640,
-      898,
-      902,
-      825,
-      968
+      80,
+      198,
+      241,
+      297,
+      321,
+      470,
+      483,
+      496,
+      535,
+      631,
+      806,
+      864,
+      805,
+      797
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 7767,
-      "observed": 7767,
+      "expected": 7025,
+      "observed": 7025,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+    ],
+    "papers": [
+      4,
+      16,
+      17,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      1,
+      79,
+      198,
+      229,
+      229,
+      82
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 818,
+      "observed": 818,
       "missing": 0
     }
   },
@@ -189,51 +222,51 @@
     ],
     "authorCount": 16,
     "year": 2013,
-    "citations": 889
+    "citations": 770
   },
   "ranks": {
     "full": {
       "bins": [
-        2.511,
-        3.489,
-        1.516,
-        2.691,
-        2.046,
-        2.747,
-        4,
-        3,
-        5,
-        10
+        3.13,
+        4.054,
+        1.581,
+        2.132,
+        1.958,
+        3.945,
+        4.2,
+        1,
+        6.228,
+        8.772
       ],
       "top1": 2
     },
     "window": {
       "bins": [
-        2.666,
-        1.334,
-        2.377,
-        2.623,
-        2,
+        3.204,
+        2.424,
+        0.976,
+        2.395,
+        3.113,
+        3.887,
+        0,
         3,
-        1.715,
-        1.285,
-        2,
-        8
+        1,
+        7
       ],
-      "top1": 2
+      "top1": 1
     },
     "lifetime": {
       "bins": [
-        26.662,
-        28.467,
-        24.923,
-        14.697,
-        11.65,
-        13.717,
-        18.415,
-        13.469,
-        16.976,
-        24.024
+        24.876,
+        27.011,
+        29.431,
+        12.651,
+        12.03,
+        15.842,
+        16.158,
+        12.544,
+        17.389,
+        25.067
       ],
       "top1": 2
     }
@@ -241,11 +274,11 @@
   "full": {
     "papers": 37,
     "outputBasis": "measured",
-    "citations": 1113,
-    "top10": 9.5,
-    "top10ShareOfDivision": 0.00874,
+    "citations": 818,
+    "top10": 8.272,
+    "top10ShareOfDivision": 0.0076,
     "top1": 2,
-    "top1ShareOfDivision": 0.0184,
+    "top1ShareOfDivision": 0.01838,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.906,
@@ -263,26 +296,26 @@
       "citationBuckets": 6
     },
     "indices": {
-      "h": 17,
-      "g": 33,
-      "m": 6.177
+      "h": 16,
+      "g": 28,
+      "m": 5.814
     },
     "spread": {
-      "mean": 30.081,
-      "median": 14,
-      "uncited": 1,
-      "i10": 24,
-      "i100": 2
+      "mean": 22.108,
+      "median": 11,
+      "uncited": 2,
+      "i10": 21,
+      "i100": 1
     }
   },
   "window": {
     "papers": 27,
     "outputBasis": "measured",
-    "citations": 931,
-    "top10": 8,
-    "top10ShareOfDivision": 0.01701,
-    "top1": 2,
-    "top1ShareOfDivision": 0.04253,
+    "citations": 659,
+    "top10": 7,
+    "top10ShareOfDivision": 0.01486,
+    "top1": 1,
+    "top1ShareOfDivision": 0.02123,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.906,
@@ -300,24 +333,24 @@
       "citationBuckets": 6
     },
     "indices": {
-      "h": 14,
-      "g": 26,
-      "m": 6.464
+      "h": 12,
+      "g": 25,
+      "m": 5.54
     },
     "spread": {
-      "mean": 34.481,
-      "median": 14,
-      "uncited": 1,
-      "i10": 17,
-      "i100": 2
+      "mean": 24.407,
+      "median": 11,
+      "uncited": 2,
+      "i10": 15,
+      "i100": 1
     }
   },
   "lifetime": {
     "papers": 193,
     "outputBasis": "measured",
-    "citations": 7767,
-    "top10": 21.024,
-    "top10ShareOfDivision": 0.0133,
+    "citations": 7025,
+    "top10": 22.067,
+    "top10ShareOfDivision": 0.01392,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -328,18 +361,18 @@
       "date": "2012-11-00"
     },
     "spread": {
-      "mean": 40.244,
-      "median": 13,
+      "mean": 36.399,
+      "median": 12,
       "uncited": 21,
-      "i10": 107,
-      "i100": 22
+      "i10": 104,
+      "i100": 20
     }
   },
   "query": {
     "arms": "((=abs:\"Gravity Recovery and Interior Laboratory\" OR (abs:GRAIL AND (abs:Moon OR abs:lunar OR abs:gravity)) ))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2012-04 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Gravity+Recovery+and+Interior+Laboratory%22+OR+%28abs%3AGRAIL+AND+%28abs%3AMoon+OR+abs%3Alunar+OR+abs%3Agravity%29%29+%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2012-04+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:03:55.428452+00:00",
+    "fetchedAt": "2026-12-08T18:08:59.649336+00:00",
     "reconciliation": {
       "adsReturned": 193,
       "curatedOut": 0,
@@ -362,7 +395,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 889
+      "citations": 770
     },
     {
       "bibcode": "2013Sci...339..668Z",
@@ -371,7 +404,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 454
+      "citations": 385
     },
     {
       "bibcode": "2015SciA....1E0852N",
@@ -380,7 +413,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 239
+      "citations": 219
     },
     {
       "bibcode": "2014JGRE..119.1546W",
@@ -389,43 +422,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 209
-    },
-    {
-      "bibcode": "2013Sci...339..675A",
-      "title": "Ancient Igneous Intrusions and Early Expansion of the Moon Revealed by GRAIL Gravity Gradiometry",
-      "firstAuthor": "Andrews-Hanna, Jeffrey C.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 181
-    },
-    {
-      "bibcode": "2013Sci...340.1552M",
-      "title": "The Origin of Lunar Mascon Basins",
-      "firstAuthor": "Melosh, H. J.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 181
-    },
-    {
-      "bibcode": "2013JGRE..118.1415K",
-      "title": "The JPL lunar gravity field to spherical harmonic degree 660 from the GRAIL Primary Mission",
-      "firstAuthor": "Konopliv, Alex S.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 180
-    },
-    {
-      "bibcode": "2014GeoRL..41.3382L",
-      "title": "GRGM900C: A degree 900 lunar gravity model from GRAIL primary and extended mission data",
-      "firstAuthor": "Lemoine, Frank G.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2014,
-      "citations": 180
+      "citations": 186
     },
     {
       "bibcode": "2017Icar..283..146W",
@@ -434,7 +431,34 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 178
+      "citations": 168
+    },
+    {
+      "bibcode": "2013Sci...340.1552M",
+      "title": "The Origin of Lunar Mascon Basins",
+      "firstAuthor": "Melosh, H. J.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2013,
+      "citations": 161
+    },
+    {
+      "bibcode": "2014GeoRL..41.3382L",
+      "title": "GRGM900C: A degree 900 lunar gravity model from GRAIL primary and extended mission data",
+      "firstAuthor": "Lemoine, Frank G.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2014,
+      "citations": 160
+    },
+    {
+      "bibcode": "2013Sci...339..675A",
+      "title": "Ancient Igneous Intrusions and Early Expansion of the Moon Revealed by GRAIL Gravity Gradiometry",
+      "firstAuthor": "Andrews-Hanna, Jeffrey C.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2013,
+      "citations": 153
     },
     {
       "bibcode": "2014GeoRL..41.5771B",
@@ -443,7 +467,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 163
+      "citations": 153
+    },
+    {
+      "bibcode": "2013JGRE..118.1415K",
+      "title": "The JPL lunar gravity field to spherical harmonic degree 660 from the GRAIL Primary Mission",
+      "firstAuthor": "Konopliv, Alex S.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2013,
+      "citations": 151
     },
     {
       "bibcode": "2018GeCoA.234...50C",
@@ -452,7 +485,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 163
+      "citations": 149
     },
     {
       "bibcode": "2015JGRE..120..869L",
@@ -461,7 +494,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 141
+      "citations": 137
     },
     {
       "bibcode": "2013JGRE..118.1676L",
@@ -470,7 +503,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 140
+      "citations": 119
     },
     {
       "bibcode": "2012JGRE..11711005J",
@@ -479,16 +512,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 131
-    },
-    {
-      "bibcode": "2013Sci...342..724M",
-      "title": "Asymmetric Distribution of Lunar Impact Basins Caused by Variations in Target Properties",
-      "firstAuthor": "Miljković, Katarina",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 128
+      "citations": 117
     },
     {
       "bibcode": "2014GeoRL..41.1452K",
@@ -497,25 +521,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 127
-    },
-    {
-      "bibcode": "2013SSRv..178....3Z",
-      "title": "Gravity Recovery and Interior Laboratory (GRAIL): Mapping the Lunar Interior from Crust to Core",
-      "firstAuthor": "Zuber, Maria T.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 125
-    },
-    {
-      "bibcode": "2018M&PS...53.1432R",
-      "title": "Fractional crystallization of the lunar magma ocean: Updating the dominant paradigm",
-      "firstAuthor": "Rapp, J. F.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2018,
-      "citations": 122
+      "citations": 117
     },
     {
       "bibcode": "2013JGRE..118.1789Z",
@@ -524,7 +530,25 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 121
+      "citations": 114
+    },
+    {
+      "bibcode": "2013Sci...342..724M",
+      "title": "Asymmetric Distribution of Lunar Impact Basins Caused by Variations in Target Properties",
+      "firstAuthor": "Miljković, Katarina",
+      "authors": null,
+      "authorCount": null,
+      "year": 2013,
+      "citations": 114
+    },
+    {
+      "bibcode": "2018M&PS...53.1432R",
+      "title": "Fractional crystallization of the lunar magma ocean: Updating the dominant paradigm",
+      "firstAuthor": "Rapp, J. F.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2018,
+      "citations": 114
     },
     {
       "bibcode": "2014JGRE..119.1516D",
@@ -533,7 +557,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 112
+      "citations": 102
+    },
+    {
+      "bibcode": "2014Natur.514...68A",
+      "title": "Structure and evolution of the lunar Procellarum region as revealed by GRAIL gravity data",
+      "firstAuthor": "Andrews-Hanna, Jeffrey C.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2014,
+      "citations": 101
     }
   ],
   "papersFile": {

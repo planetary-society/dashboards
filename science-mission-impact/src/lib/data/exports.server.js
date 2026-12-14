@@ -63,6 +63,7 @@ async function buildManifest(fetch) {
 		license: LICENSE, rights: RIGHTS, dictionary: canonical(exportUrl('dictionary.json')),
 		landingPage: canonical(downloadHref()),
 		source: { acknowledgement: site.attribution.acknowledgement, terms: site.attribution.adsTermsUrl,
+			citationPolicy: site.citationPolicy, filterFingerprint: site.filterFingerprint,
 			missionMetadata: site.attribution.missionMetadataSource, codeRevision: site.codeRevision,
 			codeRevisionDirty: site.codeRevisionDirty, dashboardCode: 'https://github.com/planetary-society/dashboards/tree/main/science-mission-impact' },
 		files
@@ -81,7 +82,7 @@ export function datasetMetadata(manifest) {
 	return {
 		'@context': 'https://schema.org', '@type': 'Dataset', '@id': `${manifest.landingPage}#dataset`,
 		name: manifest.name,
-		description: 'Mission costs, tracked peer-reviewed publications, and citation measures for NASA science missions. Pooled files cover missions in the analysis; separate files provide lifetime publications for missions awaiting inclusion and CLPS landers.',
+		description: 'Mission costs, tracked peer-reviewed publications, and citations from qualifying peer-reviewed articles for NASA science missions. Pooled files cover missions in the analysis. Separate files provide lifetime publications for missions awaiting inclusion and CLPS landers.',
 		url: manifest.landingPage, version: manifest.version, dateModified: manifest.asOf,
 		creator: CREATORS.map((name) => ({ '@type': 'Person', name })),
 		publisher: { '@type': 'Organization', name: manifest.publisher, url: 'https://www.planetary.org/' },

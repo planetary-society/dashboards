@@ -68,7 +68,8 @@ export interface Site {
 	publicationYears: [number, number];
 	windowPolicy: WindowPolicy;
 	fullPolicy: FullMissionPolicy;
-	citationHistory: { maxMissing: number; maxMissingFraction: number };
+	citationPolicy: 'refereed_articles_v1';
+	filterFingerprint: string;
 	costBaseYear: number | null; // dollars that costs are adjusted to (config; mirrors the analysis)
 	yearCohortMinN: number | null; // minimum papers per publication-year band in the era adjustment
 	attribution: { acknowledgement: string; adsTermsUrl: string; missionMetadataSource: string };
@@ -534,8 +535,8 @@ export interface MissionIndices {
 	m: number | null; // h ÷ (as-of year − year of first refereed paper + 1)
 	i100: number | null; // papers with at least 100 citations
 	g: number | null; // largest g such that the g most-cited papers together hold at least g² citations
-	tori: number | null; // total research impact (reference- and author-normalised citations, self-citations removed), from the local citation graph; weight()-rounded
-	riq: number | null; // research impact quotient: 1000 × √tori ÷ years since the first paper
+	tori: number | null; // total research impact (reference- and author-normalised refereed citations from outside the mission's tracked papers); weight()-rounded
+	riq: number | null; // research impact quotient: 1000 × √tori ÷ inclusive publication span in years
 }
 
 /** A windowed scope's own h, g and m (`windowIndices` in scripts/lib/measures.mjs): h and g over each paper's windowed citations, by the rule that reproduces upstream's lifetime figures; m = h ÷ the window's span in years. Null without a dated window. */
@@ -672,6 +673,8 @@ export interface Mission {
 	indices: MissionIndices;
 	facts: { papers: number | null; citations: number | null; publicationYears: [number, number] | null };
 	lifetimeSeries: LifetimeSeries | null;
+	/** Active-window citation history. Recent papers awaiting maturity contribute publication bars only. */
+	fullSeries: LifetimeSeries | null;
 	/** Lifetime cells in static/data/maps/missions/<id>.json; null when no paper has a mapped institution. */
 	affiliations: AffiliationSummary | null;
 	/** Active-window cells in static/data/maps/missions/<id>.full.json; null when no paper has a mapped institution. */
@@ -792,7 +795,7 @@ export interface ScrollyTile {
 	size: MissionSize;
 	papers: number | null; // full-mission window
 	papersLifetime: number | null; // every paper on record, the mission page headline
-	citationsLifetime: number | null; // every citation of those papers; the corpus skyline's citation step
+	citationsLifetime: number | null; // refereed citations of those papers in the corpus skyline
 	citations: number | null; // full-mission window; what the per-dollar step divides by cost
 	top10: number | null; // full-mission top-10% credit, as published
 	top10PerYear: number | null; // the mission row's; the rate bars

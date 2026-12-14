@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 70,
-    "m": 1.591,
-    "i100": 46,
-    "g": 134,
-    "tori": 147.569,
-    "riq": 276
+    "h": 66,
+    "m": 1.5,
+    "i100": 42,
+    "g": 124,
+    "tori": 110.942,
+    "riq": 239
   },
   "facts": {
     "papers": 372,
-    "citations": 21094,
+    "citations": 18493,
     "publicationYears": [
       1983,
       2026
@@ -138,55 +138,88 @@
     ],
     "citations": [
       1,
-      52,
-      84,
-      144,
-      154,
-      202,
-      203,
-      220,
+      50,
+      65,
+      125,
+      140,
+      191,
+      193,
+      191,
+      217,
+      301,
+      337,
+      411,
+      389,
+      379,
+      354,
+      439,
+      339,
+      345,
+      292,
+      260,
+      252,
+      296,
       254,
-      327,
-      384,
-      477,
-      416,
-      468,
-      433,
-      508,
-      463,
-      430,
-      347,
-      304,
-      282,
-      344,
-      305,
-      374,
-      410,
-      397,
-      474,
-      591,
-      669,
-      745,
+      329,
+      357,
+      335,
+      388,
+      536,
+      588,
+      666,
+      579,
+      677,
       636,
-      761,
-      698,
-      736,
-      739,
+      650,
+      689,
+      671,
+      691,
+      641,
+      636,
+      702,
+      620,
+      773,
       755,
-      776,
-      679,
-      675,
-      744,
-      684,
-      846,
-      844,
-      1059
+      753
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 21094,
-      "observed": 21094,
+      "expected": 18493,
+      "observed": 18493,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      1983,
+      1984,
+      1985,
+      1986,
+      1987,
+      1988
+    ],
+    "papers": [
+      3,
+      21,
+      7,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      1,
+      50,
+      65,
+      113,
+      86,
+      36
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 351,
+      "observed": 351,
       "missing": 0
     }
   },
@@ -276,34 +309,34 @@
     ],
     "authorCount": 28,
     "year": 1984,
-    "citations": 1189
+    "citations": 1046
   },
   "ranks": {
     "full": {
       "bins": [
-        14.234,
-        3.702,
-        0.063,
+        13.294,
+        4.01,
+        0.696,
+        1.874,
+        2.126,
+        3,
         1,
-        3.385,
-        3.615,
-        0,
-        1.783,
-        1.217,
+        1,
+        2,
         2
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        13.02,
-        3.98,
-        0.289,
-        1.19,
-        4.601,
-        1.92,
-        1,
-        1,
+        12.055,
+        4.418,
+        0.527,
+        2.649,
+        3.275,
+        2.076,
+        0,
+        2,
         1,
         2
       ],
@@ -311,24 +344,24 @@
     },
     "lifetime": {
       "bins": [
-        53.835,
-        35.801,
-        36.046,
-        33.132,
-        40.424,
-        30.567,
-        33.902,
-        37.083,
-        30.212,
-        41
+        52.358,
+        36.345,
+        30.79,
+        37.236,
+        42.868,
+        28.128,
+        36.2,
+        36.288,
+        29.786,
+        42
       ],
-      "top1": 6
+      "top1": 7
     }
   },
   "full": {
     "papers": 31,
     "outputBasis": "measured",
-    "citations": 403,
+    "citations": 351,
     "top10": 2,
     "top10ShareOfDivision": 0.0004,
     "top1": 0,
@@ -350,22 +383,22 @@
       "citationBuckets": 6
     },
     "indices": {
-      "h": 11,
-      "g": 20,
-      "m": 3.994
+      "h": 10,
+      "g": 18,
+      "m": 3.631
     },
     "spread": {
-      "mean": 13,
+      "mean": 11.323,
       "median": 2,
       "uncited": 10,
-      "i10": 12,
+      "i10": 10,
       "i100": 1
     }
   },
   "window": {
     "papers": 30,
     "outputBasis": "measured",
-    "citations": 403,
+    "citations": 351,
     "top10": 2,
     "top10ShareOfDivision": 0.00104,
     "top1": 0,
@@ -387,24 +420,24 @@
       "citationBuckets": 6
     },
     "indices": {
-      "h": 11,
-      "g": 20,
-      "m": 4.391
+      "h": 10,
+      "g": 18,
+      "m": 3.992
     },
     "spread": {
-      "mean": 13.433,
+      "mean": 11.7,
       "median": 2.5,
       "uncited": 9,
-      "i10": 12,
+      "i10": 10,
       "i100": 1
     }
   },
   "lifetime": {
     "papers": 372,
     "outputBasis": "measured",
-    "citations": 21094,
-    "top10": 35.2,
-    "top10ShareOfDivision": 0.00552,
+    "citations": 18493,
+    "top10": 36.2,
+    "top10ShareOfDivision": 0.00568,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -415,18 +448,18 @@
       "date": "1984-03-00"
     },
     "spread": {
-      "mean": 56.704,
-      "median": 22,
-      "uncited": 29,
-      "i10": 262,
-      "i100": 46
+      "mean": 49.712,
+      "median": 19,
+      "uncited": 32,
+      "i10": 252,
+      "i100": 42
     }
   },
   "query": {
     "arms": "((=abs:\"Infrared Astronomical Satellite\" OR facility:IRAS OR =abs:\"IRAS mission\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1983-03 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Infrared+Astronomical+Satellite%22+OR+facility%3AIRAS+OR+%3Dabs%3A%22IRAS+mission%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1983-03+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:16:05.589353+00:00",
+    "fetchedAt": "2026-12-08T18:24:03.976238+00:00",
     "reconciliation": {
       "adsReturned": 417,
       "curatedOut": 45,
@@ -810,7 +843,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1984,
-      "citations": 1189
+      "citations": 1046
     },
     {
       "bibcode": "1999ApJ...521...64M",
@@ -819,7 +852,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 1108
+      "citations": 990
     },
     {
       "bibcode": "2011ApJ...731...53M",
@@ -828,7 +861,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 937
+      "citations": 831
     },
     {
       "bibcode": "2002ApJ...576..159D",
@@ -837,7 +870,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 822
+      "citations": 767
     },
     {
       "bibcode": "2017ApJS..233...17R",
@@ -846,16 +879,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 681
-    },
-    {
-      "bibcode": "2010ApJ...713..816N",
-      "title": "Cometary Origin of the Zodiacal Cloud and Carbonaceous Micrometeorites. Implications for Hot Debris Disks",
-      "firstAuthor": "Nesvorný, David",
-      "authors": null,
-      "authorCount": null,
-      "year": 2010,
-      "citations": 465
+      "citations": 540
     },
     {
       "bibcode": "2005ApJS..157..302M",
@@ -864,7 +888,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 461
+      "citations": 416
+    },
+    {
+      "bibcode": "2010ApJ...713..816N",
+      "title": "Cometary Origin of the Zodiacal Cloud and Carbonaceous Micrometeorites. Implications for Hot Debris Disks",
+      "firstAuthor": "Nesvorný, David",
+      "authors": null,
+      "authorCount": null,
+      "year": 2010,
+      "citations": 408
     },
     {
       "bibcode": "1992ApJS...83...29S",
@@ -873,7 +906,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 430
+      "citations": 385
     },
     {
       "bibcode": "1991Natur.349...32S",
@@ -882,7 +915,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1991,
-      "citations": 363
+      "citations": 316
     },
     {
       "bibcode": "1995ApJS..100...69F",
@@ -891,16 +924,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1995,
-      "citations": 340
-    },
-    {
-      "bibcode": "1985Natur.314..240D",
-      "title": "Infrared Seyferts: a new population of active galaxies?",
-      "firstAuthor": "de Grijp, M. H. K.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1985,
-      "citations": 273
+      "citations": 283
     },
     {
       "bibcode": "2008ApJS..179..249D",
@@ -909,16 +933,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 273
+      "citations": 259
     },
     {
-      "bibcode": "1994Natur.369..719D",
-      "title": "A circumsolar ring of asteroidal dust in resonant lock with the Earth",
-      "firstAuthor": "Dermott, Stanley F.",
+      "bibcode": "1985Natur.314..240D",
+      "title": "Infrared Seyferts: a new population of active galaxies?",
+      "firstAuthor": "de Grijp, M. H. K.",
       "authors": null,
       "authorCount": null,
-      "year": 1994,
-      "citations": 236
+      "year": 1985,
+      "citations": 244
     },
     {
       "bibcode": "1993ApJ...402...42F",
@@ -927,16 +951,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1993,
-      "citations": 230
-    },
-    {
-      "bibcode": "1992Icar...95..180S",
-      "title": "Cometary dust trails I. Survey",
-      "firstAuthor": "Sykes, Mark V.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1992,
-      "citations": 224
+      "citations": 195
     },
     {
       "bibcode": "1990ApJ...359...42D",
@@ -945,16 +960,16 @@
       "authors": null,
       "authorCount": null,
       "year": 1990,
-      "citations": 217
+      "citations": 194
     },
     {
-      "bibcode": "1990AJ.....99.1674A",
-      "title": "A maximum correlation method for image construction of IRAS survey data.",
-      "firstAuthor": "Aumann, H. H.",
+      "bibcode": "1992Icar...95..180S",
+      "title": "Cometary dust trails I. Survey",
+      "firstAuthor": "Sykes, Mark V.",
       "authors": null,
       "authorCount": null,
-      "year": 1990,
-      "citations": 197
+      "year": 1992,
+      "citations": 184
     },
     {
       "bibcode": "2012ApJ...748..123S",
@@ -963,7 +978,34 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 189
+      "citations": 176
+    },
+    {
+      "bibcode": "1990AJ.....99.1674A",
+      "title": "A maximum correlation method for image construction of IRAS survey data.",
+      "firstAuthor": "Aumann, H. H.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1990,
+      "citations": 174
+    },
+    {
+      "bibcode": "1994Natur.369..719D",
+      "title": "A circumsolar ring of asteroidal dust in resonant lock with the Earth",
+      "firstAuthor": "Dermott, Stanley F.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1994,
+      "citations": 170
+    },
+    {
+      "bibcode": "1986ApJ...308..815N",
+      "title": "Quasars Measured by the Infrared Astronomical Satellite",
+      "firstAuthor": "Neugebauer, G.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1986,
+      "citations": 165
     },
     {
       "bibcode": "1987ApJ...319..723D",
@@ -972,16 +1014,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1987,
-      "citations": 186
-    },
-    {
-      "bibcode": "2011ApJ...741...49S",
-      "title": "A Complete Sample of Ultraluminous X-ray Source Host Galaxies",
-      "firstAuthor": "Swartz, Douglas A.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2011,
-      "citations": 183
+      "citations": 165
     }
   ],
   "papersFile": {

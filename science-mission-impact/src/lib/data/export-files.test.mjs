@@ -76,8 +76,13 @@ test('awaiting missions have individual lifetime publication files but never ent
 });
 
 test('dictionary documents every CSV field and compact JSON column with snapshot-driven policy values', () => {
-	const site = { asOf: '2026-01-01', costBaseYear: 2025, fullPolicy: { postEndYears: 2, citationYears: 3, minWindowYears: 2 }, attribution: { adsTermsUrl: 'https://example.test/terms' } };
+	const site = { asOf: '2026-01-01', costBaseYear: 2025, fullPolicy: { postEndYears: 2, citationYears: 3, minWindowYears: 2 },
+		citationPolicy: 'refereed_articles_v1', filterFingerprint: 'a'.repeat(64), attribution: { adsTermsUrl: 'https://example.test/terms' } };
 	const dictionary = dataDictionary(site);
+	assert.equal(dictionary.citationPolicy, site.citationPolicy);
+	assert.equal(dictionary.filterFingerprint, site.filterFingerprint);
+	for (const field of ['active_citations', 'lifetime_citations']) assert.match(dictionary.fields[field], /peer-reviewed articles/);
+	assert.ok(dictionary.notes.some((note) => note.includes('Unresolved citations are excluded')));
 	for (const fields of Object.values(dictionary.schemas)) {
 		for (const field of fields) assert.ok(dictionary.fields[field], `missing definition for ${field}`);
 	}

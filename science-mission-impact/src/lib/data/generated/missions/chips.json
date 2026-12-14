@@ -32,12 +32,12 @@
     "m": 0.167,
     "i100": 0,
     "g": 4,
-    "tori": 0.663,
-    "riq": 101
+    "tori": 0.468,
+    "riq": 85
   },
   "facts": {
     "papers": 4,
-    "citations": 88,
+    "citations": 66,
     "publicationYears": [
       2003,
       2010
@@ -100,33 +100,81 @@
       0,
       1,
       1,
-      9,
-      7,
+      8,
+      5,
       6,
-      23,
+      12,
       5,
       3,
-      4,
-      2,
-      6,
       3,
+      2,
+      5,
+      1,
       1,
       1,
       2,
       1,
       0,
-      3,
-      3,
+      2,
+      2,
       2,
       0,
-      2,
-      3
+      1,
+      2
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 88,
-      "observed": 88,
+      "expected": 66,
+      "observed": 66,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013
+    ],
+    "papers": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      1,
+      1,
+      8,
+      5,
+      6,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 23,
+      "observed": 23,
       "missing": 0
     }
   },
@@ -215,7 +263,7 @@
     ],
     "authorCount": 3,
     "year": 2005,
-    "citations": 62
+    "citations": 44
   },
   "ranks": {
     "full": {
@@ -267,7 +315,7 @@
   "full": {
     "papers": 3,
     "outputBasis": "measured",
-    "citations": 26,
+    "citations": 23,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -294,7 +342,7 @@
       "m": 0.279
     },
     "spread": {
-      "mean": 8.667,
+      "mean": 7.667,
       "median": 5,
       "uncited": 0,
       "i10": 1,
@@ -304,7 +352,7 @@
   "window": {
     "papers": 2,
     "outputBasis": "measured",
-    "citations": 21,
+    "citations": 18,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -331,8 +379,8 @@
       "m": 0.342
     },
     "spread": {
-      "mean": 10.5,
-      "median": 10.5,
+      "mean": 9,
+      "median": 9,
       "uncited": 0,
       "i10": 1,
       "i100": 0
@@ -341,7 +389,7 @@
   "lifetime": {
     "papers": 4,
     "outputBasis": "measured",
-    "citations": 88,
+    "citations": 66,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -354,10 +402,10 @@
       "date": null
     },
     "spread": {
-      "mean": 22,
-      "median": 9,
+      "mean": 16.5,
+      "median": 7.5,
       "uncited": 0,
-      "i10": 2,
+      "i10": 1,
       "i100": 0
     }
   },
@@ -365,7 +413,7 @@
     "arms": "((=abs:\"Cosmic Hot Interstellar Plasma Spectrometer\" OR (abs:CHIPS AND (=abs:\"Local Bubble\" OR =abs:\"extreme ultraviolet\" OR abs:EUV OR =abs:\"soft X-ray\" OR =abs:\"hot plasma\" OR =abs:\"interstellar medium\" OR =abs:\"diffuse background\" OR =abs:\"iron line\" OR =abs:\"Fe lines\" OR =abs:\"Fe emission\"))) NOT =abs:circumstellar)",
     "filters": "property:refereed AND doctype:article AND pubdate:[2003-03 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Cosmic+Hot+Interstellar+Plasma+Spectrometer%22+OR+%28abs%3ACHIPS+AND+%28%3Dabs%3A%22Local+Bubble%22+OR+%3Dabs%3A%22extreme+ultraviolet%22+OR+abs%3AEUV+OR+%3Dabs%3A%22soft+X-ray%22+OR+%3Dabs%3A%22hot+plasma%22+OR+%3Dabs%3A%22interstellar+medium%22+OR+%3Dabs%3A%22diffuse+background%22+OR+%3Dabs%3A%22iron+line%22+OR+%3Dabs%3A%22Fe+lines%22+OR+%3Dabs%3A%22Fe+emission%22%29%29%29+NOT+%3Dabs%3Acircumstellar%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2003-03+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:20:22.433442+00:00",
+    "fetchedAt": "2026-12-08T18:27:51.680972+00:00",
     "reconciliation": {
       "adsReturned": 4,
       "curatedOut": 0,
@@ -388,7 +436,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 62
+      "citations": 44
     },
     {
       "bibcode": "2006ApJ...650..461S",
@@ -397,7 +445,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 10
+      "citations": 8
     },
     {
       "bibcode": "2003ApOpt..42.5149H",
@@ -406,7 +454,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 8
+      "citations": 7
     },
     {
       "bibcode": "2010SoPh..264..287S",
@@ -415,7 +463,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 8
+      "citations": 7
     }
   ],
   "papersFile": {

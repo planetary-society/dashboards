@@ -149,7 +149,7 @@
 				<span><span class="tier on partial"></span>Partial top-10% credit</span>
 				<span><span class="tier on one"></span>Top-1% paper</span>
 			{/if}
-			<span>Citations: lifetime{showWindow ? ', and within the window' : ''}</span>
+			<span>Refereed citations over the paper’s lifetime{showWindow ? ' and within the window' : ''}</span>
 		</p>
 	{/if}
 

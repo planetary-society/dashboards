@@ -7,6 +7,7 @@
  * are returned.
  */
 
+import { PackagingError } from './invariants.mjs';
 import { parseYearMonth } from './util.mjs';
 
 /**
@@ -116,16 +117,21 @@ export function accumulateCitationYears({ citations, paperYears, asOfYear, sinks
 }
 
 /**
- * Assemble a LifetimeSeries over a single year axis running from the first
- * year with data to the as-of year. Returns null when there is no data at all.
+ * Default to the first year with data through the snapshot. For one active mission,
+ * use its publication start through the last eligible citing year, including quiet years.
+ * Returns null when there is no data at all.
  */
-export function buildLifetimeSeries({ papers, citations, asOfYear }) {
+export function buildLifetimeSeries({ papers, citations, asOfYear, missionBounds }) {
 	const foldedPapers = foldYears(papers, asOfYear);
 	const foldedCitations = foldYears(citations, asOfYear);
 	const allYears = [...foldedPapers.keys(), ...foldedCitations.keys()];
 	if (allYears.length === 0) return null;
-	const firstYear = Math.min(...allYears);
-	const lastYear = Math.max(asOfYear, ...allYears);
+	const firstYear = missionBounds ? Number(missionBounds.start.slice(0, 4)) : Math.min(...allYears);
+	// citationBuckets already accounts for the exclusive publication end and citation policy.
+	const lastYear = missionBounds ? Math.min(asOfYear, firstYear + missionBounds.citationBuckets - 1) : asOfYear;
+	if (missionBounds && allYears.some((year) => year < firstYear || year > lastYear)) {
+		throw new PackagingError(`Active mission timeline has data outside its ${firstYear}–${lastYear} window`);
+	}
 	const years = [];
 	const papersOut = [];
 	const citationsOut = [];
@@ -155,9 +161,10 @@ export function buildLifetimeSeries({ papers, citations, asOfYear }) {
  * @param {number} args.citationYears calendar years after publication that still count
  * @param {number} args.asOfYear
  * @param {Map<number, number>} [args.laterPapers] year -> papers counted with no citations (papersPastCeiling)
+ * @param {{start: string, citationBuckets: number}} [args.missionBounds] active mission axis, omitted for a division
  * @returns {{series: object|null, edges: number}} the series, and the citations counted into it
  */
-export function buildWindowSeries({ rows, citations, citationYears, asOfYear, laterPapers = new Map() }) {
+export function buildWindowSeries({ rows, citations, citationYears, asOfYear, laterPapers = new Map(), missionBounds }) {
 	const papers = new Map(laterPapers);
 	const cites = new Map();
 	const seen = new Set();
@@ -168,14 +175,20 @@ export function buildWindowSeries({ rows, citations, citationYears, asOfYear, la
 		const year = Number(rawYear);
 		if (!Number.isFinite(year)) continue;
 		papers.set(year, (papers.get(year) ?? 0) + 1);
-		for (const citing of citations.get(bibcode) ?? []) {
-			const y = citingYear(citing);
-			if (y == null || y < year || y > year + citationYears) continue;
+		for (const y of windowCitingYears(citations.get(bibcode) ?? [], year, citationYears)) {
 			cites.set(y, (cites.get(y) ?? 0) + 1);
 			edges += 1;
 		}
 	}
-	return { series: buildLifetimeSeries({ papers, citations: cites, asOfYear }), edges };
+	return { series: buildLifetimeSeries({ papers, citations: cites, asOfYear, missionBounds }), edges };
+}
+
+/** The same inclusive exposure window for the timeline and the per-paper audit. */
+export function* windowCitingYears(list, year, citationYears) {
+	for (const code of list) {
+		const y = citingYear(code);
+		if (y !== null && y >= year && y <= year + citationYears) yield y;
+	}
 }
 
 /**

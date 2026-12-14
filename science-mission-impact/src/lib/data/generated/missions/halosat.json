@@ -31,13 +31,13 @@
     "h": 8,
     "m": 1,
     "i100": 0,
-    "g": 14,
-    "tori": 0.65,
-    "riq": 100
+    "g": 13,
+    "tori": 0.407,
+    "riq": 79
   },
   "facts": {
     "papers": 15,
-    "citations": 217,
+    "citations": 177,
     "publicationYears": [
       2019,
       2026
@@ -67,18 +67,57 @@
     "citations": [
       0,
       12,
-      16,
+      15,
+      13,
+      39,
+      47,
       23,
-      42,
-      55,
-      31,
-      38
+      28
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 217,
-      "observed": 217,
+      "expected": 177,
+      "observed": 177,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "papers": [
+      0,
+      1,
+      5,
+      3,
+      1,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      0,
+      12,
+      15,
+      13,
+      28,
+      20,
+      5
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 93,
+      "observed": 93,
       "missing": 0
     }
   },
@@ -168,18 +207,18 @@
     ],
     "authorCount": 9,
     "year": 2022,
-    "citations": 44
+    "citations": 40
   },
   "ranks": {
     "full": {
       "bins": [
+        0.196,
+        2.108,
+        2.181,
+        1.389,
+        2.126,
         0,
-        2,
-        1.491,
-        1.705,
-        2.804,
-        0.194,
-        0.806,
+        1,
         0,
         1,
         0
@@ -188,13 +227,13 @@
     },
     "window": {
       "bins": [
-        0,
-        2.288,
-        1.712,
-        2.958,
-        1.042,
-        1,
-        0,
+        0.037,
+        2.436,
+        2.504,
+        1.673,
+        1.351,
+        0.287,
+        0.713,
         0,
         0,
         0
@@ -203,11 +242,11 @@
     },
     "lifetime": {
       "bins": [
-        1,
-        4.082,
-        2.918,
-        3,
-        1,
+        1.045,
+        4.174,
+        3.68,
+        3.101,
+        0,
         1,
         2,
         0,
@@ -220,7 +259,7 @@
   "full": {
     "papers": 10,
     "outputBasis": "measured",
-    "citations": 110,
+    "citations": 93,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -242,22 +281,22 @@
       "citationBuckets": 8
     },
     "indices": {
-      "h": 7,
-      "g": 10,
-      "m": 1.788
+      "h": 6,
+      "g": 9,
+      "m": 1.533
     },
     "spread": {
-      "mean": 11,
-      "median": 9.5,
+      "mean": 9.3,
+      "median": 7,
       "uncited": 0,
-      "i10": 5,
+      "i10": 3,
       "i100": 0
     }
   },
   "window": {
     "papers": 9,
     "outputBasis": "measured",
-    "citations": 76,
+    "citations": 62,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -279,22 +318,22 @@
       "citationBuckets": 7
     },
     "indices": {
-      "h": 6,
-      "g": 8,
-      "m": 2.058
+      "h": 5,
+      "g": 7,
+      "m": 1.715
     },
     "spread": {
-      "mean": 8.444,
-      "median": 9,
+      "mean": 6.889,
+      "median": 6,
       "uncited": 0,
-      "i10": 4,
+      "i10": 2,
       "i100": 0
     }
   },
   "lifetime": {
     "papers": 15,
     "outputBasis": "measured",
-    "citations": 217,
+    "citations": 177,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -307,10 +346,10 @@
       "date": null
     },
     "spread": {
-      "mean": 14.467,
-      "median": 9,
+      "mean": 11.8,
+      "median": 8,
       "uncited": 1,
-      "i10": 7,
+      "i10": 6,
       "i100": 0
     }
   },
@@ -318,7 +357,7 @@
     "arms": "(=abs:HaloSat AND collection:astronomy)",
     "filters": "property:refereed AND doctype:article AND pubdate:[2018-11 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%3Dabs%3AHaloSat+AND+collection%3Aastronomy%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2018-11+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:24:03.493615+00:00",
+    "fetchedAt": "2026-12-08T18:31:28.190870+00:00",
     "reconciliation": {
       "adsReturned": 16,
       "curatedOut": 1,
@@ -350,7 +389,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 44
+      "citations": 40
     },
     {
       "bibcode": "2019ApJ...884..162K",
@@ -359,7 +398,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 41
+      "citations": 35
     },
     {
       "bibcode": "2020ApJ...904...54L",
@@ -368,7 +407,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 29
+      "citations": 24
     },
     {
       "bibcode": "2023CRPhy..23S...1L",
@@ -377,25 +416,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 21
-    },
-    {
-      "bibcode": "2021ApJ...916....2S",
-      "title": "A Search for the 3.5 keV Line from the Milky Way's Dark Matter Halo with HaloSat",
-      "firstAuthor": "Silich, E. M.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2021,
-      "citations": 16
-    },
-    {
-      "bibcode": "2021ApJ...918...41R",
-      "title": "HaloSat Observations of Heliospheric Solar Wind Charge Exchange",
-      "firstAuthor": "Ringuette, R.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2021,
-      "citations": 13
+      "citations": 14
     },
     {
       "bibcode": "2020JATIS...6a4003L",
@@ -404,7 +425,25 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 12
+      "citations": 11
+    },
+    {
+      "bibcode": "2021ApJ...918...41R",
+      "title": "HaloSat Observations of Heliospheric Solar Wind Charge Exchange",
+      "firstAuthor": "Ringuette, R.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2021,
+      "citations": 11
+    },
+    {
+      "bibcode": "2021ApJ...916....2S",
+      "title": "A Search for the 3.5 keV Line from the Milky Way's Dark Matter Halo with HaloSat",
+      "firstAuthor": "Silich, E. M.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2021,
+      "citations": 9
     },
     {
       "bibcode": "2020JATIS...6d4005Z",
@@ -413,7 +452,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 9
+      "citations": 8
     },
     {
       "bibcode": "2020ApJ...905...91B",
@@ -422,7 +461,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 8
+      "citations": 6
     },
     {
       "bibcode": "2020AJ....160...20S",
@@ -431,7 +470,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 6
+      "citations": 5
     },
     {
       "bibcode": "2021AJ....161...57G",
@@ -440,7 +479,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 6
+      "citations": 5
     },
     {
       "bibcode": "2023ApJ...943...61F",
@@ -449,7 +488,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 6
+      "citations": 4
     },
     {
       "bibcode": "2023ApJ...955..139R",
@@ -467,7 +506,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 3
+      "citations": 2
     },
     {
       "bibcode": "2026ApJ..1011...55A",

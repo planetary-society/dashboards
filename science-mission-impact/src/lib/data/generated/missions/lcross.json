@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 23,
-    "m": 1.353,
+    "h": 22,
+    "m": 1.294,
     "i100": 5,
-    "g": 54,
-    "tori": 13.097,
-    "riq": 212
+    "g": 50,
+    "tori": 9.085,
+    "riq": 177
   },
   "facts": {
     "papers": 58,
-    "citations": 3024,
+    "citations": 2587,
     "publicationYears": [
       2010,
       2026
@@ -84,28 +84,61 @@
     ],
     "citations": [
       26,
-      109,
-      203,
+      60,
+      153,
+      89,
+      116,
+      113,
+      106,
+      99,
       124,
-      144,
-      146,
-      139,
-      108,
-      129,
-      122,
-      147,
-      180,
-      239,
-      308,
-      311,
-      257,
-      332
+      117,
+      140,
+      172,
+      233,
+      250,
+      298,
+      244,
+      247
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 3024,
-      "observed": 3024,
+      "expected": 2587,
+      "observed": 2587,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+    ],
+    "papers": [
+      0,
+      9,
+      5,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      26,
+      60,
+      143,
+      70,
+      2
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 301,
+      "observed": 301,
       "missing": 0
     }
   },
@@ -195,51 +228,51 @@
     ],
     "authorCount": 17,
     "year": 2010,
-    "citations": 759
+    "citations": 631
   },
   "ranks": {
     "full": {
       "bins": [
         0,
-        3.522,
-        1.478,
+        3.368,
+        1.632,
         0,
+        0.428,
+        2.373,
+        0.2,
         1,
-        0,
-        1.622,
-        1.378,
-        0,
-        5
+        0.228,
+        4.772
       ],
       "top1": 1
     },
     "window": {
       "bins": [
         0,
-        4.135,
-        0.865,
-        0.723,
-        0.277,
-        1.064,
-        1.936,
+        4.257,
+        0.743,
         0,
+        2.113,
+        0.887,
         1,
-        4
+        0,
+        2,
+        3
       ],
-      "top1": 1
+      "top1": 0
     },
     "lifetime": {
       "bins": [
-        6.831,
-        8.568,
-        4.627,
-        4.661,
-        5.313,
-        7.058,
-        4.942,
-        3,
-        7,
-        6
+        6.969,
+        10.142,
+        3.889,
+        5.594,
+        5.226,
+        6.023,
+        5.158,
+        2.544,
+        7.456,
+        5
       ],
       "top1": 2
     }
@@ -247,11 +280,11 @@
   "full": {
     "papers": 14,
     "outputBasis": "measured",
-    "citations": 433,
-    "top10": 3.5,
-    "top10ShareOfDivision": 0.00322,
+    "citations": 301,
+    "top10": 3.386,
+    "top10ShareOfDivision": 0.00311,
     "top1": 1,
-    "top1ShareOfDivision": 0.0092,
+    "top1ShareOfDivision": 0.00919,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.977,
@@ -274,21 +307,21 @@
       "m": 4.002
     },
     "spread": {
-      "mean": 30.929,
-      "median": 13.5,
+      "mean": 21.5,
+      "median": 9.5,
       "uncited": 0,
-      "i10": 8,
-      "i100": 1
+      "i10": 7,
+      "i100": 0
     }
   },
   "window": {
     "papers": 14,
     "outputBasis": "measured",
-    "citations": 433,
-    "top10": 2.5,
-    "top10ShareOfDivision": 0.00532,
-    "top1": 1,
-    "top1ShareOfDivision": 0.02126,
+    "citations": 301,
+    "top10": 2,
+    "top10ShareOfDivision": 0.00425,
+    "top1": 0,
+    "top1ShareOfDivision": 0,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.977,
@@ -311,19 +344,19 @@
       "m": 4.002
     },
     "spread": {
-      "mean": 30.929,
-      "median": 13.5,
+      "mean": 21.5,
+      "median": 9.5,
       "uncited": 0,
-      "i10": 8,
-      "i100": 1
+      "i10": 7,
+      "i100": 0
     }
   },
   "lifetime": {
     "papers": 58,
     "outputBasis": "measured",
-    "citations": 3024,
-    "top10": 4,
-    "top10ShareOfDivision": 0.00253,
+    "citations": 2587,
+    "top10": 3.5,
+    "top10ShareOfDivision": 0.00221,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -334,10 +367,10 @@
       "date": "2010-10-00"
     },
     "spread": {
-      "mean": 52.138,
-      "median": 16.5,
-      "uncited": 4,
-      "i10": 37,
+      "mean": 44.603,
+      "median": 13.5,
+      "uncited": 6,
+      "i10": 35,
       "i100": 5
     }
   },
@@ -345,7 +378,7 @@
     "arms": "((=abs:\"Lunar CRater Observation and Sensing Satellite\" OR (abs:\"LCROSS\" AND (abs:\"Moon\" OR abs:\"lunar\" OR abs:\"impact\" OR abs:\"crater\"))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2009-11 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Lunar+CRater+Observation+and+Sensing+Satellite%22+OR+%28abs%3A%22LCROSS%22+AND+%28abs%3A%22Moon%22+OR+abs%3A%22lunar%22+OR+abs%3A%22impact%22+OR+abs%3A%22crater%22%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2009-11+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:03:31.397370+00:00",
+    "fetchedAt": "2026-12-08T18:08:36.364934+00:00",
     "reconciliation": {
       "adsReturned": 61,
       "curatedOut": 3,
@@ -393,7 +426,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 759
+      "citations": 631
     },
     {
       "bibcode": "2010Sci...330..479P",
@@ -402,7 +435,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 479
+      "citations": 416
     },
     {
       "bibcode": "2010Sci...330..483M",
@@ -411,7 +444,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 313
+      "citations": 255
     },
     {
       "bibcode": "2010Sci...330..468S",
@@ -420,7 +453,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 188
+      "citations": 165
     },
     {
       "bibcode": "2010Sci...330..472G",
@@ -429,7 +462,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 156
+      "citations": 127
     },
     {
       "bibcode": "2010EM&P..107...65A",
@@ -438,7 +471,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 91
+      "citations": 70
     },
     {
       "bibcode": "2010Sci...330..477H",
@@ -447,7 +480,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 75
+      "citations": 69
     },
     {
       "bibcode": "2014ApJ...787..171R",
@@ -456,7 +489,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 70
+      "citations": 64
     },
     {
       "bibcode": "2012GeoRL..39.9203H",
@@ -465,7 +498,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 65
+      "citations": 61
     },
     {
       "bibcode": "2013Icar..225..681C",
@@ -474,7 +507,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 65
+      "citations": 61
     },
     {
       "bibcode": "2019Reach..1300026K",
@@ -483,7 +516,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 61
+      "citations": 58
     },
     {
       "bibcode": "2011JGRE..116.1005N",
@@ -492,7 +525,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 54
+      "citations": 50
     },
     {
       "bibcode": "2012JGRE..117.1002L",
@@ -501,7 +534,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 54
+      "citations": 48
     },
     {
       "bibcode": "2022Icar..37714874B",
@@ -510,7 +543,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 45
+      "citations": 42
     },
     {
       "bibcode": "2013AdSpR..52..285J",
@@ -519,7 +552,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 41
+      "citations": 39
     },
     {
       "bibcode": "2012SSRv..167....3C",
@@ -528,7 +561,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 37
+      "citations": 32
     },
     {
       "bibcode": "2021GeoRL..4895533S",
@@ -537,7 +570,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 32
+      "citations": 29
     },
     {
       "bibcode": "2012Icar..218..654H",
@@ -546,7 +579,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 30
+      "citations": 27
     },
     {
       "bibcode": "2013Icar..226.1192C",
@@ -555,16 +588,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 29
+      "citations": 26
     },
     {
-      "bibcode": "2022NatCo..13..642M",
-      "title": "Exogenic origin for the volatiles sampled by the Lunar CRater Observation and Sensing Satellite impact",
-      "firstAuthor": "Mandt, K. E.",
+      "bibcode": "2011IEEEP..99..757S",
+      "title": "Goldstone Solar System Radar Observatory: Earth-Based Planetary Mission Support and Unique Science Results: This paper discusses the only fully steerable radar for ranging and imaging planets and small objects in space; this is a very powerful tool for exploring the solar system",
+      "firstAuthor": "Slade, Martin A.",
       "authors": null,
       "authorCount": null,
-      "year": 2022,
-      "citations": 27
+      "year": 2011,
+      "citations": 25
     }
   ],
   "papersFile": {

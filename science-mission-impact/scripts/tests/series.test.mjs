@@ -194,6 +194,22 @@ describe('window series', () => {
 });
 
 describe('buildWindowSeries', () => {
+	it('spans the active mission’s full exposure interval without extending it to the snapshot', () => {
+		const args = {
+			rows: [{ bibcode: 'A', year: 2001 }], citations: new Map([['A', ['2002a', '2004b', '2005c']]]),
+			citationYears: 3, asOfYear: 2026, missionBounds: { start: '2000-06-01', citationBuckets: 6 }
+		};
+		const { series } = buildWindowSeries(args);
+		assert.deepEqual(series.years, [2000, 2001, 2002, 2003, 2004, 2005]);
+		assert.deepEqual(series.papers, [0, 1, 0, 0, 0, 0]);
+		assert.deepEqual(series.citations, [0, 0, 1, 0, 1, 0]);
+		assert.equal(series.partialFromYear, null);
+		const ongoing = buildWindowSeries({ ...args, asOfYear: 2004 }).series;
+		assert.equal(ongoing.years.at(-1), 2004);
+		assert.equal(ongoing.partialFromYear, 2004);
+		assert.throws(() => buildWindowSeries({ ...args, missionBounds: { start: '2000-06-01', citationBuckets: 4 } }), /outside/);
+	});
+
 	it('counts a shared paper once and each citation only inside its paper\'s citation window', () => {
 		const rows = [{ bibcode: 'A', year: 2000 }, { bibcode: 'A', year: 2000 }, { bibcode: 'B', year: '2001' }];
 		const citations = new Map([

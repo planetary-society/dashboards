@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 63,
-    "m": 1.703,
-    "i100": 35,
-    "g": 102,
-    "tori": 184.015,
-    "riq": 356
+    "h": 59,
+    "m": 1.595,
+    "i100": 26,
+    "g": 91,
+    "tori": 99.614,
+    "riq": 262
   },
   "facts": {
     "papers": 380,
-    "citations": 14331,
+    "citations": 12239,
     "publicationYears": [
       1990,
       2026
@@ -124,48 +124,93 @@
     ],
     "citations": [
       0,
-      74,
-      328,
-      341,
-      658,
-      504,
-      523,
-      318,
-      328,
-      345,
-      297,
-      285,
-      293,
-      256,
-      233,
-      220,
-      290,
-      488,
-      272,
-      233,
-      271,
-      248,
-      357,
-      239,
-      261,
-      474,
-      306,
-      347,
-      440,
-      289,
-      499,
-      588,
-      554,
-      824,
-      853,
-      786,
-      709
+      68,
+      264,
+      216,
+      520,
+      434,
+      386,
+      304,
+      301,
+      301,
+      242,
+      187,
+      216,
+      214,
+      176,
+      144,
+      244,
+      371,
+      217,
+      177,
+      223,
+      207,
+      301,
+      187,
+      190,
+      409,
+      244,
+      342,
+      421,
+      274,
+      467,
+      568,
+      537,
+      778,
+      751,
+      768,
+      590
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 14331,
-      "observed": 14331,
+      "expected": 12239,
+      "observed": 12239,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      1990,
+      1991,
+      1992,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999
+    ],
+    "papers": [
+      2,
+      17,
+      50,
+      27,
+      46,
+      26,
+      19,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      68,
+      264,
+      216,
+      513,
+      375,
+      158,
+      123,
+      47,
+      18
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 1782,
+      "observed": 1782,
       "missing": 0
     }
   },
@@ -255,51 +300,51 @@
     ],
     "authorCount": 10,
     "year": 1992,
-    "citations": 429
+    "citations": 338
   },
   "ranks": {
     "full": {
       "bins": [
-        46.603,
-        27.757,
-        19.448,
-        7.918,
-        16.78,
-        8.084,
-        7.523,
-        11.888,
-        24.13,
-        16.87
+        46.305,
+        29.275,
+        16.775,
+        13.785,
+        13.426,
+        6.836,
+        7.792,
+        20.498,
+        17.536,
+        14.772
       ],
-      "top1": 1
+      "top1": 0
     },
     "window": {
       "bins": [
-        15.333,
-        8.072,
-        4.595,
-        6.892,
-        3.932,
-        3.24,
-        5.366,
-        10.335,
-        12.234,
-        12
+        15.204,
+        7.681,
+        6.534,
+        5.309,
+        3.498,
+        4.06,
+        8.152,
+        12.882,
+        9.489,
+        9.191
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        43.786,
-        32.742,
-        39.603,
-        35.931,
-        32.333,
-        35.837,
-        33.36,
-        45.188,
-        40.22,
-        41
+        44.299,
+        30.589,
+        39.408,
+        39.268,
+        35.355,
+        32.766,
+        34.078,
+        50.238,
+        34,
+        40
       ],
       "top1": 3
     }
@@ -307,11 +352,11 @@
   "full": {
     "papers": 187,
     "outputBasis": "measured",
-    "citations": 2254,
-    "top10": 16.87,
-    "top10ShareOfDivision": 0.01552,
-    "top1": 1,
-    "top1ShareOfDivision": 0.0092,
+    "citations": 1782,
+    "top10": 14.772,
+    "top10ShareOfDivision": 0.01358,
+    "top1": 0,
+    "top1ShareOfDivision": 0,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.641,
@@ -329,24 +374,24 @@
       "citationBuckets": 10
     },
     "indices": {
-      "h": 26,
-      "g": 38,
-      "m": 4.215
+      "h": 22,
+      "g": 32,
+      "m": 3.567
     },
     "spread": {
-      "mean": 12.053,
-      "median": 5,
-      "uncited": 33,
-      "i10": 67,
-      "i100": 1
+      "mean": 9.529,
+      "median": 4,
+      "uncited": 35,
+      "i10": 63,
+      "i100": 0
     }
   },
   "window": {
     "papers": 82,
     "outputBasis": "measured",
-    "citations": 1659,
-    "top10": 12,
-    "top10ShareOfDivision": 0.02552,
+    "citations": 1272,
+    "top10": 9.191,
+    "top10ShareOfDivision": 0.01951,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -366,24 +411,24 @@
       "citationBuckets": 7
     },
     "indices": {
-      "h": 25,
-      "g": 38,
-      "m": 9.094
+      "h": 22,
+      "g": 31,
+      "m": 8.003
     },
     "spread": {
-      "mean": 20.232,
-      "median": 12.5,
-      "uncited": 12,
-      "i10": 46,
-      "i100": 1
+      "mean": 15.512,
+      "median": 11.5,
+      "uncited": 14,
+      "i10": 44,
+      "i100": 0
     }
   },
   "lifetime": {
     "papers": 380,
     "outputBasis": "measured",
-    "citations": 14331,
-    "top10": 41,
-    "top10ShareOfDivision": 0.02594,
+    "citations": 12239,
+    "top10": 40,
+    "top10ShareOfDivision": 0.02524,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -394,18 +439,18 @@
       "date": "1991-04-00"
     },
     "spread": {
-      "mean": 37.713,
-      "median": 19,
-      "uncited": 36,
-      "i10": 251,
-      "i100": 35
+      "mean": 32.208,
+      "median": 16.5,
+      "uncited": 38,
+      "i10": 240,
+      "i100": 26
     }
   },
   "query": {
     "arms": "(abs:(=Magellan AND Venus) NOT =abs:(\"Las Campanas\" OR \"Magellan Telescope\" OR \"Magellan Telescopes\" OR \"Magellan 6.5\" OR \"Magellan Province\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1990-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28abs%3A%28%3DMagellan+AND+Venus%29+NOT+%3Dabs%3A%28%22Las+Campanas%22+OR+%22Magellan+Telescope%22+OR+%22Magellan+Telescopes%22+OR+%22Magellan+6.5%22+OR+%22Magellan+Province%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1990-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:01:05.980216+00:00",
+    "fetchedAt": "2026-12-08T18:04:45.328624+00:00",
     "reconciliation": {
       "adsReturned": 393,
       "curatedOut": 10,
@@ -509,16 +554,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 429
-    },
-    {
-      "bibcode": "1992JGR....9713153H",
-      "title": "Venus volcanism: Classification of volcanic features and structures, associations, and global distribution from Magellan data",
-      "firstAuthor": "Head, James W.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1992,
-      "citations": 399
+      "citations": 338
     },
     {
       "bibcode": "2018P&SS..150....9A",
@@ -527,7 +563,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 352
+      "citations": 312
+    },
+    {
+      "bibcode": "1992JGR....9713153H",
+      "title": "Venus volcanism: Classification of volcanic features and structures, associations, and global distribution from Magellan data",
+      "firstAuthor": "Head, James W.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1992,
+      "citations": 298
     },
     {
       "bibcode": "1996JGR...101.4595M",
@@ -536,7 +581,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1996,
-      "citations": 318
+      "citations": 288
     },
     {
       "bibcode": "1992JGR....9713199S",
@@ -545,7 +590,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 312
+      "citations": 245
     },
     {
       "bibcode": "2016GeoRL..43.8376W",
@@ -554,7 +599,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 276
+      "citations": 238
     },
     {
       "bibcode": "1992JGR....9713103F",
@@ -563,7 +608,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 261
+      "citations": 224
     },
     {
       "bibcode": "1999Icar..139....3K",
@@ -572,25 +617,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 223
-    },
-    {
-      "bibcode": "1992JGR....9713067S",
-      "title": "Magellan mission summary",
-      "firstAuthor": "Saunders, R. S.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1992,
-      "citations": 168
-    },
-    {
-      "bibcode": "1992JGR....9713611S",
-      "title": "The morphology and evolution of coronae on Venus",
-      "firstAuthor": "Squyres, Steven W.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1992,
-      "citations": 167
+      "citations": 193
     },
     {
       "bibcode": "2011P&SS...59.1559I",
@@ -599,25 +626,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 166
+      "citations": 149
     },
     {
-      "bibcode": "1992JGR....9716183S",
-      "title": "Atmospheric effects on ejecta emplacement and crater formation on Venus from Magellan",
-      "firstAuthor": "Schultz, Peter H.",
+      "bibcode": "1992JGR....9713067S",
+      "title": "Magellan mission summary",
+      "firstAuthor": "Saunders, R. S.",
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 165
-    },
-    {
-      "bibcode": "1992JGR....9713495B",
-      "title": "Coldspots and hotspots: Global tectonics and mantle dynamics of Venus",
-      "firstAuthor": "Bindschadler, Duane L.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1992,
-      "citations": 164
+      "citations": 145
     },
     {
       "bibcode": "2001Icar..150...19B",
@@ -626,34 +644,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2001,
-      "citations": 163
+      "citations": 144
     },
     {
-      "bibcode": "1992JGR....9713421B",
-      "title": "Channels and valleys on Venus: Preliminary analysis of Magellan data",
-      "firstAuthor": "Baker, V. R.",
+      "bibcode": "1992JGR....9716183S",
+      "title": "Atmospheric effects on ejecta emplacement and crater formation on Venus from Magellan",
+      "firstAuthor": "Schultz, Peter H.",
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 150
-    },
-    {
-      "bibcode": "1991Sci...252..276H",
-      "title": "Venus Volcanism: Initial Analysis from Magellan Data",
-      "firstAuthor": "Head, J. W.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1991,
-      "citations": 147
-    },
-    {
-      "bibcode": "1992JGR....9713395S",
-      "title": "Regional topographic rises on Venus: Geology of western Eistla Regio and comparison to Beta Regio and Atla Regio",
-      "firstAuthor": "Senske, D. A.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1992,
-      "citations": 147
+      "citations": 134
     },
     {
       "bibcode": "2007Icar..191...25K",
@@ -662,16 +662,43 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 143
+      "citations": 132
     },
     {
-      "bibcode": "1996JGR...10114861I",
-      "title": "Tessera terrain on Venus: A survey of the global distribution, characteristics, and relation to surrounding units from Magellan data",
-      "firstAuthor": "Ivanov, Mikhail A.",
+      "bibcode": "1992JGR....9713611S",
+      "title": "The morphology and evolution of coronae on Venus",
+      "firstAuthor": "Squyres, Steven W.",
       "authors": null,
       "authorCount": null,
-      "year": 1996,
-      "citations": 138
+      "year": 1992,
+      "citations": 129
+    },
+    {
+      "bibcode": "1992JGR....9713495B",
+      "title": "Coldspots and hotspots: Global tectonics and mantle dynamics of Venus",
+      "firstAuthor": "Bindschadler, Duane L.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1992,
+      "citations": 127
+    },
+    {
+      "bibcode": "1991Sci...252..276H",
+      "title": "Venus Volcanism: Initial Analysis from Magellan Data",
+      "firstAuthor": "Head, J. W.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1991,
+      "citations": 118
+    },
+    {
+      "bibcode": "1992JGR....9713395S",
+      "title": "Regional topographic rises on Venus: Geology of western Eistla Regio and comparison to Beta Regio and Atla Regio",
+      "firstAuthor": "Senske, D. A.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1992,
+      "citations": 116
     },
     {
       "bibcode": "1991Sci...252..260P",
@@ -680,7 +707,25 @@
       "authors": null,
       "authorCount": null,
       "year": 1991,
-      "citations": 134
+      "citations": 115
+    },
+    {
+      "bibcode": "1994Icar..109...58K",
+      "title": "H ₂O-H ₂SO ₄ System in Venus' Clouds and OCS, CO, and H ₂SO ₄ Profiles in Venus' Troposphere",
+      "firstAuthor": "Krasnopolsky, V. A.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1994,
+      "citations": 113
+    },
+    {
+      "bibcode": "1992JGR....9713421B",
+      "title": "Channels and valleys on Venus: Preliminary analysis of Magellan data",
+      "firstAuthor": "Baker, V. R.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1992,
+      "citations": 111
     }
   ],
   "papersFile": {

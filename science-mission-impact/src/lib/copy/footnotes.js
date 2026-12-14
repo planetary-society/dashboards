@@ -18,12 +18,12 @@ export const FOOTNOTES = {
 	full: {
 		anchor: 'windows',
 		text: (p) =>
-			`${fullWindowLabel}: ${fullWindowText(p.fullPolicy, p.asOf)} Citations count from the year a paper appeared through the ${ordinal(p.fullPolicy.citationYears)} calendar year after it (${calendarYears(p.fullPolicy)} calendar years in all).`
+			`${fullWindowLabel}: ${fullWindowText(p.fullPolicy, p.asOf)} Citations from peer-reviewed articles count from the year a paper appeared through the ${ordinal(p.fullPolicy.citationYears)} calendar year after it (${calendarYears(p.fullPolicy)} calendar years in all).`
 	},
 	lifetime: {
 		anchor: 'windows',
 		text: () =>
-			'Lifetime: all tracked publications and every citation they have drawn to date. Older papers have had longer to collect citations, so they fill most of the Lifetime top 10%.'
+			'Lifetime includes all tracked publications and their citations from qualifying peer-reviewed articles to date. Older papers have had longer to collect citations.'
 	},
 	shared: {
 		anchor: '',
@@ -60,14 +60,14 @@ export const FOOTNOTES = {
 			`g-index: the largest g for which the g most-cited papers together hold at least g² citations. Like the h-index, but it lets the most-cited papers count for more.${p.scope === 'lifetime' ? '' : ' Here, over the window’s papers and their windowed citations.'}`
 	},
 	tori: {
-		anchor: '',
+		anchor: 'citations',
 		text: () =>
-			'tori (total research impact, from SciX): for every paper citing one of the mission’s papers, 1 divided by the citing paper’s reference count times the cited paper’s author count, summed, with self-citations removed. It favors citations from papers with short reference lists and from outside the mission’s own authors. Computed over the tracked citation graph, which can be slightly incomplete. Always over every tracked publication to date, whichever scope is chosen.'
+			'Total research impact (tori) counts lifetime citations from qualifying articles outside the mission’s own set of papers. Each citation gets less weight as the cited paper’s author count or the citing article’s reference count grows.'
 	},
 	riq: {
-		anchor: '',
+		anchor: 'citations',
 		text: () =>
-			'riq (research impact quotient): 1,000 times the square root of tori, divided by the years since the mission’s first paper. A rate, not a total, so it does not keep growing with age the way the h-index and tori do. Like tori, always over every tracked publication to date.'
+			'The research impact quotient (riq) is 1,000 times the square root of lifetime tori divided by the number of calendar years from the first tracked paper through the last, including both years. The result is rounded down.'
 	},
 	small: {
 		anchor: '',
@@ -89,11 +89,11 @@ export const FOOTNOTES = {
 		text: () => 'Lost outright, or a partial failure or partial success. A lost mission counts as zero science; a partial one counts what it published.'
 	},
 	citations: {
-		anchor: 'windows',
+		anchor: 'citations',
 		text: (p) =>
 			p.scope === 'lifetime'
-				? 'Citations: every citation these publications have drawn to date. Older missions have had longer to collect them.'
-				: `Citations: how often other papers cited these publications. Each paper’s citations count over the year it appeared and the ${spell(p.fullPolicy.citationYears)} years after, so older missions get no head start.`
+				? 'We count citations from qualifying peer-reviewed articles through the snapshot date. Older missions have had longer to collect them.'
+				: `We count citations from qualifying peer-reviewed articles in each paper’s publication year and the ${spell(p.fullPolicy.citationYears)} years after it.`
 	},
 	meanCitations: {
 		anchor: 'windows',
@@ -106,7 +106,7 @@ export const FOOTNOTES = {
 	},
 	uncited: {
 		anchor: 'windows',
-		text: () => 'Uncited publications: papers with no citations in the selected scope.'
+		text: () => 'Uncited publications have no qualifying citations in the selected scope.'
 	},
 	affiliations: {
 		anchor: '',

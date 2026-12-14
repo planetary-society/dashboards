@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2033-10-01",
     "basis": "window",
-    "asOf": "2026-12-05"
+    "asOf": "2026-12-14"
   },
   "name": "NISAR",
   "fullName": "NASA-ISRO Synthetic Aperture Radar",
@@ -33,16 +33,16 @@
     }
   },
   "indices": {
-    "h": 3,
-    "m": 1.5,
+    "h": 2,
+    "m": 1,
     "i100": 0,
-    "g": 4,
-    "tori": 0.218,
-    "riq": 233
+    "g": 2,
+    "tori": 0.122,
+    "riq": 116
   },
   "facts": {
-    "papers": 49,
-    "citations": 38,
+    "papers": 50,
+    "citations": 24,
     "publicationYears": [
       2025,
       2026
@@ -55,24 +55,25 @@
     ],
     "papers": [
       4,
-      45
+      46
     ],
     "citations": [
       0,
-      38
+      24
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 38,
-      "observed": 38,
+      "expected": 24,
+      "observed": 24,
       "missing": 0
     }
   },
+  "fullSeries": null,
   "affiliations": {
-    "papers": 49,
+    "papers": 50,
     "us": {
-      "mapped": 19,
+      "mapped": 20,
       "top": [
         {
           "name": "Jet Propulsion Laboratory",
@@ -80,7 +81,7 @@
         },
         {
           "name": "NASA Goddard Space Flight Center, Maryland",
-          "papers": 8
+          "papers": 9
         },
         {
           "name": "Earth System Science Interdisciplinary Center",
@@ -89,7 +90,7 @@
       ]
     },
     "world": {
-      "mapped": 34,
+      "mapped": 35,
       "top": [
         {
           "name": "Jet Propulsion Laboratory",
@@ -97,7 +98,7 @@
         },
         {
           "name": "NASA Goddard Space Flight Center, Maryland",
-          "papers": 8
+          "papers": 9
         },
         {
           "name": "Earth System Science Interdisciplinary Center",
@@ -119,7 +120,7 @@
     ],
     "authorCount": 4,
     "year": 2026,
-    "citations": 6
+    "citations": 4
   },
   "ranks": {
     "full": {
@@ -139,11 +140,11 @@
     },
     "window": {
       "bins": [
-        32.158,
-        8.602,
-        5.242,
-        1.819,
-        1.18,
+        30.142,
+        14.97,
+        3.888,
+        1,
+        0,
         0,
         0,
         0,
@@ -154,10 +155,10 @@
     },
     "lifetime": {
       "bins": [
-        33.945,
-        10.096,
-        4.048,
-        0.912,
+        32.933,
+        16.067,
+        1,
+        0,
         0,
         0,
         0,
@@ -202,9 +203,9 @@
     }
   },
   "window": {
-    "papers": 49,
+    "papers": 50,
     "outputBasis": "measured",
-    "citations": 38,
+    "citations": 24,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -226,22 +227,22 @@
       "citationBuckets": 9
     },
     "indices": {
-      "h": 3,
-      "g": 4,
-      "m": 0.6
+      "h": 2,
+      "g": 2,
+      "m": 0.4
     },
     "spread": {
-      "mean": 0.776,
+      "mean": 0.48,
       "median": 0,
-      "uncited": 33,
+      "uncited": 34,
       "i10": 0,
       "i100": 0
     }
   },
   "lifetime": {
-    "papers": 49,
+    "papers": 50,
     "outputBasis": "measured",
-    "citations": 38,
+    "citations": 24,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -254,9 +255,9 @@
       "date": null
     },
     "spread": {
-      "mean": 0.776,
+      "mean": 0.48,
       "median": 0,
-      "uncited": 33,
+      "uncited": 34,
       "i10": 0,
       "i100": 0
     }
@@ -265,15 +266,15 @@
     "arms": "((=abs:\"NASA-ISRO Synthetic Aperture Radar\" OR abs:\"NISAR\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2025-12 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22NASA-ISRO+Synthetic+Aperture+Radar%22+OR+abs%3A%22NISAR%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2025-12+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:26:39.071363+00:00",
+    "fetchedAt": "2026-12-08T18:17:55.807152+00:00",
     "reconciliation": {
-      "adsReturned": 50,
+      "adsReturned": 51,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 1,
-      "final": 49
+      "final": 50
     }
   },
   "curation": {
@@ -288,61 +289,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2026,
-      "citations": 6
-    },
-    {
-      "bibcode": "2026RSEnv.33715326J",
-      "title": "Towards global mapping of dynamic surface water extents using Sentinel-1 SAR data",
-      "firstAuthor": "Jung, Jungkyo",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
-      "citations": 5
-    },
-    {
-      "bibcode": "2026RSEnv.33915389C",
-      "title": "European Ground Motion Service: A decade of Sentinel-1 observations",
-      "firstAuthor": "Crosetto, M.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
       "citations": 4
-    },
-    {
-      "bibcode": "2026CEAgr.24311379E",
-      "title": "Soil moisture measurements: a review",
-      "firstAuthor": "Eishoeei, Edith",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
-      "citations": 3
-    },
-    {
-      "bibcode": "2026GeoRL..5320162K",
-      "title": "Feasibility Mapping of L-Band InSAR for SWE Retrievals Across the Western United States",
-      "firstAuthor": "Kaur, Preetika",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
-      "citations": 3
-    },
-    {
-      "bibcode": "2026RSEnv.33315133F",
-      "title": "On the sensitivity of SAR C- and L-band dual-polarized data for detection of early deforestation in the tropics",
-      "firstAuthor": "Flores-Anderson, Africa I.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
-      "citations": 3
-    },
-    {
-      "bibcode": "2025ISPAn1052..341K",
-      "title": "Advancing Forest Structure Retrieval through Multi-Frequency PolInSAR and TomoSAR: Leveraging ESA's P-Band Biomass and NASA─ISRO NISAR Missions",
-      "firstAuthor": "Kumar, Shashi",
-      "authors": null,
-      "authorCount": null,
-      "year": 2025,
-      "citations": 2
     },
     {
       "bibcode": "2025SciRS..1200327B",
@@ -351,6 +298,33 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
+      "citations": 2
+    },
+    {
+      "bibcode": "2026RSEnv.33315133F",
+      "title": "On the sensitivity of SAR C- and L-band dual-polarized data for detection of early deforestation in the tropics",
+      "firstAuthor": "Flores-Anderson, Africa I.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 2
+    },
+    {
+      "bibcode": "2026RSEnv.33715326J",
+      "title": "Towards global mapping of dynamic surface water extents using Sentinel-1 SAR data",
+      "firstAuthor": "Jung, Jungkyo",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 2
+    },
+    {
+      "bibcode": "2026RSEnv.33915389C",
+      "title": "European Ground Motion Service: A decade of Sentinel-1 observations",
+      "firstAuthor": "Crosetto, M.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
       "citations": 2
     },
     {
@@ -363,18 +337,36 @@
       "citations": 2
     },
     {
-      "bibcode": "2026TCry...20.2703P",
-      "title": "A spatiotemporal analysis of errors in InSAR SWE measurements caused by non-snow phase changes",
-      "firstAuthor": "Palomaki, Ross",
+      "bibcode": "2025ISPAn1052..341K",
+      "title": "Advancing Forest Structure Retrieval through Multi-Frequency PolInSAR and TomoSAR: Leveraging ESA's P-Band Biomass and NASA─ISRO NISAR Missions",
+      "firstAuthor": "Kumar, Shashi",
       "authors": null,
       "authorCount": null,
-      "year": 2026,
-      "citations": 2
+      "year": 2025,
+      "citations": 1
     },
     {
       "bibcode": "2026AdSpR..78.4423G",
       "title": "Retrieval of wheat crop growth variables with novel frequency difference vegetation indices",
       "firstAuthor": "Gupta, Dileep Kumar",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 1
+    },
+    {
+      "bibcode": "2026CEAgr.24311379E",
+      "title": "Soil moisture measurements: a review",
+      "firstAuthor": "Eishoeei, Edith",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 1
+    },
+    {
+      "bibcode": "2026GeoRL..5320162K",
+      "title": "Feasibility Mapping of L-Band InSAR for SWE Retrievals Across the Western United States",
+      "firstAuthor": "Kaur, Preetika",
       "authors": null,
       "authorCount": null,
       "year": 2026,
@@ -426,6 +418,15 @@
       "citations": 1
     },
     {
+      "bibcode": "2026TCry...20.2703P",
+      "title": "A spatiotemporal analysis of errors in InSAR SWE measurements caused by non-snow phase changes",
+      "firstAuthor": "Palomaki, Ross",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 1
+    },
+    {
       "bibcode": "2025DiGeo...3..259C",
       "title": "NISAR complementary interferometric phase fusion of S & L band",
       "firstAuthor": "Chaubey, Nidhi",
@@ -463,6 +464,6 @@
     }
   ],
   "papersFile": {
-    "rows": 49
+    "rows": 50
   }
 }

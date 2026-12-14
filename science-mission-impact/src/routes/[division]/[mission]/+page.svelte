@@ -86,8 +86,8 @@
 			<div class="pair">
 				{#if f.papers > 0}
 					<section>
-						<h2 class="chart-title">Publications and citations by year (lifetime)</h2>
-						<LifetimeTimeline series={m.lifetimeSeries} />
+						<h2 class="chart-title">Publications and citations by year</h2>
+						<LifetimeTimeline series={m.series} />
 					</section>
 				{/if}
 				{#if m.affiliations}

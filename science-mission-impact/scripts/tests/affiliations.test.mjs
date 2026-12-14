@@ -19,7 +19,7 @@ describe('scope-specific affiliations', () => {
 	it('uses exported membership, including uncited papers and papers with no affiliation record', () => {
 		const pooled = new Map();
 		const papers = collectAffiliations([{ bibcode: 'active' }, { bibcode: 'missing' }], [
-			{ bibcode: 'active', citation_count: 0, institution_ids: ['gsfc'] },
+			{ bibcode: 'active', refereed_citations: 0, institution_ids: ['gsfc'] },
 			{ bibcode: 'outside', institution_ids: ['jpl'] }
 		], pooled);
 		const { summary, file } = affiliationMaps(papers, institutions, 'active');

@@ -16,7 +16,7 @@
 		</div>
 		<p class="count">
 			<b>{int(paper.citations)}</b>
-			<span class="meta">citations to date</span>
+			<span class="meta">refereed citations to date</span>
 		</p>
 	</aside>
 {/if}

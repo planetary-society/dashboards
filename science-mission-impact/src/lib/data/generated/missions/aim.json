@@ -31,13 +31,13 @@
     "h": 32,
     "m": 1.778,
     "i100": 3,
-    "g": 48,
-    "tori": 8.818,
-    "riq": 164
+    "g": 47,
+    "tori": 8.038,
+    "riq": 157
   },
   "facts": {
     "papers": 155,
-    "citations": 3372,
+    "citations": 3291,
     "publicationYears": [
       2009,
       2026
@@ -85,30 +85,105 @@
       3
     ],
     "citations": [
-      106,
-      89,
-      104,
       105,
-      148,
-      147,
-      223,
-      187,
-      222,
-      280,
-      240,
-      160,
-      262,
+      89,
+      96,
+      104,
+      140,
+      145,
+      216,
+      186,
+      219,
+      271,
+      237,
+      155,
+      261,
       226,
       221,
       268,
-      177,
-      207
+      173,
+      179
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 3372,
-      "observed": 3372,
+      "expected": 3291,
+      "observed": 3291,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "papers": [
+      0,
+      0,
+      17,
+      9,
+      10,
+      6,
+      11,
+      7,
+      16,
+      7,
+      12,
+      13,
+      8,
+      2,
+      9,
+      6,
+      8,
+      8,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      0,
+      104,
+      89,
+      96,
+      104,
+      67,
+      65,
+      77,
+      81,
+      72,
+      77,
+      74,
+      50,
+      72,
+      43,
+      37,
+      49,
+      21,
+      16
+    ],
+    "partialFromYear": 2026,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 1194,
+      "observed": 1194,
       "missing": 0
     }
   },
@@ -198,34 +273,34 @@
     ],
     "authorCount": 16,
     "year": 2009,
-    "citations": 186
+    "citations": 183
   },
   "ranks": {
     "full": {
       "bins": [
-        11.652,
-        16.229,
-        16.938,
-        14.42,
-        20.1,
-        16.848,
-        17.719,
-        13.084,
-        10.01,
+        10.363,
+        16.903,
+        15.549,
+        12.832,
+        19.513,
+        17.092,
+        18.664,
+        13.858,
+        12.226,
         4
       ],
-      "top1": 0
+      "top1": 1
     },
     "window": {
       "bins": [
-        2.222,
-        3.465,
-        2.149,
-        4.164,
-        1.662,
-        5.883,
-        1.085,
-        6.37,
+        2.09,
+        3.91,
+        2,
+        3.481,
+        1.449,
+        5.59,
+        1.771,
+        6.709,
         1,
         3
       ],
@@ -233,16 +308,16 @@
     },
     "lifetime": {
       "bins": [
-        10.845,
-        15.008,
-        15.994,
-        18.34,
-        15.077,
-        19.462,
-        24.713,
-        18.133,
-        10.427,
-        7
+        10.697,
+        14.622,
+        14.934,
+        19.517,
+        14.443,
+        16.839,
+        26.021,
+        17.928,
+        12,
+        8
       ],
       "top1": 0
     }
@@ -250,11 +325,11 @@
   "full": {
     "papers": 141,
     "outputBasis": "measured",
-    "citations": 1221,
+    "citations": 1194,
     "top10": 3.5,
     "top10ShareOfDivision": 0.00243,
-    "top1": 0,
-    "top1ShareOfDivision": 0,
+    "top1": 1,
+    "top1ShareOfDivision": 0.00695,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 1.777,
@@ -272,14 +347,14 @@
       "citationBuckets": 20
     },
     "indices": {
-      "h": 17,
+      "h": 16,
       "g": 22,
-      "m": 1.025
+      "m": 0.965
     },
     "spread": {
-      "mean": 8.66,
+      "mean": 8.468,
       "median": 7,
-      "uncited": 4,
+      "uncited": 5,
       "i10": 48,
       "i100": 0
     }
@@ -287,7 +362,7 @@
   "window": {
     "papers": 31,
     "outputBasis": "measured",
-    "citations": 428,
+    "citations": 415,
     "top10": 3,
     "top10ShareOfDivision": 0.00707,
     "top1": 0,
@@ -314,9 +389,9 @@
       "m": 2.88
     },
     "spread": {
-      "mean": 13.806,
+      "mean": 13.387,
       "median": 11,
-      "uncited": 0,
+      "uncited": 1,
       "i10": 18,
       "i100": 0
     }
@@ -324,9 +399,9 @@
   "lifetime": {
     "papers": 155,
     "outputBasis": "measured",
-    "citations": 3372,
-    "top10": 6,
-    "top10ShareOfDivision": 0.00326,
+    "citations": 3291,
+    "top10": 7,
+    "top10ShareOfDivision": 0.0038,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -337,10 +412,10 @@
       "date": "2009-03-00"
     },
     "spread": {
-      "mean": 21.755,
-      "median": 16,
+      "mean": 21.232,
+      "median": 15,
       "uncited": 8,
-      "i10": 96,
+      "i10": 94,
       "i100": 3
     }
   },
@@ -348,7 +423,7 @@
     "arms": "((=abs:\"Aeronomy of Ice in the Mesosphere\" OR =abs:\"Cloud Imaging and Particle Size\" OR =abs:\"Solar Occultation for Ice Experiment\" OR (abs:CIPS AND (abs:(mesosphere OR noctilucent) OR =abs:\"gravity wave\" OR =abs:\"gravity waves\")) OR (abs:SOFIE AND (abs:(mesosphere OR stratosphere OR thermosphere OR occultation OR meteoric) OR =abs:\"middle atmospheric\" OR =abs:\"middle atmosphere\")) OR (abs:AIM AND (abs:noctilucent OR =abs:\"polar mesospheric\") AND abs:(satellite OR spacecraft))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2007-06 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Aeronomy+of+Ice+in+the+Mesosphere%22+OR+%3Dabs%3A%22Cloud+Imaging+and+Particle+Size%22+OR+%3Dabs%3A%22Solar+Occultation+for+Ice+Experiment%22+OR+%28abs%3ACIPS+AND+%28abs%3A%28mesosphere+OR+noctilucent%29+OR+%3Dabs%3A%22gravity+wave%22+OR+%3Dabs%3A%22gravity+waves%22%29%29+OR+%28abs%3ASOFIE+AND+%28abs%3A%28mesosphere+OR+stratosphere+OR+thermosphere+OR+occultation+OR+meteoric%29+OR+%3Dabs%3A%22middle+atmospheric%22+OR+%3Dabs%3A%22middle+atmosphere%22%29%29+OR+%28abs%3AAIM+AND+%28abs%3Anoctilucent+OR+%3Dabs%3A%22polar+mesospheric%22%29+AND+abs%3A%28satellite+OR+spacecraft%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2007-06+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:14:22.997967+00:00",
+    "fetchedAt": "2026-12-08T18:21:33.219161+00:00",
     "reconciliation": {
       "adsReturned": 155,
       "curatedOut": 0,
@@ -371,7 +446,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 186
+      "citations": 183
     },
     {
       "bibcode": "2009JASTP..71..300G",
@@ -380,7 +455,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 122
+      "citations": 120
     },
     {
       "bibcode": "2009JASTP..71..531E",
@@ -389,7 +464,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 109
+      "citations": 106
     },
     {
       "bibcode": "2009JASTP..71..316H",
@@ -398,7 +473,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 86
+      "citations": 83
     },
     {
       "bibcode": "2009JASTP..71..340M",
@@ -407,16 +482,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 83
-    },
-    {
-      "bibcode": "2009GeoRL..3618805H",
-      "title": "First Satellite Observations of Meteoric Smoke in the Middle Atmosphere",
-      "firstAuthor": "Hervig, Mark E.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2009,
-      "citations": 81
+      "citations": 80
     },
     {
       "bibcode": "2013JGRD..118.5803S",
@@ -425,7 +491,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 77
+      "citations": 76
+    },
+    {
+      "bibcode": "2009GeoRL..3618805H",
+      "title": "First Satellite Observations of Meteoric Smoke in the Middle Atmosphere",
+      "firstAuthor": "Hervig, Mark E.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2009,
+      "citations": 74
     },
     {
       "bibcode": "2009JGRD..11420203H",
@@ -437,22 +512,13 @@
       "citations": 69
     },
     {
-      "bibcode": "2012JASTP..84....1H",
-      "title": "The content and composition of meteoric smoke in mesospheric ice particles from SOFIE observations",
-      "firstAuthor": "Hervig, Mark E.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2012,
-      "citations": 67
-    },
-    {
       "bibcode": "2013JASTP.104..167L",
       "title": "Retrieval of polar mesospheric cloud properties from CIPS: Algorithm description, error analysis and cloud detection sensitivity",
       "firstAuthor": "Lumpe, J. D.",
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 66
+      "citations": 65
     },
     {
       "bibcode": "2009JASTP..71..373B",
@@ -461,7 +527,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 65
+      "citations": 64
+    },
+    {
+      "bibcode": "2012JASTP..84....1H",
+      "title": "The content and composition of meteoric smoke in mesospheric ice particles from SOFIE observations",
+      "firstAuthor": "Hervig, Mark E.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2012,
+      "citations": 62
     },
     {
       "bibcode": "2009JASTP..71..356R",
@@ -470,7 +545,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 59
+      "citations": 58
     },
     {
       "bibcode": "2010JGRD..11513102C",
@@ -488,7 +563,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 56
+      "citations": 55
     },
     {
       "bibcode": "2016JGRD..121.2383H",
@@ -506,16 +581,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 46
-    },
-    {
-      "bibcode": "2010JGRD..11518111N",
-      "title": "Seasonal variation of the quasi 5 day planetary wave: Causes and consequences for polar mesospheric cloud variability in 2007",
-      "firstAuthor": "Nielsen, K.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2010,
-      "citations": 44
+      "citations": 45
     },
     {
       "bibcode": "2014GeoRL..41.5216B",
@@ -527,13 +593,13 @@
       "citations": 44
     },
     {
-      "bibcode": "2010JGRD..11510204B",
-      "title": "Numerical simulations of the three-dimensional distribution of polar mesospheric clouds and comparisons with Cloud Imaging and Particle Size (CIPS) experiment and the Solar Occultation For Ice Experiment (SOFIE) observations",
-      "firstAuthor": "Bardeen, C. G.",
+      "bibcode": "2010JGRD..11518111N",
+      "title": "Seasonal variation of the quasi 5 day planetary wave: Causes and consequences for polar mesospheric cloud variability in 2007",
+      "firstAuthor": "Nielsen, K.",
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 42
+      "citations": 43
     },
     {
       "bibcode": "2009JASTP..71..365B",
@@ -542,6 +608,15 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
+      "citations": 41
+    },
+    {
+      "bibcode": "2010JGRD..11510204B",
+      "title": "Numerical simulations of the three-dimensional distribution of polar mesospheric clouds and comparisons with Cloud Imaging and Particle Size (CIPS) experiment and the Solar Occultation For Ice Experiment (SOFIE) observations",
+      "firstAuthor": "Bardeen, C. G.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2010,
       "citations": 41
     }
   ],

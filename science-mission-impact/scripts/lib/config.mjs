@@ -96,11 +96,6 @@ export function validateConfig(config) {
 	if (!Number.isFinite(config.rankingMinPapers) || config.rankingMinPapers < 0) {
 		fail('rankingMinPapers must be a non-negative number');
 	}
-	if (config.citationHistory !== undefined && (!Number.isInteger(config.citationHistory?.maxMissing) ||
-		config.citationHistory.maxMissing < 0 || !Number.isFinite(config.citationHistory.maxMissingFraction) ||
-		config.citationHistory.maxMissingFraction < 0 || config.citationHistory.maxMissingFraction > 1)) {
-		fail('citationHistory requires a nonnegative integer maxMissing and maxMissingFraction between 0 and 1');
-	}
 	if (!Array.isArray(config.tierPercents) || config.tierPercents.length === 0) {
 		fail('tierPercents must be a non-empty array');
 	}

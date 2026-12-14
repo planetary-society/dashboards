@@ -303,12 +303,12 @@ export function formatReport(input) {
 	);
 	out.push('');
 	out.push(
-		'Citation timelines are checked against reported counts. Only source-declared, small missing sets within the configured limit are retained and visibly labelled incomplete. Excess or larger discrepancies are fatal.',
+		`Citations use ${site.citationPolicy} (filter ${site.filterFingerprint}). Each dated list must match its refereed citation count exactly. Unresolved pairs in the warnings above are excluded from both.`,
 	);
 	out.push('');
 	out.push(
 		table(
-			['Division', 'Citation edges', 'ADS citations', 'Missing'],
+			['Division', 'Dated pairs', 'Refereed citations', 'Missing'],
 			citationGaps.map((g) => [
 				g.slug,
 				int(g.edges),
@@ -317,11 +317,6 @@ export function formatReport(input) {
 			]),
 		),
 	);
-
-	out.push('');
-	for (const gap of citationGaps) {
-		for (const paper of gap.papers ?? []) out.push('- ' + gap.slug + ': ' + paper.bibcode + ' (' + paper.mission + '), ' + paper.missing + ' missing dated citation(s); ' + paper.observed + '/' + paper.expected + ' observed.');
-	}
 
 	// ---- thumbnails -------------------------------------------------------
 	out.push('');

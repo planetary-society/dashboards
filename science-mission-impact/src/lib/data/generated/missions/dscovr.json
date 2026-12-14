@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 27,
-    "m": 2.455,
+    "h": 26,
+    "m": 2.364,
     "i100": 1,
-    "g": 41,
-    "tori": 7.83,
-    "riq": 233
+    "g": 40,
+    "tori": 6.859,
+    "riq": 218
   },
   "facts": {
     "papers": 199,
-    "citations": 2502,
+    "citations": 2369,
     "publicationYears": [
       2016,
       2026
@@ -72,22 +72,73 @@
     ],
     "citations": [
       1,
-      3,
-      84,
-      139,
-      160,
-      373,
-      322,
-      298,
-      334,
-      377,
-      411
+      2,
+      82,
+      138,
+      157,
+      358,
+      309,
+      293,
+      324,
+      366,
+      339
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 2502,
-      "observed": 2502,
+      "expected": 2369,
+      "observed": 2369,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "papers": [
+      0,
+      3,
+      5,
+      19,
+      21,
+      18,
+      26,
+      24,
+      13,
+      16,
+      30,
+      0
+    ],
+    "citations": [
+      0,
+      1,
+      2,
+      82,
+      138,
+      150,
+      323,
+      205,
+      193,
+      151,
+      81,
+      27
+    ],
+    "partialFromYear": 2026,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 1353,
+      "observed": 1353,
       "missing": 0
     }
   },
@@ -177,48 +228,48 @@
     ],
     "authorCount": 17,
     "year": 2018,
-    "citations": 142
+    "citations": 138
   },
   "ranks": {
     "full": {
       "bins": [
-        7.49,
-        12.01,
-        18.396,
-        12.806,
-        22.657,
-        15.232,
-        9.136,
-        7.702,
-        9.57,
+        7.626,
+        11.041,
+        17.421,
+        14.374,
+        21.175,
+        15.783,
+        9.067,
+        9.018,
+        9.495,
         14
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        6.316,
-        10.56,
-        16.29,
-        13.808,
-        22.889,
-        9.58,
-        5.997,
-        8.775,
-        8.425,
-        8.359
+        6.377,
+        9.77,
+        15.866,
+        13.26,
+        23.988,
+        8.955,
+        7.525,
+        8.451,
+        7.808,
+        9
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        39.713,
-        31.398,
-        30.321,
-        27.356,
-        22.3,
-        13.352,
-        9.56,
+        40.12,
+        30.522,
+        29.063,
+        28.248,
+        22.633,
+        15.984,
+        7.43,
         11,
         8,
         6
@@ -229,7 +280,7 @@
   "full": {
     "papers": 129,
     "outputBasis": "measured",
-    "citations": 1398,
+    "citations": 1353,
     "top10": 8.417,
     "top10ShareOfDivision": 0.00215,
     "top1": 0,
@@ -251,24 +302,24 @@
       "citationBuckets": 12
     },
     "indices": {
-      "h": 20,
+      "h": 19,
       "g": 29,
-      "m": 2.376
+      "m": 2.257
     },
     "spread": {
-      "mean": 10.837,
-      "median": 7,
-      "uncited": 5,
-      "i10": 40,
+      "mean": 10.488,
+      "median": 6,
+      "uncited": 6,
+      "i10": 39,
       "i100": 0
     }
   },
   "window": {
     "papers": 111,
     "outputBasis": "measured",
-    "citations": 1194,
-    "top10": 8.359,
-    "top10ShareOfDivision": 0.00857,
+    "citations": 1159,
+    "top10": 9,
+    "top10ShareOfDivision": 0.00923,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -293,19 +344,19 @@
       "m": 2.571
     },
     "spread": {
-      "mean": 10.757,
-      "median": 7,
-      "uncited": 4,
-      "i10": 35,
+      "mean": 10.441,
+      "median": 6,
+      "uncited": 5,
+      "i10": 34,
       "i100": 0
     }
   },
   "lifetime": {
     "papers": 199,
     "outputBasis": "measured",
-    "citations": 2502,
+    "citations": 2369,
     "top10": 3.333,
-    "top10ShareOfDivision": 0.00064,
+    "top10ShareOfDivision": 0.00063,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -316,10 +367,10 @@
       "date": "2017-07-00"
     },
     "spread": {
-      "mean": 12.573,
-      "median": 6,
-      "uncited": 35,
-      "i10": 70,
+      "mean": 11.905,
+      "median": 5,
+      "uncited": 39,
+      "i10": 66,
       "i100": 1
     }
   },
@@ -327,7 +378,7 @@
     "arms": "((=abs:\"Deep Space Climate Observatory\" OR (abs:DSCOVR AND abs:(Earth OR solar OR wind OR climate OR satellite OR spacecraft OR EPIC OR NISTAR)) OR =abs:\"Earth Polychromatic Imaging Camera\" OR (abs:EPIC AND (=abs:polychromatic OR =abs:\"sunlit Earth\" OR (abs:aerosol AND abs:(satellite OR retrieval OR radiometric OR polarimetric)))) OR (abs:NISTAR AND abs:(Earth OR radiometer OR radiation))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2015-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Deep+Space+Climate+Observatory%22+OR+%28abs%3ADSCOVR+AND+abs%3A%28Earth+OR+solar+OR+wind+OR+climate+OR+satellite+OR+spacecraft+OR+EPIC+OR+NISTAR%29%29+OR+%3Dabs%3A%22Earth+Polychromatic+Imaging+Camera%22+OR+%28abs%3AEPIC+AND+%28%3Dabs%3Apolychromatic+OR+%3Dabs%3A%22sunlit+Earth%22+OR+%28abs%3Aaerosol+AND+abs%3A%28satellite+OR+retrieval+OR+radiometric+OR+polarimetric%29%29%29%29+OR+%28abs%3ANISTAR+AND+abs%3A%28Earth+OR+radiometer+OR+radiation%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2015-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:11:18.148290+00:00",
+    "fetchedAt": "2026-12-08T18:16:54.633189+00:00",
     "reconciliation": {
       "adsReturned": 202,
       "curatedOut": 3,
@@ -383,7 +434,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 142
+      "citations": 138
     },
     {
       "bibcode": "2022FrEaS..10.6962C",
@@ -392,7 +443,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 93
+      "citations": 90
     },
     {
       "bibcode": "2021RSEnv.25312236F",
@@ -401,16 +452,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 92
-    },
-    {
-      "bibcode": "2018SpWea..16.1190R",
-      "title": "September 2017's Geoeffective Space Weather and Impacts to Caribbean Radio Communications During Hurricane Response",
-      "firstAuthor": "Redmon, R. J.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2018,
-      "citations": 85
+      "citations": 89
     },
     {
       "bibcode": "2017GeoRL..44.7544X",
@@ -419,7 +461,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 84
+      "citations": 83
+    },
+    {
+      "bibcode": "2018SpWea..16.1190R",
+      "title": "September 2017's Geoeffective Space Weather and Impacts to Caribbean Radio Communications During Hurricane Response",
+      "firstAuthor": "Redmon, R. J.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2018,
+      "citations": 78
     },
     {
       "bibcode": "2020JGRD..12532579T",
@@ -428,16 +479,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 77
-    },
-    {
-      "bibcode": "2017RSEnv.198...69Y",
-      "title": "Estimation of leaf area index and its sunlit portion from DSCOVR EPIC data: Theoretical basis",
-      "firstAuthor": "Yang, Bin",
-      "authors": null,
-      "authorCount": null,
-      "year": 2017,
-      "citations": 58
+      "citations": 75
     },
     {
       "bibcode": "2019AMT....12.3269X",
@@ -446,25 +488,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 58
-    },
-    {
-      "bibcode": "2021GCBio..27.2144H",
-      "title": "Potential of hotspot solar-induced chlorophyll fluorescence for better tracking terrestrial photosynthesis",
-      "firstAuthor": "Hao, Dalei",
-      "authors": null,
-      "authorCount": null,
-      "year": 2021,
       "citations": 57
     },
     {
-      "bibcode": "2018AJ....156...26J",
-      "title": "Using Deep Space Climate Observatory Measurements to Study the Earth as an Exoplanet",
-      "firstAuthor": "Jiang, Jonathan H.",
+      "bibcode": "2017RSEnv.198...69Y",
+      "title": "Estimation of leaf area index and its sunlit portion from DSCOVR EPIC data: Theoretical basis",
+      "firstAuthor": "Yang, Bin",
       "authors": null,
       "authorCount": null,
-      "year": 2018,
-      "citations": 55
+      "year": 2017,
+      "citations": 56
     },
     {
       "bibcode": "2018AMT....11..177H",
@@ -476,13 +509,13 @@
       "citations": 55
     },
     {
-      "bibcode": "2019RSEnv.23211320H",
-      "title": "Estimating hourly land surface downward shortwave and photosynthetically active radiation from DSCOVR/EPIC observations",
+      "bibcode": "2021GCBio..27.2144H",
+      "title": "Potential of hotspot solar-induced chlorophyll fluorescence for better tracking terrestrial photosynthesis",
       "firstAuthor": "Hao, Dalei",
       "authors": null,
       "authorCount": null,
-      "year": 2019,
-      "citations": 54
+      "year": 2021,
+      "citations": 53
     },
     {
       "bibcode": "2019GeoRL..4610061C",
@@ -494,13 +527,31 @@
       "citations": 52
     },
     {
+      "bibcode": "2019RSEnv.23211320H",
+      "title": "Estimating hourly land surface downward shortwave and photosynthetically active radiation from DSCOVR/EPIC observations",
+      "firstAuthor": "Hao, Dalei",
+      "authors": null,
+      "authorCount": null,
+      "year": 2019,
+      "citations": 52
+    },
+    {
+      "bibcode": "2018AJ....156...26J",
+      "title": "Using Deep Space Climate Observatory Measurements to Study the Earth as an Exoplanet",
+      "firstAuthor": "Jiang, Jonathan H.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2018,
+      "citations": 50
+    },
+    {
       "bibcode": "2020RSEnv.24011686Z",
       "title": "The potential of satellite FPAR product for GPP estimation: An indirect evaluation using solar-induced chlorophyll fluorescence",
       "firstAuthor": "Zhang, Zhaoying",
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 51
+      "citations": 48
     },
     {
       "bibcode": "2020ESSD...12.2209H",
@@ -509,7 +560,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 41
+      "citations": 39
     },
     {
       "bibcode": "2019ApJ...882L...1F",
@@ -518,15 +569,6 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 39
-    },
-    {
-      "bibcode": "2017SpWea..15.1321E",
-      "title": "SPRINTS: A Framework for Solar-Driven Event Forecasting and Research",
-      "firstAuthor": "Engell, A. J.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2017,
       "citations": 37
     },
     {
@@ -539,22 +581,31 @@
       "citations": 36
     },
     {
-      "bibcode": "2022SpWea..2003085L",
-      "title": "Validation of the DSCOVR Spacecraft Mission Space Weather Solar Wind Products",
-      "firstAuthor": "Loto'aniu, Paul T. M.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2022,
-      "citations": 36
-    },
-    {
       "bibcode": "2018RemS...10.1508Z",
       "title": "Spectral Invariant Provides a Practical Modeling Approach for Future Biophysical Variable Estimations",
       "firstAuthor": "Zeng, Yelu",
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 34
+      "citations": 33
+    },
+    {
+      "bibcode": "2017SpWea..15.1321E",
+      "title": "SPRINTS: A Framework for Solar-Driven Event Forecasting and Research",
+      "firstAuthor": "Engell, A. J.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2017,
+      "citations": 32
+    },
+    {
+      "bibcode": "2022SpWea..2003085L",
+      "title": "Validation of the DSCOVR Spacecraft Mission Space Weather Solar Wind Products",
+      "firstAuthor": "Loto'aniu, Paul T. M.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2022,
+      "citations": 32
     }
   ],
   "papersFile": {

@@ -48,6 +48,9 @@ for (const file of pages) {
 const manifest = JSON.parse(read('data/exports/manifest.json'));
 const dictionary = JSON.parse(read('data/exports/dictionary.json'));
 assert.ok(manifest.asOf && manifest.version && dictionary, 'Missing dataset provenance');
+assert.equal(dictionary.citationPolicy, 'refereed_articles_v1');
+assert.match(dictionary.filterFingerprint, /^[a-f0-9]{64}$/);
+for (const key of ['citationPolicy', 'filterFingerprint']) assert.equal(manifest.source[key], dictionary[key]);
 assert.ok(manifest.files.length > 0, 'Empty export inventory');
 for (const file of manifest.files) {
 	const path = join(root, local(file.url));

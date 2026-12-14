@@ -7,6 +7,8 @@ const route = readFileSync(new URL('../../routes/[division]/[mission]/+page.serv
 const fixture = {
 	id: 'fixture', division: 'earth', ranks: { lifetime: [1] },
 	affiliations: { papers: 10 }, fullAffiliations: { papers: 4 },
+	lifetimeSeries: { years: [2001, 2002], papers: [4, 6], citations: [10, 40] },
+	fullSeries: { years: [2001, 2002], papers: [4, 0], citations: [10, 5] },
 	lifetime: { papers: 10, citations: 50, top10: 2, top1: 1, top10ShareOfDivision: 0.1, top1ShareOfDivision: 0.2 }
 };
 async function loader(mission) {
@@ -32,6 +34,9 @@ test('analyzed missions retain both scopes and lifetime counts omit comparative 
 		assert.equal(data.mission.ranks, undefined);
 		assert.deepEqual(data.mission.affiliations, scope === 'lifetime' ? fixture.affiliations : fixture.fullAffiliations);
 		assert.equal(data.mission.fullAffiliations, undefined);
+		assert.deepEqual(data.mission.series, scope === 'lifetime' ? fixture.lifetimeSeries : fixture.fullSeries);
+		assert.equal(data.mission.lifetimeSeries, undefined);
+		assert.equal(data.mission.fullSeries, undefined);
 	}
 });
 
@@ -44,12 +49,15 @@ test('awaiting mission base URLs redirect to lifetime and preserve unrelated que
 	const data = await load(event('lifetime'));
 	assert.equal(data.scope, 'lifetime');
 	assert.deepEqual(data.mission.inclusion, inclusion);
+	assert.deepEqual(data.mission.series, fixture.lifetimeSeries);
 	assert.deepEqual(data.mission.lifetime, { papers: 10, citations: 50 });
 	assert.deepEqual(data.mission.affiliations, fixture.affiliations);
 });
 
-test('an empty active map does not fall back to lifetime affiliations', async () => {
-	const load = await loader({ ...fixture, fullAffiliations: null });
+test('empty active charts never fall back to lifetime data', async () => {
+	const load = await loader({ ...fixture, fullAffiliations: null, fullSeries: null });
+	assert.equal((await load(event())).mission.series, null);
+	assert.deepEqual((await load(event('lifetime'))).mission.series, fixture.lifetimeSeries);
 	assert.equal((await load(event())).mission.affiliations, null);
 	assert.deepEqual((await load(event('lifetime'))).mission.affiliations, fixture.affiliations);
 });

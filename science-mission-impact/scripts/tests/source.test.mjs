@@ -14,10 +14,65 @@ after(() => fs.rmSync(root, { recursive: true, force: true }));
 const fixture = (options) => sourceFixture(fs.mkdtempSync(path.join(root, 'raw-')), options);
 const load = (f) => loadSourceCatalog(f.rawDir, f.config);
 const saveStats = (f) => f.write(f.runs[0].statsPath, f.runs[0].stats);
+/** Edit a companion in place and re-reference it; the caller repins or saves the parent. */
+const rewrite = (f, files, key, edit) => {
+	const ref = files[key];
+	const doc = JSON.parse(fs.readFileSync(path.join(f.rawDir, ref.path), 'utf8'));
+	edit(doc);
+	files[key] = f.write(ref.path, doc);
+};
 /** package-data.mjs in a throwaway app whose CLPS dataset is the fixture. */
 const packager = (f) => path.join(fixtureApp(f, fs.mkdtempSync(path.join(root, 'app-'))), 'scripts/package-data.mjs');
 
 describe('namespaced source loader', () => {
+	it('rejects legacy exports, unknown policies and inconsistent filter fingerprints', () => {
+		const f = fixture();
+		f.write('index.json', { ...f.index, schema_version: 6 });
+		assert.throws(() => load(f), /unknown schema_version 6/);
+		f.write('index.json', { ...f.index, citation_policy: 'all' });
+		assert.throws(() => load(f), /citation_policy mismatch/);
+		f.write('index.json', f.index);
+		const run = f.runs[0];
+		f.write(run.statsPath, { ...run.stats, schema_version: 12 });
+		assert.throws(() => load(f), /unknown schema_version 12/);
+		run.corpus.provenance.filter_fingerprint = 'b'.repeat(64);
+		repin(f);
+		assert.throws(() => load(f), /filter_fingerprint mismatch/);
+	});
+
+	it('uses only filtered counts in both window tables, even when legacy fields are present', () => {
+		const f = fixture();
+		const { stats } = f.runs[0];
+		for (const [scope, key] of [['window', 'papers_window_json'], ['full', 'papers_full_mission_json']]) {
+			const row = { bibcode: 'paper', all_citations: 90, citations: 91, window_citations: 92,
+				refereed_citations: 4, window_refereed_citations: 0 };
+			const read = () => {
+				rewrite(f, stats.files, key, (doc) => { doc.papers = [row]; });
+				saveStats(f);
+				const source = load(f);
+				return source.readPapers(source.runs[0], scope).papers[0];
+			};
+			const normalized = read();
+			assert.equal(normalized.citations, 4);
+			assert.equal(normalized.window_citations, 0);
+			delete row.window_refereed_citations;
+			assert.throws(read, /invalid window_refereed_citations/);
+			delete row.refereed_citations;
+			assert.throws(read, /invalid refereed_citations/);
+		}
+	});
+
+	it('requires explicit filtered citing maps even when unrestricted lists exist', () => {
+		const f = fixture();
+		const m = f.runs[0];
+		rewrite(f, m.corpus.files, 'citations', (doc) => {
+			delete doc.refereed_citing_bibcodes;
+			doc.all_citing_bibcodes = {};
+		});
+		repin(f);
+		assert.throws(() => load(f).verifyCompanions(), /invalid refereed_citing_bibcodes/);
+	});
+
 	it('uses selected membership and manifest paths, allowing distinct stats fingerprints', () => {
 		const f = fixture();
 		const source = load(f);
@@ -78,10 +133,7 @@ describe('namespaced source loader', () => {
 
 	it('checks paper identity after verifying its bytes', () => {
 		const f = fixture();
-		const ref = f.runs[0].stats.files.papers_window_json;
-		const doc = JSON.parse(fs.readFileSync(path.join(f.rawDir, ref.path), 'utf8'));
-		doc.scope = 'full_mission';
-		f.runs[0].stats.files.papers_window_json = f.write(ref.path, doc);
+		rewrite(f, f.runs[0].stats.files, 'papers_window_json', (doc) => { doc.scope = 'full_mission'; });
 		saveStats(f);
 		assert.throws(() => load(f).verifyCompanions(), /scope mismatch/);
 	});
@@ -177,6 +229,48 @@ describe('dashboard compatibility preflight', () => {
 		assert.equal(fs.existsSync(out), false);
 	});
 
+	it('packages filtered counts, timelines, top papers and standard indices despite incomplete classification', () => {
+		const f = fixture();
+		const { id, shortTitle, stats, corpus } = f.runs[0];
+		const row = { bibcode: '2000paper', year: 2000, refereed_citations: 2, all_citations: 5, mission: shortTitle, shared_by: 1 };
+		const zero = { ...row, bibcode: '2000zero', refereed_citations: 0 };
+		const update = (files, key, values) => rewrite(f, files, key, (doc) => Object.assign(doc, values));
+		corpus.corpus = { top_cited: [row], publications_by_year: [{ year: 2000, refereed: 2 }] };
+		corpus.metrics = { lifetime: { local: { h_index: 1, g_index: 1 },
+			citations: { tori_index: 0.25, riq_index: 500, mission_tori_index: 2, mission_riq_index: 1414 } } };
+		update(corpus.files, 'records', { records: [row, zero] });
+		update(corpus.files, 'citations', {
+			refereed_citing_bibcodes: { '2000paper': ['2001a', '2005b'], '2000zero': [] },
+			all_citing_bibcodes: { '2000paper': ['2001a', '2005b', '2005c', '2006d', '2007e'], '2000zero': ['2002x'] }
+		});
+		update(stats.files, 'papers_json', { papers: [row, zero] });
+		update(stats.files, 'papers_full_mission_json', { papers: [{ ...row, window_refereed_citations: 1, window_shared_by: 1 }] });
+		Object.assign(stats.missions[0], { lifetime_papers: 2, lifetime_citations: 2, full_mission_papers: 1, full_mission_citations: 1 });
+		Object.assign(stats.summary.lifetime[corpus.division], { papers: 2, citations_total: 2 });
+		Object.assign(stats.summary.full_mission[corpus.division], { papers: 1, citations_total: 1 });
+		Object.assign(stats.scopes.full_mission.divisions[corpus.division].pooled, { n: 1, total: 1 });
+		stats.citation_warnings = [{ scope: 'lifetime', unresolved: 1, unresolved_targets: 0, invalid_histories: 0, missing_references: 0 }];
+		repin(f);
+		const out = path.join(root, 'refereed-output');
+		const result = spawnSync(process.execPath, [packager(f), f.rawDir, '--out', out], { encoding: 'utf8' });
+		assert.equal(result.status, 0, result.stdout + result.stderr);
+		const read = (file) => fs.readFileSync(path.join(out, file), 'utf8');
+		const mission = JSON.parse(read(`src/lib/data/generated/missions/${id}.json`));
+		assert.equal(mission.mostCited.citations, 2);
+		assert.equal(mission.lifetime.spread.uncited, 1);
+		assert.equal(mission.lifetimeSeries.citationCoverage.status, 'complete');
+		// The 2005 citation is outside the 2000 paper's citation window. The prime cohort is empty.
+		assert.deepEqual(mission.lifetimeSeries.citations.slice(0, 6), [0, 1, 0, 0, 0, 1]);
+		assert.deepEqual(mission.fullSeries.years, [2000, 2001, 2002, 2003, 2004, 2005]);
+		assert.deepEqual(mission.fullSeries.citations, [0, 1, 0, 0, 0, 0]);
+		assert.equal(mission.fullSeries.citationCoverage.expected, 1);
+		assert.deepEqual([mission.indices.tori, mission.indices.riq], [0.25, 500]);
+		const { columns } = JSON.parse(read(`static/data/papers/${id}.json`));
+		assert.deepEqual(columns.citations, [2, 0]);
+		assert.deepEqual(columns.full_window_citations, [1, null]);
+		assert.match(read('src/lib/data/generated/refresh-report.md'), /1 unresolved citation pair excluded/);
+	});
+
 	it('packages recorded lifecycle dates and preserves unknown mission ends', () => {
 		const f = fixture();
 		f.runs[0].corpus.mission.prime_mission_end_date = '2001-02-03';
@@ -204,10 +298,7 @@ describe('dashboard compatibility preflight', () => {
 		pending.stats.missions[0].window_cohort.status = 'immature';
 		pending.stats.missions[0].window_cohort.mature_date = '2029-10-01';
 		for (const kind of ['records_window', 'citations_window']) {
-			const ref = pending.corpus.files[kind];
-			const doc = JSON.parse(fs.readFileSync(path.join(latest.rawDir, ref.path), 'utf8'));
-			doc.window.status = 'immature';
-			pending.corpus.files[kind] = latest.write(ref.path, doc);
+			rewrite(latest, pending.corpus.files, kind, (doc) => { doc.window.status = 'immature'; });
 		}
 		repin(latest);
 		fixed.runs[0].stats.missions = [];

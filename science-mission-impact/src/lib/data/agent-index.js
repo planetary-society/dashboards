@@ -5,7 +5,7 @@ export function agentIndex(site, root) {
 	return [
 		'# Science Mission Impact',
 		'',
-		'> NASA science mission costs, tracked publications, and citations from The Planetary Society.',
+		'> The Planetary Society tracks NASA science mission costs, publications and citations from qualifying peer-reviewed articles.',
 		'',
 		`Data snapshot: ${site.asOf}. Use the export manifest for the dataset version and file inventory.`,
 		'Active Mission Window and Lifetime are distinct measurement scopes. Base mission and division URLs show the active window; append lifetime/ for lifetime measurements. Each view is available as static HTML.',

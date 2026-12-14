@@ -395,7 +395,7 @@
 		<!-- CITED: the same skyline zooms out as each mission's citations grow out of its papers (lifetime
 		     totals, an illustration; every comparison of citations reads a fixed window after publication) -->
 		<section data-step data-scrub><div class="step">
-			<p>When one paper builds on another, it <strong>cites</strong> it. Citations are one measure of <span class="neptuneBlue"><strong><em>scientific impact</em></strong></span>.</p>
+			<p>When one paper builds on another, it <strong>cites</strong> it. We count citations from <a href={methodsHref('citations')}>peer-reviewed research articles</a> as one measure of <span class="neptuneBlue"><strong><em>scientific impact</em></strong></span>.</p>
 		</div></section>
 		<!-- PAPERS: the focus division's papers by citations, grey -->
 		<section data-step data-scrub><div class="step">

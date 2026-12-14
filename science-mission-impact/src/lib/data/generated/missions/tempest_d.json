@@ -31,13 +31,13 @@
     "h": 5,
     "m": 0.714,
     "i100": 0,
-    "g": 9,
-    "tori": 0.436,
-    "riq": 132
+    "g": 8,
+    "tori": 0.484,
+    "riq": 139
   },
   "facts": {
     "papers": 9,
-    "citations": 84,
+    "citations": 79,
     "publicationYears": [
       2020,
       2024
@@ -68,14 +68,56 @@
       18,
       9,
       15,
-      22,
-      14
+      21,
+      10
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 84,
-      "observed": 84,
+      "expected": 79,
+      "observed": 79,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "papers": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      2,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      0,
+      0,
+      6,
+      18,
+      9,
+      13,
+      5,
+      3
+    ],
+    "partialFromYear": 2026,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 54,
+      "observed": 54,
       "missing": 0
     }
   },
@@ -165,20 +207,20 @@
     ],
     "authorCount": 9,
     "year": 2021,
-    "citations": 26
+    "citations": 24
   },
   "ranks": {
     "full": {
       "bins": [
-        0.622,
-        1.378,
-        1,
-        0.77,
-        1.23,
-        0.918,
-        0.082,
-        2,
-        0,
+        0.465,
+        1.535,
+        0.935,
+        0.562,
+        1.503,
+        0.484,
+        0.516,
+        1.753,
+        0.247,
         0
       ],
       "top1": 0
@@ -188,8 +230,8 @@
         0,
         0,
         0,
-        0.452,
-        0.548,
+        0.106,
+        0.894,
         0,
         0,
         0,
@@ -200,11 +242,11 @@
     },
     "lifetime": {
       "bins": [
-        0.277,
-        2.278,
-        2.444,
-        0.965,
-        1.035,
+        0.062,
+        2.938,
+        1.892,
+        0.477,
+        1.631,
         0,
         2,
         0,
@@ -291,7 +333,7 @@
   "lifetime": {
     "papers": 9,
     "outputBasis": "measured",
-    "citations": 84,
+    "citations": 79,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -304,7 +346,7 @@
       "date": null
     },
     "spread": {
-      "mean": 9.333,
+      "mean": 8.778,
       "median": 5,
       "uncited": 0,
       "i10": 3,
@@ -315,7 +357,7 @@
     "arms": "((=abs:\"Temporal Experiment for Storms and Tropical Systems\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2018-10 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Temporal+Experiment+for+Storms+and+Tropical+Systems%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2018-10+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:11:29.657329+00:00",
+    "fetchedAt": "2026-12-08T18:17:10.368692+00:00",
     "reconciliation": {
       "adsReturned": 13,
       "curatedOut": 4,
@@ -371,7 +413,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 26
+      "citations": 24
     },
     {
       "bibcode": "2021ITGRS..59.4904B",
@@ -380,7 +422,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 24
+      "citations": 22
     },
     {
       "bibcode": "2020JAtOT..37..197S",
@@ -425,7 +467,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 3
+      "citations": 2
     },
     {
       "bibcode": "2024AMT....17.5637K",

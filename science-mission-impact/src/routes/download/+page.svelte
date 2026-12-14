@@ -3,7 +3,7 @@
 	import EntityHeader from '$lib/ui/EntityHeader.svelte';
 	import { fullWindowLabel } from '$lib/copy/window.js';
 	import { apDate, fileSize, int, listify, spell } from '$lib/format.js';
-	import { exportUrl } from '$lib/paths.js';
+	import { exportUrl, methodsHref } from '$lib/paths.js';
 
 	let { data } = $props();
 	const manifest = $derived(data.manifest);
@@ -37,10 +37,12 @@
 	<div class="body">
 		<section>
 			<h2>Entire dataset (data as of {apDate(manifest.asOf)})</h2>
+			<p>All citation measures count only citations from <a href={methodsHref('citations')}>qualifying peer-reviewed articles</a>.
+				Unverified citations are excluded, so counts may be lower than those on SciX.</p>
 			<div class="item">
 				{@render download('science-mission-impact-missions.csv', 'All missions summary')}
-				<p>Every mission in the analysis, with its life-cycle cost (LCC), status, selection, and key dates, plus its paper count, citation count,
-					and high-impact papers in the {fullWindowLabel} and over its lifetime. {int(files.get('science-mission-impact-missions.csv').rows)} rows.</p>
+				<p>Every mission in the analysis, with its life-cycle cost (LCC), status, selection, key dates, and paper and citation counts
+					for the {fullWindowLabel} and its lifetime. High-impact paper counts cover the active window. {int(files.get('science-mission-impact-missions.csv').rows)} rows.</p>
 			</div>
 			<div class="item">
 				{@render download('science-mission-impact-publications.zip', 'All tracked publications')}

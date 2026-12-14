@@ -6,11 +6,12 @@ import { loadConfig } from '../lib/config.mjs';
 
 export const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-/** Small schema-6/12 export with deliberately nonstandard companion paths. */
+/** Small schema-8/14 export with deliberately nonstandard companion paths. */
 export function sourceFixture(rawDir, { compatible = true } = {}) {
 	// The real config, less its per-mission maps: they name real missions, not the fixture's.
 	const { names, thumbnails, ...config } = loadConfig(APP_DIR);
-	const index = { kind: 'mission_index', schema_version: 6, missions: [] };
+	const policy = { citation_policy: 'refereed_articles_v1', filter_fingerprint: 'a'.repeat(64) };
+	const index = { kind: 'mission_index', schema_version: 8, ...policy, missions: [] };
 	const runs = [];
 	const write = (relative, doc) => {
 		const file = path.join(rawDir, relative);
@@ -23,24 +24,25 @@ export function sourceFixture(rawDir, { compatible = true } = {}) {
 		const label = division.statsLabel;
 		const id = `fixture_${label}`;
 		const shortTitle = `Fixture ${label}`;
-		const provenance = { as_of_date: '2026-10-02', input_fingerprint: `envelope-${label}` };
+		const provenance = { ...policy, as_of_date: '2026-10-02', input_fingerprint: `envelope-${label}` };
 		const cohort = { publication_start_date: '2000-01-01', publication_end_date: '2003-01-01', status: 'available' };
 		const corpus = {
-			kind: 'mission_corpus', schema_version: 6, mission_id: id, short_title: shortTitle,
+			kind: 'mission_corpus', schema_version: 8, mission_id: id, short_title: shortTitle,
 			division: division.name, image_url: label === 'bps' ? null : `https://example.test/${id}.jpg`,
 			provenance, mission: { mission_launch_date: '2000-01-01' }, files: {}
 		};
 		for (const kind of ['records', 'citations', 'records_window', 'citations_window', 'institutions']) {
 			const scope = kind === 'institutions' ? undefined : kind.endsWith('_window') ? 'window' : 'lifetime';
 			corpus.files[kind] = write(`payload/${label}/${kind}.json`, {
-				kind: `mission_${kind}`, schema_version: 6, mission_id: id, scope, provenance,
-				window: { ...cohort, citation_window_years: 3, ...(compatible ? {} : { post_prime_years: 2 }) }, records: [], citations: {}, window_citations: {}
+				kind: `mission_${kind}`, schema_version: 8, mission_id: id, scope, provenance,
+				window: { ...cohort, citation_window_years: 3, ...(compatible ? {} : { post_prime_years: 2 }) },
+				records: [], refereed_citing_bibcodes: {}, window_refereed_citing_bibcodes: {}
 			});
 		}
 		const ref = write(`payload/${label}/envelope.json`, corpus);
 		index.missions.push({ mission_id: id, short_title: shortTitle, division: division.name, files: { corpus: ref } });
 		const stats = {
-			kind: 'corpus_stats', schema_version: 12,
+			kind: 'corpus_stats', schema_version: 14, ...policy,
 			run: { label, as_of_date: '2026-10-02', processing_failures: [], processing_failure_count: 0,
 				policy: compatible ? { publication_years: 3, citation_years: 3 } : { post_prime_years: 2, citation_years: 3 },
 				full_mission_policy: { post_prime_years: 2, citation_years: 3, maturity_grace_months: 3, anchor: 'mission_end', opens_at: 'mission_start', min_window_years: 2 },
@@ -63,7 +65,7 @@ export function sourceFixture(rawDir, { compatible = true } = {}) {
 		};
 		for (const [key, scope] of [['papers_json', 'lifetime'], ['papers_window_json', 'window'], ['papers_full_mission_json', 'full_mission']]) {
 			stats.files[key] = write(`tables/${label}/${scope}.json`, {
-				kind: 'corpus_stats_papers', schema_version: 12, label, scope, papers: []
+				kind: 'corpus_stats_papers', schema_version: 14, ...policy, label, scope, papers: []
 			});
 		}
 		const statsPath = `stats/${label}/corpus_stats.json`;

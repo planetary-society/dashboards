@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 40,
-    "m": 1.333,
+    "h": 39,
+    "m": 1.3,
     "i100": 13,
-    "g": 70,
-    "tori": 38.62,
-    "riq": 239
+    "g": 69,
+    "tori": 33.955,
+    "riq": 224
   },
   "facts": {
     "papers": 141,
-    "citations": 5463,
+    "citations": 5259,
     "publicationYears": [
       1997,
       2022
@@ -110,41 +110,104 @@
     ],
     "citations": [
       0,
-      10,
-      42,
+      9,
+      41,
       27,
-      71,
-      99,
+      67,
+      95,
       167,
-      121,
+      119,
       141,
       185,
-      250,
-      210,
-      232,
-      238,
-      302,
-      245,
-      259,
-      262,
-      244,
-      218,
-      232,
-      260,
-      213,
+      246,
+      201,
       224,
-      266,
-      208,
-      184,
-      218,
-      186,
-      149
+      232,
+      293,
+      234,
+      254,
+      254,
+      198,
+      210,
+      225,
+      250,
+      207,
+      220,
+      263,
+      206,
+      181,
+      210,
+      182,
+      118
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 5463,
-      "observed": 5463,
+      "expected": 5259,
+      "observed": 5259,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011
+    ],
+    "papers": [
+      0,
+      5,
+      3,
+      5,
+      5,
+      8,
+      10,
+      15,
+      10,
+      16,
+      5,
+      8,
+      8,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      0,
+      9,
+      41,
+      27,
+      55,
+      61,
+      114,
+      80,
+      104,
+      92,
+      81,
+      60,
+      27,
+      20,
+      17
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 788,
+      "observed": 788,
       "missing": 0
     }
   },
@@ -234,51 +297,51 @@
     ],
     "authorCount": 6,
     "year": 2002,
-    "citations": 426
+    "citations": 408
   },
   "ranks": {
     "full": {
       "bins": [
-        21.49,
-        13.455,
-        15.952,
-        8.185,
-        6.415,
-        7.422,
-        5.877,
-        3.681,
-        8.495,
-        7.028
+        21.091,
+        13.143,
+        15.05,
+        9.206,
+        6.629,
+        7.849,
+        4.147,
+        4.884,
+        9,
+        7
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        3.386,
-        3.561,
-        1.053,
+        3.551,
+        2.986,
+        1.463,
         0,
         1,
-        1.222,
-        1.778,
-        1.108,
-        1.892,
+        1,
+        2,
+        1,
+        2,
         1
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        7.386,
-        11.392,
-        12.069,
-        22.8,
-        8.919,
-        10.654,
-        15.329,
-        15.451,
-        14.667,
-        22.333
+        6.311,
+        12.79,
+        10.576,
+        20.277,
+        13.481,
+        10.612,
+        13.954,
+        16,
+        13.146,
+        23.854
       ],
       "top1": 1
     }
@@ -286,8 +349,8 @@
   "full": {
     "papers": 98,
     "outputBasis": "measured",
-    "citations": 802,
-    "top10": 5.681,
+    "citations": 788,
+    "top10": 5.667,
     "top10ShareOfDivision": 0.00145,
     "top1": 0,
     "top1ShareOfDivision": 0,
@@ -313,17 +376,17 @@
       "m": 1.288
     },
     "spread": {
-      "mean": 8.184,
+      "mean": 8.041,
       "median": 3,
       "uncited": 19,
-      "i10": 25,
+      "i10": 24,
       "i100": 0
     }
   },
   "window": {
     "papers": 16,
     "outputBasis": "measured",
-    "citations": 153,
+    "citations": 149,
     "top10": 1,
     "top10ShareOfDivision": 0.00103,
     "top1": 0,
@@ -350,7 +413,7 @@
       "m": 1.75
     },
     "spread": {
-      "mean": 9.563,
+      "mean": 9.313,
       "median": 5,
       "uncited": 3,
       "i10": 6,
@@ -360,9 +423,9 @@
   "lifetime": {
     "papers": 141,
     "outputBasis": "measured",
-    "citations": 5463,
-    "top10": 14.95,
-    "top10ShareOfDivision": 0.00285,
+    "citations": 5259,
+    "top10": 16.044,
+    "top10ShareOfDivision": 0.00305,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -373,10 +436,10 @@
       "date": "1997-11-00"
     },
     "spread": {
-      "mean": 38.745,
-      "median": 18,
+      "mean": 37.298,
+      "median": 16,
       "uncited": 6,
-      "i10": 87,
+      "i10": 86,
       "i100": 13
     }
   },
@@ -384,7 +447,7 @@
     "arms": "(((=abs:\"Earth Probe\" AND (abs:TOMS OR =abs:\"Total Ozone Mapping Spectrometer\")) OR ((abs:\"TOMS-EP\" OR abs:\"EP-TOMS\" OR abs:EPTOMS) AND abs:(ozone OR aerosol OR ultraviolet OR UV OR SO2 OR volcanic OR satellite))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1996-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Earth+Probe%22+AND+%28abs%3ATOMS+OR+%3Dabs%3A%22Total+Ozone+Mapping+Spectrometer%22%29%29+OR+%28%28abs%3A%22TOMS-EP%22+OR+abs%3A%22EP-TOMS%22+OR+abs%3AEPTOMS%29+AND+abs%3A%28ozone+OR+aerosol+OR+ultraviolet+OR+UV+OR+SO2+OR+volcanic+OR+satellite%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1996-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:05:43.028875+00:00",
+    "fetchedAt": "2026-12-08T18:12:26.549155+00:00",
     "reconciliation": {
       "adsReturned": 140,
       "curatedOut": 0,
@@ -416,7 +479,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 426
+      "citations": 408
     },
     {
       "bibcode": "2003JGRD..108.8238T",
@@ -425,7 +488,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 285
+      "citations": 279
     },
     {
       "bibcode": "2004ACP.....4.1311D",
@@ -434,7 +497,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 195
+      "citations": 189
     },
     {
       "bibcode": "2001Sci...291.2128T",
@@ -443,7 +506,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2001,
-      "citations": 175
+      "citations": 168
     },
     {
       "bibcode": "2019ACP....19.3257Z",
@@ -452,16 +515,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 165
-    },
-    {
-      "bibcode": "1997GeoRL..24.2689N",
-      "title": "Anomalously low ozone over the Arctic",
-      "firstAuthor": "Newman, Paul A.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1997,
-      "citations": 150
+      "citations": 160
     },
     {
       "bibcode": "2005JGRD..11020307L",
@@ -470,7 +524,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 148
+      "citations": 144
+    },
+    {
+      "bibcode": "1997GeoRL..24.2689N",
+      "title": "Anomalously low ozone over the Arctic",
+      "firstAuthor": "Newman, Paul A.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1997,
+      "citations": 143
     },
     {
       "bibcode": "1998GeoRL..25.3867C",
@@ -479,16 +542,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 142
-    },
-    {
-      "bibcode": "2005ACP.....5.2603B",
-      "title": "Indicators of Antarctic ozone depletion",
-      "firstAuthor": "Bodeker, G. E.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2005,
-      "citations": 122
+      "citations": 137
     },
     {
       "bibcode": "1998JGR...10322115Z",
@@ -497,7 +551,16 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 120
+      "citations": 115
+    },
+    {
+      "bibcode": "2005ACP.....5.2603B",
+      "title": "Indicators of Antarctic ozone depletion",
+      "firstAuthor": "Bodeker, G. E.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2005,
+      "citations": 114
     },
     {
       "bibcode": "2003JGRD..108.4320M",
@@ -506,7 +569,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 114
+      "citations": 108
     },
     {
       "bibcode": "2010ACP....1011277V",
@@ -515,7 +578,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 113
+      "citations": 106
     },
     {
       "bibcode": "2004EcoH....1..284G",
@@ -524,7 +587,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 105
+      "citations": 104
     },
     {
       "bibcode": "2000GeoRL..27.3317T",
@@ -533,16 +596,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 99
-    },
-    {
-      "bibcode": "2003JGRD..108.4237E",
-      "title": "Tropospheric ozone over the tropical Atlantic: A satellite perspective",
-      "firstAuthor": "Edwards, D. P.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2003,
-      "citations": 98
+      "citations": 96
     },
     {
       "bibcode": "2016ACP....16.8609G",
@@ -551,7 +605,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 98
+      "citations": 96
+    },
+    {
+      "bibcode": "2003JGRD..108.4237E",
+      "title": "Tropospheric ozone over the tropical Atlantic: A satellite perspective",
+      "firstAuthor": "Edwards, D. P.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2003,
+      "citations": 95
     },
     {
       "bibcode": "2006ACP.....6.4057S",
@@ -560,7 +623,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 94
+      "citations": 92
     },
     {
       "bibcode": "2017JGRD..122.6611W",
@@ -569,16 +632,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 93
-    },
-    {
-      "bibcode": "2015AMT.....8.3021V",
-      "title": "Extended and refined multi sensor reanalysis of total ozone for the period 1970-2012",
-      "firstAuthor": "van der A, R. J.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2015,
-      "citations": 91
+      "citations": 92
     },
     {
       "bibcode": "2013AMT.....6.1287N",
@@ -588,6 +642,15 @@
       "authorCount": null,
       "year": 2013,
       "citations": 90
+    },
+    {
+      "bibcode": "2015AMT.....8.3021V",
+      "title": "Extended and refined multi sensor reanalysis of total ozone for the period 1970-2012",
+      "firstAuthor": "van der A, R. J.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2015,
+      "citations": 86
     }
   ],
   "papersFile": {

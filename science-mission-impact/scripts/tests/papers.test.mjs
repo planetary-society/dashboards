@@ -76,7 +76,10 @@ describe('buildPapersFile', () => {
 	});
 
 	it('describes itself and links the dictionary that defines its columns', () => {
-		assert.match(file.about, /Columnar/);
+		assert.match(file.about, /Each column is an array/);
+		assert.match(file.about, /qualifying peer-reviewed articles/);
+		assert.match(file.about, /exports citations as lifetime_citations/);
+		assert.match(file.about, /JSON column full_window_citations/);
 		assert.match(file.dictionary, /^https:\/\/.+\/data\/exports\/dictionary\.json$/);
 	});
 

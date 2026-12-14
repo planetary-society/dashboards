@@ -145,14 +145,18 @@ test('MissionTable lists every mission together, earliest launch first, and drop
 	assert.ok(!/class="num top/.test(unranked), 'no top-10% column');
 });
 
-test('awaiting mission table shows lifetime counts, links, and inclusion dates without the analysis download', async () => {
+test('awaiting missions start in ascending inclusion order with unknown dates last and lifetime counts only', async () => {
 	const Component = await load('../ui/MissionTable.svelte');
 	const missions = [
 		{ id: 'a', name: 'Alpha', dates: { launch: '2024-01-01' }, lifetime: { papers: 123, citations: 456 }, inclusion: { date: '2030-10-01' } },
-		{ id: 'b', name: 'Beta', dates: { launch: '2025-01-01' }, lifetime: { papers: null, citations: null }, inclusion: { date: null } }
+		{ id: 'b', name: 'Beta', dates: { launch: '2025-01-01' }, lifetime: { papers: null, citations: null }, inclusion: { date: null } },
+		{ id: 'c', name: 'Gamma', dates: { launch: '2026-01-01' }, lifetime: { papers: 2, citations: 3 }, inclusion: { date: '2029-10-01' } },
+		{ id: 'd', name: 'Delta', dates: { launch: '2026-06-01' }, lifetime: { papers: 1, citations: 0 }, inclusion: { date: '2029-10-01' } }
 	];
 	const html = render(Component, { props: { missions, slug: 'earth', site, scope: 'lifetime', awaiting: true } }).body;
 	assert.match(html, /Missions awaiting inclusion — Lifetime/);
+	assert.match(html, /earliest inclusion date first/);
+	assert.deepEqual([...html.matchAll(/href="\/earth\/(\w+)\/lifetime\/"/g)].map((m) => m[1]), ['d', 'c', 'a', 'b']);
 	assert.match(html, /href="\/earth\/a\/lifetime\/"/);
 	assert.match(html, />123<.*>456</s);
 	assert.match(html, /Inclusion date/);
@@ -161,6 +165,8 @@ test('awaiting mission table shows lifetime counts, links, and inclusion dates w
 	assert.doesNotMatch(html, /Download CSV|Top-10%/);
 	const headers = [...html.matchAll(/<th\b[\s\S]*?<\/th>/g)];
 	assert.match(headers.at(-1)[0], /Inclusion date/, 'the inclusion date is the final column');
+	assert.match(headers.at(-1)[0], /aria-sort="ascending"/);
+	assert.match(headers[2][0], /aria-sort="none"/);
 });
 
 const site = { asOf: '2026-09-18', windowPolicy: { kind: 'prime', postPrimeYears: 3, citationYears: 3 },
@@ -284,8 +290,8 @@ test('ScopeSwitch prerenders ordinary scope links, short forms, the current one 
 	assert.match(html, /href="\/earth\/terra\/"/);
 	assert.equal(html.match(/aria-current="page"/g).length, 1);
 	assert.equal(html.match(/role="tooltip"/g).length, 2);
-	assert.match(html, /through three years after the mission ends\. Citations are counted through the third calendar year/);
-	assert.match(html, /Every tracked publication to date, with every citation to date\./);
+	assert.match(html, /through three years after the mission ends\. Citations from peer-reviewed articles count through the third calendar year/);
+	assert.match(html, /citations from qualifying peer-reviewed articles through the snapshot date\./);
 	assert.equal(html.match(/href="\/methods\/#windows"/g).length, 2, 'both scopes’ hints link to the windows section');
 	assert.ok(!html.includes('href="/methods/#early-window"'));
 	assert.ok(!html.includes('href="/methods/#high-impact"'));

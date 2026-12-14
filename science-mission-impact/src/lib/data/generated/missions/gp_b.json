@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 28,
-    "m": 1.217,
-    "i100": 6,
-    "g": 59,
-    "tori": 37.489,
-    "riq": 266
+    "h": 26,
+    "m": 1.13,
+    "i100": 4,
+    "g": 52,
+    "tori": 24.516,
+    "riq": 215
   },
   "facts": {
     "papers": 124,
-    "citations": 3874,
+    "citations": 3163,
     "publicationYears": [
       2004,
       2026
@@ -95,35 +95,86 @@
       2
     ],
     "citations": [
-      4,
-      28,
-      28,
-      57,
-      83,
-      90,
-      107,
-      147,
-      188,
-      167,
-      183,
-      369,
-      206,
-      205,
-      165,
-      236,
-      188,
-      252,
-      222,
-      227,
+      1,
+      21,
+      20,
+      40,
+      50,
+      75,
+      66,
+      112,
+      158,
+      134,
+      155,
+      319,
+      154,
+      177,
+      140,
+      194,
+      166,
       223,
-      236,
-      263
+      194,
+      206,
+      198,
+      209,
+      151
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 3874,
-      "observed": 3874,
+      "expected": 3163,
+      "observed": 3163,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015
+    ],
+    "papers": [
+      1,
+      8,
+      3,
+      10,
+      3,
+      8,
+      8,
+      11,
+      9,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      1,
+      21,
+      19,
+      38,
+      37,
+      46,
+      41,
+      64,
+      111,
+      73,
+      81,
+      16
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 548,
+      "observed": 548,
       "missing": 0
     }
   },
@@ -213,34 +264,34 @@
     ],
     "authorCount": 27,
     "year": 2011,
-    "citations": 778
+    "citations": 601
   },
   "ranks": {
     "full": {
       "bins": [
-        15.823,
-        9.923,
-        5.217,
-        11.233,
-        8.188,
-        1.809,
-        3.806,
-        2,
-        1,
+        15.392,
+        8.824,
+        8.755,
+        8.401,
+        9.8,
+        2.726,
+        2.031,
+        3.072,
+        0,
         2
       ],
       "top1": 1
     },
     "window": {
       "bins": [
-        7.34,
-        2.948,
-        3.712,
-        1,
+        7.055,
+        2.945,
+        4.976,
+        0.673,
+        1.351,
         2,
         1,
         1,
-        2,
         0,
         1
       ],
@@ -248,15 +299,15 @@
     },
     "lifetime": {
       "bins": [
-        13.959,
-        22.818,
-        22.261,
-        21.142,
-        13.821,
-        6.268,
-        5.732,
-        6.788,
-        7.212,
+        14.314,
+        20.515,
+        25.666,
+        16.09,
+        17.949,
+        5.467,
+        9,
+        5,
+        6,
         4
       ],
       "top1": 1
@@ -265,7 +316,7 @@
   "full": {
     "papers": 61,
     "outputBasis": "measured",
-    "citations": 681,
+    "citations": 548,
     "top10": 2,
     "top10ShareOfDivision": 0.0004,
     "top1": 1,
@@ -287,22 +338,22 @@
       "citationBuckets": 12
     },
     "indices": {
-      "h": 12,
-      "g": 23,
-      "m": 1.44
+      "h": 11,
+      "g": 20,
+      "m": 1.32
     },
     "spread": {
-      "mean": 11.164,
-      "median": 7,
-      "uncited": 9,
-      "i10": 19,
+      "mean": 8.984,
+      "median": 5,
+      "uncited": 12,
+      "i10": 15,
       "i100": 1
     }
   },
   "window": {
     "papers": 22,
     "outputBasis": "measured",
-    "citations": 224,
+    "citations": 169,
     "top10": 1,
     "top10ShareOfDivision": 0.00052,
     "top1": 0,
@@ -324,22 +375,22 @@
       "citationBuckets": 7
     },
     "indices": {
-      "h": 8,
-      "g": 14,
-      "m": 2.401
+      "h": 7,
+      "g": 12,
+      "m": 2.101
     },
     "spread": {
-      "mean": 10.182,
-      "median": 5.5,
-      "uncited": 4,
-      "i10": 7,
+      "mean": 7.682,
+      "median": 5,
+      "uncited": 6,
+      "i10": 6,
       "i100": 0
     }
   },
   "lifetime": {
     "papers": 124,
     "outputBasis": "measured",
-    "citations": 3874,
+    "citations": 3163,
     "top10": 4,
     "top10ShareOfDivision": 0.00063,
     "top1": null,
@@ -352,18 +403,18 @@
       "date": "2004-10-00"
     },
     "spread": {
-      "mean": 31.242,
-      "median": 12,
-      "uncited": 8,
-      "i10": 72,
-      "i100": 6
+      "mean": 25.508,
+      "median": 10,
+      "uncited": 10,
+      "i10": 63,
+      "i100": 4
     }
   },
   "query": {
     "arms": "((=abs:\"Gravity Probe B\" OR (=abs:\"GP B\" AND abs:(gyroscope OR relativity))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2004-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Gravity+Probe+B%22+OR+%28%3Dabs%3A%22GP+B%22+AND+abs%3A%28gyroscope+OR+relativity%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2004-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:21:11.022509+00:00",
+    "fetchedAt": "2026-12-08T18:28:24.843484+00:00",
     "reconciliation": {
       "adsReturned": 136,
       "curatedOut": 12,
@@ -483,7 +534,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 778
+      "citations": 601
     },
     {
       "bibcode": "2004Natur.431..958C",
@@ -492,7 +543,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 443
+      "citations": 316
     },
     {
       "bibcode": "2011JCAP...07..020A",
@@ -501,7 +552,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 204
+      "citations": 184
     },
     {
       "bibcode": "2015CQGra..32v4001E",
@@ -510,7 +561,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 125
+      "citations": 115
     },
     {
       "bibcode": "2011PhRvD..84l4033A",
@@ -519,16 +570,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 109
-    },
-    {
-      "bibcode": "2007PhRvD..76j4029M",
-      "title": "Constraining torsion with Gravity Probe B",
-      "firstAuthor": "Mao, Yi",
-      "authors": null,
-      "authorCount": null,
-      "year": 2007,
-      "citations": 104
+      "citations": 94
     },
     {
       "bibcode": "2010PhRvD..81j4003N",
@@ -537,7 +579,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 94
+      "citations": 83
     },
     {
       "bibcode": "2016Univ....2...30H",
@@ -546,16 +588,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 90
-    },
-    {
-      "bibcode": "2013PhLA..377.1775H",
-      "title": "On Poincaré gauge theory of gravity, its equations of motion, and Gravity Probe B",
-      "firstAuthor": "Hehl, Friedrich W.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 89
+      "citations": 79
     },
     {
       "bibcode": "2007PhRvL..99x1101A",
@@ -564,15 +597,24 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 87
+      "citations": 78
     },
     {
-      "bibcode": "2014PhRvD..90l2009S",
-      "title": "New pulsar limit on local Lorentz invariance violation of gravity in the standard-model extension",
-      "firstAuthor": "Shao, Lijing",
+      "bibcode": "2007PhRvD..76j4029M",
+      "title": "Constraining torsion with Gravity Probe B",
+      "firstAuthor": "Mao, Yi",
       "authors": null,
       "authorCount": null,
-      "year": 2014,
+      "year": 2007,
+      "citations": 76
+    },
+    {
+      "bibcode": "2013PhLA..377.1775H",
+      "title": "On Poincaré gauge theory of gravity, its equations of motion, and Gravity Probe B",
+      "firstAuthor": "Hehl, Friedrich W.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2013,
       "citations": 69
     },
     {
@@ -582,7 +624,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 69
+      "citations": 58
     },
     {
       "bibcode": "2007PhRvD..75l4016F",
@@ -591,7 +633,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 66
+      "citations": 57
+    },
+    {
+      "bibcode": "2014PhRvD..90l2009S",
+      "title": "New pulsar limit on local Lorentz invariance violation of gravity in the standard-model extension",
+      "firstAuthor": "Shao, Lijing",
+      "authors": null,
+      "authorCount": null,
+      "year": 2014,
+      "citations": 57
     },
     {
       "bibcode": "2007AdSpR..40....1L",
@@ -600,7 +651,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 59
+      "citations": 54
     },
     {
       "bibcode": "2013PhRvD..88j2001B",
@@ -609,25 +660,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 59
-    },
-    {
-      "bibcode": "2007PhRvL..98g1102M",
-      "title": "Gravitomagnetic Influence on Gyroscopes and on the Lunar Orbit",
-      "firstAuthor": "Murphy, T. W., Jr.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2007,
-      "citations": 58
-    },
-    {
-      "bibcode": "2024EPJC...84.1257J",
-      "title": "Spontaneous Lorentz symmetry-breaking constraints in Kalb-Ramond gravity",
-      "firstAuthor": "Junior, Ednaldo L. B.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2024,
-      "citations": 53
+      "citations": 52
     },
     {
       "bibcode": "2005IJMPD..14..901N",
@@ -636,7 +669,25 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 49
+      "citations": 39
+    },
+    {
+      "bibcode": "2007PhRvL..98g1102M",
+      "title": "Gravitomagnetic Influence on Gyroscopes and on the Lunar Orbit",
+      "firstAuthor": "Murphy, T. W., Jr.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2007,
+      "citations": 38
+    },
+    {
+      "bibcode": "2024EPJC...84.1257J",
+      "title": "Spontaneous Lorentz symmetry-breaking constraints in Kalb-Ramond gravity",
+      "firstAuthor": "Junior, Ednaldo L. B.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2024,
+      "citations": 38
     },
     {
       "bibcode": "2013JCAP...12..020L",
@@ -645,7 +696,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 45
+      "citations": 36
     },
     {
       "bibcode": "2016PhRvD..94l5030L",
@@ -654,7 +705,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 44
+      "citations": 35
     }
   ],
   "papersFile": {

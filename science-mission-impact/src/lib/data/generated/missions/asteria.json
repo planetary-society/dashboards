@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 3,
-    "m": 0.429,
+    "h": 2,
+    "m": 0.286,
     "i100": 0,
     "g": 3,
-    "tori": 0.079,
-    "riq": 140
+    "tori": 0.039,
+    "riq": 98
   },
   "facts": {
     "papers": 3,
-    "citations": 49,
+    "citations": 36,
     "publicationYears": [
       2020,
       2021
@@ -63,19 +63,58 @@
       0
     ],
     "citations": [
-      4,
-      10,
+      3,
+      8,
       4,
       2,
+      6,
       8,
-      10,
-      11
+      5
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 49,
-      "observed": 49,
+      "expected": 36,
+      "observed": 36,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "papers": [
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      0,
+      0,
+      3,
+      8,
+      4,
+      2,
+      4
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 21,
+      "observed": 21,
       "missing": 0
     }
   },
@@ -165,18 +204,18 @@
     ],
     "authorCount": 22,
     "year": 2020,
-    "citations": 34
+    "citations": 24
   },
   "ranks": {
     "full": {
       "bins": [
-        0.411,
-        0.589,
+        1,
+        0,
         1,
         0,
         0,
-        0.194,
-        0.806,
+        0,
+        1,
         0,
         0,
         0
@@ -200,13 +239,13 @@
     },
     "lifetime": {
       "bins": [
+        0.045,
+        0.955,
         0,
         1,
         0,
         1,
         0,
-        0.268,
-        0.732,
         0,
         0,
         0
@@ -217,7 +256,7 @@
   "full": {
     "papers": 3,
     "outputBasis": "measured",
-    "citations": 24,
+    "citations": 21,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -244,7 +283,7 @@
       "m": 0.49
     },
     "spread": {
-      "mean": 8,
+      "mean": 7,
       "median": 5,
       "uncited": 0,
       "i10": 1,
@@ -291,7 +330,7 @@
   "lifetime": {
     "papers": 3,
     "outputBasis": "measured",
-    "citations": 49,
+    "citations": 36,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -304,8 +343,8 @@
       "date": null
     },
     "spread": {
-      "mean": 16.333,
-      "median": 12,
+      "mean": 12,
+      "median": 10,
       "uncited": 0,
       "i10": 2,
       "i100": 0
@@ -315,7 +354,7 @@
     "arms": "((=abs:\"Arcsecond Space Telescope Enabling Research in Astrophysics\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2017-12 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Arcsecond+Space+Telescope+Enabling+Research+in+Astrophysics%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2017-12+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:23:36.826307+00:00",
+    "fetchedAt": "2026-12-08T18:31:07.982433+00:00",
     "reconciliation": {
       "adsReturned": 3,
       "curatedOut": 0,
@@ -338,7 +377,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 34
+      "citations": 24
     },
     {
       "bibcode": "2021AJ....161..117S",
@@ -347,7 +386,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 12
+      "citations": 10
     },
     {
       "bibcode": "2021AJ....161..275K",
@@ -356,7 +395,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 3
+      "citations": 2
     }
   ],
   "papersFile": {

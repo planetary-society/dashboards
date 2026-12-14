@@ -1,8 +1,7 @@
 <script>
-	// The division's missions in one list, earliest launch first. Cost is the prime-mission
-	// life-cycle cost (adjusted_lcc), never extended-mission spending. Every figure follows the
-	// page's scope, so the rows match the stats above; top 1% and the indices are in the CSV,
-	// which carries both selectable scopes.
+	// Default to earliest launch for analyzed missions and earliest inclusion for previews.
+	// Cost is the prime-mission life-cycle cost (adjusted_lcc), never extended-mission spending.
+	// Analysis rows follow the page's scope. The CSV includes both scopes, top 1% and indices.
 	import Num from './Num.svelte';
 	import Hint from './Hint.svelte';
 	import { FOOTNOTES, noteText } from '$lib/copy/footnotes.js';
@@ -16,7 +15,12 @@
 	// Top-10% papers are the active window's measure; the lifetime view has no such column.
 	const ranked = $derived(rankable && scope !== 'lifetime');
 
-	let sort = $state({ key: 'launch', dir: 1 });
+	let sort = $derived({ key: awaiting ? 'inclusion' : 'launch', dir: 1 });
+	const order = $derived.by(() => {
+		if (sort.dir === 1 && sort.key === 'inclusion') return ', earliest inclusion date first';
+		if (sort.dir === 1 && sort.key === 'launch') return ', earliest launch first';
+		return '';
+	});
 
 	const value = {
 		name: (m) => m.name.toLowerCase(),
@@ -69,7 +73,7 @@
 {/if}
 
 <table class:awaiting>
-	<caption class="sr-only">{awaiting ? 'Missions awaiting inclusion' : 'Missions'} — {scopeLabel(scope)}, earliest launch first</caption>
+	<caption class="sr-only">{awaiting ? 'Missions awaiting inclusion' : 'Missions'} — {scopeLabel(scope)}{order}</caption>
 	<thead>
 		<tr>
 			<th class="thumb"><span class="sr-only">Image</span></th>

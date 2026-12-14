@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 45,
-    "m": 1.8,
-    "i100": 23,
-    "g": 105,
-    "tori": 75.075,
-    "riq": 376
+    "h": 41,
+    "m": 1.64,
+    "i100": 20,
+    "g": 96,
+    "tori": 52.339,
+    "riq": 314
   },
   "facts": {
     "papers": 127,
-    "citations": 11240,
+    "citations": 9423,
     "publicationYears": [
       2002,
       2024
@@ -99,37 +99,91 @@
       0
     ],
     "citations": [
-      8,
-      154,
-      482,
-      702,
-      972,
-      822,
-      715,
-      662,
-      533,
-      537,
-      539,
-      452,
-      387,
-      407,
-      346,
-      383,
-      369,
+      6,
+      128,
+      351,
+      562,
+      830,
+      688,
+      544,
+      507,
+      457,
+      467,
+      423,
+      361,
+      342,
+      357,
+      302,
+      321,
+      325,
+      274,
+      300,
+      269,
+      273,
       309,
-      312,
-      293,
-      287,
-      333,
-      319,
-      403,
-      514
+      305,
+      385,
+      337
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 11240,
-      "observed": 11240,
+      "expected": 9423,
+      "observed": 9423,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013
+    ],
+    "papers": [
+      0,
+      3,
+      14,
+      14,
+      27,
+      24,
+      13,
+      10,
+      5,
+      1,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      6,
+      127,
+      350,
+      550,
+      825,
+      489,
+      281,
+      172,
+      95,
+      37,
+      32,
+      0
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 2964,
+      "observed": 2964,
       "missing": 0
     }
   },
@@ -216,50 +270,50 @@
     ],
     "authorCount": 1,
     "year": 2004,
-    "citations": 1863
+    "citations": 1525
   },
   "ranks": {
     "full": {
       "bins": [
-        21.703,
-        13.17,
-        7.108,
-        4.215,
-        6.958,
-        9.621,
-        10.717,
-        6.291,
-        11.217,
-        20
+        23.882,
+        10.333,
+        7.755,
+        3.904,
+        8.883,
+        9.935,
+        8.7,
+        7.608,
+        13,
+        17
       ],
       "top1": 4
     },
     "window": {
       "bins": [
-        1,
-        1,
-        0.289,
-        0.711,
-        1.08,
-        5.92,
         2,
-        1.082,
-        3.918,
+        0,
+        0,
+        1,
+        1.283,
+        4.005,
+        3.109,
+        3.604,
+        2,
         7
       ],
       "top1": 2
     },
     "lifetime": {
       "bins": [
-        17.265,
-        16.818,
-        8.132,
-        11.33,
-        7.264,
-        12.191,
-        10.541,
-        10.459,
-        13,
+        19.179,
+        13.649,
+        9.071,
+        12.247,
+        6.452,
+        13.582,
+        11.437,
+        9.383,
+        12,
         20
       ],
       "top1": 5
@@ -268,9 +322,9 @@
   "full": {
     "papers": 111,
     "outputBasis": "measured",
-    "citations": 3644,
-    "top10": 17,
-    "top10ShareOfDivision": 0.00342,
+    "citations": 2964,
+    "top10": 15,
+    "top10ShareOfDivision": 0.00302,
     "top1": 4,
     "top1ShareOfDivision": 0.00805,
     "first": {
@@ -290,22 +344,22 @@
       "citationBuckets": 13
     },
     "indices": {
-      "h": 31,
-      "g": 58,
-      "m": 3.413
+      "h": 28,
+      "g": 52,
+      "m": 3.082
     },
     "spread": {
-      "mean": 32.829,
-      "median": 14,
-      "uncited": 14,
-      "i10": 65,
-      "i100": 7
+      "mean": 26.703,
+      "median": 11,
+      "uncited": 15,
+      "i10": 61,
+      "i100": 4
     }
   },
   "window": {
     "papers": 24,
     "outputBasis": "measured",
-    "citations": 1566,
+    "citations": 1253,
     "top10": 7,
     "top10ShareOfDivision": 0.00362,
     "top1": 2,
@@ -327,13 +381,13 @@
       "citationBuckets": 7
     },
     "indices": {
-      "h": 17,
+      "h": 16,
       "g": 23,
-      "m": 4.852
+      "m": 4.566
     },
     "spread": {
-      "mean": 65.25,
-      "median": 28,
+      "mean": 52.208,
+      "median": 22.5,
       "uncited": 1,
       "i10": 21,
       "i100": 2
@@ -342,7 +396,7 @@
   "lifetime": {
     "papers": 127,
     "outputBasis": "measured",
-    "citations": 11240,
+    "citations": 9423,
     "top10": 14.333,
     "top10ShareOfDivision": 0.00225,
     "top1": null,
@@ -355,18 +409,18 @@
       "date": "2003-03-00"
     },
     "spread": {
-      "mean": 88.504,
-      "median": 26,
+      "mean": 74.197,
+      "median": 22,
       "uncited": 7,
-      "i10": 87,
-      "i100": 23
+      "i10": 85,
+      "i100": 20
     }
   },
   "query": {
     "arms": "((abs:\"HETE-2\" OR abs:\"HETE-II\" OR =abs:\"High Energy Transient Explorer 2\" OR =abs:\"High Energy Transient Explorer II\" OR (abs:HETE AND abs:(\"gamma-ray burst\" OR \"gamma-ray bursts\" OR GRB OR GRBs OR \"X-ray flash\" OR \"X-ray flashes\" OR XRF OR XRFs OR WXM OR FREGATE OR SXC OR \"soft gamma repeater\" OR SGR) NOT abs:\"J1900.1-2455\")) AND collection:astronomy)",
     "filters": "property:refereed AND doctype:article AND pubdate:[2001-03 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28abs%3A%22HETE-2%22+OR+abs%3A%22HETE-II%22+OR+%3Dabs%3A%22High+Energy+Transient+Explorer+2%22+OR+%3Dabs%3A%22High+Energy+Transient+Explorer+II%22+OR+%28abs%3AHETE+AND+abs%3A%28%22gamma-ray+burst%22+OR+%22gamma-ray+bursts%22+OR+GRB+OR+GRBs+OR+%22X-ray+flash%22+OR+%22X-ray+flashes%22+OR+XRF+OR+XRFs+OR+WXM+OR+FREGATE+OR+SXC+OR+%22soft+gamma+repeater%22+OR+SGR%29+NOT+abs%3A%22J1900.1-2455%22%29%29+AND+collection%3Aastronomy%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2001-03+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:19:59.556386+00:00",
+    "fetchedAt": "2026-12-08T18:27:00.843648+00:00",
     "reconciliation": {
       "adsReturned": 132,
       "curatedOut": 12,
@@ -543,7 +597,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 1863
+      "citations": 1525
     },
     {
       "bibcode": "2003Natur.423..847H",
@@ -552,7 +606,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 1404
+      "citations": 1164
     },
     {
       "bibcode": "2003ApJ...591L..17S",
@@ -561,16 +615,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 1201
-    },
-    {
-      "bibcode": "2005Natur.437..845F",
-      "title": "The afterglow of GRB 050709 and the nature of the short-hard γ-ray bursts",
-      "firstAuthor": "Fox, D. B.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2005,
-      "citations": 501
+      "citations": 989
     },
     {
       "bibcode": "2006ApJ...643..266N",
@@ -579,7 +624,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 483
+      "citations": 419
+    },
+    {
+      "bibcode": "2005Natur.437..845F",
+      "title": "The afterglow of GRB 050709 and the nature of the short-hard γ-ray bursts",
+      "firstAuthor": "Fox, D. B.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2005,
+      "citations": 417
     },
     {
       "bibcode": "2006ApJ...648.1110B",
@@ -588,16 +642,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 301
-    },
-    {
-      "bibcode": "2007ApJ...671.1903C",
-      "title": "The First Survey of X-Ray Flares from Gamma-Ray Bursts Observed by Swift: Temporal Properties and Morphology",
-      "firstAuthor": "Chincarini, G.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2007,
-      "citations": 286
+      "citations": 269
     },
     {
       "bibcode": "2005Natur.437..859H",
@@ -606,7 +651,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 284
+      "citations": 242
+    },
+    {
+      "bibcode": "2007ApJ...671.1903C",
+      "title": "The First Survey of X-Ray Flares from Gamma-Ray Bursts Observed by Swift: Temporal Properties and Morphology",
+      "firstAuthor": "Chincarini, G.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2007,
+      "citations": 241
     },
     {
       "bibcode": "2005ApJ...629..311S",
@@ -615,16 +669,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 249
-    },
-    {
-      "bibcode": "2005Natur.437..855V",
-      "title": "Discovery of the short γ-ray burst GRB 050709",
-      "firstAuthor": "Villasenor, J. S.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2005,
-      "citations": 242
+      "citations": 211
     },
     {
       "bibcode": "2011ApJS..195....2S",
@@ -633,7 +678,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 239
+      "citations": 210
+    },
+    {
+      "bibcode": "2005Natur.437..855V",
+      "title": "Discovery of the short γ-ray burst GRB 050709",
+      "firstAuthor": "Villasenor, J. S.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2005,
+      "citations": 198
     },
     {
       "bibcode": "2005ApJ...620..355L",
@@ -642,7 +696,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 155
+      "citations": 128
     },
     {
       "bibcode": "2003A&A...400.1021B",
@@ -651,34 +705,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 146
-    },
-    {
-      "bibcode": "2004ApJ...606..994S",
-      "title": "A Redshift Determination for XRF 020903: First Spectroscopic Observations of an X-Ray Flash",
-      "firstAuthor": "Soderberg, A. M.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2004,
-      "citations": 139
-    },
-    {
-      "bibcode": "2006A&A...453..823G",
-      "title": "The BATSE-Swift luminosity and redshift distributions of short-duration GRBs",
-      "firstAuthor": "Guetta, D.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2006,
-      "citations": 137
-    },
-    {
-      "bibcode": "2006MNRAS.372.1034D",
-      "title": "The redshift distribution of Swift gamma-ray bursts: evidence for evolution",
-      "firstAuthor": "Daigne, Frédéric",
-      "authors": null,
-      "authorCount": null,
-      "year": 2006,
-      "citations": 136
+      "citations": 123
     },
     {
       "bibcode": "2009ApJ...690..163R",
@@ -687,16 +714,34 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 132
+      "citations": 121
     },
     {
-      "bibcode": "2003ApJ...588..945B",
-      "title": "Comparison of the Gamma-Ray Burst Sensitivity of Different Detectors",
-      "firstAuthor": "Band, David L.",
+      "bibcode": "2006MNRAS.372.1034D",
+      "title": "The redshift distribution of Swift gamma-ray bursts: evidence for evolution",
+      "firstAuthor": "Daigne, Frédéric",
       "authors": null,
       "authorCount": null,
-      "year": 2003,
-      "citations": 124
+      "year": 2006,
+      "citations": 120
+    },
+    {
+      "bibcode": "2004ApJ...606..994S",
+      "title": "A Redshift Determination for XRF 020903: First Spectroscopic Observations of an X-Ray Flash",
+      "firstAuthor": "Soderberg, A. M.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2004,
+      "citations": 118
+    },
+    {
+      "bibcode": "2006A&A...453..823G",
+      "title": "The BATSE-Swift luminosity and redshift distributions of short-duration GRBs",
+      "firstAuthor": "Guetta, D.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2006,
+      "citations": 115
     },
     {
       "bibcode": "2004ApJ...602..875S",
@@ -705,7 +750,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 124
+      "citations": 108
     },
     {
       "bibcode": "2005ApJ...634..501B",
@@ -714,7 +759,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 118
+      "citations": 105
+    },
+    {
+      "bibcode": "2003ApJ...588..945B",
+      "title": "Comparison of the Gamma-Ray Burst Sensitivity of Different Detectors",
+      "firstAuthor": "Band, David L.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2003,
+      "citations": 104
     }
   ],
   "papersFile": {

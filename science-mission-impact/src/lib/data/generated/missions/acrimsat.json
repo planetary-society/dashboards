@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 10,
-    "m": 0.417,
+    "h": 9,
+    "m": 0.375,
     "i100": 1,
     "g": 12,
-    "tori": 6.371,
-    "riq": 194
+    "tori": 5.353,
+    "riq": 177
   },
   "facts": {
     "papers": 12,
-    "citations": 439,
+    "citations": 394,
     "publicationYears": [
       2003,
       2015
@@ -98,35 +98,107 @@
     ],
     "citations": [
       1,
-      12,
-      17,
-      15,
-      7,
+      11,
+      14,
+      13,
+      5,
       6,
-      17,
-      17,
-      21,
-      21,
-      26,
-      30,
-      32,
-      29,
-      24,
-      23,
-      23,
-      18,
-      23,
-      17,
-      21,
-      18,
+      15,
       16,
-      5
+      21,
+      17,
+      24,
+      26,
+      28,
+      25,
+      22,
+      18,
+      21,
+      16,
+      23,
+      17,
+      20,
+      17,
+      14,
+      4
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 439,
-      "observed": 439,
+      "expected": 394,
+      "observed": 394,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "papers": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    "citations": [
+      0,
+      0,
+      0,
+      1,
+      11,
+      14,
+      13,
+      1,
+      0,
+      2,
+      2,
+      8,
+      2,
+      6,
+      9,
+      12,
+      12,
+      9,
+      3
+    ],
+    "partialFromYear": null,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 105,
+      "observed": 105,
       "missing": 0
     }
   },
@@ -214,19 +286,19 @@
     ],
     "authorCount": 2,
     "year": 2003,
-    "citations": 216
+    "citations": 193
   },
   "ranks": {
     "full": {
       "bins": [
-        1.311,
-        0.689,
-        0,
-        1.54,
-        2.46,
-        1.836,
-        2.027,
-        1.136,
+        1.232,
+        0.768,
+        0.935,
+        1.555,
+        1.79,
+        1.204,
+        1.888,
+        1.628,
         0,
         1
       ],
@@ -234,11 +306,11 @@
     },
     "window": {
       "bins": [
-        1.386,
-        0.614,
+        1.275,
+        0.725,
         0,
-        0.452,
-        0.548,
+        1,
+        0,
         0,
         0,
         0,
@@ -249,14 +321,14 @@
     },
     "lifetime": {
       "bins": [
-        0.277,
-        0.723,
-        0,
-        1,
-        3,
+        0.062,
+        0.938,
+        0.892,
+        1.108,
         2,
-        1.549,
-        1.451,
+        2,
+        2,
+        1,
         1,
         1
       ],
@@ -266,7 +338,7 @@
   "full": {
     "papers": 12,
     "outputBasis": "measured",
-    "citations": 118,
+    "citations": 105,
     "top10": 0.5,
     "top10ShareOfDivision": 0.00013,
     "top1": 0,
@@ -293,8 +365,8 @@
       "m": 0.383
     },
     "spread": {
-      "mean": 9.833,
-      "median": 7.5,
+      "mean": 8.75,
+      "median": 6,
       "uncited": 1,
       "i10": 4,
       "i100": 0
@@ -303,7 +375,7 @@
   "window": {
     "papers": 4,
     "outputBasis": "measured",
-    "citations": 46,
+    "citations": 40,
     "top10": 1,
     "top10ShareOfDivision": 0.00103,
     "top1": 0,
@@ -330,8 +402,8 @@
       "m": 0.296
     },
     "spread": {
-      "mean": 11.5,
-      "median": 3.5,
+      "mean": 10,
+      "median": 3,
       "uncited": 1,
       "i10": 1,
       "i100": 0
@@ -340,7 +412,7 @@
   "lifetime": {
     "papers": 12,
     "outputBasis": "measured",
-    "citations": 439,
+    "citations": 394,
     "top10": 0.5,
     "top10ShareOfDivision": 0.0001,
     "top1": null,
@@ -353,10 +425,10 @@
       "date": "2003-03-00"
     },
     "spread": {
-      "mean": 36.583,
-      "median": 18,
+      "mean": 32.833,
+      "median": 17,
       "uncited": 0,
-      "i10": 10,
+      "i10": 9,
       "i100": 1
     }
   },
@@ -364,7 +436,7 @@
     "arms": "((abs:\"ACRIMSAT\" OR abs:\"Active Cavity Radiometer Irradiance Monitor Satellite\" OR abs:\"ACRIM3\" OR abs:\"ACRIM-3\" OR abs:\"ACRIM 3\" OR abs:\"ACRIM III\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2000-05 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28abs%3A%22ACRIMSAT%22+OR+abs%3A%22Active+Cavity+Radiometer+Irradiance+Monitor+Satellite%22+OR+abs%3A%22ACRIM3%22+OR+abs%3A%22ACRIM-3%22+OR+abs%3A%22ACRIM+3%22+OR+abs%3A%22ACRIM+III%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2000-05+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:07:35.688931+00:00",
+    "fetchedAt": "2026-12-08T18:13:43.138257+00:00",
     "reconciliation": {
       "adsReturned": 11,
       "curatedOut": 1,
@@ -413,7 +485,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 216
+      "citations": 193
     },
     {
       "bibcode": "2014Ap&SS.350..421S",
@@ -422,7 +494,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 50
+      "citations": 46
     },
     {
       "bibcode": "2014Ap&SS.352..341W",
@@ -431,16 +503,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 40
-    },
-    {
-      "bibcode": "2013SoPh..283..295C",
-      "title": "Modeling Total Solar Irradiance with San Fernando Observatory Ground-Based Photometry: Comparison with ACRIM, PMOD, and RMIB Composites",
-      "firstAuthor": "Chapman, G. A.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2013,
-      "citations": 29
+      "citations": 37
     },
     {
       "bibcode": "2009GeoRL..3611102W",
@@ -449,7 +512,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 28
+      "citations": 25
+    },
+    {
+      "bibcode": "2013SoPh..283..295C",
+      "title": "Modeling Total Solar Irradiance with San Fernando Observatory Ground-Based Photometry: Comparison with ACRIM, PMOD, and RMIB Composites",
+      "firstAuthor": "Chapman, G. A.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2013,
+      "citations": 24
     },
     {
       "bibcode": "2010AdSpR..45.1393M",
@@ -458,7 +530,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 19
+      "citations": 18
     },
     {
       "bibcode": "2013PRP.....1..123S",
@@ -467,16 +539,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 17
-    },
-    {
-      "bibcode": "2004AdSpR..34..237D",
-      "title": "Solar irradiance variability: progress in measurement and empirical analysis",
-      "firstAuthor": "de Toma, G.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2004,
-      "citations": 11
+      "citations": 16
     },
     {
       "bibcode": "2015JASTP.132...64L",
@@ -488,13 +551,22 @@
       "citations": 11
     },
     {
+      "bibcode": "2004AdSpR..34..237D",
+      "title": "Solar irradiance variability: progress in measurement and empirical analysis",
+      "firstAuthor": "de Toma, G.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2004,
+      "citations": 10
+    },
+    {
       "bibcode": "2006ApJ...641..565S",
       "title": "The Effect of the Transit of Venus on ACRIM's Total Solar Irradiance Measurements: Implications for Transit Studies of Extrasolar Planets",
       "firstAuthor": "Schneider, G.",
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 10
+      "citations": 8
     },
     {
       "bibcode": "2015A&A...576A..13C",
@@ -503,7 +575,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 7
+      "citations": 5
     },
     {
       "bibcode": "2006SoPh..236....1D",

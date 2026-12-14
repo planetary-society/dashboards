@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 66,
-    "m": 5.077,
-    "i100": 41,
-    "g": 118,
-    "tori": 65.615,
-    "riq": 578
+    "h": 64,
+    "m": 4.923,
+    "i100": 39,
+    "g": 115,
+    "tori": 55.803,
+    "riq": 533
   },
   "facts": {
-    "papers": 707,
-    "citations": 20290,
+    "papers": 709,
+    "citations": 19230,
     "publicationYears": [
       2014,
       2026
@@ -61,7 +61,7 @@
     ],
     "papers": [
       2,
-      8,
+      7,
       19,
       39,
       38,
@@ -72,43 +72,97 @@
       71,
       86,
       95,
-      80
+      83
     ],
     "citations": [
       0,
-      12,
-      43,
-      224,
-      479,
-      886,
-      1361,
-      1866,
-      2505,
-      2720,
-      3223,
-      3655,
-      3316
+      4,
+      31,
+      205,
+      456,
+      862,
+      1323,
+      1844,
+      2444,
+      2661,
+      3094,
+      3511,
+      2795
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 20290,
-      "observed": 20290,
+      "expected": 19230,
+      "observed": 19230,
+      "missing": 0
+    }
+  },
+  "fullSeries": {
+    "years": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "papers": [
+      2,
+      7,
+      19,
+      39,
+      38,
+      52,
+      72,
+      72,
+      73,
+      71,
+      86,
+      95,
+      0
+    ],
+    "citations": [
+      0,
+      4,
+      31,
+      205,
+      453,
+      839,
+      1211,
+      1293,
+      1384,
+      1148,
+      1107,
+      849,
+      299
+    ],
+    "partialFromYear": 2026,
+    "citationCoverage": {
+      "status": "complete",
+      "expected": 8823,
+      "observed": 8823,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 707,
+    "papers": 709,
     "us": {
-      "mapped": 221,
+      "mapped": 220,
       "top": [
         {
           "name": "Jet Propulsion Laboratory",
-          "papers": 115
+          "papers": 114
         },
         {
           "name": "California Institute of Technology",
-          "papers": 68
+          "papers": 67
         },
         {
           "name": "NASA Goddard Space Flight Center, Maryland",
@@ -117,11 +171,11 @@
       ]
     },
     "world": {
-      "mapped": 497,
+      "mapped": 499,
       "top": [
         {
           "name": "Jet Propulsion Laboratory",
-          "papers": 115
+          "papers": 114
         },
         {
           "name": "Chinese Academy of Sciences, Beijing",
@@ -129,23 +183,23 @@
         },
         {
           "name": "California Institute of Technology",
-          "papers": 68
+          "papers": 67
         }
       ]
     }
   },
   "fullAffiliations": {
-    "papers": 446,
+    "papers": 445,
     "us": {
-      "mapped": 167,
+      "mapped": 166,
       "top": [
         {
           "name": "Jet Propulsion Laboratory",
-          "papers": 84
+          "papers": 83
         },
         {
           "name": "California Institute of Technology",
-          "papers": 50
+          "papers": 49
         },
         {
           "name": "NASA Goddard Space Flight Center, Maryland",
@@ -154,15 +208,15 @@
       ]
     },
     "world": {
-      "mapped": 306,
+      "mapped": 305,
       "top": [
         {
           "name": "Jet Propulsion Laboratory",
-          "papers": 84
+          "papers": 83
         },
         {
           "name": "California Institute of Technology",
-          "papers": 50
+          "papers": 49
         },
         {
           "name": "Chinese Academy of Sciences, Beijing",
@@ -181,69 +235,69 @@
     ],
     "authorCount": 2,
     "year": 2019,
-    "citations": 643
+    "citations": 588
   },
   "ranks": {
     "full": {
       "bins": [
-        25.979,
-        21.132,
-        21.876,
-        28.566,
-        47.797,
-        38.341,
-        44.013,
-        52.538,
-        63.534,
-        102.224
+        26.253,
+        19.249,
+        20.522,
+        29.412,
+        43.28,
+        42.546,
+        41.689,
+        50.566,
+        66.058,
+        105.426
       ],
       "top1": 19
     },
     "window": {
       "bins": [
-        6.772,
-        4.175,
-        6.853,
-        9.366,
-        12.553,
-        4.725,
-        5.717,
-        10.84,
-        8,
-        26
+        7.275,
+        3.03,
+        5.708,
+        8.729,
+        14.453,
+        4.412,
+        5.262,
+        10.322,
+        9.808,
+        25
       ],
-      "top1": 7
+      "top1": 7.074
     },
     "lifetime": {
       "bins": [
-        111.475,
-        83.081,
-        75.938,
-        67.976,
-        69.403,
-        66.787,
-        66.182,
-        55.158,
-        53.001,
-        57.999
+        114.923,
+        80.221,
+        77.157,
+        75.866,
+        60.721,
+        69.82,
+        62.892,
+        56.799,
+        52.746,
+        57.854
       ],
-      "top1": 11
+      "top1": 12
     }
   },
   "full": {
-    "papers": 446,
+    "papers": 445,
     "outputBasis": "measured",
-    "citations": 9078,
-    "top10": 92.96,
-    "top10ShareOfDivision": 0.02377,
+    "citations": 8823,
+    "top10": 95.676,
+    "top10ShareOfDivision": 0.02445,
     "top1": 18.333,
-    "top1ShareOfDivision": 0.04687,
+    "top1ShareOfDivision": 0.04686,
     "first": {
       "state": "reached",
-      "yearsFromScienceStart": 0.405,
-      "yearsFromFormulation": 4.838,
-      "bibcode": "2015AMT.....8..301F",
-      "date": "2015-01-00"
+      "yearsFromScienceStart": 1.569,
+      "yearsFromFormulation": 6.001,
+      "bibcode": "2016AMT.....9..973T",
+      "date": "2016-03-00"
     },
     "status": "available",
     "bounds": {
@@ -255,32 +309,32 @@
       "citationBuckets": 13
     },
     "indices": {
-      "h": 46,
-      "g": 67,
-      "m": 4.929
+      "h": 45,
+      "g": 66,
+      "m": 4.822
     },
     "spread": {
-      "mean": 20.354,
+      "mean": 19.827,
       "median": 12,
-      "uncited": 21,
-      "i10": 261,
-      "i100": 11
+      "uncited": 23,
+      "i10": 256,
+      "i100": 10
     }
   },
   "window": {
-    "papers": 95,
+    "papers": 94,
     "outputBasis": "measured",
-    "citations": 2609,
-    "top10": 24.833,
-    "top10ShareOfDivision": 0.02547,
-    "top1": 7,
-    "top1ShareOfDivision": 0.07179,
+    "citations": 2527,
+    "top10": 23.833,
+    "top10ShareOfDivision": 0.02444,
+    "top1": 7.074,
+    "top1ShareOfDivision": 0.07254,
     "first": {
       "state": "reached",
-      "yearsFromScienceStart": 0.405,
-      "yearsFromFormulation": 4.838,
-      "bibcode": "2015AMT.....8..301F",
-      "date": "2015-01-00"
+      "yearsFromScienceStart": 2.24,
+      "yearsFromFormulation": 6.672,
+      "bibcode": "2016GeoRL..4311400H",
+      "date": "2016-11-00"
     },
     "status": "available",
     "bounds": {
@@ -292,59 +346,68 @@
       "citationBuckets": 8
     },
     "indices": {
-      "h": 28,
+      "h": 27,
       "g": 48,
-      "m": 6.719
+      "m": 6.479
     },
     "spread": {
-      "mean": 27.463,
-      "median": 12,
-      "uncited": 6,
-      "i10": 52,
-      "i100": 7
+      "mean": 26.883,
+      "median": 11.5,
+      "uncited": 7,
+      "i10": 51,
+      "i100": 6
     }
   },
   "lifetime": {
-    "papers": 707,
+    "papers": 709,
     "outputBasis": "measured",
-    "citations": 20290,
-    "top10": 53.194,
-    "top10ShareOfDivision": 0.01015,
+    "citations": 19230,
+    "top10": 52.701,
+    "top10ShareOfDivision": 0.01004,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
       "state": "reached",
-      "yearsFromScienceStart": 0.405,
-      "yearsFromFormulation": 4.838,
-      "bibcode": "2015AMT.....8..301F",
-      "date": "2015-01-00"
+      "yearsFromScienceStart": 1.569,
+      "yearsFromFormulation": 6.001,
+      "bibcode": "2016AMT.....9..973T",
+      "date": "2016-03-00"
     },
     "spread": {
-      "mean": 28.699,
-      "median": 10,
-      "uncited": 99,
-      "i10": 368,
-      "i100": 41
+      "mean": 27.123,
+      "median": 9,
+      "uncited": 112,
+      "i10": 352,
+      "i100": 39
     }
   },
   "query": {
     "arms": "((=abs:\"Orbiting Carbon Observatory 2\" OR (=abs:\"Orbiting Carbon Observatory\" AND NOT (abs:\"OCO-3\" OR =abs:\"Orbiting Carbon Observatory 3\")) OR ((abs:\"OCO-2\" OR abs:OCO2) AND (=abs:xco2 OR abs:satellite OR abs:atmosphere OR abs:vegetation OR abs:photosynthesis OR abs:albedo OR abs:emissions OR abs:crop OR abs:terrestrial OR abs:concentration) AND NOT =abs:\"operational carbon dioxide\")))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2014-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Orbiting+Carbon+Observatory+2%22+OR+%28%3Dabs%3A%22Orbiting+Carbon+Observatory%22+AND+NOT+%28abs%3A%22OCO-3%22+OR+%3Dabs%3A%22Orbiting+Carbon+Observatory+3%22%29%29+OR+%28%28abs%3A%22OCO-2%22+OR+abs%3AOCO2%29+AND+%28%3Dabs%3Axco2+OR+abs%3Asatellite+OR+abs%3Aatmosphere+OR+abs%3Avegetation+OR+abs%3Aphotosynthesis+OR+abs%3Aalbedo+OR+abs%3Aemissions+OR+abs%3Acrop+OR+abs%3Aterrestrial+OR+abs%3Aconcentration%29+AND+NOT+%3Dabs%3A%22operational+carbon+dioxide%22%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2014-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-04T23:11:01.987811+00:00",
+    "fetchedAt": "2026-12-08T18:16:34.106599+00:00",
     "reconciliation": {
-      "adsReturned": 708,
-      "curatedOut": 0,
+      "adsReturned": 711,
+      "curatedOut": 1,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 1,
-      "final": 707
+      "final": 709
     }
   },
   "curation": {
     "includes": [],
-    "excludes": []
+    "excludes": [
+      {
+        "bibcode": "2015AMT.....8..301F",
+        "doi": "10.5194/amt-8-301-2015",
+        "title": "The Orbiting Carbon Observatory (OCO-2): spectrometer performance evaluation using pre-launch direct sun measurements",
+        "reason": "The authors evaluated the OCO-2 spectrometer using sunlight measured during prelaunch thermal vacuum tests.",
+        "authority": "agent",
+        "date": "2026-11-30"
+      }
+    ]
   },
   "topCited": [
     {
@@ -354,7 +417,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 643
+      "citations": 588
     },
     {
       "bibcode": "2017Sci...358.5747S",
@@ -363,7 +426,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 545
+      "citations": 528
     },
     {
       "bibcode": "2018ESSD...10...87O",
@@ -372,7 +435,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 541
+      "citations": 515
     },
     {
       "bibcode": "2018BGeo...15.5779Z",
@@ -381,7 +444,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 436
+      "citations": 419
     },
     {
       "bibcode": "2018RSEnv.209..808S",
@@ -390,7 +453,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 405
+      "citations": 390
     },
     {
       "bibcode": "2018GCBio..24.3990L",
@@ -399,7 +462,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 385
+      "citations": 374
     },
     {
       "bibcode": "2017Sci...358.5690L",
@@ -408,16 +471,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 364
-    },
-    {
-      "bibcode": "2019RemS...11.2563L",
-      "title": "Mapping Photosynthesis Solely from Solar-Induced Chlorophyll Fluorescence: A Global, Fine-Resolution Dataset of Gross Primary Production Derived from OCO-2",
-      "firstAuthor": "Li",
-      "authors": null,
-      "authorCount": null,
-      "year": 2019,
-      "citations": 343
+      "citations": 356
     },
     {
       "bibcode": "2017AMT....10...59C",
@@ -426,7 +480,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 341
+      "citations": 330
     },
     {
       "bibcode": "2018GeoRL..4510456K",
@@ -435,7 +489,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 338
+      "citations": 325
+    },
+    {
+      "bibcode": "2019RemS...11.2563L",
+      "title": "Mapping Photosynthesis Solely from Solar-Induced Chlorophyll Fluorescence: A Global, Fine-Resolution Dataset of Gross Primary Production Derived from OCO-2",
+      "firstAuthor": "Li",
+      "authors": null,
+      "authorCount": null,
+      "year": 2019,
+      "citations": 315
     },
     {
       "bibcode": "2019PNAS..11611640M",
@@ -444,7 +507,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 319
+      "citations": 303
     },
     {
       "bibcode": "2017AMT....10.2209W",
@@ -453,7 +516,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 304
+      "citations": 299
     },
     {
       "bibcode": "2018AMT....11.6539O",
@@ -462,16 +525,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 268
-    },
-    {
-      "bibcode": "2019AMT....12.2341E",
-      "title": "The OCO-3 mission: measurement objectives and expected performance based on 1 year of simulated data",
-      "firstAuthor": "Eldering, Annmarie",
-      "authors": null,
-      "authorCount": null,
-      "year": 2019,
-      "citations": 238
+      "citations": 255
     },
     {
       "bibcode": "2017GeoRL..4410045N",
@@ -483,13 +537,22 @@
       "citations": 232
     },
     {
+      "bibcode": "2019AMT....12.2341E",
+      "title": "The OCO-3 mission: measurement objectives and expected performance based on 1 year of simulated data",
+      "firstAuthor": "Eldering, Annmarie",
+      "authors": null,
+      "authorCount": null,
+      "year": 2019,
+      "citations": 223
+    },
+    {
       "bibcode": "2017Sci...358.5745E",
       "title": "The Orbiting Carbon Observatory-2 early science investigations of regional carbon dioxide fluxes",
       "firstAuthor": "Eldering, A.",
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 206
+      "citations": 202
     },
     {
       "bibcode": "2017AMT....10..549E",
@@ -498,7 +561,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 200
+      "citations": 193
     },
     {
       "bibcode": "2017RSEnv.199..333G",
@@ -507,7 +570,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 199
+      "citations": 192
     },
     {
       "bibcode": "2019ACP....19.9371R",
@@ -516,7 +579,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 181
+      "citations": 178
     },
     {
       "bibcode": "2016GeoRL..4311400H",
@@ -525,10 +588,10 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 180
+      "citations": 176
     }
   ],
   "papersFile": {
-    "rows": 707
+    "rows": 709
   }
 }

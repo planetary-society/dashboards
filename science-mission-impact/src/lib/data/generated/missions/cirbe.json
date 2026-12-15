@@ -37,12 +37,12 @@
     "m": 2.333,
     "i100": 0,
     "g": 12,
-    "tori": 0.393,
-    "riq": 209
+    "tori": 0.429,
+    "riq": 218
   },
   "facts": {
     "papers": 19,
-    "citations": 147,
+    "citations": 158,
     "publicationYears": [
       2024,
       2026
@@ -62,13 +62,13 @@
     "citations": [
       16,
       53,
-      78
+      89
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 147,
-      "observed": 147,
+      "expected": 158,
+      "observed": 158,
       "missing": 0
     }
   },
@@ -123,7 +123,7 @@
     ],
     "authorCount": 11,
     "year": 2024,
-    "citations": 41
+    "citations": 42
   },
   "ranks": {
     "full": {
@@ -144,27 +144,27 @@
     "window": {
       "bins": [
         0,
-        0.167,
-        2.833,
-        0.237,
-        1.763,
-        0.426,
-        1.574,
+        0.203,
+        1.072,
+        1.988,
+        1.736,
+        0,
+        2,
         1,
-        1,
-        1
+        0.93,
+        1.07
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        5.908,
-        3.064,
-        3.028,
+        5.383,
+        3.195,
+        3.421,
         2,
         1,
-        1.507,
-        0.493,
+        1,
+        1,
         1,
         1,
         0
@@ -212,9 +212,9 @@
   "window": {
     "papers": 10,
     "outputBasis": "measured",
-    "citations": 141,
-    "top10": 1,
-    "top10ShareOfDivision": 0.00188,
+    "citations": 148,
+    "top10": 1.07,
+    "top10ShareOfDivision": 0.00201,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -239,8 +239,8 @@
       "m": 2.794
     },
     "spread": {
-      "mean": 14.1,
-      "median": 10,
+      "mean": 14.8,
+      "median": 10.5,
       "uncited": 0,
       "i10": 5,
       "i100": 0
@@ -249,7 +249,7 @@
   "lifetime": {
     "papers": 19,
     "outputBasis": "measured",
-    "citations": 147,
+    "citations": 158,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -262,8 +262,8 @@
       "date": null
     },
     "spread": {
-      "mean": 7.737,
-      "median": 3,
+      "mean": 8.316,
+      "median": 5,
       "uncited": 5,
       "i10": 5,
       "i100": 0
@@ -322,7 +322,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 41
+      "citations": 42
     },
     {
       "bibcode": "2025JGRA..13033504L",
@@ -331,7 +331,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 29
+      "citations": 30
     },
     {
       "bibcode": "2024AGUA....501256L",
@@ -340,7 +340,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 19
+      "citations": 20
     },
     {
       "bibcode": "2024AGUA....501354X",
@@ -349,7 +349,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 14
+      "citations": 15
     },
     {
       "bibcode": "2025JGRA..13033187M",
@@ -358,7 +358,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 12
+      "citations": 13
     },
     {
       "bibcode": "2024GeoRL..5106668O",
@@ -385,7 +385,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 4
+      "citations": 5
     },
     {
       "bibcode": "2025JGRA..13034181S",
@@ -394,7 +394,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 4
+      "citations": 5
+    },
+    {
+      "bibcode": "2026AGUA....701913X",
+      "title": "Bursty Precipitation of Relativistic Electrons Unveiled by CIRBE/REPTile-2 Measurements and Their Physical Implications",
+      "firstAuthor": "Xiang, Zheng",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 5
     },
     {
       "bibcode": "2024JGRA..12933051Z",
@@ -406,36 +415,27 @@
       "citations": 3
     },
     {
-      "bibcode": "2026AGUA....701913X",
-      "title": "Bursty Precipitation of Relativistic Electrons Unveiled by CIRBE/REPTile-2 Measurements and Their Physical Implications",
-      "firstAuthor": "Xiang, Zheng",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
-      "citations": 3
-    },
-    {
       "bibcode": "2025GeoRL..5219471S",
       "title": "Energetic Electron Spectra at Low Altitudes: Transition From the Plasma Sheet to the Outer Radiation Belt",
       "firstAuthor": "Sun, Weiqin",
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 1
-    },
-    {
-      "bibcode": "2026GeoRL..5323209X",
-      "title": "Sub-MeV Electron Precipitation Driven by EMIC Waves: New Insights From CIRBE/REPTile-2 Measurements",
-      "firstAuthor": "Xiang, Zheng",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
-      "citations": 1
+      "citations": 2
     },
     {
       "bibcode": "2026SpWea..2404682H",
       "title": "Combining Van Allen Probes and CubeSat Observations to Estimate Storm-Time Maximum Outer Radiation Belt Electron Fluxes",
       "firstAuthor": "Hua, Man",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 2
+    },
+    {
+      "bibcode": "2026GeoRL..5323209X",
+      "title": "Sub-MeV Electron Precipitation Driven by EMIC Waves: New Insights From CIRBE/REPTile-2 Measurements",
+      "firstAuthor": "Xiang, Zheng",
       "authors": null,
       "authorCount": null,
       "year": 2026,

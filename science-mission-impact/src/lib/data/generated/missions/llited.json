@@ -33,16 +33,16 @@
     }
   },
   "indices": {
-    "h": 0,
-    "m": 0,
+    "h": 1,
+    "m": 1,
     "i100": 0,
-    "g": 0,
-    "tori": 0,
-    "riq": 0
+    "g": 1,
+    "tori": 0.006,
+    "riq": 75
   },
   "facts": {
     "papers": 1,
-    "citations": 0,
+    "citations": 1,
     "publicationYears": [
       2026,
       2026
@@ -56,13 +56,13 @@
       1
     ],
     "citations": [
-      0
+      1
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 0,
-      "observed": 0,
+      "expected": 1,
+      "observed": 1,
       "missing": 0
     }
   },
@@ -117,7 +117,7 @@
     ],
     "authorCount": 7,
     "year": 2026,
-    "citations": 0
+    "citations": 1
   },
   "ranks": {
     "full": {
@@ -137,8 +137,8 @@
     },
     "window": {
       "bins": [
-        1,
-        0,
+        0.357,
+        0.643,
         0,
         0,
         0,
@@ -152,8 +152,8 @@
     },
     "lifetime": {
       "bins": [
-        1,
-        0,
+        0.383,
+        0.617,
         0,
         0,
         0,
@@ -206,7 +206,7 @@
   "window": {
     "papers": 1,
     "outputBasis": "measured",
-    "citations": 0,
+    "citations": 1,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -228,14 +228,14 @@
       "citationBuckets": 7
     },
     "indices": {
-      "h": 0,
-      "g": 0,
-      "m": 0
+      "h": 1,
+      "g": 1,
+      "m": 0.343
     },
     "spread": {
-      "mean": 0,
-      "median": 0,
-      "uncited": 1,
+      "mean": 1,
+      "median": 1,
+      "uncited": 0,
       "i10": 0,
       "i100": 0
     }
@@ -243,7 +243,7 @@
   "lifetime": {
     "papers": 1,
     "outputBasis": "measured",
-    "citations": 0,
+    "citations": 1,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -256,9 +256,9 @@
       "date": null
     },
     "spread": {
-      "mean": 0,
-      "median": 0,
-      "uncited": 1,
+      "mean": 1,
+      "median": 1,
+      "uncited": 0,
       "i10": 0,
       "i100": 0
     }
@@ -290,7 +290,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2026,
-      "citations": 0
+      "citations": 1
     }
   ],
   "papersFile": {

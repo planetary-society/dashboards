@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NASA Knowledge Generation Map - Mission Research by District</title>
+    <meta
+      name="description"
+      content="See which congressional districts produce the research behind NASA's science missions, with each district's leading institutions and most-cited papers."
+    />
+    <meta name="author" content="The Planetary Society" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#037cc2" />
+
+    <!-- Canonical URL -->
+    <link
+      rel="canonical"
+      href="https://dashboards.planetary.org/knowledge-map/"
+    />
+
+    <!-- Favicons -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://www.planetary.org/img/site/apple-touch-icon-180x180.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="https://www.planetary.org/img/site/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="https://www.planetary.org/img/site/favicon-16x16.png"
+    />
+    <link
+      rel="shortcut icon"
+      href="https://www.planetary.org/img/site/favicon.ico"
+    />
+
+    <!-- Twitter Card meta tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@exploreplanets" />
+    <meta name="twitter:title" content="NASA Knowledge Generation Map" />
+    <meta
+      name="twitter:description"
+      content="See which congressional districts produce the research behind NASA's science missions, with each district's leading institutions and most-cited papers."
+    />
+    <meta
+      name="twitter:image"
+      content="https://dashboards.planetary.org/img/tps-knowledge-map-preview.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Map of research from NASA science missions by U.S. congressional district."
+    />
+
+    <!-- Open Graph meta tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Planetary Society" />
+    <meta property="og:title" content="NASA Knowledge Generation Map" />
+    <meta
+      property="og:description"
+      content="See which congressional districts produce the research behind NASA's science missions, with each district's leading institutions and most-cited papers."
+    />
+    <meta
+      property="og:image"
+      content="https://dashboards.planetary.org/img/tps-knowledge-map-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta
+      property="og:image:alt"
+      content="Map of research from NASA science missions by U.S. congressional district."
+    />
+    <meta
+      property="og:url"
+      content="https://dashboards.planetary.org/knowledge-map/"
+    />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "NASA Knowledge Generation Map",
+        "description": "Papers, citations, and related measures of research from NASA science missions, by the U.S. congressional district where authors worked.",
+        "url": "https://dashboards.planetary.org/knowledge-map/",
+        "keywords": [
+          "NASA",
+          "space science",
+          "bibliometrics",
+          "research impact",
+          "congressional districts",
+          "planetary science",
+          "astrophysics",
+          "earth science",
+          "heliophysics"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {
+          "@type": "Organization",
+          "name": "The Planetary Society",
+          "url": "https://planetary.org"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "The Planetary Society",
+          "url": "https://planetary.org"
+        },
+        "spatialCoverage": {
+          "@type": "Place",
+          "name": "United States"
+        }
+      }
+    </script>
+
+    <!-- Preconnects & Preloads -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="preload"
+      href="../data/knowledge-map/metadata.json"
+      as="fetch"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Grid.js CSS (non-blocking: only used on Raw Data tab) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/theme/mermaid.min.css"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/theme/mermaid.min.css"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Tom Select CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css"
+      rel="stylesheet"
+    />
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../shared/css/variables.css" />
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="../shared/css/components.css" />
+    <link rel="stylesheet" href="../shared/css/layout.css" />
+    <link rel="stylesheet" href="../shared/css/tables.css" />
+    <link rel="stylesheet" href="css/knowledge-map.css" />
+    <!-- Fathom Analytics -->
+    <script
+      src="https://phenomenal-terrific.planetary.org/script.js"
+      data-site="UDDGKLNZ"
+      defer
+    ></script>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header id="navbar" class="navbar">
+      <div class="navbar-brand">
+        <a
+          href="https://planetary.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="navbar-logo-link"
+          title="The Planetary Society"
+        >
+          <img
+            src="../shared/img/TPS_Logo_3Stack-White.png"
+            alt="The Planetary Society"
+            class="navbar-logo"
+          />
+        </a>
+        <a href="#maps" class="navbar-title-link">
+          <h1 class="navbar-title">NASA Knowledge Generation Map</h1>
+        </a>
+      </div>
+      <nav class="navbar-nav">
+        <a href="mailto:casey.dreier@planetary.org" class="navbar-contact"
+          >Contact</a
+        >
+      </nav>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+      <!-- Page Tabs -->
+      <nav id="page-tabs" class="page-tabs">
+        <button class="page-tab active" data-tab="summary-tab">Map</button>
+        <button class="page-tab" data-tab="data-tab">Raw Data</button>
+        <button class="page-tab" data-tab="about-tab">About</button>
+      </nav>
+
+      <!-- Summary Tab -->
+      <section id="summary-tab" class="tab-content active">
+        <!-- Preamble -->
+        <div class="preamble">
+          <p id="summary-text" class="summary-text">
+            NASA’s science missions return data, and researchers across the
+            country turn those data into knowledge. Choose a congressional
+            district or a mission to see who does that work and which of their
+            papers other scientists cite most.
+          </p>
+        </div>
+
+        <!-- Value Boxes -->
+        <div id="value-boxes" class="value-boxes-row">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Main Content: Map + District Explorer -->
+        <div class="main-content-row">
+          <!-- Map Column -->
+          <div class="map-container">
+            <div class="km-map-sticky">
+              <p id="mission-filter" class="km-filter" role="status" hidden>
+                <span
+                  >Showing <strong id="mission-filter-name"></strong> papers
+                  only</span
+                >
+                <button type="button" id="mission-filter-reset" class="km-filter-reset">
+                  Show all missions
+                </button>
+              </p>
+              <div
+                id="metric-tabs"
+                class="card-tabs"
+                aria-label="Measure shown on the map"
+              >
+                <!-- Populated by JavaScript -->
+              </div>
+              <p id="metric-note" class="km-note" aria-live="polite"></p>
+              <div class="card card--transparent">
+                <div class="card-body">
+                  <div id="unified-map">
+                    <div class="loading">
+                      <div class="loading-spinner"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explore Column -->
+          <div class="tables-container">
+            <div class="card">
+              <div id="explore-tabs" class="card-tabs km-explore-tabs">
+                <button
+                  type="button"
+                  class="card-tab active"
+                  data-tab="explore-district"
+                >
+                  Explore a District
+                </button>
+                <button
+                  type="button"
+                  class="card-tab"
+                  data-tab="explore-mission"
+                >
+                  Explore by Mission
+                </button>
+              </div>
+              <div class="card-body">
+                <div id="explore-district" class="card-tab-content active">
+                  <div id="district-explorer"></div>
+                </div>
+                <div id="explore-mission" class="card-tab-content">
+                  <div id="mission-explorer"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Tab -->
+      <section id="data-tab" class="tab-content">
+        <div class="info-bar">
+          <span class="info-bar-text">
+            <span id="last-updated-wrapper" hidden
+              >Citations as of <span data-fill="as-of"></span>.
+            </span>Sources: NASA ADS/SciX, OpenAlex, U.S. Census Bureau
+          </span>
+          <span class="info-bar-links">
+            <a id="csv-download" href="../data/knowledge-map/" download
+              >Download CSV</a
+            >
+          </span>
+        </div>
+        <div class="data-tables-row km-table-row">
+          <div class="card">
+            <div class="card-header">
+              Research by Congressional District<span id="table-mission"></span>
+            </div>
+            <div class="card-body">
+              <div id="district-table"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Tab -->
+      <section id="about-tab" class="tab-content">
+        <div class="about-section">
+          <div class="card">
+            <div class="card-header">About This Dashboard</div>
+            <div class="card-body">
+              <p>
+                This dashboard shows where in the United States the research
+                behind NASA’s science missions is done. It covers
+                <span data-fill="papers">the</span> papers from
+                <span data-fill="missions"></span> NASA science missions. The
+                <span data-fill="placed">papers</span> with an author in the
+                United States are placed in the congressional districts where
+                those authors worked.
+              </p>
+
+              <h3>How papers are counted</h3>
+              <p>
+                A paper counts once, and in full, in every district where at
+                least one author worked. A paper with authors in three districts
+                counts in all three, so district totals overlap and should not
+                be added together.
+              </p>
+              <p>
+                Authors are placed at the institution printed on the paper, at
+                its own campus or office and not its headquarters. Papers and
+                citations cover each mission’s lifetime to date. Only citations
+                from refereed papers count.
+              </p>
+
+              <h3>The measures</h3>
+              <ul>
+                <li>
+                  <strong>Papers and citations:</strong> the number of papers
+                  and how often other refereed papers cite them.
+                </li>
+                <li>
+                  <strong>N50:</strong> papers, plus citations divided by the
+                  median for papers in their NASA division. Dividing by the
+                  median makes fields with different citation habits comparable.
+                  A paper from missions in several divisions uses the average of
+                  their medians.
+                </li>
+                <li>
+                  <strong>Top-10% and top-1% papers:</strong> papers among the
+                  most cited in their NASA division.
+                </li>
+                <li>
+                  <strong>h-index:</strong> the most papers (h) in a district
+                  with at least h citations each.
+                </li>
+                <li>
+                  <strong>m-index:</strong> the h-index divided by the number of
+                  years since the district’s first paper.
+                </li>
+              </ul>
+
+              <h3>Most-cited papers, weighted by field</h3>
+              <p>
+                Papers in some fields collect citations faster than others. To
+                compare them, the lists of most-cited papers rank each paper by
+                its citations divided by the median for its NASA division. A
+                paper from missions in several divisions is divided by the
+                highest of their medians.
+              </p>
+
+              <h3>Exploring by mission</h3>
+              <p>
+                Choosing a mission limits the map, the panels, and the data
+                table to that mission’s papers. The map’s color steps then
+                change to suit the mission’s numbers, so colors cannot be
+                compared between missions. A paper can belong to more than one
+                mission.
+              </p>
+
+              <h3>District panels</h3>
+              <p>
+                Top institutions are ranked by papers. Departments and centers
+                count toward the institution they belong to when both are in the
+                district. Local authors are those whose paper lists an
+                institution in the district. They may have moved since. We
+                checked their names against a second source and left names out
+                where the two disagree.
+              </p>
+
+              <h3>What is missing</h3>
+              <p>
+                <span data-fill="unplaced">Some</span> papers have no author
+                affiliations in either source and count in no district. Some
+                affiliations are incomplete, so a few districts may be
+                undercounted. In districts with only a few papers, one
+                researcher can make the difference.
+              </p>
+
+              <h3>Data sources</h3>
+              <p>
+                The missions, papers, and citations are those of our dashboard
+                <a href="../science-mission-impact/"
+                  >Impact and Productivity of NASA’s Science Missions</a
+                >, which explains
+                <a href="../science-mission-impact/methods/"
+                  >how each mission’s papers are selected</a
+                >. This map is updated whenever that dashboard is.
+              </p>
+              <p>
+                Most author affiliations come from the
+                <a
+                  href="https://scixplorer.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >NASA Astrophysics Data System and Science Explorer</a
+                >.
+                <a
+                  href="https://openalex.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >OpenAlex</a
+                >
+                supplies affiliations that those records lack. District
+                boundaries are the U.S. Census Bureau’s for the 120th Congress.
+              </p>
+
+              <h3>About The Planetary Society</h3>
+              <p>
+                <a
+                  href="https://planetary.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >The Planetary Society</a
+                >
+                is an independent, member-supported nonprofit organization that
+                unites a global community of over 2 million space enthusiasts in
+                advancing space science and exploration. Anyone in the world can
+                join as a member.
+              </p>
+
+              <h3>Contact</h3>
+              <p>
+                For any questions, or to request further information, contact
+                Casey Dreier at
+                <a href="mailto:casey.dreier@planetary.org"
+                  >casey.dreier@planetary.org</a
+                >.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Site">
+        <a href="../">Dashboards home</a>
+        <a href="../nasa-science/">NASA Science Spending</a>
+        <span aria-current="page">NASA Knowledge Generation Map</span>
+        <a href="../cancellations/">NASA Cancellations Tracker</a>
+        <a href="../science-mission-impact/">Impact and Productivity of NASA's Science Missions</a>
+        <a href="https://planetary.org" target="_blank" rel="noopener"
+          >The Planetary Society</a
+        >
+        <a href="mailto:casey.dreier@planetary.org">Contact</a>
+      </nav>
+      <p class="site-footer-note">
+        Created by The Planetary Society, an independent, member-supported
+        nonprofit. For questions, contact casey.dreier@planetary.org.
+      </p>
+    </footer>
+
+    <!-- D3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7" defer></script>
+
+    <!-- Grid.js -->
+    <script src="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/gridjs.production.min.js" defer></script>
+
+    <!-- Tom Select -->
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js" defer></script>
+
+    <!-- Dashboard Application -->
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

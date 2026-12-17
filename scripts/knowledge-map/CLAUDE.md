@@ -1,0 +1,59 @@
+# NASA Knowledge Generation Map
+
+Covers `docs/knowledge-map/` (the dashboard), `docs/data/knowledge-map/` (its data), `data/knowledge-map/` (author locations) and this folder. The map shows papers, citations and related measures of NASA science mission research by 120th Congress district, for every mission together or one at a time. Each district's panel lists its top three institutions and its five most-cited papers, weighted by field.
+
+## Review it locally
+
+```bash
+npm run serve        # or: just serve
+```
+
+Then open <http://localhost:8000/knowledge-map/>. Nothing needs installing. Opening `index.html` as a file does not work, because browsers block its modules and data.
+
+## Files
+
+| File | Holds |
+|---|---|
+| `js/app.js` | Loading, tabs, routes, and the *view* (every mission or one) that the map, boxes, sidebar and table all read |
+| `js/knowledge-data.js` | The measures and every count. Pure: the page, the build and the tests share it |
+| `js/metric-map.js` | The shared `ChoroplethMap`, with a measure and color steps that can change |
+| `js/district-explorer.js` | "Explore a District": the shared `StateSelector`, with a district panel in place of report downloads |
+| `js/mission-explorer.js` | "Explore by Mission": the mission menu and panel |
+| `css/knowledge-map.css` | Only what the shared styles lack |
+
+Routes: `#maps`, `#data`, `#about`, `#MD-04`, `#mission/kepler`, `#mission/kepler/MD-04`.
+
+The shared components are extended, not edited.
+
+## Data
+
+**Science Mission Impact is the source of every paper, title, citation, mission and division cutoff.** The only thing added here is where the authors worked.
+
+| What changes | What happens |
+|---|---|
+| Science Mission Impact is synced (`just smi-refresh`, `just smi-build`) | `sync-to-docs.mjs` runs `build-data.mjs`, so this map changes in the same commit |
+| Its data reach `main` another way, such as a merge | `.github/workflows/knowledge-map-update.yml` rebuilds and commits |
+| A mission is chosen on the page | The page loads that mission's papers from `docs/science-mission-impact/data/papers/` itself |
+| New papers appear whose authors were never located | They count in no district. The build says how many (`papersNotYetLocated`); see below |
+
+- `just km-data` rebuilds by hand. The output depends only on the input, so a second run changes nothing. Never edit `docs/data/knowledge-map/`.
+- The build stops if Science Mission Impact's files have different as-of dates, a division has no cutoff, or an author is placed outside the boundary file.
+- `metadata.json` names the Congress, which picks the boundaries and both district files, as on the other maps. It comes from the author locations, so a new Congress means locating the authors again.
+
+### Locating authors
+
+`scripts/district_map/` in the sibling `science-mission-citations` project works out where authors worked (run order in `common.py` there; it needs its own data, so it never runs in CI). Then `just km-places [dir]` copies its `dist/districts/paper_places.jsonl.gz` to `data/knowledge-map/` and rebuilds. Do this after a Science Mission Impact refresh that adds papers.
+
+### Rules to keep
+
+- Field weight is citations ÷ the division's lifetime c50. A paper from several divisions uses the highest c50 in the ranking, and the mean in N50. With a mission chosen, its measures use its own division's cutoffs.
+- Authors are named only where ADS and OpenAlex do not contradict each other. `null` authors mean the records do not show who worked there, and the panel says so. An empty list means nobody there was confirmed: the paper counts but is not listed.
+- Some authors print a home address. The source never passes a street address on; keep it that way.
+- Keep the page's About tab in step with all of this.
+
+## Before launch
+
+The page is complete but nothing links to it. To launch:
+
+1. Add a card to `docs/index.html` (preview image: `docs/img/tps-knowledge-map-preview.png`) and a link in the other pages' footers.
+2. Add `{ path: '/knowledge-map/', priority: '0.9', dated: false }` beside `/nasa-science/` in `scripts/bake/templates.mjs`, then run `just bake`.

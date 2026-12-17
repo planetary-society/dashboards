@@ -1,0 +1,267 @@
+/**
+ * NASA Knowledge Generation Map
+ * Only what the shared styles lack: the measure menu and the district panel.
+ */
+
+/* ============================================
+   MEASURE MENU
+   ============================================ */
+
+#metric-tabs {
+  flex-wrap: wrap;
+}
+
+.km-note {
+  margin: 0;
+  padding: var(--space-3) var(--space-4) 0;
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  /* Room for two lines, so the map does not jump between measures */
+  min-height: calc(2 * 1.5 * var(--text-sm) + var(--space-3));
+}
+
+.km-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--gray-700);
+  background: var(--blue-50);
+  border-left: 3px solid var(--blue-500);
+  border-radius: var(--border-radius-sm);
+}
+
+.km-filter-reset {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--blue-600);
+  text-decoration: underline;
+}
+
+/* The shared map draws districts slightly see-through; here neighboring steps
+   are close enough that they have to match the legend exactly */
+#unified-map path.district {
+  fill-opacity: 1;
+}
+
+/* The panel can run longer than the map, so the map stays beside it */
+@media (min-width: 1025px) {
+  .km-map-sticky {
+    position: sticky;
+    top: calc(64px + var(--space-2)); /* Clear of the fixed navbar */
+  }
+}
+
+/* ============================================
+   DISTRICT LIST AND PANEL
+   ============================================ */
+
+.km-subhead {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  color: var(--gray-700);
+}
+
+.state-details > .km-subhead:first-child {
+  margin-top: var(--space-2);
+}
+
+.km-list {
+  max-height: 560px;
+}
+
+.km-explore-tabs .card-tab {
+  font-weight: var(--font-weight-medium);
+}
+
+.km-only {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--blue-600);
+}
+
+.km-measures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.km-measures dt {
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+}
+
+.km-measures dd {
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  color: var(--gray-900);
+}
+
+.km-more-link {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+}
+
+#district-explorer .state-details,
+#mission-explorer .state-details {
+  scroll-margin-top: calc(64px + var(--space-4));
+}
+
+.km-list .district-spending,
+.km-count {
+  font-feature-settings: "tnum" 1;
+}
+
+.km-back {
+  padding: var(--space-1) 0;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--blue-500);
+}
+
+.km-back:hover {
+  color: var(--blue-600);
+  text-decoration: underline;
+}
+
+/* Focused by script so a screen reader starts here; it is not a control */
+.district-title:focus {
+  outline: none;
+}
+
+.km-district-name {
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--gray-600);
+}
+
+.state-details .district-summary-stats {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.km-empty {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+
+.km-source {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+}
+
+.km-institutions,
+.km-papers,
+.km-hosts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.km-institutions li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.km-institution {
+  font-weight: var(--font-weight-medium);
+}
+
+.km-count {
+  color: var(--gray-600);
+}
+
+.km-paper {
+  margin: 0;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.km-title {
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.km-meta,
+.km-authors-label {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+
+.km-meta strong {
+  font-weight: var(--font-weight-medium);
+  color: var(--gray-800);
+}
+
+.km-authors-label {
+  margin-top: var(--space-2);
+}
+
+.km-hosts li {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+}
+
+.km-host {
+  font-weight: var(--font-weight-medium);
+}
+
+.km-host::after {
+  content: " \2014 ";
+}
+
+.km-names {
+  color: var(--gray-600);
+}
+
+.km-rest,
+.km-paper--open .km-more {
+  display: none;
+}
+
+.km-paper--open .km-rest {
+  display: inline;
+}
+
+.km-paper .desc-toggle {
+  margin-top: var(--space-2);
+}
+
+/* ============================================
+   RAW DATA
+   ============================================ */
+
+.km-table-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.km-table-row .card-body {
+  max-height: none;
+}
+
+@media (max-width: 768px) {
+  .km-list {
+    max-height: none;
+  }
+
+  .km-back,
+  .km-paper .desc-toggle {
+    min-height: 44px;
+  }
+}

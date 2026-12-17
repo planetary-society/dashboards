@@ -1,0 +1,427 @@
+/**
+ * NASA Knowledge Generation Map data shaping
+ *
+ * Pure, DOM-free functions, kept apart from app.js so that the build
+ * (scripts/knowledge-map/build-data.mjs) and the root tests can import them. The
+ * build measures every mission together and the page measures one mission, both
+ * with the functions here, so the two views count alike.
+ *
+ * A paper record is
+ *   { bibcode, title, year, citations, divisions, authorCount, places }
+ * with `places` a list of [GEOID, institution or null, authors]. `authors` is an
+ * array of names; null where the records do not show who worked there, and empty
+ * where the authors first placed there turned out to work elsewhere.
+ */
+
+import { FIPS_STATE_MAP, NON_STATE_CODES, STATE_NAMES } from '../../shared/js/constants.js';
+import { formatCount, formatDate } from '../../shared/js/utils.js';
+
+/** House districts with a voting member; DC and the territories have delegates. */
+export const VOTING_DISTRICTS = 435;
+
+const TOP_INSTITUTIONS = 3;
+const TOP_PAPERS = 5;
+
+/** Light to dark blues: the NASA Science map's steps, from its second on. */
+const STEP_COLORS = ['#deebf7', '#9ecae1', '#6baed6', '#4292c6', '#2171b5', '#084594'];
+
+/**
+ * The map's measures, in menu order; `id` is the CSV column. `breaks` are the
+ * lower bounds of the second and later color steps with every mission shown.
+ * They are roughly logarithmic, because a few districts hold most of the papers.
+ */
+export const METRICS = [
+    {
+        id: 'n50',
+        label: 'N50',
+        breaks: [10, 100, 1000, 10000, 30000],
+        note: () => 'N50 = papers + (refereed citations ÷ the median for papers in their NASA division). It counts both output and influence.'
+    },
+    {
+        id: 'papers',
+        label: 'Papers',
+        breaks: [10, 50, 250, 1000, 5000],
+        note: () => 'Papers from NASA science missions with at least one author in the district.'
+    },
+    {
+        id: 'citations',
+        label: 'Citations',
+        breaks: [100, 1000, 10000, 100000, 500000],
+        note: () => 'Lifetime citations of the district’s papers by other refereed papers.'
+    },
+    {
+        id: 'i_c90',
+        label: 'Top-10% papers',
+        breaks: [3, 10, 50, 250, 1000],
+        note: () => 'Papers with at least as many refereed citations as the paper 10% of the way down their NASA division’s ranking.'
+    },
+    {
+        id: 'i_c99',
+        label: 'Top-1% papers',
+        breaks: [2, 5, 20, 50, 150],
+        note: () => 'Papers with at least as many refereed citations as the paper 1% of the way down their NASA division’s ranking.'
+    },
+    {
+        id: 'h_index',
+        label: 'h-index',
+        breaks: [5, 20, 50, 100, 200],
+        note: () => 'The most papers (h) in the district with at least h refereed citations each.'
+    },
+    {
+        id: 'm_index',
+        label: 'm-index',
+        breaks: [0.25, 0.5, 1, 2, 4],
+        digits: 2,
+        note: asOf => `The district’s h-index ÷ the years from its first paper through ${asOf.slice(0, 4)}.`
+    }
+];
+
+/** N50 and the m-index are continuous; the other measures are whole numbers. */
+const isCount = metric => metric.id !== 'n50' && metric.id !== 'm_index';
+
+// --- Measuring papers -------------------------------------------------------
+
+/**
+ * Every measure of one set of distinct papers
+ * @param {Array<Object>} papers - Paper records
+ * @param {Object} fields - metadata.json's `fields`: division → { c50, c90, c99 }
+ * @param {string} asOf - ISO date of the citation counts
+ * @param {string} [division] - The chosen mission's division, whose cutoffs then
+ *   hold for all its papers. Without one, a paper of several divisions uses the
+ *   mean of their medians in N50, and is a top paper if it is in any of them.
+ * @returns {Object} Measure id → value
+ */
+export function measurePapers(papers, fields, asOf, division = null) {
+    const total = { n50: 0, papers: papers.length, citations: 0, i_c90: 0, i_c99: 0, h_index: 0, m_index: 0 };
+    if (papers.length === 0) return total;
+
+    let first = Infinity;
+    for (const { bibcode, citations, divisions } of papers) {
+        const cutoffs = (division ? [division] : divisions).map(slug => fields[slug]);
+        const median = cutoffs.reduce((sum, { c50 }) => sum + c50, 0) / cutoffs.length;
+        total.n50 += 1 + citations / median;
+        total.citations += citations;
+        total.i_c90 += cutoffs.some(({ c90 }) => citations >= c90) ? 1 : 0;
+        total.i_c99 += cutoffs.some(({ c99 }) => citations >= c99) ? 1 : 0;
+        first = Math.min(first, Number(bibcode.slice(0, 4)));
+    }
+    const ranked = papers.map(paper => paper.citations).sort((a, b) => b - a);
+    total.h_index = ranked.filter((citations, i) => citations >= i + 1).length;
+    // A cover date can be next year's, so a first paper is never less than a year old
+    const years = Math.max(Number(asOf.slice(0, 4)) - first + 1, 1);
+    total.n50 = Number(total.n50.toFixed(2));
+    total.m_index = Number((total.h_index / years).toFixed(4));
+    return total;
+}
+
+/**
+ * A paper's citations ÷ its field's median (c50). A paper that missions of
+ * several divisions claim is held to the highest of their medians.
+ */
+export function fieldWeight({ citations, divisions }, fields) {
+    return citations / Math.max(...divisions.map(slug => fields[slug].c50));
+}
+
+/** Papers by field-weighted citations, highest first; the bibcode breaks ties */
+export function rankByField(papers, fields) {
+    return papers
+        .map(paper => ({ paper, weight: fieldWeight(paper, fields) }))
+        .sort((a, b) => b.weight - a.weight || (a.paper.bibcode < b.paper.bibcode ? -1 : 1));
+}
+
+/** Paper records by each district they have an author in: GEOID → papers */
+export function papersByDistrict(papers) {
+    const districts = new Map();
+    for (const paper of papers) {
+        for (const geoid of new Set(paper.places.map(([id]) => id))) {
+            if (!districts.has(geoid)) districts.set(geoid, []);
+            districts.get(geoid).push(paper);
+        }
+    }
+    return districts;
+}
+
+/**
+ * What a district's panel lists: its top institutions, by papers, and its
+ * most-cited papers, weighted by field
+ * @param {Array<Object>} papers - The district's paper records
+ * @param {string} geoid
+ * @param {Object} fields
+ * @returns {{institutions: Array<Object>, papers: Array<Object>}}
+ */
+export function districtEntry(papers, geoid, fields) {
+    const counts = new Map();
+    for (const paper of papers) {
+        const here = paper.places.filter(([id, name]) => id === geoid && name);
+        for (const name of new Set(here.map(([, institution]) => institution))) {
+            counts.set(name, (counts.get(name) ?? 0) + 1);
+        }
+    }
+    const institutions = [...counts]
+        .map(([name, count]) => ({ name, papers: count }))
+        .sort((a, b) => b.papers - a.papers || a.name.localeCompare(b.name, 'en'))
+        .slice(0, TOP_INSTITUTIONS);
+
+    const listed = [];
+    for (const { paper, weight } of rankByField(papers, fields)) {
+        if (listed.length === TOP_PAPERS) break;
+        const here = paper.places.filter(([id]) => id === geoid);
+        const known = here.filter(([, , authors]) => authors?.length);
+        const unknown = here.some(([, , authors]) => authors === null);
+        // Nobody can be confirmed here, so the paper is left out of the list
+        if (known.length === 0 && !unknown) continue;
+        listed.push({ ...packagePaper(paper, weight), ...packageAuthors(known, here) });
+    }
+    return { institutions, papers: listed };
+}
+
+/** The part of a listed paper that does not depend on the district */
+export function packagePaper({ bibcode, title, year, citations, authorCount }, weight) {
+    return { bibcode, title, year, citations, weight: Number(weight.toFixed(2)), authorCount };
+}
+
+/** Authors grouped by host institution, most first; someone with two is in both */
+function packageAuthors(known, here) {
+    if (known.length === 0) {
+        return { local: null, localInstitutions: here.map(([, name]) => name).filter(Boolean) };
+    }
+    return {
+        local: known
+            .map(([, institution, authors]) => ({ institution, authors }))
+            .sort((a, b) => b.authors.length - a.authors.length),
+        localCount: new Set(known.flatMap(([, , authors]) => authors)).size
+    };
+}
+
+// --- One mission ------------------------------------------------------------
+
+/**
+ * Join a mission's papers, as Science Mission Impact publishes them, to where
+ * their authors worked
+ * @param {Object} mission - Entry of metadata.json's `missions`
+ * @param {Object} published - science-mission-impact/data/papers/<id>.json
+ * @param {Object} located - knowledge-map/missions/<id>.json
+ * @returns {Array<Object>} Paper records, including those with no place
+ */
+export function missionPapers(mission, published, located) {
+    const { bibcode, title, year, citations } = published.columns;
+    const { institutions, papers, otherDivisions } = located;
+    return bibcode.map((code, i) => {
+        const [authorCount, places] = papers[code] ?? [null, []];
+        return {
+            bibcode: code,
+            title: title[i],
+            year: year[i],
+            citations: citations[i] ?? 0,
+            divisions: [mission.division, ...(otherDivisions[code] ?? [])],
+            authorCount,
+            places: places.map(([geoid, index, names]) => [
+                geoid,
+                institutions[index] ?? null,
+                names === null ? null : names.split('; ').filter(Boolean)
+            ])
+        };
+    });
+}
+
+/**
+ * The map's rows with only some papers counted
+ * @param {Array<Object>} districts - processDistrictRows() output, for the places
+ * @param {Map<string, Array<Object>>} byDistrict - papersByDistrict() output
+ */
+export function measureDistricts(districts, byDistrict, fields, asOf, division = null) {
+    return districts.map(({ geoid, state, district }) => ({
+        geoid,
+        state,
+        district,
+        ...measurePapers(byDistrict.get(geoid) ?? [], fields, asOf, division)
+    }));
+}
+
+// --- Colors and labels ------------------------------------------------------
+
+/**
+ * Color breaks for one mission, whose numbers can be a thousandth of the total:
+ * up to five round values (1, 2, 5, 10, ...) spread over the range present
+ * @param {number[]} values
+ * @returns {number[]|null} Ascending lower bounds, none if all values are alike;
+ *   null if there are no values to color
+ */
+export function roundBreaks(values) {
+    const present = values.filter(value => value > 0);
+    if (present.length === 0) return null;
+    const [min, max] = [Math.min(...present), Math.max(...present)];
+    const round = [];
+    for (let power = -3; power <= 7; power++) {
+        for (const digit of [1, 2, 5]) {
+            const value = Number(`${digit}e${power}`);
+            if (value > min && value <= max) round.push(value);
+        }
+    }
+    const most = STEP_COLORS.length - 1;
+    if (round.length <= most) return round;
+    return Array.from({ length: most }, (_, i) => round[Math.round(i * (round.length - 1) / (most - 1))]);
+}
+
+/**
+ * The map component's color steps ({threshold, color, label}) for a measure
+ * @param {Object} metric - Entry of METRICS
+ * @param {number[]|null} [breaks] - Lower bounds of the second and later steps
+ * @returns {Array<Object>} Lightest first
+ */
+export function colorSteps(metric, breaks = metric.breaks) {
+    if (!breaks) return [];
+    const short = value => (value >= 1000 ? `${value / 1000}K` : String(value));
+    // A count below 50 is at most 49; "1K to 5K" is close enough past a thousand.
+    const upper = value => short(isCount(metric) && value < 1000 ? value - 1 : value);
+    const count = breaks.length + 1;
+
+    return Array.from({ length: count }, (_, i) => {
+        const low = breaks[i - 1];
+        const high = breaks[i];
+        let label;
+        if (high === undefined) label = low === undefined ? 'Any' : `${short(low)}+`;
+        else if (low === undefined) label = isCount(metric) && high === 2 ? '1' : `< ${short(high)}`;
+        else label = short(low) === upper(high) ? short(low) : `${short(low)} to ${upper(high)}`;
+        // Fewer steps still run from light to dark
+        const color = count === 1 ? 3 : Math.round(i * (STEP_COLORS.length - 1) / (count - 1));
+        return { threshold: high ?? Infinity, color: STEP_COLORS[color], label };
+    });
+}
+
+/** A measure's value as the map, list and table print it */
+export function formatMetric(metric, value) {
+    return metric.digits ? value.toFixed(metric.digits) : formatCount(Math.round(value));
+}
+
+/** "440× field median"; one decimal below ten */
+export function formatWeight(weight) {
+    const times = weight >= 10 ? formatCount(Math.round(weight)) : weight.toFixed(1);
+    return `${times}× field median`;
+}
+
+/** "MD-04", "WY At-Large" or "DC", for a code such as MD-04, WY-00 or DC-98 */
+export function districtLabel(code) {
+    const [state, number] = code.split('-');
+    if (number === '00') return `${state} At-Large`;
+    return number === '98' ? state : code;
+}
+
+/** "Maryland’s 4th Congressional District", the line under a panel's heading */
+export function districtName(code) {
+    const [state, number] = code.split('-');
+    const name = STATE_NAMES[state] ?? state;
+    if (number === '98') return name;
+    const owner = name.endsWith('s') ? `${name}’` : `${name}’s`;
+    return number === '00'
+        ? `${owner} at-large congressional district`
+        : `${owner} ${ordinal(Number(number))} Congressional District`;
+}
+
+function ordinal(n) {
+    const teen = n % 100 >= 11 && n % 100 <= 13;
+    return `${n}${(!teen && { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10]) || 'th'}`;
+}
+
+// --- Districts --------------------------------------------------------------
+
+/**
+ * Parsed metrics CSV → one record per district, with numeric measures
+ * @param {Array<Object>} rows - parseCSV() output
+ * @returns {Array<Object>} `{ geoid, state, district, n50, papers, ... }`
+ */
+export function processDistrictRows(rows) {
+    return rows
+        .filter(row => FIPS_STATE_MAP[row.geoid?.slice(0, 2)])
+        .map(row => {
+            const state = FIPS_STATE_MAP[row.geoid.slice(0, 2)];
+            return {
+                geoid: row.geoid,
+                state,
+                // The map component's codes: an at-large seat is 00, a delegate 98
+                district: `${state}-${row.geoid.slice(2)}`,
+                ...Object.fromEntries(METRICS.map(({ id }) => [id, Number(row[id]) || 0]))
+            };
+        });
+}
+
+/** The district table as CSV text, for the published file and a mission's download */
+export function districtsToCsv(districts) {
+    const columns = METRICS.map(({ id }) => id);
+    return [
+        ['geoid', 'district', 'state', ...columns],
+        ...districts.map(row => [
+            row.geoid,
+            districtLabel(row.district).replace(' At-Large', '-AL'),
+            STATE_NAMES[row.state],
+            ...columns.map(id => row[id])
+        ])
+    ].map(line => line.join(',')).join('\n') + '\n';
+}
+
+/** The highest districts on a measure, leaving out any with none */
+export function topDistricts(districts, metric, count = 10) {
+    return districts
+        .filter(row => row[metric.id] > 0)
+        .sort((a, b) => b[metric.id] - a[metric.id] || a.district.localeCompare(b.district))
+        .slice(0, count);
+}
+
+/** Voting districts with a paper, and their share of all 435 */
+export function districtReach(districts) {
+    const reached = districts.filter(row => row.papers > 0 && !NON_STATE_CODES.includes(row.state)).length;
+    return { reached, percent: Math.round((reached / VOTING_DISTRICTS) * 100) };
+}
+
+/**
+ * Value box configurations for ValueBox.render()
+ * @param {Array<Object>} districts - Rows being mapped
+ * @param {number} usPapers - Papers with an author in the United States
+ * @param {Object} second - The second box: { title, value, icon }
+ */
+export function createKnowledgeValueBoxes(districts, usPapers, second) {
+    const { reached, percent } = districtReach(districts);
+    return [
+        { title: 'papers with U.S. authors', value: formatCount(usPapers), icon: 'journal-text', type: 'value' },
+        { type: 'recipients', ...second },
+        {
+            title: 'House districts have authors',
+            value: `${formatCount(reached)} of ${VOTING_DISTRICTS}`,
+            icon: 'geo-alt',
+            type: 'districts'
+        },
+        { title: 'of House districts represented', value: `${percent}%`, icon: 'pie-chart', type: 'contracts' }
+    ];
+}
+
+// --- Addresses --------------------------------------------------------------
+
+const DISTRICT_CODE_RE = /^[A-Z]{2}-\d{2}$/;
+
+/**
+ * Read a hash: `maps`, `data`, `about`, `MD-04`, `mission/kepler` or
+ * `mission/kepler/MD-04`. Anything else is the plain map.
+ * @returns {{tab: string, mission: string|null, district: string|null}}
+ */
+export function parseRoute(route) {
+    if (route === 'data' || route === 'about') return { tab: route, mission: null, district: null };
+    const parts = route.split('/');
+    const mission = parts[0] === 'mission' && parts[1] ? parts[1] : null;
+    const district = parts.at(-1);
+    return { tab: 'maps', mission, district: DISTRICT_CODE_RE.test(district) ? district : null };
+}
+
+/** The hash for a mission, a district, both or neither */
+export function buildRoute(mission, district) {
+    return [...(mission ? ['mission', mission] : []), ...(district ? [district] : [])].join('/') || 'maps';
+}
+
+/** "December 14, 2026"; local midnight keeps the date from shifting west of UTC */
+export function formatAsOf(isoDate) {
+    return formatDate(`${isoDate}T00:00:00`, 'long');
+}
+
+/** A paper's page in NASA's Science Explorer */
+export function paperUrl(bibcode) {
+    return `https://scixplorer.org/abs/${encodeURIComponent(bibcode)}/abstract`;
+}

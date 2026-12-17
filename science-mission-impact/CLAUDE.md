@@ -8,6 +8,7 @@ SvelteKit (Svelte 5, `adapter-static`) site at `dashboards.planetary.org/science
 - `just smi-check [raw_dir]`: read-only preflight; writes nothing
 - `just smi-data`, `smi-thumbs`, `smi-test`, `smi-build` (build + sync), `smi-dev`, `smi-install`
 - After a build: `npm run check:site` in this app. After syncing: `just bake` at the root (regenerates the sitemap).
+- The sync also rebuilds the NASA Knowledge Generation Map, which counts these papers by congressional district (`docs/data/knowledge-map/`, see [scripts/knowledge-map/CLAUDE.md](../scripts/knowledge-map/CLAUDE.md)): commit both.
 
 ## Data
 

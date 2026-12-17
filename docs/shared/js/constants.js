@@ -142,6 +142,15 @@ export const DATA_URLS = {
     scienceState: '../data/science/NASA-state-Science-summary.csv',
     // Written by sync-spending-data.yml only when the science CSVs change
     scienceMetadata: '../data/science/metadata.json',
+    // NASA Knowledge Generation Map, all written by scripts/knowledge-map/build-data.mjs.
+    // The app reads Congress-numbered copies of the two district files.
+    knowledgeMetadata: '../data/knowledge-map/metadata.json',
+    knowledgeDistrictMetrics: '../data/knowledge-map/district-metrics.csv',
+    knowledgeDistrictDetails: '../data/knowledge-map/district-details.json',
+    // Folders of <mission id>.json: where the authors worked, and the papers
+    // themselves as Science Mission Impact publishes them
+    knowledgeMissions: '../data/knowledge-map/missions/',
+    missionImpactPapers: '../science-mission-impact/data/papers/',
     // Member sentiment report index (Day of Action page)
     sentimentManifest: '../data/sentiment/manifest.json'
 };

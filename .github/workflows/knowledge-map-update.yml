@@ -1,0 +1,62 @@
+# GitHub Action Workflow: Knowledge Map Update
+#
+# The NASA Knowledge Generation Map (docs/knowledge-map) is computed from the
+# papers that Science Mission Impact publishes. That dashboard's own sync
+# rebuilds the map in the same commit. This job covers an update that reaches
+# main another way, such as a merged branch: it rebuilds the map's data and, only
+# if something changed, commits it. The build needs nothing but Node and the
+# files in this repo, and gives the same output for the same input.
+#
+# This workflow does not deploy. The push starts GitHub's own Pages branch build
+# (see daily-dashboard-update.yml).
+
+name: Knowledge Map Update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/science-mission-impact/data/papers/**'
+      - 'science-mission-impact/src/lib/data/generated/**'
+      - 'data/knowledge-map/**'
+      - 'scripts/knowledge-map/**'
+      - 'docs/knowledge-map/js/knowledge-data.js'
+  workflow_dispatch:
+
+concurrency:
+  group: knowledge-map-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # Required to commit changes
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Rebuild the map's data
+        run: node scripts/knowledge-map/build-data.mjs
+
+      - name: Commit and push if changed
+        run: |
+          git add -A docs/data/knowledge-map
+          if git diff --cached --quiet; then
+            echo "The map is already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update knowledge map from Science Mission Impact"
+          # Another workflow may push to main meanwhile; rebase onto it and retry.
+          bash scripts/ci/push-with-retry.sh

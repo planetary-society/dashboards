@@ -14,6 +14,22 @@ test:
 bake:
     node scripts/bake-seo.mjs
 
+# Serve docs/ at http://localhost:8000 to review a page before it is published
+serve port="8000":
+    node scripts/serve.mjs {{port}}
+
+# --- NASA Knowledge Generation Map (docs/knowledge-map) -----------------------
+
+# Science Mission Impact's sync does this itself.
+# Rebuild docs/data/knowledge-map from the published Science Mission Impact papers
+km-data:
+    node scripts/knowledge-map/build-data.mjs
+
+# Defaults to ../science-mission-citations/dist/districts.
+# Bring in newly located authors, then rebuild
+km-places dir="":
+    node scripts/knowledge-map/import-places.mjs {{dir}}
+
 # --- Day of Action registrant dashboard (docs/day-of-action) ------------------
 
 doa := "scripts/day-of-action"

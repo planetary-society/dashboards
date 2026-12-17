@@ -8,6 +8,7 @@ The Planetary Society's NASA spending and contract dashboards: a static site at 
 |---|---|
 | Cancellations dashboard (`docs/cancellations/`), SEO bake, sitemap, daily data sync | [scripts/bake/CLAUDE.md](scripts/bake/CLAUDE.md) |
 | Day of Action (`docs/day-of-action/`, its build and workflow): private data in a public repo | [scripts/day-of-action/CLAUDE.md](scripts/day-of-action/CLAUDE.md) |
+| NASA Knowledge Generation Map (`docs/knowledge-map/`, `docs/data/knowledge-map/`, `data/knowledge-map/`) | [scripts/knowledge-map/CLAUDE.md](scripts/knowledge-map/CLAUDE.md) |
 | Science Mission Impact (`science-mission-impact/`, `docs/science-mission-impact/`) | [science-mission-impact/CLAUDE.md](science-mission-impact/CLAUDE.md) |
 
 The guides live outside `docs/` because everything in `docs/` is published.
@@ -38,5 +39,5 @@ just test     # root suite (node --test tests/*.test.mjs); gates the daily deplo
 - Parse CSV with `parseCSV()` from `utils.js` (it handles quoted commas), and add runtime data paths to `DATA_URLS` in `constants.js`.
 - Districts are keyed by 4-digit GEOID (`"0637"` is CA-37): use `getGeoidFromDistrict()` and `STATE_FIPS_MAP`.
 - `data/` is the dated source archive. A file is live only once it is copied to `docs/data/`.
-- Generated, never hand-edit: `docs/sitemap.xml`, `docs/cancellations/districts/`, `docs/science-mission-impact/`, `docs/day-of-action/data.json`, and the synced CSVs and `metadata.json` under `docs/data/cancellations/` and `docs/data/science/`. The guides say how to regenerate each.
+- Generated, never hand-edit: `docs/sitemap.xml`, `docs/cancellations/districts/`, `docs/science-mission-impact/`, `docs/day-of-action/data.json`, `docs/data/knowledge-map/`, and the synced CSVs and `metadata.json` under `docs/data/cancellations/` and `docs/data/science/`. The guides say how to regenerate each.
 - Preprocess new Census boundaries with `scripts/clean_census_geojson.py` and publish them as `docs/data/<congress>-us_congressional_districts.geojson`. Both maps join on the four-character `GEOID`. Each dashboard's metadata selects its Congress. The cancellations release procedure is in `scripts/bake/CLAUDE.md`.

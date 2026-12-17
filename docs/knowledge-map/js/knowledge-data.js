@@ -8,7 +8,7 @@
  *
  * A paper record is
  *   { bibcode, title, year, citations, divisions, authorCount, places }
- * with `places` a list of [GEOID, institution or null, authors]. `authors` is an
+ * (plus pubdate, firstAuthor and doi on a mission's own records), with `places` a list of [GEOID, institution or null, authors]. `authors` is an
  * array of names; null where the records do not show who worked there, and empty
  * where the authors first placed there turned out to work elsewhere.
  */
@@ -216,7 +216,7 @@ function packageAuthors(known, here) {
  * @returns {Array<Object>} Paper records, including those with no place
  */
 export function missionPapers(mission, published, located) {
-    const { bibcode, title, year, citations } = published.columns;
+    const { bibcode, title, year, citations, pubdate, first_author: firstAuthor, doi } = published.columns;
     const { institutions, papers, otherDivisions } = located;
     return bibcode.map((code, i) => {
         const [authorCount, places] = papers[code] ?? [null, []];
@@ -224,6 +224,9 @@ export function missionPapers(mission, published, located) {
             bibcode: code,
             title: title[i],
             year: year[i],
+            pubdate: pubdate?.[i] ?? null,
+            firstAuthor: firstAuthor?.[i] ?? null,
+            doi: doi?.[i] ?? null,
             citations: citations[i] ?? 0,
             divisions: [mission.division, ...(otherDivisions[code] ?? [])],
             authorCount,
@@ -248,6 +251,68 @@ export function measureDistricts(districts, byDistrict, fields, asOf, division =
         district,
         ...measurePapers(byDistrict.get(geoid) ?? [], fields, asOf, division)
     }));
+}
+
+// --- One mission in one district -------------------------------------------
+
+/** The bibliography's orders: value → menu label, the first the default */
+export const PAPER_ORDERS = { newest: 'Newest first', oldest: 'Oldest first', cited: 'Most cited' };
+
+/**
+ * Every paper with an author in a district, as the bibliography lists it. Unlike
+ * the panel's short list, it keeps the papers whose local authors could not be
+ * named, so that it holds as many papers as the district counts.
+ * @param {Array<Object>} papers - A mission's paper records (missionPapers())
+ * @param {string} geoid
+ * @returns {Array<Object>} In no particular order; see sortPapers()
+ */
+export function districtPapers(papers, geoid) {
+    return papers.flatMap(paper => {
+        const here = paper.places.filter(([id]) => id === geoid);
+        if (here.length === 0) return [];
+        const known = here.filter(([, , authors]) => authors?.length);
+        const { bibcode, title, year, pubdate, firstAuthor, doi, citations, authorCount } = paper;
+        return [{
+            bibcode, title, year, pubdate, firstAuthor, doi, citations, authorCount,
+            ...packageAuthors(known, here)
+        }];
+    });
+}
+
+/**
+ * Papers in one of PAPER_ORDERS; the bibcode breaks ties, so the order is stable
+ * @param {Array<Object>} papers - districtPapers() output
+ * @param {string} order - A key of PAPER_ORDERS
+ */
+export function sortPapers(papers, order) {
+    const date = paper => paper.pubdate ?? String(paper.year);
+    const oldest = (a, b) => date(a).localeCompare(date(b)) || (a.bibcode < b.bibcode ? -1 : 1);
+    const compare = {
+        newest: (a, b) => oldest(b, a),
+        oldest,
+        cited: (a, b) => b.citations - a.citations || oldest(b, a)
+    }[order] ?? oldest;
+    return [...papers].sort(compare);
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+
+/** "December 2004" from ADS's "2004-12-00"; the year alone where no month is given */
+export function formatPubdate({ pubdate, year }) {
+    const [y, month] = (pubdate ?? '').split('-').map(Number);
+    return MONTHS[month - 1] && y ? `${MONTHS[month - 1]} ${y}` : String(year);
+}
+
+/** "Squyres, S. W., et al." for a paper of several authors */
+export function citeAuthors({ firstAuthor, authorCount }) {
+    if (!firstAuthor) return '';
+    return authorCount > 1 ? `${firstAuthor}, et al.` : firstAuthor;
+}
+
+/** A DOI's address, with its slashes left readable */
+export function doiUrl(doi) {
+    return `https://doi.org/${encodeURIComponent(doi).replaceAll('%2F', '/')}`;
 }
 
 // --- Colors and labels ------------------------------------------------------
@@ -411,13 +476,19 @@ export function createKnowledgeValueBoxes(districts, usPapers, second) {
 const DISTRICT_CODE_RE = /^[A-Z]{2}-\d{2}$/;
 
 /**
- * Read a hash: `maps`, `data`, `about`, `MD-04`, `mission/kepler` or
- * `mission/kepler/MD-04`. Anything else is the plain map.
+ * Read a hash: `maps`, `data`, `about`, `MD-04`, `mission/kepler`,
+ * `mission/kepler/MD-04`, or `mission/kepler/districts/MD-04` for the
+ * bibliography of one mission in one district (tab `papers`). Anything else is
+ * the plain map.
  * @returns {{tab: string, mission: string|null, district: string|null}}
  */
 export function parseRoute(route) {
     if (route === 'data' || route === 'about') return { tab: route, mission: null, district: null };
     const parts = route.split('/');
+    if (parts.length === 4 && parts[0] === 'mission' && parts[1] && parts[2] === 'districts'
+        && DISTRICT_CODE_RE.test(parts[3])) {
+        return { tab: 'papers', mission: parts[1], district: parts[3] };
+    }
     const mission = parts[0] === 'mission' && parts[1] ? parts[1] : null;
     const district = parts.at(-1);
     return { tab: 'maps', mission, district: DISTRICT_CODE_RE.test(district) ? district : null };
@@ -426,6 +497,11 @@ export function parseRoute(route) {
 /** The hash for a mission, a district, both or neither */
 export function buildRoute(mission, district) {
     return [...(mission ? ['mission', mission] : []), ...(district ? [district] : [])].join('/') || 'maps';
+}
+
+/** The hash of a mission's bibliography in one district */
+export function papersRoute(mission, district) {
+    return `mission/${mission}/districts/${district}`;
 }
 
 /** "December 14, 2026"; local midnight keeps the date from shifting west of UTC */

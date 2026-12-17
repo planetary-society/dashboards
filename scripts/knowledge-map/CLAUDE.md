@@ -1,6 +1,6 @@
 # NASA Knowledge Generation Map
 
-Covers `docs/knowledge-map/` (the dashboard), `docs/data/knowledge-map/` (its data), `data/knowledge-map/` (author locations) and this folder. The map shows papers, citations and related measures of NASA science mission research by 120th Congress district, for every mission together or one at a time. Each district's panel lists its top three institutions and its five most-cited papers, weighted by field.
+Covers `docs/knowledge-map/` (the dashboard), `docs/data/knowledge-map/` (its data), `data/knowledge-map/` (author locations) and this folder. The map shows papers, citations and related measures of NASA science mission research by 120th Congress district, for every mission together or one at a time. Each district's panel lists its top three institutions and its five most-cited papers, weighted by field. With a mission chosen, the panel links to a bibliography of all that mission's papers with an author in the district.
 
 ## Review it locally
 
@@ -17,11 +17,14 @@ Then open <http://localhost:8000/knowledge-map/>. Nothing needs installing. Open
 | `js/app.js` | Loading, tabs, routes, and the *view* (every mission or one) that the map, boxes, sidebar and table all read |
 | `js/knowledge-data.js` | The measures and every count. Pure: the page, the build and the tests share it |
 | `js/metric-map.js` | The shared `ChoroplethMap`, with a measure and color steps that can change |
-| `js/district-explorer.js` | "Explore a District": the shared `StateSelector`, with a district panel in place of report downloads |
-| `js/mission-explorer.js` | "Explore by Mission": the mission menu and panel |
+| `js/district-explorer.js` | "By Congressional District": the shared `StateSelector` over a table of districts (the Cancellations Tracker's style), and the district panel |
+| `js/mission-explorer.js` | "By Mission": the mission menu and panel |
+| `js/papers-page.js` | One mission's papers in one district, a page of its own that the panel opens in a new tab |
+| `js/paper-markup.js` | A paper's local authors, as the panel and the bibliography both show them |
+| `js/knowledge-table.js` | The shared `DataTable`, with plain phone labels for headings written as markup (N<sub>50</sub>) |
 | `css/knowledge-map.css` | Only what the shared styles lack |
 
-Routes: `#maps`, `#data`, `#about`, `#MD-04`, `#mission/kepler`, `#mission/kepler/MD-04`.
+Routes: `#maps`, `#data`, `#about`, `#MD-04`, `#mission/kepler`, `#mission/kepler/MD-04`, and `#mission/kepler/districts/MD-04` for the bibliography, which replaces the page tabs as a district page does in the Cancellations Tracker.
 
 The shared components are extended, not edited.
 

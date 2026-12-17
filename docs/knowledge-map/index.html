@@ -270,14 +270,14 @@
                   class="card-tab active"
                   data-tab="explore-district"
                 >
-                  Explore a District
+                  By Congressional District
                 </button>
                 <button
                   type="button"
                   class="card-tab"
                   data-tab="explore-mission"
                 >
-                  Explore by Mission
+                  By Mission
                 </button>
               </div>
               <div class="card-body">
@@ -290,6 +290,34 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- One mission's papers in one district (#mission/<id>/districts/<code>),
+           which a district's panel opens in a new tab. It replaces the page
+           tabs, as a district page does in the Cancellations Tracker. -->
+      <section id="papers-page" class="tab-content">
+        <div class="district-summary-section">
+          <div class="district-summary-header">
+            <a class="btn btn-secondary back-btn" id="papers-back" href="#maps">
+              <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Map
+            </a>
+            <div>
+              <h2 class="district-title" id="papers-title" tabindex="-1">Papers</h2>
+              <p id="papers-district" class="km-district-name"></p>
+            </div>
+          </div>
+          <div class="info-bar">
+            <p id="papers-summary" class="district-summary-stats km-papers-summary" role="status">
+              Loading papers…
+            </p>
+            <label class="km-sort">
+              Sort by
+              <select id="papers-sort"></select>
+            </label>
+          </div>
+          <ol id="papers-list" class="km-papers km-bibliography"></ol>
+          <p id="papers-source" class="km-source" hidden></p>
         </div>
       </section>
 
@@ -393,8 +421,19 @@
                 compared between missions. A paper can belong to more than one
                 mission.
               </p>
+              <p>
+                With a mission and a district chosen, the district’s panel links
+                to a list of every one of the mission’s papers with an author who
+                worked in the district. The list can be sorted by date or by
+                citations.
+              </p>
 
               <h3>District panels</h3>
+              <p>
+                The district table lists every district with at least one paper.
+                Select a column heading to sort it, and a district to open its
+                panel.
+              </p>
               <p>
                 Top institutions are ranked by papers. Departments and centers
                 count toward the institution they belong to when both are in the

@@ -86,6 +86,14 @@ sub {
   font-weight: var(--font-weight-medium);
 }
 
+.km-district-table {
+  margin-top: var(--space-2);
+}
+
+.km-all-papers {
+  margin: 0 0 var(--space-2);
+}
+
 .km-only {
   margin: 0 0 var(--space-1);
   font-size: var(--text-sm);
@@ -250,6 +258,51 @@ sub {
 }
 
 /* ============================================
+   ONE MISSION'S PAPERS IN ONE DISTRICT
+   ============================================ */
+
+#papers-page .km-district-name {
+  margin: var(--space-1) 0 0;
+}
+
+.km-papers-summary {
+  margin: 0;
+}
+
+.km-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+
+.km-sort select {
+  min-height: 36px;
+  padding: var(--space-1) var(--space-2);
+  color: var(--gray-800);
+  background: var(--color-surface);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius-sm);
+}
+
+.km-bibliography {
+  padding: 0 var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.km-bibliography:empty {
+  display: none;
+}
+
+.km-bibliography .km-paper:last-child {
+  border-bottom: none;
+}
+
+/* ============================================
    RAW DATA
    ============================================ */
 
@@ -264,6 +317,38 @@ sub {
 @media (max-width: 768px) {
   .km-list {
     max-height: none;
+  }
+
+  /* Two columns fit a phone, so the district table stays a table, with its
+     sortable headings, instead of becoming the shared layout's cards */
+  .km-district-table .gridjs-thead {
+    display: table-header-group;
+  }
+
+  .km-district-table .gridjs-tbody {
+    display: table-row-group;
+    padding: 0;
+  }
+
+  .km-district-table .gridjs-tr {
+    display: table-row;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .km-district-table .gridjs-td {
+    display: table-cell;
+    text-align: left;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .km-district-table .gridjs-td::before {
+    content: none;
+  }
+
+  .km-district-table .gridjs-td:first-child {
+    background: none;
   }
 
   .km-back,

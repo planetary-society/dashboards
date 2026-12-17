@@ -5,23 +5,29 @@ import { parseCSV } from '../docs/shared/js/utils.js';
 import {
     METRICS,
     buildRoute,
+    citeAuthors,
     colorSteps,
     createKnowledgeValueBoxes,
     districtEntry,
     districtLabel,
     districtName,
+    districtPapers,
     districtsToCsv,
+    doiUrl,
     fieldWeight,
     formatMetric,
+    formatPubdate,
     formatWeight,
     measurePapers,
     missionPapers,
     paperUrl,
     papersByDistrict,
+    papersRoute,
     parseRoute,
     processDistrictRows,
     rankByField,
     roundBreaks,
+    sortPapers,
     topDistricts
 } from '../docs/knowledge-map/js/knowledge-data.js';
 import { DistrictExplorer } from '../docs/knowledge-map/js/district-explorer.js';
@@ -145,6 +151,49 @@ test('missionPapers joins the published papers to where their authors worked', (
     assert.deepEqual(papers[0].divisions, ['earth', 'astrophysics']);
     assert.deepEqual(papers[0].places, [['2404', 'X', ['A. A', 'B. B']], ['0628', null, null], ['0802', 'X', []]]);
     assert.deepEqual([papers[1].citations, papers[1].places], [0, []]);
+    // Older files without Science Mission Impact's bibliographic columns still load
+    assert.deepEqual([papers[0].pubdate, papers[0].firstAuthor, papers[0].doi], [null, null, null]);
+
+    const [full] = missionPapers(
+        { id: 'm', division: 'earth' },
+        { columns: { bibcode: ['2004A'], title: ['T'], year: [2004], citations: [3], pubdate: ['2004-12-00'], first_author: ['Squyres, S. W.'], doi: ['10.1/x'] } },
+        { institutions: [], otherDivisions: {}, papers: {} }
+    );
+    assert.deepEqual([full.pubdate, full.firstAuthor, full.doi], ['2004-12-00', 'Squyres, S. W.', '10.1/x']);
+});
+
+test('a district\'s bibliography holds every paper it counts, in any of three orders', () => {
+    const dated = (bibcode, citations, pubdate, places) => ({ ...paper(bibcode, citations, ['earth'], places), pubdate });
+    const papers = [
+        dated('2010A', 900, '2010-03-00', [['2404', 'Goddard', []], ['0628', 'JPL', ['Z. Z']]]),
+        dated('2012B', 800, '2012-01-00', [['2404', 'Goddard', null]]),
+        dated('2010C', 700, '2010-11-00', [['2404', 'Small', ['A. A']], ['2404', 'Goddard', ['B. B', 'A. A']]]),
+        dated('2010D', 900, '2010-03-00', [['0628', 'JPL', ['Y. Y']]])
+    ];
+    const listed = districtPapers(papers, '2404');
+    // 2010A counts here though nobody at Goddard was confirmed, so it is listed
+    assert.deepEqual(listed.map(({ bibcode }) => bibcode), ['2010A', '2012B', '2010C']);
+    assert.deepEqual([listed[0].local, listed[0].localInstitutions], [null, ['Goddard']]);
+    assert.equal(listed[2].localCount, 2);
+
+    const order = key => sortPapers(listed, key).map(({ bibcode }) => bibcode);
+    assert.deepEqual(order('newest'), ['2012B', '2010C', '2010A']);
+    assert.deepEqual(order('oldest'), ['2010A', '2010C', '2012B']);
+    assert.deepEqual(order('cited'), ['2010A', '2012B', '2010C']);
+    // Equal dates and citations fall back to the bibcode, either way round
+    const ties = districtPapers(papers, '0628');
+    assert.deepEqual(sortPapers(ties, 'oldest').map(({ bibcode }) => bibcode), ['2010A', '2010D']);
+    assert.deepEqual(sortPapers(ties, 'cited').map(({ bibcode }) => bibcode), ['2010D', '2010A']);
+});
+
+test('a bibliography entry names its first author, month and DOI', () => {
+    assert.equal(formatPubdate({ pubdate: '2004-12-00', year: 2004 }), 'December 2004');
+    assert.equal(formatPubdate({ pubdate: '2004-00-00', year: 2004 }), '2004');
+    assert.equal(formatPubdate({ pubdate: null, year: 2004 }), '2004');
+    assert.equal(citeAuthors({ firstAuthor: 'Squyres, S. W.', authorCount: 49 }), 'Squyres, S. W., et al.');
+    assert.equal(citeAuthors({ firstAuthor: 'Squyres, S. W.', authorCount: 1 }), 'Squyres, S. W.');
+    assert.equal(citeAuthors({ firstAuthor: null, authorCount: 3 }), '');
+    assert.equal(doiUrl('10.1002/(SICI)1096-9837#x'), 'https://doi.org/10.1002/(SICI)1096-9837%23x');
 });
 
 // --- Districts and addresses -------------------------------------------------
@@ -194,6 +243,13 @@ test('hashes round-trip through parseRoute and buildRoute', () => {
     }
     assert.equal(parseRoute('data').tab, 'data');
     assert.deepEqual(parseRoute('anything'), { tab: 'maps', mission: null, district: null });
+
+    // One mission's papers in one district
+    assert.equal(papersRoute('opportunity', 'NV-02'), 'mission/opportunity/districts/NV-02');
+    assert.deepEqual(parseRoute('mission/opportunity/districts/NV-02'), { tab: 'papers', mission: 'opportunity', district: 'NV-02' });
+    // A malformed one falls back to the mission's map
+    assert.deepEqual(parseRoute('mission/opportunity/districts/NV2'), { tab: 'maps', mission: 'opportunity', district: null });
+    assert.deepEqual(parseRoute('mission/opportunity/districts'), { tab: 'maps', mission: 'opportunity', district: null });
 });
 
 test('paperUrl escapes the ampersand in an A&A bibcode', () => {

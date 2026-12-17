@@ -1,17 +1,20 @@
 /**
- * Sidebar: choose a state, then a district, then read what it produced
+ * Sidebar: every district in a table, then what one of them produced
  *
- * Extends the shared StateSelector, so the menu, list and map syncing behave as
- * they do on the NASA Science dashboard. The last step replaces that
- * dashboard's report download with a panel on the district: its three most
- * productive institutions and its five most-cited papers, weighted by field.
- * Everything comes from the page's view (see app.js), so with a mission chosen
- * it covers that mission's papers alone.
+ * Extends the shared StateSelector, so the menu and map syncing behave as they
+ * do on the NASA Science dashboard. Below the menu, a table lists the districts
+ * with papers, alphabetically, with the chosen measure to sort by, as the
+ * Cancellations Tracker lists its districts; choosing a state narrows it.
+ * Each district links to its panel: its three most productive institutions and
+ * its five most-cited papers, weighted by field. Everything comes from the
+ * page's view (see app.js), so with a mission chosen it covers that mission's
+ * papers alone, and the panel links to all of them.
  */
 
 import { StateSelector } from '../../shared/js/components/state-selector.js';
 import { escapeAttr, escapeHtml, formatCount, groupBy, pluralCount } from '../../shared/js/utils.js';
 import {
+    buildRoute,
     districtLabel,
     districtName,
     formatAsOf,
@@ -19,14 +22,13 @@ import {
     formatWeight,
     metricLabelHtml,
     paperUrl,
-    topDistricts
+    papersRoute
 } from './knowledge-data.js';
+import { KnowledgeTable } from './knowledge-table.js';
+import { renderAuthors, toggleAuthors } from './paper-markup.js';
 
-/** Authors listed for each institution before "Show all" */
-const AUTHORS_SHOWN = 6;
-
-/** "C. L. Bennett, G. Hinshaw", with no line break inside a name */
-const nameList = authors => escapeHtml(authors.map(name => name.replaceAll(' ', '\u00a0')).join(', '));
+/** The table's height; its header stays in view as it scrolls */
+const TABLE_HEIGHT = 520;
 
 export class DistrictExplorer extends StateSelector {
     /**
@@ -41,6 +43,12 @@ export class DistrictExplorer extends StateSelector {
         this.asOf = options.asOf;
         this.view = null;
         this.selectedDistrict = null;
+        // The state whose table a district was opened from; null for every district
+        this.returnState = null;
+        this.table = null;
+        // Set when the table was due while hidden: Grid.js sizes its columns
+        // from the page, so it is drawn once the sidebar is in view
+        this.tableDue = false;
     }
 
     /** The view's districts */
@@ -52,23 +60,19 @@ export class DistrictExplorer extends StateSelector {
     init(view) {
         this.view = view;
         super.init(view.rows);
-        this.showNational();
+        this.showTable();
+        // Draws a table that fell due while its tab, or the whole map, was hidden
+        new ResizeObserver(() => {
+            if (this.tableDue && this.container.offsetWidth) this.refresh();
+        }).observe(this.container);
     }
 
     /** @override Adds the panel's own buttons to the list's delegated clicks */
     render() {
         super.render();
         this.container.querySelector('#state-details').addEventListener('click', event => {
-            if (event.target.closest('.km-back')) {
-                this.closeDistrict();
-                return;
-            }
-            const toggle = event.target.closest('.desc-toggle');
-            if (toggle) {
-                const open = toggle.closest('.km-paper').classList.toggle('km-paper--open');
-                toggle.setAttribute('aria-expanded', String(open));
-                toggle.textContent = open ? 'Show fewer authors' : toggle.dataset.label;
-            }
+            if (event.target.closest('.km-back')) this.closeDistrict();
+            else toggleAuthors(event);
         });
     }
 
@@ -85,23 +89,52 @@ export class DistrictExplorer extends StateSelector {
         this.refresh();
     }
 
-    /** Markup for "Papers: ten highest districts (Kepler)" */
-    heading(text) {
-        const { mission } = this.view;
-        return `${metricLabelHtml(this.metric)}: ${escapeHtml(text)}${mission ? ` (${escapeHtml(mission.name)})` : ''}`;
-    }
-
     /** Redraw the open view in place */
     refresh() {
         if (this.selectedDistrict) this.renderDistrict(this.selectedDistrict);
-        else if (this.selectedState) this.renderStateDetails(this.selectedState, this.districtsByState[this.selectedState]);
-        else this.showNational();
+        else this.showTable();
     }
 
-    /** The view before a state is chosen: the country's highest districts */
-    showNational() {
-        const rows = topDistricts(this.districts, this.metric);
-        this.renderList(this.heading('ten highest districts'), rows);
+    /**
+     * The districts with papers, alphabetically, in the chosen state if there is
+     * one. Each links to its panel, so it can also be opened in a new tab.
+     */
+    showTable() {
+        this.tableDue = !this.container.offsetWidth;
+        if (this.tableDue) {
+            this.setPanel('');
+            return;
+        }
+        const { mission } = this.view;
+        const rows = this.districts
+            .filter(row => row.papers > 0 && (!this.selectedState || row.state === this.selectedState))
+            .sort((a, b) => (a.district < b.district ? -1 : 1));
+        if (rows.length === 0) {
+            const where = this.selectedState ? escapeHtml(this.getStateName(this.selectedState)) : 'the United States';
+            this.setPanel(`<p class="km-empty">No ${mission ? escapeHtml(mission.name) : 'NASA science mission'} paper lists an author who worked in ${where}.</p>`);
+            return;
+        }
+
+        this.setPanel('<div id="km-district-table" class="km-district-table"></div>');
+        const metric = this.metric;
+        this.table = new KnowledgeTable('km-district-table', {
+            pagination: false, height: TABLE_HEIGHT, fixedHeader: true
+        });
+        this.table.render([
+            {
+                name: 'District',
+                id: 'district',
+                formatter: code => gridjs.html(
+                    `<a href="#${escapeAttr(buildRoute(mission?.id, code))}" class="district-link">${escapeHtml(districtLabel(code))}</a>`
+                )
+            },
+            {
+                name: gridjs.html(metricLabelHtml(metric)),
+                text: metric.label,
+                id: metric.id,
+                formatter: value => formatMetric(metric, value)
+            }
+        ], rows.map(row => [row.district, row[metric.id]]));
     }
 
     /** @override A state's districts, or straight to the district if it has one */
@@ -113,32 +146,8 @@ export class DistrictExplorer extends StateSelector {
     }
 
     /** @override */
-    renderStateDetails(stateAbbr, districts = []) {
-        const rows = [...districts].sort((a, b) => a.district.localeCompare(b.district));
-        this.renderList(this.heading(`${this.getStateName(stateAbbr)} districts`), rows);
-    }
-
-    renderList(heading, rows) {
-        this.setPanel(`
-            <h2 class="km-subhead">${heading}</h2>
-            ${rows.length ? `<div class="district-list km-list">${rows.map(row => this.renderDistrictItem(row)).join('')}</div>` : '<p class="km-empty">None.</p>'}
-        `);
-    }
-
-    /** @override */
-    renderDistrictItem(row) {
-        const value = row[this.metric.id];
-        return `
-            <div class="district-item" data-district="${escapeAttr(row.district)}" role="button" tabindex="0">
-                <span class="district-number">${escapeHtml(districtLabel(row.district))}</span>
-                <span class="district-spending">${value > 0 ? formatMetric(this.metric, value) : 'None'}</span>
-            </div>
-        `;
-    }
-
-    /** @override From the list */
-    selectDistrict(code) {
-        this.showDistrict(code);
+    renderStateDetails() {
+        this.showTable();
     }
 
     /** @override From the map or a link */
@@ -153,6 +162,8 @@ export class DistrictExplorer extends StateSelector {
     showDistrict(code) {
         if (!this.districts.some(row => row.district === code)) return;
         const stateAbbr = code.split('-')[0];
+        // Back returns to the table this district was opened from
+        if (!this.selectedDistrict) this.returnState = this.selectedState ?? null;
         // Set first: onStateSelect can then tell a step on the way here from a choice
         this.selectedDistrict = code;
         if (this.selectedState !== stateAbbr) super.selectState(stateAbbr);
@@ -161,54 +172,72 @@ export class DistrictExplorer extends StateSelector {
         this.options.onDistrictSelect(code);
 
         this.container.querySelector('.district-title').focus({ preventScroll: true });
-        // Chosen from far down a list, or from the map above a stacked panel
+        // Chosen from far down the table, or from the map above a stacked panel
         const panel = this.container.querySelector('#state-details');
         if (panel.getBoundingClientRect().top < 0 || this.isMobileDevice()) {
             panel.scrollIntoView({ block: 'start' });
         }
     }
 
-    /** From a district back to its state's list, or the country's if it is the only one */
+    /** Whether Back returns to a state's table rather than every district's */
+    returnsToState() {
+        return Boolean(this.returnState) && (this.districtsByState[this.returnState]?.length ?? 0) > 1;
+    }
+
+    /** From a district back to the table it was opened from */
     closeDistrict() {
         const code = this.selectedDistrict;
-        if (this.districtsByState[this.selectedState].length === 1) {
-            this.resetSelection();
-            return;
-        }
-        this.selectState(this.selectedState);
-        this.container.querySelector(`.district-item[data-district="${code}"]`)?.focus();
+        this.selectedDistrict = null;
+        if (this.returnsToState()) this.selectState(this.returnState);
+        else this.resetSelection();
+        // Back to the district's link, once Grid.js has drawn the table, which
+        // it does a moment later
+        const focus = (tries = 40) => {
+            const link = this.container.querySelector(`a.district-link[href$="#${code}"], a.district-link[href$="/${code}"]`);
+            if (link) link.focus();
+            else if (tries > 0 && !this.selectedDistrict) setTimeout(() => focus(tries - 1), 25);
+        };
+        focus();
     }
 
     /** @override */
     resetSelection() {
         this.selectedDistrict = null;
         super.resetSelection();
-        this.showNational();
+        this.showTable();
     }
 
     setPanel(html) {
         const panel = this.container.querySelector('#state-details');
+        this.table?.destroy();
+        this.table = null;
         panel.innerHTML = html;
         panel.style.display = 'block';
     }
 
     renderDistrict(code) {
         const row = this.districts.find(entry => entry.district === code);
+        const { mission } = this.view;
         const summary = [pluralCount(row.papers, 'paper'), pluralCount(row.citations, 'citation')];
         if (this.metric.id !== 'papers' && this.metric.id !== 'citations') {
             summary.unshift(`${metricLabelHtml(this.metric)}: ${formatMetric(this.metric, row[this.metric.id])}`);
         }
+        const back = this.returnsToState() ? `All ${this.getStateName(this.returnState)} districts` : 'All districts';
 
         this.setPanel(`
-            ${this.districtsByState[row.state].length > 1 ? `
             <button type="button" class="back-btn km-back">
                 <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                All ${escapeHtml(this.getStateName(row.state))} districts
-            </button>` : ''}
+                ${escapeHtml(back)}
+            </button>
             <h2 class="district-title" tabindex="-1">${escapeHtml(districtLabel(code))}</h2>
             <p class="km-district-name">${escapeHtml(districtName(code))}</p>
-            ${this.view.mission ? `<p class="km-only">${escapeHtml(this.view.mission.name)} papers only</p>` : ''}
+            ${mission ? `<p class="km-only">${escapeHtml(mission.name)} papers only</p>` : ''}
             <p class="district-summary-stats">${summary.join(' · ')}</p>
+            ${mission && row.papers > 0 ? `
+            <a class="btn btn-primary km-all-papers" href="#${escapeAttr(papersRoute(mission.id, code))}" target="_blank" rel="noopener">
+                View All ${escapeHtml(districtLabel(code))} ${escapeHtml(mission.name)} Papers
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span>
+            </a>` : ''}
             ${this.renderDetails(row)}
         `);
     }
@@ -249,34 +278,8 @@ export class DistrictExplorer extends StateSelector {
             <li class="km-paper">
                 <a class="km-title" href="${escapeAttr(paperUrl(paper.bibcode))}" target="_blank" rel="noopener noreferrer">${escapeHtml(paper.title)}</a>
                 <p class="km-meta">${paper.year} · <strong>${pluralCount(paper.citations, 'citation')}</strong> · ${formatWeight(paper.weight)}</p>
-                ${paper.local ? this.renderLocalAuthors(paper) : this.renderUnknownAuthors(paper)}
+                ${renderAuthors(paper)}
             </li>
-        `;
-    }
-
-    renderUnknownAuthors({ authorCount, localInstitutions }) {
-        return `
-            <p class="km-empty">${localInstitutions.length ? `Local affiliation: ${escapeHtml(localInstitutions.join('; '))}. ` : ''}The
-            records do not reliably show which of the ${formatCount(authorCount)} authors worked
-            here, so none are named.</p>
-        `;
-    }
-
-    renderLocalAuthors({ local, localCount, authorCount }) {
-        const all = `Show all ${formatCount(localCount)} local authors`;
-        const shortened = local.some(({ authors }) => authors.length > AUTHORS_SHOWN);
-        return `
-            <p class="km-authors-label">${formatCount(localCount)} of ${pluralCount(authorCount, 'author')} worked here:</p>
-            <ul class="km-hosts">${local.map(({ institution, authors }) => {
-                const rest = authors.slice(AUTHORS_SHOWN);
-                return `
-                <li>
-                    <span class="km-host">${institution ? escapeHtml(institution) : 'Institution not named'}</span>
-                    <span class="km-names">${nameList(authors.slice(0, AUTHORS_SHOWN))}${rest.length ? `<span class="km-more"> and ${formatCount(rest.length)} more</span><span class="km-rest">, ${nameList(rest)}</span>` : ''}</span>
-                </li>`;
-            }).join('')}
-            </ul>
-            ${shortened ? `<button type="button" class="desc-toggle" aria-expanded="false" data-label="${all}">${all}</button>` : ''}
         `;
     }
 }

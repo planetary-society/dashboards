@@ -7,7 +7,9 @@
  * sidebar and table read one object whichever it is.
  *
  * Routes: #maps (default) · #data · #about · bare district codes (#MD-04) ·
- * #mission/kepler · #mission/kepler/MD-04
+ * #mission/kepler · #mission/kepler/MD-04 · #mission/kepler/districts/MD-04,
+ * the bibliography of one mission in one district, which a district's panel
+ * opens in a new tab
  */
 
 import { DATA_URLS, STATE_NAMES } from '../../shared/js/constants.js';
@@ -22,13 +24,13 @@ import {
 import { ValueBox } from '../../shared/js/components/value-box.js';
 import { CardTabs, TabNavigation } from '../../shared/js/components/tabs.js';
 import { HashRouter } from '../../shared/js/components/hash-router.js';
-import { DataTable } from '../../shared/js/components/data-table.js';
 import {
     METRICS,
     buildRoute,
     createKnowledgeValueBoxes,
     districtEntry,
     districtLabel,
+    districtPapers,
     districtsToCsv,
     formatAsOf,
     formatMetric,
@@ -46,8 +48,12 @@ import {
 import { MetricMap } from './metric-map.js';
 import { DistrictExplorer } from './district-explorer.js';
 import { MissionExplorer } from './mission-explorer.js';
+import { KnowledgeTable } from './knowledge-table.js';
+import { PapersPage } from './papers-page.js';
 
 const TABS = { maps: 'summary-tab', data: 'data-tab', about: 'about-tab' };
+/** The bibliography's section, which no page tab names */
+const PAPERS_PAGE = 'papers-page';
 const MISSION_PAPERS_LISTED = 5;
 
 class KnowledgeMapDashboard {
@@ -59,6 +65,9 @@ class KnowledgeMapDashboard {
         this.missionViews = new Map(); // Mission id → promise of its view
         this.mission = null; // The mission chosen, whose view may still be loading
         this.tableView = null; // The view the Raw Data table shows
+        this.papersOpen = null; // Whether the bibliography replaces the tabs
+        this.papersRequest = 0; // Counts bibliography requests; a stale one is dropped
+        this.baseTitle = document.title;
 
         // Components
         this.map = null;
@@ -66,6 +75,7 @@ class KnowledgeMapDashboard {
         this.missionExplorer = null;
         this.pageTabs = null;
         this.exploreTabs = null;
+        this.papersPage = null;
         this.router = null;
     }
 
@@ -75,6 +85,7 @@ class KnowledgeMapDashboard {
     async init() {
         let mapReady;
         try {
+            this.papersPage = new PapersPage(PAPERS_PAGE);
             this.initTabs();
             this.initMetricTabs();
 
@@ -156,6 +167,11 @@ class KnowledgeMapDashboard {
      */
     handleRoute(route) {
         const { tab, mission, district } = parseRoute(route);
+        this.setPapersPageOpen(tab === 'papers');
+        if (tab === 'papers') {
+            this.showPapers(mission, district);
+            return;
+        }
 
         // Data and About leave the map as it was, to come back to
         if (tab === 'maps' && this.districtExplorer) {
@@ -172,6 +188,62 @@ class KnowledgeMapDashboard {
         }
         if (this.pageTabs.getCurrentTab() !== TABS[tab]) this.pageTabs.activateTab(TABS[tab]);
         else if (tab === 'data') this.ensureTableRendered();
+    }
+
+    /**
+     * Put the bibliography in place of the tabs and their sections, as the
+     * Cancellations Tracker shows a district, or put them back
+     */
+    setPapersPageOpen(open) {
+        if (open === this.papersOpen) return;
+        this.papersOpen = open;
+        document.getElementById('page-tabs').hidden = open;
+        for (const id of Object.values(TABS)) {
+            document.getElementById(id).classList.toggle('active', !open && id === this.pageTabs.getCurrentTab());
+        }
+        document.getElementById(PAPERS_PAGE).classList.toggle('active', open);
+        if (open) window.scrollTo(0, 0);
+        else document.title = this.baseTitle;
+    }
+
+    /**
+     * List every paper of a mission with an author in a district
+     * @param {string} missionId
+     * @param {string} code - District code (e.g. 'NV-02')
+     */
+    async showPapers(missionId, code) {
+        const request = ++this.papersRequest;
+        // The route is read again once the data have loaded
+        if (!this.metadata || !this.national) {
+            this.papersPage.showLoading();
+            return;
+        }
+        const mission = this.metadata.missions.find(({ id }) => id === missionId);
+        const row = this.national.rows.find(entry => entry.district === code);
+        if (!mission || !row) {
+            this.papersPage.showLoading();
+            this.papersPage.showMessage('This map has no such mission or district.');
+            return;
+        }
+        document.title = `${districtLabel(code)} ${mission.name} Papers | ${this.baseTitle}`;
+        this.papersPage.showLoading(mission, code);
+        try {
+            const view = await this.missionView(mission);
+            if (request !== this.papersRequest) return;
+            const { geoid, citations } = view.rows.find(entry => entry.district === code);
+            this.papersPage.show({
+                mission,
+                code,
+                papers: districtPapers(view.papers, geoid),
+                citations,
+                asOf: this.metadata.lastUpdated
+            });
+        } catch (error) {
+            console.error(`Could not load ${missionId}:`, error);
+            if (request === this.papersRequest) {
+                this.papersPage.showMessage('These papers could not be loaded. Please try refreshing the page.');
+            }
+        }
     }
 
     // --- Map and measures ---------------------------------------------------
@@ -264,6 +336,7 @@ class KnowledgeMapDashboard {
                 this.syncRoute();
             },
             onReset: () => {
+                this.map.clearHighlight();
                 this.map.resetZoom();
                 this.syncRoute();
             }
@@ -302,14 +375,12 @@ class KnowledgeMapDashboard {
         this.missionExplorer.showLoading(mission);
         this.syncRoute();
 
-        if (!this.missionViews.has(id)) this.missionViews.set(id, this.loadMission(mission));
         try {
-            const view = await this.missionViews.get(id);
+            const view = await this.missionView(mission);
             // Another choice may have been made while this one loaded
             if (this.mission === mission) this.setView(view);
         } catch (error) {
             console.error(`Could not load ${id}:`, error);
-            this.missionViews.delete(id);
             if (this.mission !== mission) return;
             this.resetMission();
             this.missionExplorer.showError(mission);
@@ -322,6 +393,20 @@ class KnowledgeMapDashboard {
         this.missionExplorer.showNone();
         this.setView(this.national);
         this.syncRoute();
+    }
+
+    /**
+     * A mission's view, loaded once; a failed load is tried again next time
+     * @param {Object} mission - Entry of metadata.json's `missions`
+     * @returns {Promise<Object>}
+     */
+    missionView(mission) {
+        if (!this.missionViews.has(mission.id)) {
+            const loading = this.loadMission(mission);
+            loading.catch(() => this.missionViews.delete(mission.id));
+            this.missionViews.set(mission.id, loading);
+        }
+        return this.missionViews.get(mission.id);
     }
 
     /**
@@ -345,6 +430,7 @@ class KnowledgeMapDashboard {
         const entries = new Map();
         return {
             mission,
+            papers,
             rows: measureDistricts(this.national.rows, byDistrict, fields, lastUpdated, mission.division),
             details: geoid => {
                 if (!entries.has(geoid)) {
@@ -409,11 +495,12 @@ class KnowledgeMapDashboard {
             { name: 'State', id: 'state' },
             ...METRICS.map(metric => ({
                 name: gridjs.html(metricLabelHtml(metric)),
+                text: metric.label,
                 id: metric.id,
                 formatter: value => formatMetric(metric, value)
             }))
         ];
-        new DataTable('district-table', { pageSize: 20, search: true }).render(
+        new KnowledgeTable('district-table', { pageSize: 20, search: true }).render(
             columns,
             [...rows]
                 .sort((a, b) => b[METRICS[0].id] - a[METRICS[0].id])

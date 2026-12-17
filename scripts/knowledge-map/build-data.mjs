@@ -101,7 +101,7 @@ export function readFields(divisions) {
  * @param {{header: Object, places: Map}} input.located - parsePlaces() output
  * @param {Set<string>} input.boundaries - GEOIDs in the Congress's boundary file
  */
-export function buildData({ index, divisions, asOf, published, located, boundaries }) {
+export function buildData({ index, divisions, asOf, published, located, boundaries, failed = new Set() }) {
     const fields = readFields(divisions);
     const { header, places } = located;
 
@@ -161,6 +161,7 @@ export function buildData({ index, divisions, asOf, published, located, boundari
         .map(([geoid, list]) => [geoid, districtFile(geoid, list)]));
 
     const all = [...papers.values()];
+    const usPapers = all.filter(paper => paper.places.length);
     const citations = Object.fromEntries(all
         .filter(paper => paper.places.length)
         .sort((a, b) => (a.bibcode < b.bibcode ? -1 : 1))
@@ -169,14 +170,19 @@ export function buildData({ index, divisions, asOf, published, located, boundari
         lastUpdated: asOf,
         congress: header.congress,
         papers: all.length,
-        papersWithUsAuthors: all.filter(paper => paper.places.length).length,
+        papersWithUsAuthors: usPapers.length,
+        citationsWithUsAuthors: usPapers.reduce((sum, paper) => sum + paper.citations, 0),
         papersWithoutAffiliations: header.papersWithoutAffiliations,
+        // The commit of the code that located the authors (science-mission-citations)
+        locatedWith: header.code ?? null,
         // New in Science Mission Impact since the authors were last located
         papersNotYetLocated: all.filter(paper => !places.has(paper.bibcode)).length,
         fields,
         missions: index.map(({ id, name, fullName, division, launchYear }) => ({
             id, name, fullName, division, launchYear,
-            papers: published.get(id)?.columns.bibcode.length ?? 0
+            papers: published.get(id)?.columns.bibcode.length ?? 0,
+            // Lost before returning science, so Science Mission Impact searched for no papers
+            ...(failed.has(id) ? { failed: true } : {})
         }))
     };
     return { metadata, csv: districtsToCsv(rows), details, missions, districts: districtFiles, citations };
@@ -248,7 +254,10 @@ export function build() {
             .map(([id, path]) => [id, readJson(path)])),
         located,
         boundaries: new Set(readJson(join(ROOT, `docs/data/${congress}-us_congressional_districts.geojson`))
-            .features.map(feature => feature.properties.GEOID))
+            .features.map(feature => feature.properties.GEOID)),
+        failed: new Set(index
+            .filter(({ id }) => readJson(join(GENERATED, 'missions', `${id}.json`)).meta?.failed)
+            .map(({ id }) => id))
     });
 
     for (const folder of ['missions', 'districts']) {

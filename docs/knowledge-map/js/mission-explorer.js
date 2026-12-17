@@ -14,6 +14,7 @@ import {
     formatMetric,
     formatWeight,
     metricLabelHtml,
+    noPapersText,
     paperUrl,
     topDistricts
 } from './knowledge-data.js';
@@ -173,7 +174,7 @@ export class MissionExplorer {
             <h2 class="district-title">${escapeHtml(mission.name)}</h2>
             <p class="km-district-name">${mission.fullName === mission.name ? '' : `${escapeHtml(mission.fullName)}<br>`}${escapeHtml(division)}, launched in ${mission.launchYear}</p>
             ${totals.papers === 0 ? `
-            <p class="km-empty">No qualifying refereed papers are associated with this mission.</p>` : `
+            <p class="km-empty">${escapeHtml(noPapersText(mission))}</p>` : `
             <section aria-labelledby="km-mission-measures">
                 <h3 id="km-mission-measures" class="km-subhead">Citation metrics</h3>
                 <dl class="km-measures">${METRICS.map(entry => `
@@ -187,7 +188,7 @@ export class MissionExplorer {
                 <ol class="km-papers">${view.topPapers.map(paper => this.renderPaper(paper)).join('')}</ol>
                 <p class="km-source">Lifetime citations by refereed papers, as of ${formatAsOf(this.options.asOf)}.</p>
             </section>`}
-            <p class="km-more-link"><a href="../science-mission-impact/${mission.division}/${escapeAttr(mission.id)}/">More about ${escapeHtml(mission.name)}’s cost and research</a></p>
+            <p class="km-more-link"><a href="../science-mission-impact/${mission.division}/${escapeAttr(mission.id)}/lifetime/">More about ${escapeHtml(mission.name)}’s cost and research</a></p>
         `);
     }
 

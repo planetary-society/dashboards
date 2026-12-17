@@ -22,6 +22,7 @@ import {
     measurePapers,
     missionCounts,
     missionPapers,
+    noPapersText,
     paperUrl,
     papersByDistrict,
     papersRoute,
@@ -184,6 +185,14 @@ test('a district\'s bibliography holds every paper it counts, in any of three or
     assert.deepEqual(sortPapers(ties, 'cited').map(({ bibcode }) => bibcode), ['2010D', '2010A']);
 });
 
+test('a mission with no papers says why', () => {
+    assert.equal(noPapersText({ name: 'Kepler', papers: 4609 }), '');
+    assert.equal(noPapersText({ name: 'Glory', papers: 0, failed: true }),
+        'Glory was lost before it returned science and produced no publications.');
+    assert.equal(noPapersText({ name: 'GeneSat', papers: 0 }),
+        'Science Mission Impact found no peer-reviewed publications from GeneSat.');
+});
+
 test('a bibliography entry names its first author, month and DOI', () => {
     assert.equal(formatPubdate({ pubdate: '2004-12-00', year: 2004 }), 'December 2004');
     assert.equal(formatPubdate({ pubdate: '2004-00-00', year: 2004 }), '2004');
@@ -228,8 +237,14 @@ test('the boxes count voting districts only, and topDistricts leaves out empty o
         { geoid: '5600', ...measures({ papers: 0 }) },
         { geoid: '1198', ...measures({ papers: 9 }) }
     ]);
-    const boxes = createKnowledgeValueBoxes(rows, 17, { title: 'missions', value: '2', icon: 'x' });
-    assert.deepEqual(boxes.map(box => box.value), ['17', '2', '2 of 435', '0%']);
+    const boxes = createKnowledgeValueBoxes(rows, {
+        first: { title: 'NASA science missions', value: '2' }, usPapers: 17, usCitations: 12345
+    });
+    assert.deepEqual(boxes.map(box => box.value), ['2', '17', '12,345', '2 of 435 (0%)']);
+    assert.deepEqual(boxes.map(box => box.title), [
+        'NASA science missions', 'papers with U.S. authors', 'citations of papers with U.S. authors',
+        'House districts have authors'
+    ]);
     assert.deepEqual(topDistricts(rows, metric('papers')).map(row => row.district), ['DC-98', 'MD-03', 'MD-04']);
 });
 
@@ -334,6 +349,11 @@ test('buildData counts a shared paper once and reports what is not located yet',
     assert.equal(metadata.papersNotYetLocated, 1); // 2026C: never looked for; 2011B was, and is abroad
     assert.equal(metadata.fields.earth.c50, 20);
     assert.deepEqual(metadata.missions.map(({ papers }) => papers), [2, 2, 0]);
+    assert.equal(metadata.citationsWithUsAuthors, 101);
+    assert.equal(metadata.locatedWith, null); // The fixture's header names no code
+    assert.deepEqual(metadata.missions.map(({ failed }) => failed), [undefined, undefined, undefined]);
+    const lost = buildData(input({ failed: new Set(['none']) })).metadata.missions.at(-1);
+    assert.equal(lost.failed, true);
 
     const [row] = processDistrictRows(parseCSV(csv)).filter(entry => entry.district === 'MD-04');
     assert.equal(row.papers, 1);

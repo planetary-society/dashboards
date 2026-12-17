@@ -7,6 +7,11 @@
    MEASURE MENU
    ============================================ */
 
+/* The numbers line up when one box's title runs to two lines */
+#value-boxes .value-box {
+  justify-content: flex-start;
+}
+
 #metric-tabs {
   flex-wrap: wrap;
 }
@@ -39,6 +44,16 @@ sub {
   background: var(--blue-50);
   border-left: 3px solid var(--blue-500);
   border-radius: var(--border-radius-sm);
+}
+
+/* Why a mission has no papers, under "Showing X papers only" */
+.km-filter-note {
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.km-filter-note:empty {
+  display: none;
 }
 
 .km-filter-reset {

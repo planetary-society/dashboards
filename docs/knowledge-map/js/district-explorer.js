@@ -2,8 +2,8 @@
  * Sidebar: every district in a table, then what one of them produced
  *
  * Extends the shared StateSelector, so the menu and map syncing behave as they
- * do on the NASA Science dashboard. Below the menu, a table lists the districts
- * with papers, alphabetically, with the chosen measure to sort by, as the
+ * do on the NASA Science dashboard. Below the menu, a table lists every
+ * district, alphabetically, with the chosen measure to sort by, as the
  * Cancellations Tracker lists its districts; choosing a state narrows it.
  * Each district links to its panel: its three most productive institutions and
  * its five most-cited papers, weighted by field, and a link to all its papers.
@@ -21,6 +21,7 @@ import {
     formatMetric,
     formatWeight,
     metricLabelHtml,
+    noPapersText,
     paperUrl,
     papersRoute
 } from './knowledge-data.js';
@@ -96,8 +97,9 @@ export class DistrictExplorer extends StateSelector {
     }
 
     /**
-     * The districts with papers, alphabetically, in the chosen state if there is
-     * one. Each links to its panel, so it can also be opened in a new tab.
+     * Every district, alphabetically, in the chosen state if there is one; those
+     * with no papers show 0. Each links to its panel, so it can also be opened
+     * in a new tab.
      */
     showTable() {
         this.tableDue = !this.container.offsetWidth;
@@ -107,7 +109,7 @@ export class DistrictExplorer extends StateSelector {
         }
         const { mission } = this.view;
         const rows = this.districts
-            .filter(row => row.papers > 0 && (!this.selectedState || row.state === this.selectedState))
+            .filter(row => !this.selectedState || row.state === this.selectedState)
             .sort((a, b) => (a.district < b.district ? -1 : 1));
         if (rows.length === 0) {
             const where = this.selectedState ? escapeHtml(this.getStateName(this.selectedState)) : 'the United States';
@@ -245,7 +247,8 @@ export class DistrictExplorer extends StateSelector {
     renderDetails(row) {
         const { mission, details } = this.view;
         if (row.papers === 0) {
-            return `<p class="km-empty">No ${mission ? escapeHtml(mission.name) : 'NASA science mission'} paper in this collection lists an author who worked here.</p>`;
+            const none = mission && noPapersText(mission);
+            return `<p class="km-empty">${none ? escapeHtml(none) : `No ${mission ? escapeHtml(mission.name) : 'NASA science mission'} paper lists an author who worked here.`}</p>`;
         }
         if (!details) {
             return '<div class="loading"><div class="loading-spinner"></div></div>';

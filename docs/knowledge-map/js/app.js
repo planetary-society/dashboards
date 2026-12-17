@@ -39,6 +39,7 @@ import {
     measurePapers,
     metricLabelHtml,
     missionPapers,
+    noPapersText,
     packagePaper,
     papersByDistrict,
     parseRoute,
@@ -109,7 +110,13 @@ class KnowledgeMapDashboard {
                 });
 
             const rows = processDistrictRows(parseCSV(await fetchText(this.metricsUrl)));
-            this.national = { mission: null, rows, details: null, usPapers: this.metadata.papersWithUsAuthors };
+            this.national = {
+                mission: null,
+                rows,
+                details: null,
+                usPapers: this.metadata.papersWithUsAuthors,
+                usCitations: this.metadata.citationsWithUsAuthors
+            };
             this.view = this.national;
             this.renderValueBoxes();
             this.fillPageText();
@@ -466,6 +473,7 @@ class KnowledgeMapDashboard {
         }
         const byDistrict = papersByDistrict(papers);
         const entries = new Map();
+        const located = papers.filter(paper => paper.places.length);
         return {
             mission,
             papers,
@@ -476,7 +484,8 @@ class KnowledgeMapDashboard {
                 }
                 return entries.get(geoid);
             },
-            usPapers: papers.filter(paper => paper.places.length).length,
+            usPapers: located.length,
+            usCitations: located.reduce((sum, paper) => sum + paper.citations, 0),
             totals: measurePapers(papers, fields, mission.division),
             topPapers: rankByField(papers, fields)
                 .slice(0, MISSION_PAPERS_LISTED)
@@ -498,9 +507,11 @@ class KnowledgeMapDashboard {
         if (view.mission) this.missionExplorer.show(view, this.metric);
 
         const name = view.mission?.name ?? '';
+        const none = view.mission ? noPapersText(view.mission) : '';
         document.getElementById('mission-filter').hidden = !view.mission;
         document.getElementById('mission-filter-name').textContent = name;
-        this.setTableStatus('');
+        document.getElementById('mission-filter-note').textContent = none;
+        this.setTableStatus(none);
         if (this.pageTabs.getCurrentTab() === TABS.data) this.ensureTableRendered();
     }
 
@@ -540,11 +551,11 @@ class KnowledgeMapDashboard {
     }
 
     renderValueBoxes() {
-        const { mission, rows, usPapers, totals } = this.view;
-        const second = mission
-            ? { title: 'citations, all papers', value: formatCount(totals.citations), icon: 'chat-quote' }
-            : { title: 'NASA science missions', value: formatCount(this.metadata.missions.length), icon: 'rocket-takeoff' };
-        ValueBox.render('value-boxes', createKnowledgeValueBoxes(rows, usPapers, second));
+        const { mission, rows, usPapers, usCitations, totals } = this.view;
+        const first = mission
+            ? { title: `papers from ${mission.name}`, value: formatCount(totals.papers) }
+            : { title: 'NASA science missions', value: formatCount(this.metadata.missions.length) };
+        ValueBox.render('value-boxes', createKnowledgeValueBoxes(rows, { first, usPapers, usCitations }));
     }
 
     /**

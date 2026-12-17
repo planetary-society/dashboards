@@ -19,6 +19,7 @@ import {
     formatAsOf,
     formatPubdate,
     missionCounts,
+    noPapersText,
     paperUrl,
     sortPapers
 } from './knowledge-data.js';
@@ -92,9 +93,10 @@ export class PapersPage {
         this.fillMissionMenu();
 
         const whose = mission ? escapeHtml(mission.name) : 'NASA science mission';
+        const none = mission && noPapersText(mission);
         this.summary.innerHTML = papers.length
             ? `${pluralCount(papers.length, 'paper')} · ${pluralCount(citations, 'citation')}`
-            : `No ${whose} paper lists an author who worked in this district.`;
+            : none ? escapeHtml(none) : `No ${whose} paper lists an author who worked in this district.`;
         this.source.hidden = papers.length === 0;
         this.source.textContent = 'Each paper lists at least one author who worked in the district'
             + `${mission ? '' : '. A paper from several missions is listed once'}. `

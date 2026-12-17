@@ -480,22 +480,36 @@ export function districtReach(districts) {
 /**
  * Value box configurations for ValueBox.render()
  * @param {Array<Object>} districts - Rows being mapped
- * @param {number} usPapers - Papers with an author in the United States
- * @param {Object} second - The second box: { title, value, icon }
+ * @param {Object} counts
+ * @param {Object} counts.first - The first box, the view's scope: { title, value }
+ * @param {number} counts.usPapers - Papers with an author in the United States
+ * @param {number} counts.usCitations - Those papers' citations
  */
-export function createKnowledgeValueBoxes(districts, usPapers, second) {
+export function createKnowledgeValueBoxes(districts, { first, usPapers, usCitations }) {
     const { reached, percent } = districtReach(districts);
     return [
-        { title: 'papers with U.S. authors', value: formatCount(usPapers), icon: 'journal-text', type: 'value' },
-        { type: 'recipients', ...second },
+        { icon: 'rocket-takeoff', ...first, type: 'value' },
+        { title: 'papers with U.S. authors', value: formatCount(usPapers), icon: 'journal-text', type: 'recipients' },
+        { title: 'citations of papers with U.S. authors', value: formatCount(usCitations), icon: 'chat-quote', type: 'districts' },
         {
             title: 'House districts have authors',
-            value: `${formatCount(reached)} of ${VOTING_DISTRICTS}`,
+            value: `${formatCount(reached)} of ${VOTING_DISTRICTS} (${percent}%)`,
             icon: 'geo-alt',
-            type: 'districts'
-        },
-        { title: 'of House districts represented', value: `${percent}%`, icon: 'pie-chart', type: 'contracts' }
+            type: 'contracts'
+        }
     ];
+}
+
+/**
+ * Why a mission has no papers to map, as Science Mission Impact records it
+ * @param {Object} mission - Entry of metadata.json's `missions`
+ * @returns {string} A sentence, or '' for a mission with papers
+ */
+export function noPapersText({ name, papers, failed }) {
+    if (papers > 0) return '';
+    return failed
+        ? `${name} was lost before it returned science and produced no publications.`
+        : `Science Mission Impact found no peer-reviewed publications from ${name}.`;
 }
 
 // --- Addresses --------------------------------------------------------------

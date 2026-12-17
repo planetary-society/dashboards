@@ -97,9 +97,9 @@ test('measurePapers follows the published definitions', () => {
     assert.equal(measurePapers([paper('2021A', 3)], FIELDS, '2020-12-14').m_index, 1);
 });
 
-test('a paper of two divisions: mean median in N50, highest median in the ranking', () => {
+test('a paper of two divisions: highest median in N50 and in the ranking', () => {
     const shared = paper('2010X', 60, ['astrophysics', 'earth']);
-    assert.equal(measurePapers([shared], FIELDS, '2020-12-14').n50, 1 + 60 / 15);
+    assert.equal(measurePapers([shared], FIELDS, '2020-12-14').n50, 1 + 60 / 20);
     assert.equal(measurePapers([shared], FIELDS, '2020-12-14').i_c90, 1); // Top 10% in Earth science
     assert.equal(fieldWeight(shared, FIELDS), 3); // 60 ÷ 20, not 60 ÷ 10
 
@@ -170,7 +170,7 @@ test('processDistrictRows reads what districtsToCsv writes', () => {
     assert.deepEqual(rows.map(row => row.district), ['MD-04', 'DC-98']);
     assert.equal(rows[0].n50, 4.5);
     assert.deepEqual(processDistrictRows(parseCSV(districtsToCsv(rows))), rows);
-    assert.match(districtsToCsv(rows), /^2404,MD-04,Maryland,4\.5,3,/m);
+    assert.match(districtsToCsv(rows), /^2404,MD-04,Maryland,3,0,4\.5,/m);
 });
 
 test('the boxes count voting districts only, and topDistricts leaves out empty ones', () => {

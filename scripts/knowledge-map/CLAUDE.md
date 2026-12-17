@@ -46,7 +46,7 @@ The shared components are extended, not edited.
 
 ### Rules to keep
 
-- Field weight is citations ÷ the division's lifetime c50. A paper from several divisions uses the highest c50 in the ranking, and the mean in N50. With a mission chosen, its measures use its own division's cutoffs.
+- Field weight is citations ÷ the division's lifetime c50. A paper from several divisions uses the highest c50, both in the ranking and in N50. With a mission chosen, its measures use its own division's cutoffs.
 - Authors are named only where ADS and OpenAlex do not contradict each other. `null` authors mean the records do not show who worked there, and the panel says so. An empty list means nobody there was confirmed: the paper counts but is not listed.
 - Some authors print a home address. The source never passes a street address on; keep it that way.
 - Keep the page's About tab in step with all of this.

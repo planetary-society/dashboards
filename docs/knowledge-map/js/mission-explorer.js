@@ -13,6 +13,7 @@ import {
     formatAsOf,
     formatMetric,
     formatWeight,
+    metricLabelHtml,
     paperUrl,
     topDistricts
 } from './knowledge-data.js';
@@ -176,7 +177,7 @@ export class MissionExplorer {
             <section aria-labelledby="km-mission-measures">
                 <h3 id="km-mission-measures" class="km-subhead">Citation metrics</h3>
                 <dl class="km-measures">${METRICS.map(entry => `
-                    <div><dt>${escapeHtml(entry.label)}</dt><dd>${formatMetric(entry, totals[entry.id])}</dd></div>`).join('')}
+                    <div><dt>${metricLabelHtml(entry)}</dt><dd>${formatMetric(entry, totals[entry.id])}</dd></div>`).join('')}
                 </dl>
                 <p class="km-source">All ${pluralCount(totals.papers, 'paper')}, ${formatCount(usPapers)} of them with an author in the United States.</p>
             </section>
@@ -199,7 +200,7 @@ export class MissionExplorer {
         const highest = topDistricts(rows, metric);
         return `
             <section aria-labelledby="km-mission-districts">
-                <h3 id="km-mission-districts" class="km-subhead">${escapeHtml(metric.label)}: highest districts</h3>
+                <h3 id="km-mission-districts" class="km-subhead">${metricLabelHtml(metric)}: highest districts</h3>
                 ${highest.length ? `
                 <div class="district-list km-list">${highest.map(row => `
                     <div class="district-item" data-district="${escapeAttr(row.district)}" role="button" tabindex="0">

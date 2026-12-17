@@ -14,7 +14,7 @@
  */
 
 import { FIPS_STATE_MAP, NON_STATE_CODES, STATE_NAMES } from '../../shared/js/constants.js';
-import { formatCount, formatDate } from '../../shared/js/utils.js';
+import { escapeHtml, formatCount, formatDate } from '../../shared/js/utils.js';
 
 /** House districts with a voting member; DC and the territories have delegates. */
 export const VOTING_DISTRICTS = 435;
@@ -22,21 +22,20 @@ export const VOTING_DISTRICTS = 435;
 const TOP_INSTITUTIONS = 3;
 const TOP_PAPERS = 5;
 
-/** Light to dark blues: the NASA Science map's steps, from its second on. */
-const STEP_COLORS = ['#deebf7', '#9ecae1', '#6baed6', '#4292c6', '#2171b5', '#084594'];
+/**
+ * Light to dark greens (ColorBrewer Greens), so this map does not look like the
+ * blue spending and science maps; the steps match theirs in lightness.
+ */
+const STEP_COLORS = ['#e5f5e0', '#a1d99b', '#74c476', '#41ab5d', '#238b45', '#005a32'];
 
 /**
- * The map's measures, in menu order; `id` is the CSV column. `breaks` are the
- * lower bounds of the second and later color steps with every mission shown.
- * They are roughly logarithmic, because a few districts hold most of the papers.
+ * The map's measures, in menu order, the first shown first; `id` is the CSV
+ * column. `label` is plain text, `html` its markup where they differ, and
+ * `note` returns markup. `breaks` are the lower bounds of the second and later
+ * color steps with every mission shown. They are roughly logarithmic, because a
+ * few districts hold most of the papers.
  */
 export const METRICS = [
-    {
-        id: 'n50',
-        label: 'N50',
-        breaks: [10, 100, 1000, 10000, 30000],
-        note: () => 'N50 = papers + (refereed citations ÷ the median for papers in their NASA division). It counts both output and influence.'
-    },
     {
         id: 'papers',
         label: 'Papers',
@@ -48,6 +47,13 @@ export const METRICS = [
         label: 'Citations',
         breaks: [100, 1000, 10000, 100000, 500000],
         note: () => 'Lifetime citations of the district’s papers by other refereed papers.'
+    },
+    {
+        id: 'n50',
+        label: 'N50',
+        html: 'N<sub>50</sub>',
+        breaks: [10, 100, 1000, 10000, 30000],
+        note: () => 'N<sub>50</sub> = papers + (refereed citations ÷ the median for papers in their NASA division). It counts both output and influence.'
     },
     {
         id: 'i_c90',
@@ -72,9 +78,14 @@ export const METRICS = [
         label: 'm-index',
         breaks: [0.25, 0.5, 1, 2, 4],
         digits: 2,
-        note: asOf => `The district’s h-index ÷ the years from its first paper through ${asOf.slice(0, 4)}.`
+        note: asOf => `The district’s h-index ÷ the years from its first paper through ${escapeHtml(asOf.slice(0, 4))}.`
     }
 ];
+
+/** A measure's name as markup: N<sub>50</sub> for N50 */
+export function metricLabelHtml(metric) {
+    return metric.html ?? escapeHtml(metric.label);
+}
 
 /** N50 and the m-index are continuous; the other measures are whole numbers. */
 const isCount = metric => metric.id !== 'n50' && metric.id !== 'm_index';
@@ -87,8 +98,9 @@ const isCount = metric => metric.id !== 'n50' && metric.id !== 'm_index';
  * @param {Object} fields - metadata.json's `fields`: division → { c50, c90, c99 }
  * @param {string} asOf - ISO date of the citation counts
  * @param {string} [division] - The chosen mission's division, whose cutoffs then
- *   hold for all its papers. Without one, a paper of several divisions uses the
- *   mean of their medians in N50, and is a top paper if it is in any of them.
+ *   hold for all its papers. Without one, a paper of several divisions is held
+ *   to the highest of their medians in N50, as in fieldWeight(), and is a top
+ *   paper if it is in any of them.
  * @returns {Object} Measure id → value
  */
 export function measurePapers(papers, fields, asOf, division = null) {
@@ -98,7 +110,7 @@ export function measurePapers(papers, fields, asOf, division = null) {
     let first = Infinity;
     for (const { bibcode, citations, divisions } of papers) {
         const cutoffs = (division ? [division] : divisions).map(slug => fields[slug]);
-        const median = cutoffs.reduce((sum, { c50 }) => sum + c50, 0) / cutoffs.length;
+        const median = Math.max(...cutoffs.map(({ c50 }) => c50));
         total.n50 += 1 + citations / median;
         total.citations += citations;
         total.i_c90 += cutoffs.some(({ c90 }) => citations >= c90) ? 1 : 0;

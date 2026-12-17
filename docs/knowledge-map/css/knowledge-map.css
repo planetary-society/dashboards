@@ -11,6 +11,12 @@
   flex-wrap: wrap;
 }
 
+/* The subscript in N50 must not make its line taller than its neighbors'
+   (this file loads on this page only) */
+sub {
+  line-height: 0;
+}
+
 .km-note {
   margin: 0;
   padding: var(--space-3) var(--space-4) 0;

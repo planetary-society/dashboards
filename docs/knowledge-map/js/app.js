@@ -34,6 +34,7 @@ import {
     formatMetric,
     measureDistricts,
     measurePapers,
+    metricLabelHtml,
     missionPapers,
     packagePaper,
     papersByDistrict,
@@ -180,7 +181,7 @@ class KnowledgeMapDashboard {
      */
     initMetricTabs() {
         document.getElementById('metric-tabs').innerHTML = METRICS.map((metric, i) => `
-            <button type="button" class="card-tab${i === 0 ? ' active' : ''}" data-tab="${metric.id}">${escapeHtml(metric.label)}</button>
+            <button type="button" class="card-tab${i === 0 ? ' active' : ''}" data-tab="${metric.id}">${metricLabelHtml(metric)}</button>
         `).join('');
 
         new CardTabs('metric-tabs', {
@@ -199,7 +200,7 @@ class KnowledgeMapDashboard {
      */
     renderMetricNote() {
         if (!this.metadata) return;
-        document.getElementById('metric-note').textContent =
+        document.getElementById('metric-note').innerHTML =
             this.metric.note(this.metadata.lastUpdated);
     }
 
@@ -234,7 +235,7 @@ class KnowledgeMapDashboard {
             values[row.geoid] = value;
             hoverInfo[row.geoid] = `
                 <b>${escapeHtml(districtLabel(row.district))}</b>${mission}<br>
-                ${escapeHtml(metric.label)}: ${value > 0 ? formatMetric(metric, value) : 'None'}
+                ${metricLabelHtml(metric)}: ${value > 0 ? formatMetric(metric, value) : 'None'}
             `;
         }
         // One mission's numbers would all fall in the lightest of the usual steps
@@ -407,7 +408,7 @@ class KnowledgeMapDashboard {
             },
             { name: 'State', id: 'state' },
             ...METRICS.map(metric => ({
-                name: metric.label,
+                name: gridjs.html(metricLabelHtml(metric)),
                 id: metric.id,
                 formatter: value => formatMetric(metric, value)
             }))
@@ -415,7 +416,7 @@ class KnowledgeMapDashboard {
         new DataTable('district-table', { pageSize: 20, search: true }).render(
             columns,
             [...rows]
-                .sort((a, b) => b.n50 - a.n50)
+                .sort((a, b) => b[METRICS[0].id] - a[METRICS[0].id])
                 .map(row => [row.district, STATE_NAMES[row.state], ...METRICS.map(({ id }) => row[id])])
         );
 

@@ -17,6 +17,7 @@ import {
     formatAsOf,
     formatMetric,
     formatWeight,
+    metricLabelHtml,
     paperUrl,
     topDistricts
 } from './knowledge-data.js';
@@ -84,10 +85,10 @@ export class DistrictExplorer extends StateSelector {
         this.refresh();
     }
 
-    /** "Papers: ten highest districts (Kepler)" */
+    /** Markup for "Papers: ten highest districts (Kepler)" */
     heading(text) {
         const { mission } = this.view;
-        return `${this.metric.label}: ${text}${mission ? ` (${mission.name})` : ''}`;
+        return `${metricLabelHtml(this.metric)}: ${escapeHtml(text)}${mission ? ` (${escapeHtml(mission.name)})` : ''}`;
     }
 
     /** Redraw the open view in place */
@@ -119,7 +120,7 @@ export class DistrictExplorer extends StateSelector {
 
     renderList(heading, rows) {
         this.setPanel(`
-            <h2 class="km-subhead">${escapeHtml(heading)}</h2>
+            <h2 class="km-subhead">${heading}</h2>
             ${rows.length ? `<div class="district-list km-list">${rows.map(row => this.renderDistrictItem(row)).join('')}</div>` : '<p class="km-empty">None.</p>'}
         `);
     }
@@ -195,7 +196,7 @@ export class DistrictExplorer extends StateSelector {
         const row = this.districts.find(entry => entry.district === code);
         const summary = [pluralCount(row.papers, 'paper'), pluralCount(row.citations, 'citation')];
         if (this.metric.id !== 'papers' && this.metric.id !== 'citations') {
-            summary.unshift(`${escapeHtml(this.metric.label)}: ${formatMetric(this.metric, row[this.metric.id])}`);
+            summary.unshift(`${metricLabelHtml(this.metric)}: ${formatMetric(this.metric, row[this.metric.id])}`);
         }
 
         this.setPanel(`

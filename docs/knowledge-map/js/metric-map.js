@@ -7,7 +7,7 @@
 
 import { ChoroplethMap } from '../../shared/js/components/choropleth-map.js';
 import { escapeHtml } from '../../shared/js/utils.js';
-import { colorSteps } from './knowledge-data.js';
+import { colorSteps, metricLabelHtml } from './knowledge-data.js';
 
 const NO_VALUE = '#d4d4d8';
 
@@ -34,6 +34,7 @@ export class MetricMap extends ChoroplethMap {
     setMetric(metric, breaks) {
         this.steppedScale = colorSteps(metric, breaks);
         this.options.legendTitle = metric.label;
+        this.legendTitleHtml = metricLabelHtml(metric);
         this.options.ariaLabel = `Map of NASA science mission research by U.S. congressional district: ${metric.label}`;
         this.svg?.attr('aria-label', this.options.ariaLabel);
     }
@@ -47,7 +48,7 @@ export class MetricMap extends ChoroplethMap {
         this.legendContainer = document.createElement('div');
         this.legendContainer.className = 'map-legend';
         this.legendContainer.innerHTML = `
-            <div class="legend-title">${escapeHtml(this.options.legendTitle)}</div>
+            <div class="legend-title">${this.legendTitleHtml}</div>
             <div class="legend-items">${swatches.map(({ color, label }) => `
                 <div class="legend-item">
                     <span class="legend-color" style="background-color: ${color}"></span>

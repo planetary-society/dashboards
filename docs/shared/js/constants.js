@@ -151,6 +151,10 @@ export const DATA_URLS = {
     // themselves as Science Mission Impact publishes them
     knowledgeMissions: '../data/knowledge-map/missions/',
     missionImpactPapers: '../science-mission-impact/data/papers/',
+    // Folder of <GEOID>.json: every paper with an author in the district, and
+    // the citations of every located paper, kept apart so a refresh rewrites one file
+    knowledgeDistricts: '../data/knowledge-map/districts/',
+    knowledgeCitations: '../data/knowledge-map/citations.json',
     // Member sentiment report index (Day of Action page)
     sentimentManifest: '../data/sentiment/manifest.json'
 };

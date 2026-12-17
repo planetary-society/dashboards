@@ -8,7 +8,8 @@
  *
  * A paper record is
  *   { bibcode, title, year, citations, divisions, authorCount, places }
- * (plus pubdate, firstAuthor and doi on a mission's own records), with `places` a list of [GEOID, institution or null, authors]. `authors` is an
+ * (plus pubdate, firstAuthor and doi on a mission's and a district's own
+ * records, and on a district's the ids of its missions), with `places` a list of [GEOID, institution or null, authors]. `authors` is an
  * array of names; null where the records do not show who worked there, and empty
  * where the authors first placed there turned out to work elsewhere.
  */
@@ -31,7 +32,7 @@ const STEP_COLORS = ['#e5f5e0', '#a1d99b', '#74c476', '#41ab5d', '#238b45', '#00
 /**
  * The map's measures, in menu order, the first shown first; `id` is the CSV
  * column. `label` is plain text, `html` its markup where they differ, and
- * `note` returns markup. `breaks` are the lower bounds of the second and later
+ * `note` is markup. `breaks` are the lower bounds of the second and later
  * color steps with every mission shown. They are roughly logarithmic, because a
  * few districts hold most of the papers.
  */
@@ -40,45 +41,38 @@ export const METRICS = [
         id: 'papers',
         label: 'Papers',
         breaks: [10, 50, 250, 1000, 5000],
-        note: () => 'Papers from NASA science missions with at least one author in the district.'
+        note: 'Papers from NASA science missions with at least one author in the district.'
     },
     {
         id: 'citations',
         label: 'Citations',
         breaks: [100, 1000, 10000, 100000, 500000],
-        note: () => 'Lifetime citations of the district’s papers by other refereed papers.'
+        note: 'Lifetime citations of the district’s papers by other refereed papers.'
     },
     {
         id: 'n50',
         label: 'N50',
         html: 'N<sub>50</sub>',
         breaks: [10, 100, 1000, 10000, 30000],
-        note: () => 'N<sub>50</sub> = papers + (refereed citations ÷ the median for papers in their NASA division). It counts both output and influence.'
+        note: 'N<sub>50</sub> = papers + (refereed citations ÷ the median for papers in their NASA division). It counts both output and influence.'
     },
     {
         id: 'i_c90',
         label: 'Top-10% papers',
         breaks: [3, 10, 50, 250, 1000],
-        note: () => 'Papers with at least as many refereed citations as the paper 10% of the way down their NASA division’s ranking.'
+        note: 'Papers with at least as many refereed citations as the paper 10% of the way down their NASA division’s ranking.'
     },
     {
         id: 'i_c99',
         label: 'Top-1% papers',
         breaks: [2, 5, 20, 50, 150],
-        note: () => 'Papers with at least as many refereed citations as the paper 1% of the way down their NASA division’s ranking.'
+        note: 'Papers with at least as many refereed citations as the paper 1% of the way down their NASA division’s ranking.'
     },
     {
         id: 'h_index',
         label: 'h-index',
         breaks: [5, 20, 50, 100, 200],
-        note: () => 'The most papers (h) in the district with at least h refereed citations each.'
-    },
-    {
-        id: 'm_index',
-        label: 'm-index',
-        breaks: [0.25, 0.5, 1, 2, 4],
-        digits: 2,
-        note: asOf => `The district’s h-index ÷ the years from its first paper through ${escapeHtml(asOf.slice(0, 4))}.`
+        note: 'The most papers (h) in the district with at least h refereed citations each.'
     }
 ];
 
@@ -87,8 +81,8 @@ export function metricLabelHtml(metric) {
     return metric.html ?? escapeHtml(metric.label);
 }
 
-/** N50 and the m-index are continuous; the other measures are whole numbers. */
-const isCount = metric => metric.id !== 'n50' && metric.id !== 'm_index';
+/** N50 is continuous; the other measures are whole numbers. */
+const isCount = metric => metric.id !== 'n50';
 
 // --- Measuring papers -------------------------------------------------------
 
@@ -96,33 +90,27 @@ const isCount = metric => metric.id !== 'n50' && metric.id !== 'm_index';
  * Every measure of one set of distinct papers
  * @param {Array<Object>} papers - Paper records
  * @param {Object} fields - metadata.json's `fields`: division → { c50, c90, c99 }
- * @param {string} asOf - ISO date of the citation counts
  * @param {string} [division] - The chosen mission's division, whose cutoffs then
  *   hold for all its papers. Without one, a paper of several divisions is held
  *   to the highest of their medians in N50, as in fieldWeight(), and is a top
  *   paper if it is in any of them.
  * @returns {Object} Measure id → value
  */
-export function measurePapers(papers, fields, asOf, division = null) {
-    const total = { n50: 0, papers: papers.length, citations: 0, i_c90: 0, i_c99: 0, h_index: 0, m_index: 0 };
+export function measurePapers(papers, fields, division = null) {
+    const total = { n50: 0, papers: papers.length, citations: 0, i_c90: 0, i_c99: 0, h_index: 0 };
     if (papers.length === 0) return total;
 
-    let first = Infinity;
-    for (const { bibcode, citations, divisions } of papers) {
+    for (const { citations, divisions } of papers) {
         const cutoffs = (division ? [division] : divisions).map(slug => fields[slug]);
         const median = Math.max(...cutoffs.map(({ c50 }) => c50));
         total.n50 += 1 + citations / median;
         total.citations += citations;
         total.i_c90 += cutoffs.some(({ c90 }) => citations >= c90) ? 1 : 0;
         total.i_c99 += cutoffs.some(({ c99 }) => citations >= c99) ? 1 : 0;
-        first = Math.min(first, Number(bibcode.slice(0, 4)));
     }
     const ranked = papers.map(paper => paper.citations).sort((a, b) => b - a);
     total.h_index = ranked.filter((citations, i) => citations >= i + 1).length;
-    // A cover date can be next year's, so a first paper is never less than a year old
-    const years = Math.max(Number(asOf.slice(0, 4)) - first + 1, 1);
     total.n50 = Number(total.n50.toFixed(2));
-    total.m_index = Number((total.h_index / years).toFixed(4));
     return total;
 }
 
@@ -244,13 +232,49 @@ export function missionPapers(mission, published, located) {
  * @param {Array<Object>} districts - processDistrictRows() output, for the places
  * @param {Map<string, Array<Object>>} byDistrict - papersByDistrict() output
  */
-export function measureDistricts(districts, byDistrict, fields, asOf, division = null) {
+export function measureDistricts(districts, byDistrict, fields, division = null) {
     return districts.map(({ geoid, state, district }) => ({
         geoid,
         state,
         district,
-        ...measurePapers(byDistrict.get(geoid) ?? [], fields, asOf, division)
+        ...measurePapers(byDistrict.get(geoid) ?? [], fields, division)
     }));
+}
+
+// --- One district, every mission --------------------------------------------
+
+/**
+ * A district's paper records, from the build's district file and citations
+ * @param {Object} file - knowledge-map/districts/<GEOID>.json
+ * @param {Object} citations - knowledge-map/citations.json: bibcode → citations
+ * @returns {Array<Object>} Paper records with `missions` and the district's places
+ */
+export function districtFilePapers({ geoid, institutions, papers }, citations) {
+    return papers.map(([bibcode, title, pubdate, firstAuthor, doi, authorCount, missions, places]) => ({
+        bibcode,
+        title,
+        year: Number((pubdate ?? bibcode).slice(0, 4)),
+        pubdate,
+        firstAuthor,
+        doi,
+        citations: citations[bibcode] ?? 0,
+        authorCount,
+        missions,
+        places: places.map(([index, names]) => [
+            geoid,
+            institutions[index] ?? null,
+            names === null ? null : names.split('; ').filter(Boolean)
+        ])
+    }));
+}
+
+/** How many of the papers each mission has: mission id → count */
+export function missionCounts(papers) {
+    const counts = new Map();
+    for (const { missions } of papers) {
+        for (const id of missions ?? []) counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    return counts;
 }
 
 // --- One mission in one district -------------------------------------------
@@ -271,9 +295,9 @@ export function districtPapers(papers, geoid) {
         const here = paper.places.filter(([id]) => id === geoid);
         if (here.length === 0) return [];
         const known = here.filter(([, , authors]) => authors?.length);
-        const { bibcode, title, year, pubdate, firstAuthor, doi, citations, authorCount } = paper;
+        const { bibcode, title, year, pubdate, firstAuthor, doi, citations, authorCount, missions } = paper;
         return [{
-            bibcode, title, year, pubdate, firstAuthor, doi, citations, authorCount,
+            bibcode, title, year, pubdate, firstAuthor, doi, citations, authorCount, missions: missions ?? null,
             ...packageAuthors(known, here)
         }];
     });
@@ -368,7 +392,7 @@ export function colorSteps(metric, breaks = metric.breaks) {
 
 /** A measure's value as the map, list and table print it */
 export function formatMetric(metric, value) {
-    return metric.digits ? value.toFixed(metric.digits) : formatCount(Math.round(value));
+    return formatCount(Math.round(value));
 }
 
 /** "440× field median"; one decimal below ten */
@@ -422,12 +446,15 @@ export function processDistrictRows(rows) {
         });
 }
 
-/** The district table as CSV text, for the published file and a mission's download */
+/**
+ * The district table as CSV text, for the published file and a mission's
+ * download: alphabetical by district code, as the page lists them
+ */
 export function districtsToCsv(districts) {
     const columns = METRICS.map(({ id }) => id);
     return [
         ['geoid', 'district', 'state', ...columns],
-        ...districts.map(row => [
+        ...[...districts].sort((a, b) => (a.district < b.district ? -1 : 1)).map(row => [
             row.geoid,
             districtLabel(row.district).replace(' At-Large', '-AL'),
             STATE_NAMES[row.state],
@@ -477,14 +504,17 @@ const DISTRICT_CODE_RE = /^[A-Z]{2}-\d{2}$/;
 
 /**
  * Read a hash: `maps`, `data`, `about`, `MD-04`, `mission/kepler`,
- * `mission/kepler/MD-04`, or `mission/kepler/districts/MD-04` for the
- * bibliography of one mission in one district (tab `papers`). Anything else is
- * the plain map.
+ * `mission/kepler/MD-04`, or a district's bibliography (tab `papers`):
+ * `districts/MD-04` for every mission, `mission/kepler/districts/MD-04` for
+ * one. Anything else is the plain map.
  * @returns {{tab: string, mission: string|null, district: string|null}}
  */
 export function parseRoute(route) {
     if (route === 'data' || route === 'about') return { tab: route, mission: null, district: null };
     const parts = route.split('/');
+    if (parts.length === 2 && parts[0] === 'districts' && DISTRICT_CODE_RE.test(parts[1])) {
+        return { tab: 'papers', mission: null, district: parts[1] };
+    }
     if (parts.length === 4 && parts[0] === 'mission' && parts[1] && parts[2] === 'districts'
         && DISTRICT_CODE_RE.test(parts[3])) {
         return { tab: 'papers', mission: parts[1], district: parts[3] };
@@ -499,9 +529,9 @@ export function buildRoute(mission, district) {
     return [...(mission ? ['mission', mission] : []), ...(district ? [district] : [])].join('/') || 'maps';
 }
 
-/** The hash of a mission's bibliography in one district */
+/** The hash of a district's bibliography, of one mission or (null) every one */
 export function papersRoute(mission, district) {
-    return `mission/${mission}/districts/${district}`;
+    return mission ? `mission/${mission}/districts/${district}` : `districts/${district}`;
 }
 
 /** "December 14, 2026"; local midnight keeps the date from shifting west of UTC */

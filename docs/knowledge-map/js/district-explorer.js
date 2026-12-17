@@ -6,9 +6,9 @@
  * with papers, alphabetically, with the chosen measure to sort by, as the
  * Cancellations Tracker lists its districts; choosing a state narrows it.
  * Each district links to its panel: its three most productive institutions and
- * its five most-cited papers, weighted by field. Everything comes from the
- * page's view (see app.js), so with a mission chosen it covers that mission's
- * papers alone, and the panel links to all of them.
+ * its five most-cited papers, weighted by field, and a link to all its papers.
+ * Everything comes from the page's view (see app.js), so with a mission chosen
+ * it covers that mission's papers alone.
  */
 
 import { StateSelector } from '../../shared/js/components/state-selector.js';
@@ -233,9 +233,9 @@ export class DistrictExplorer extends StateSelector {
             <p class="km-district-name">${escapeHtml(districtName(code))}</p>
             ${mission ? `<p class="km-only">${escapeHtml(mission.name)} papers only</p>` : ''}
             <p class="district-summary-stats">${summary.join(' · ')}</p>
-            ${mission && row.papers > 0 ? `
-            <a class="btn btn-primary km-all-papers" href="#${escapeAttr(papersRoute(mission.id, code))}" target="_blank" rel="noopener">
-                View All ${escapeHtml(districtLabel(code))} ${escapeHtml(mission.name)} Papers
+            ${row.papers > 0 ? `
+            <a class="btn btn-primary km-all-papers" href="#${escapeAttr(papersRoute(mission?.id, code))}" target="_blank" rel="noopener">
+                View All ${escapeHtml(districtLabel(code))}${mission ? ` ${escapeHtml(mission.name)}` : ''} Papers
                 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span>
             </a>` : ''}
             ${this.renderDetails(row)}

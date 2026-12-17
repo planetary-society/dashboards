@@ -269,6 +269,31 @@ sub {
   margin: 0;
 }
 
+.km-papers-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+#papers-mission {
+  max-width: min(320px, 70vw);
+}
+
+.km-more-papers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+
+.km-more-papers p {
+  margin: 0;
+}
+
 .km-sort {
   display: inline-flex;
   align-items: center;
@@ -278,6 +303,7 @@ sub {
 }
 
 .km-sort select {
+  max-width: 100%;
   min-height: 36px;
   padding: var(--space-1) var(--space-2);
   color: var(--gray-800);
@@ -312,6 +338,30 @@ sub {
 
 .km-table-row .card-body {
   max-height: none;
+}
+
+/* The heading, with the mission menu beside it */
+.km-table-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.km-table-header .km-sort {
+  font-weight: var(--font-weight-medium);
+}
+
+.km-table-header select {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-normal);
+}
+
+.km-table-status {
+  margin: 0 0 var(--space-3);
 }
 
 @media (max-width: 768px) {

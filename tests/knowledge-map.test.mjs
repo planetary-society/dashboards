@@ -9,6 +9,7 @@ import {
     colorSteps,
     createKnowledgeValueBoxes,
     districtEntry,
+    districtFilePapers,
     districtLabel,
     districtName,
     districtPapers,
@@ -19,6 +20,7 @@ import {
     formatPubdate,
     formatWeight,
     measurePapers,
+    missionCounts,
     missionPapers,
     paperUrl,
     papersByDistrict,
@@ -53,7 +55,6 @@ test('color steps put every value in the step whose label holds it', () => {
     assert.equal(colorOf('papers', 18435), '5K+');
     assert.equal(colorOf('i_c99', 1), '1');
     assert.equal(colorOf('n50', 99.9), '10 to 100');
-    assert.equal(colorOf('m_index', 8.2), '4+');
     for (const entry of METRICS) {
         const steps = colorSteps(entry);
         assert.equal(steps.length, 6);
@@ -81,7 +82,6 @@ test('a mission gets up to six steps of round numbers that cover its own range',
 
 test('numbers print as the page shows them', () => {
     assert.equal(formatMetric(metric('n50'), 87543.04), '87,543');
-    assert.equal(formatMetric(metric('m_index'), 8.1957), '8.20');
     assert.equal(formatWeight(440.14), '440× field median');
     assert.equal(formatWeight(0.07), '0.1× field median');
 });
@@ -90,28 +90,26 @@ test('numbers print as the page shows them', () => {
 
 test('measurePapers follows the published definitions', () => {
     const papers = [paper('2001A', 400), paper('2005B', 100), paper('2010C', 2), paper('2010D', 0)];
-    const total = measurePapers(papers, FIELDS, '2020-12-14');
+    const total = measurePapers(papers, FIELDS);
     assert.equal(total.papers, 4);
     assert.equal(total.citations, 502);
     assert.equal(total.n50, 4 + 502 / 20);
     assert.equal(total.i_c90, 2);
     assert.equal(total.i_c99, 1);
     assert.equal(total.h_index, 2);
-    assert.equal(total.m_index, 0.1); // 2 over the 20 years 2001 to 2020
-    assert.equal(measurePapers([], FIELDS, '2020-12-14').m_index, 0);
-    // A cover date next year counts as one year, not none
-    assert.equal(measurePapers([paper('2021A', 3)], FIELDS, '2020-12-14').m_index, 1);
+    assert.deepEqual(Object.keys(total).sort(), METRICS.map(({ id }) => id).sort());
+    assert.equal(measurePapers([], FIELDS).h_index, 0);
 });
 
 test('a paper of two divisions: highest median in N50 and in the ranking', () => {
     const shared = paper('2010X', 60, ['astrophysics', 'earth']);
-    assert.equal(measurePapers([shared], FIELDS, '2020-12-14').n50, 1 + 60 / 20);
-    assert.equal(measurePapers([shared], FIELDS, '2020-12-14').i_c90, 1); // Top 10% in Earth science
+    assert.equal(measurePapers([shared], FIELDS).n50, 1 + 60 / 20);
+    assert.equal(measurePapers([shared], FIELDS).i_c90, 1); // Top 10% in Earth science
     assert.equal(fieldWeight(shared, FIELDS), 3); // 60 ÷ 20, not 60 ÷ 10
 
     // Within a mission, its own division's cutoffs hold
-    assert.equal(measurePapers([shared], FIELDS, '2020-12-14', 'earth').n50, 1 + 60 / 10);
-    assert.equal(measurePapers([shared], FIELDS, '2020-12-14', 'astrophysics').i_c90, 0);
+    assert.equal(measurePapers([shared], FIELDS, 'earth').n50, 1 + 60 / 10);
+    assert.equal(measurePapers([shared], FIELDS, 'astrophysics').i_c90, 0);
 });
 
 test('the ranking weighs citations by field, and ties go by bibcode', () => {
@@ -218,8 +216,9 @@ test('processDistrictRows reads what districtsToCsv writes', () => {
     ]);
     assert.deepEqual(rows.map(row => row.district), ['MD-04', 'DC-98']);
     assert.equal(rows[0].n50, 4.5);
-    assert.deepEqual(processDistrictRows(parseCSV(districtsToCsv(rows))), rows);
-    assert.match(districtsToCsv(rows), /^2404,MD-04,Maryland,3,0,4\.5,/m);
+    // Written alphabetically by district code, as the page lists them
+    assert.deepEqual(processDistrictRows(parseCSV(districtsToCsv(rows))), [rows[1], rows[0]]);
+    assert.match(districtsToCsv(rows), /^1198,DC,District of Columbia,.*\n2404,MD-04,Maryland,3,0,4\.5,/m);
 });
 
 test('the boxes count voting districts only, and topDistricts leaves out empty ones', () => {
@@ -244,7 +243,10 @@ test('hashes round-trip through parseRoute and buildRoute', () => {
     assert.equal(parseRoute('data').tab, 'data');
     assert.deepEqual(parseRoute('anything'), { tab: 'maps', mission: null, district: null });
 
-    // One mission's papers in one district
+    // A district's papers: every mission's, or one mission's
+    assert.equal(papersRoute(null, 'MD-04'), 'districts/MD-04');
+    assert.deepEqual(parseRoute('districts/MD-04'), { tab: 'papers', mission: null, district: 'MD-04' });
+    assert.deepEqual(parseRoute('districts/MD4'), { tab: 'maps', mission: null, district: null });
     assert.equal(papersRoute('opportunity', 'NV-02'), 'mission/opportunity/districts/NV-02');
     assert.deepEqual(parseRoute('mission/opportunity/districts/NV-02'), { tab: 'papers', mission: 'opportunity', district: 'NV-02' });
     // A malformed one falls back to the mission's map
@@ -344,6 +346,40 @@ test('buildData counts a shared paper once and reports what is not located yet',
     assert.deepEqual(missions.get('a').papers['2010A'], [3, [['2404', 0, 'C. L. Bennett'], ['2404', null, null]]]);
 });
 
+test('buildData writes each district\'s papers, and their citations apart', () => {
+    const { districts, citations } = buildData(input());
+    assert.deepEqual([...districts.keys()], ['2404']);
+    const file = districts.get('2404');
+    assert.deepEqual(file.institutions, ['Goddard']);
+    // One record for a paper two missions claim, naming both
+    assert.deepEqual(file.papers, [['2010A', 'T', null, null, null, 3, ['a', 'b'], [[0, 'C. L. Bennett'], [null, null]]]]);
+    // Only located papers, at the higher count
+    assert.deepEqual(citations, { '2010A': 101 });
+
+    const [paper] = districtFilePapers(file, citations);
+    assert.deepEqual(paper.places, [['2404', 'Goddard', ['C. L. Bennett']], ['2404', null, null]]);
+    assert.deepEqual([paper.citations, paper.year, paper.missions], [101, 2010, ['a', 'b']]);
+});
+
+test('a district file reads back into the records its bibliography lists', () => {
+    const file = {
+        geoid: '2404',
+        institutions: ['Goddard', 'Small'],
+        papers: [
+            ['2004A', 'T', '2004-12-00', 'Squyres, S. W.', '10.1/x', 49, ['opportunity', 'spirit'], [[0, 'A. A; B. B'], [1, '']]],
+            ['2010B', 'U', '2011-01-00', null, null, 3, ['hst'], [[null, null]]]
+        ]
+    };
+    const papers = districtFilePapers(file, { '2004A': 690 });
+    assert.deepEqual(papers.map(({ year, citations }) => [year, citations]), [[2004, 690], [2011, 0]]);
+    assert.deepEqual(papers[0].places, [['2404', 'Goddard', ['A. A', 'B. B']], ['2404', 'Small', []]]);
+    const listed = districtPapers(papers, '2404');
+    assert.deepEqual(listed[0].local, [{ institution: 'Goddard', authors: ['A. A', 'B. B'] }]);
+    assert.deepEqual(listed[0].missions, ['opportunity', 'spirit']);
+    assert.deepEqual([listed[1].local, listed[1].localInstitutions], [null, []]);
+    assert.deepEqual([...missionCounts(listed)], [['opportunity', 1], ['spirit', 1], ['hst', 1]]);
+});
+
 test('buildData refuses input that does not belong together', () => {
     const stale = input();
     stale.published.get('b').asOf = '2026-12-01';
@@ -371,6 +407,17 @@ test('the published files agree with one another', () => {
         readdirSync(new URL('missions/', folder)).map(name => name.replace('.json', '')).sort(),
         missions.filter(({ papers }) => papers > 0).map(({ id }) => id).sort()
     );
+    // A district file for every district with papers, one paper a line
+    assert.deepEqual(
+        readdirSync(new URL('districts/', folder)).map(name => name.replace('.json', '')).sort(),
+        rows.filter(row => row.papers > 0).map(row => row.geoid).sort()
+    );
+    for (const row of rows.filter(entry => entry.papers > 0)) {
+        const lines = read(`districts/${row.geoid}.json`).trimEnd().split('\n').length;
+        assert.equal(lines - 2, row.papers, `${row.district}'s file and papers disagree`);
+    }
+    const { papersWithUsAuthors } = JSON.parse(read('metadata.json'));
+    assert.equal(Object.keys(JSON.parse(read('citations.json'))).length, papersWithUsAuthors);
     assert.equal(new Set(rows.map(row => row.geoid)).size, rows.length);
     for (const row of rows) {
         const entry = details[row.geoid];

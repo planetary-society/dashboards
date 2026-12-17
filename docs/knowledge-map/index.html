@@ -293,9 +293,10 @@
         </div>
       </section>
 
-      <!-- One mission's papers in one district (#mission/<id>/districts/<code>),
-           which a district's panel opens in a new tab. It replaces the page
-           tabs, as a district page does in the Cancellations Tracker. -->
+      <!-- A district's papers, of every mission (#districts/<code>) or one
+           (#mission/<id>/districts/<code>), which the district's panel opens
+           in a new tab. It replaces the page tabs, as a district page does in
+           the Cancellations Tracker. -->
       <section id="papers-page" class="tab-content">
         <div class="district-summary-section">
           <div class="district-summary-header">
@@ -311,12 +312,22 @@
             <p id="papers-summary" class="district-summary-stats km-papers-summary" role="status">
               Loading papers…
             </p>
-            <label class="km-sort">
-              Sort by
-              <select id="papers-sort"></select>
-            </label>
+            <div class="km-papers-controls">
+              <label class="km-sort" id="papers-mission-label" hidden>
+                Mission
+                <select id="papers-mission"></select>
+              </label>
+              <label class="km-sort">
+                Sort by
+                <select id="papers-sort"></select>
+              </label>
+            </div>
           </div>
           <ol id="papers-list" class="km-papers km-bibliography"></ol>
+          <div id="papers-more-row" class="km-more-papers" hidden>
+            <p id="papers-shown" aria-live="polite"></p>
+            <button type="button" id="papers-more" class="btn btn-secondary">Show more</button>
+          </div>
           <p id="papers-source" class="km-source" hidden></p>
         </div>
       </section>
@@ -337,10 +348,17 @@
         </div>
         <div class="data-tables-row km-table-row">
           <div class="card">
-            <div class="card-header">
-              Research by Congressional District<span id="table-mission"></span>
+            <div class="card-header km-table-header">
+              <span>Data by Congressional District</span>
+              <label class="km-sort">
+                Mission
+                <select id="table-mission-select" disabled>
+                  <option value="">All missions</option>
+                </select>
+              </label>
             </div>
             <div class="card-body">
+              <p id="table-status" class="km-empty km-table-status" role="status" hidden></p>
               <div id="district-table"></div>
             </div>
           </div>
@@ -398,10 +416,6 @@
                   <strong>h-index:</strong> the most papers (h) in a district
                   with at least h citations each.
                 </li>
-                <li>
-                  <strong>m-index:</strong> the h-index divided by the number of
-                  years since the district’s first paper.
-                </li>
               </ul>
 
               <h3>Most-cited papers, weighted by field</h3>
@@ -422,10 +436,10 @@
                 mission.
               </p>
               <p>
-                With a mission and a district chosen, the district’s panel links
-                to a list of every one of the mission’s papers with an author who
-                worked in the district. The list can be sorted by date or by
-                citations.
+                Each district’s panel links to a list of every paper with an
+                author who worked in the district: every mission’s, or, with a
+                mission chosen, that mission’s. The list can be sorted by date or
+                by citations, and narrowed to one mission.
               </p>
 
               <h3>District panels</h3>
@@ -441,15 +455,6 @@
                 institution in the district. They may have moved since. We
                 checked their names against a second source and left names out
                 where the two disagree.
-              </p>
-
-              <h3>What is missing</h3>
-              <p>
-                <span data-fill="unplaced">Some</span> papers have no author
-                affiliations in either source and count in no district. Some
-                affiliations are incomplete, so a few districts may be
-                undercounted. In districts with only a few papers, one
-                researcher can make the difference.
               </p>
 
               <h3>Data sources</h3>

@@ -7,9 +7,9 @@
  * sidebar and table read one object whichever it is.
  *
  * Routes: #maps (default) · #data · #about · bare district codes (#MD-04) ·
- * #mission/kepler · #mission/kepler/MD-04 · #mission/kepler/districts/MD-04,
- * the bibliography of one mission in one district, which a district's panel
- * opens in a new tab
+ * #mission/kepler · #mission/kepler/MD-04 · and a district's bibliography,
+ * which its panel opens in a new tab: #districts/MD-04 for every mission,
+ * #mission/kepler/districts/MD-04 for one
  */
 
 import { DATA_URLS, STATE_NAMES } from '../../shared/js/constants.js';
@@ -29,6 +29,7 @@ import {
     buildRoute,
     createKnowledgeValueBoxes,
     districtEntry,
+    districtFilePapers,
     districtLabel,
     districtPapers,
     districtsToCsv,
@@ -65,8 +66,11 @@ class KnowledgeMapDashboard {
         this.missionViews = new Map(); // Mission id → promise of its view
         this.mission = null; // The mission chosen, whose view may still be loading
         this.tableView = null; // The view the Raw Data table shows
+        this.rawTable = null; // The Raw Data table, drawn again for each view
         this.papersOpen = null; // Whether the bibliography replaces the tabs
         this.papersRequest = 0; // Counts bibliography requests; a stale one is dropped
+        this.districtFiles = new Map(); // GEOID → promise of a district's paper records
+        this.citationsRequest = null; // Promise of citations.json, which every district shares
         this.baseTitle = document.title;
 
         // Components
@@ -93,6 +97,7 @@ class KnowledgeMapDashboard {
             this.metadata = await fetchJSON(DATA_URLS.knowledgeMetadata);
             const { congress } = this.metadata;
             this.renderMetricNote();
+            this.initTableMissionMenu();
 
             mapReady = this.initMap(congressFileUrl(DATA_URLS.districts, congress));
             this.metricsUrl = congressFileUrl(DATA_URLS.knowledgeDistrictMetrics, congress);
@@ -112,6 +117,8 @@ class KnowledgeMapDashboard {
             await mapReady;
             this.updateMap();
             this.initExplorers();
+            // Choosing a mission needs the explorers
+            document.getElementById('table-mission-select').disabled = false;
 
             // The link may have named a tab, mission or district before there was data
             this.handleRoute(this.router.getCurrentRoute());
@@ -207,8 +214,8 @@ class KnowledgeMapDashboard {
     }
 
     /**
-     * List every paper of a mission with an author in a district
-     * @param {string} missionId
+     * List every paper with an author in a district, of one mission or all
+     * @param {string|null} missionId - null for every mission
      * @param {string} code - District code (e.g. 'NV-02')
      */
     async showPapers(missionId, code) {
@@ -218,32 +225,60 @@ class KnowledgeMapDashboard {
             this.papersPage.showLoading();
             return;
         }
-        const mission = this.metadata.missions.find(({ id }) => id === missionId);
+        const mission = missionId ? this.metadata.missions.find(({ id }) => id === missionId) : null;
         const row = this.national.rows.find(entry => entry.district === code);
-        if (!mission || !row) {
+        if ((missionId && !mission) || !row) {
             this.papersPage.showLoading();
             this.papersPage.showMessage('This map has no such mission or district.');
             return;
         }
-        document.title = `${districtLabel(code)} ${mission.name} Papers | ${this.baseTitle}`;
+        document.title = `${districtLabel(code)}${mission ? ` ${mission.name}` : ''} Papers | ${this.baseTitle}`;
         this.papersPage.showLoading(mission, code);
         try {
-            const view = await this.missionView(mission);
+            let papers;
+            let { citations } = row;
+            if (mission) {
+                const view = await this.missionView(mission);
+                ({ citations } = view.rows.find(entry => entry.district === code));
+                papers = districtPapers(view.papers, row.geoid);
+            } else {
+                papers = row.papers ? districtPapers(await this.districtRecords(row.geoid), row.geoid) : [];
+            }
             if (request !== this.papersRequest) return;
-            const { geoid, citations } = view.rows.find(entry => entry.district === code);
             this.papersPage.show({
                 mission,
                 code,
-                papers: districtPapers(view.papers, geoid),
+                papers,
                 citations,
-                asOf: this.metadata.lastUpdated
+                asOf: this.metadata.lastUpdated,
+                missionNames: new Map(this.metadata.missions.map(({ id, name }) => [id, name]))
             });
         } catch (error) {
-            console.error(`Could not load ${missionId}:`, error);
+            console.error(`Could not load the papers of ${code}:`, error);
             if (request === this.papersRequest) {
                 this.papersPage.showMessage('These papers could not be loaded. Please try refreshing the page.');
             }
         }
+    }
+
+    /**
+     * Every paper with an author in a district, loaded once with the shared
+     * citations; a failed load is tried again next time
+     * @param {string} geoid
+     * @returns {Promise<Array<Object>>} districtFilePapers() output
+     */
+    districtRecords(geoid) {
+        if (!this.citationsRequest) {
+            this.citationsRequest = fetchJSON(DATA_URLS.knowledgeCitations);
+            this.citationsRequest.catch(() => { this.citationsRequest = null; });
+        }
+        if (!this.districtFiles.has(geoid)) {
+            const loading = Promise.all([fetchJSON(`${DATA_URLS.knowledgeDistricts}${geoid}.json`), this.citationsRequest])
+                .then(([file, citations]) => districtFilePapers(file, citations));
+            loading.catch(() => this.districtFiles.delete(geoid));
+            this.districtFiles.set(geoid, loading);
+        }
+        return this.districtFiles.get(geoid);
     }
 
     // --- Map and measures ---------------------------------------------------
@@ -272,8 +307,7 @@ class KnowledgeMapDashboard {
      */
     renderMetricNote() {
         if (!this.metadata) return;
-        document.getElementById('metric-note').innerHTML =
-            this.metric.note(this.metadata.lastUpdated);
+        document.getElementById('metric-note').innerHTML = this.metric.note;
     }
 
     /**
@@ -373,6 +407,8 @@ class KnowledgeMapDashboard {
         this.mission = mission;
         this.exploreTabs.activateTab('explore-mission');
         this.missionExplorer.showLoading(mission);
+        this.syncTableMissionMenu();
+        this.setTableStatus(`Loading ${mission.name} papers…`);
         this.syncRoute();
 
         try {
@@ -384,6 +420,7 @@ class KnowledgeMapDashboard {
             if (this.mission !== mission) return;
             this.resetMission();
             this.missionExplorer.showError(mission);
+            this.setTableStatus(`The papers of ${mission.name} could not be loaded. Please try again.`);
         }
     }
 
@@ -391,6 +428,7 @@ class KnowledgeMapDashboard {
     resetMission() {
         this.mission = null;
         this.missionExplorer.showNone();
+        this.syncTableMissionMenu();
         this.setView(this.national);
         this.syncRoute();
     }
@@ -417,7 +455,7 @@ class KnowledgeMapDashboard {
      * @returns {Promise<Object>}
      */
     async loadMission(mission) {
-        const { fields, lastUpdated } = this.metadata;
+        const { fields } = this.metadata;
         let papers = [];
         if (mission.papers > 0) {
             const [published, located] = await Promise.all([
@@ -431,7 +469,7 @@ class KnowledgeMapDashboard {
         return {
             mission,
             papers,
-            rows: measureDistricts(this.national.rows, byDistrict, fields, lastUpdated, mission.division),
+            rows: measureDistricts(this.national.rows, byDistrict, fields, mission.division),
             details: geoid => {
                 if (!entries.has(geoid)) {
                     entries.set(geoid, districtEntry(byDistrict.get(geoid) ?? [], geoid, fields));
@@ -439,7 +477,7 @@ class KnowledgeMapDashboard {
                 return entries.get(geoid);
             },
             usPapers: papers.filter(paper => paper.places.length).length,
-            totals: measurePapers(papers, fields, lastUpdated, mission.division),
+            totals: measurePapers(papers, fields, mission.division),
             topPapers: rankByField(papers, fields)
                 .slice(0, MISSION_PAPERS_LISTED)
                 .map(({ paper, weight }) => ({
@@ -462,11 +500,44 @@ class KnowledgeMapDashboard {
         const name = view.mission?.name ?? '';
         document.getElementById('mission-filter').hidden = !view.mission;
         document.getElementById('mission-filter-name').textContent = name;
-        document.getElementById('table-mission').textContent = name && `: ${name}`;
+        this.setTableStatus('');
         if (this.pageTabs.getCurrentTab() === TABS.data) this.ensureTableRendered();
     }
 
     // --- Boxes, table and text ----------------------------------------------
+
+    /**
+     * The Raw Data tab's mission menu: every mission, by division, or all of
+     * them. It chooses the page's mission, as the By Mission tab does.
+     */
+    initTableMissionMenu() {
+        const { missions, fields } = this.metadata;
+        const menu = document.getElementById('table-mission-select');
+        menu.insertAdjacentHTML('beforeend', Object.entries(fields).map(([slug, { name }]) => `
+            <optgroup label="${escapeHtml(name)}">${missions
+                .filter(mission => mission.division === slug)
+                .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+                .map(mission => `<option value="${escapeHtml(mission.id)}">${escapeHtml(mission.name)}</option>`)
+                .join('')}
+            </optgroup>`).join(''));
+        menu.addEventListener('change', () => {
+            if (menu.value) this.selectMission(menu.value);
+            else if (this.mission) this.resetMission();
+        });
+        this.syncTableMissionMenu();
+    }
+
+    /** Point the Raw Data menu at the page's mission, or at all missions */
+    syncTableMissionMenu() {
+        document.getElementById('table-mission-select').value = this.mission?.id ?? '';
+    }
+
+    /** A line above the Raw Data table while a mission loads, or if it fails */
+    setTableStatus(text) {
+        const status = document.getElementById('table-status');
+        status.textContent = text;
+        status.hidden = !text;
+    }
 
     renderValueBoxes() {
         const { mission, rows, usPapers, totals } = this.view;
@@ -500,10 +571,13 @@ class KnowledgeMapDashboard {
                 formatter: value => formatMetric(metric, value)
             }))
         ];
-        new KnowledgeTable('district-table', { pageSize: 20, search: true }).render(
+        // One table, redrawn: render() removes its last grid first, which a
+        // second table in the same place would leave behind, broken
+        this.rawTable ??= new KnowledgeTable('district-table', { pageSize: 20, search: true });
+        this.rawTable.render(
             columns,
             [...rows]
-                .sort((a, b) => b[METRICS[0].id] - a[METRICS[0].id])
+                .sort((a, b) => (a.district < b.district ? -1 : 1))
                 .map(row => [row.district, STATE_NAMES[row.state], ...METRICS.map(({ id }) => row[id])])
         );
 
@@ -519,13 +593,12 @@ class KnowledgeMapDashboard {
      * Put the data's dates and counts into the page's own text
      */
     fillPageText() {
-        const { lastUpdated, missions, papers, papersWithUsAuthors, papersWithoutAffiliations } = this.metadata;
+        const { lastUpdated, missions, papers, papersWithUsAuthors } = this.metadata;
         const text = {
             'as-of': formatAsOf(lastUpdated),
             missions: formatCount(missions.length),
             papers: formatCount(papers),
-            placed: formatCount(papersWithUsAuthors),
-            unplaced: formatCount(papersWithoutAffiliations)
+            placed: formatCount(papersWithUsAuthors)
         };
         document.querySelectorAll('[data-fill]').forEach(el => {
             el.textContent = text[el.dataset.fill];

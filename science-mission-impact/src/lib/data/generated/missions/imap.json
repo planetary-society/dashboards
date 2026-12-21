@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2033-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "IMAP",
   "fullName": "Interstellar Mapping and Acceleration Probe",
@@ -13,7 +13,7 @@
   "meta": {
     "status": "Prime Mission",
     "failed": false,
-    "cost": 838.1,
+    "cost": null,
     "lcc": 781.8,
     "type": "In-Situ Probe",
     "selection": "competed",
@@ -36,13 +36,13 @@
     "h": 3,
     "m": 3,
     "i100": 0,
-    "g": 3,
+    "g": 4,
     "tori": 0.007,
     "riq": 40
   },
   "facts": {
-    "papers": 17,
-    "citations": 19,
+    "papers": 18,
+    "citations": 22,
     "publicationYears": [
       2026,
       2026
@@ -53,53 +53,53 @@
       2026
     ],
     "papers": [
-      17
+      18
     ],
     "citations": [
-      19
+      22
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 19,
-      "observed": 19,
+      "expected": 22,
+      "observed": 22,
       "missing": 0
     }
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 17,
+    "papers": 18,
     "us": {
-      "mapped": 15,
+      "mapped": 16,
       "top": [
         {
-          "name": "Princeton University, New Jersey",
+          "name": "Princeton University",
+          "papers": 12
+        },
+        {
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 11
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 10
-        },
-        {
-          "name": "Los Alamos National Laboratory, New Mexico",
-          "papers": 9
         }
       ]
     },
     "world": {
-      "mapped": 17,
+      "mapped": 18,
       "top": [
         {
-          "name": "Princeton University, New Jersey",
+          "name": "Princeton University",
+          "papers": 12
+        },
+        {
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 11
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 10
-        },
-        {
-          "name": "Los Alamos National Laboratory, New Mexico",
-          "papers": 9
         }
       ]
     }
@@ -117,7 +117,7 @@
     ],
     "authorCount": 19,
     "year": 2026,
-    "citations": 5
+    "citations": 6
   },
   "ranks": {
     "full": {
@@ -137,10 +137,10 @@
     },
     "window": {
       "bins": [
-        10.07,
-        4.133,
-        1.934,
-        0.862,
+        10.681,
+        4.319,
+        2,
+        1,
         0,
         0,
         0,
@@ -152,10 +152,10 @@
     },
     "lifetime": {
       "bins": [
-        10.15,
-        4.429,
-        2.421,
-        0,
+        10.716,
+        4.284,
+        2.285,
+        0.715,
         0,
         0,
         0,
@@ -200,9 +200,9 @@
     }
   },
   "window": {
-    "papers": 17,
+    "papers": 18,
     "outputBasis": "measured",
-    "citations": 19,
+    "citations": 22,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -225,21 +225,21 @@
     },
     "indices": {
       "h": 3,
-      "g": 3,
+      "g": 4,
       "m": 0.75
     },
     "spread": {
-      "mean": 1.118,
+      "mean": 1.222,
       "median": 0,
-      "uncited": 9,
+      "uncited": 10,
       "i10": 0,
       "i100": 0
     }
   },
   "lifetime": {
-    "papers": 17,
+    "papers": 18,
     "outputBasis": "measured",
-    "citations": 19,
+    "citations": 22,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -252,9 +252,9 @@
       "date": null
     },
     "spread": {
-      "mean": 1.118,
+      "mean": 1.222,
       "median": 0,
-      "uncited": 9,
+      "uncited": 10,
       "i10": 0,
       "i100": 0
     }
@@ -263,15 +263,15 @@
     "arms": "((=abs:\"Interstellar Mapping and Acceleration Probe\" OR (abs:\"IMAP\" AND (abs:\"interstellar\" OR abs:\"heliosphere\" OR abs:\"solar wind\" OR abs:\"CoDICE\" OR abs:\"IDEX\" OR abs:\"GLOWS\"))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2026-03 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Interstellar+Mapping+and+Acceleration+Probe%22+OR+%28abs%3A%22IMAP%22+AND+%28abs%3A%22interstellar%22+OR+abs%3A%22heliosphere%22+OR+abs%3A%22solar+wind%22+OR+abs%3A%22CoDICE%22+OR+abs%3A%22IDEX%22+OR+abs%3A%22GLOWS%22%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2026-03+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:23:30.601112+00:00",
+    "fetchedAt": "2026-12-17T21:41:08.091878+00:00",
     "reconciliation": {
-      "adsReturned": 17,
+      "adsReturned": 18,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 17
+      "final": 18
     }
   },
   "curation": {
@@ -286,7 +286,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2026,
-      "citations": 5
+      "citations": 6
+    },
+    {
+      "bibcode": "2026SSRv..222...36S",
+      "title": "Direct Samples of Interstellar and Interplanetary Material with IMAP",
+      "firstAuthor": "Szalay, J. R.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 4
     },
     {
       "bibcode": "2026SSRv..222...47F",
@@ -298,18 +307,18 @@
       "citations": 4
     },
     {
-      "bibcode": "2026SSRv..222...36S",
-      "title": "Direct Samples of Interstellar and Interplanetary Material with IMAP",
-      "firstAuthor": "Szalay, J. R.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
-      "citations": 3
-    },
-    {
       "bibcode": "2026ApJ...999...11G",
       "title": "Solar Wind Forecasting for Long-term Variations of the Global Heliosphere",
       "firstAuthor": "Gasser, Jonathan",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 2
+    },
+    {
+      "bibcode": "2026SSRv..222...45S",
+      "title": "The Solar Wind Electron (SWE) Instrument for the Interstellar Mapping and Acceleration Probe Mission",
+      "firstAuthor": "Skoug, R. M.",
       "authors": null,
       "authorCount": null,
       "year": 2026,
@@ -334,15 +343,6 @@
       "citations": 1
     },
     {
-      "bibcode": "2026SSRv..222...45S",
-      "title": "The Solar Wind Electron (SWE) Instrument for the Interstellar Mapping and Acceleration Probe Mission",
-      "firstAuthor": "Skoug, R. M.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
-      "citations": 1
-    },
-    {
       "bibcode": "2027ApJS..288....1P",
       "title": "Reconstructed Evolution of Latitudinal Profiles of the Solar Wind during the Past 60 yr",
       "firstAuthor": "Porowski, C.",
@@ -355,6 +355,15 @@
       "bibcode": "2026ApJS..287...28D",
       "title": "Evolution and Geometry of the Heliotail across 14 yr of IBEX-Hi Observations (2009-2022): A Baseline for IMAP-era Heliotail Studies",
       "firstAuthor": "Dayeh, M. A.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 0
+    },
+    {
+      "bibcode": "2026ApJS..287...84L",
+      "title": "Origin and Minimum Value of Kinematic Viscosity in Space Plasmas",
+      "firstAuthor": "Livadiotis, G.",
       "authors": null,
       "authorCount": null,
       "year": 2026,
@@ -434,6 +443,6 @@
     }
   ],
   "papersFile": {
-    "rows": 17
+    "rows": 18
   }
 }

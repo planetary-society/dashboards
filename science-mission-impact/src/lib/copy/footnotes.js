@@ -111,7 +111,7 @@ export const FOOTNOTES = {
 	affiliations: {
 		anchor: '',
 		text: () =>
-			'The institutions SciX lists for each paper’s authors, as printed on the paper, located through the Research Organization Registry. Only papers in the selected scope are counted. A square counts a paper once, however many of its authors worked there.'
+			'We match SciX affiliations to campuses and facilities in the 50 states using the NCES IPEDS directory and a curated facility list. International locations, and U.S. affiliations we could not tie to one site, use approximate Research Organization Registry coordinates. Affiliations with no location of their own are omitted. Only papers in the selected scope are counted. A square counts a paper once, however many of its authors worked there.'
 	},
 	bibliography: {
 		anchor: 'mission-papers',

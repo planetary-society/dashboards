@@ -32,12 +32,12 @@
     "m": 3,
     "i100": 129,
     "g": 156,
-    "tori": 323.003,
+    "tori": 323.013,
     "riq": 485
   },
   "facts": {
-    "papers": 1556,
-    "citations": 58121,
+    "papers": 1557,
+    "citations": 58148,
     "publicationYears": [
       1991,
       2026
@@ -118,7 +118,7 @@
       33,
       40,
       51,
-      44
+      45
     ],
     "citations": [
       18,
@@ -154,15 +154,15 @@
       2510,
       2878,
       2802,
-      3622,
+      3620,
       3640,
-      3271
+      3300
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 58121,
-      "observed": 58121,
+      "expected": 58148,
+      "observed": 58148,
       "missing": 0
     }
   },
@@ -221,33 +221,33 @@
     }
   },
   "affiliations": {
-    "papers": 1556,
+    "papers": 1557,
     "us": {
-      "mapped": 913,
+      "mapped": 911,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 297
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 147
         },
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 106
+          "name": "Johns Hopkins Applied Physics Laboratory",
+          "papers": 105
         }
       ]
     },
     "world": {
-      "mapped": 1196,
+      "mapped": 1194,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 297
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 147
         },
         {
@@ -260,14 +260,14 @@
   "fullAffiliations": {
     "papers": 781,
     "us": {
-      "mapped": 394,
+      "mapped": 393,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 123
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 80
         },
         {
@@ -277,14 +277,14 @@
       ]
     },
     "world": {
-      "mapped": 491,
+      "mapped": 490,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 123
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 80
         },
         {
@@ -311,29 +311,29 @@
   "ranks": {
     "full": {
       "bins": [
-        136.514,
-        91.566,
-        95.826,
-        88.518,
-        67.529,
-        64.853,
-        59.433,
-        71.522,
-        57.786,
-        47.453
+        136.459,
+        91.589,
+        95.666,
+        88.654,
+        67.515,
+        64.842,
+        59.341,
+        71.52,
+        57.936,
+        47.478
       ],
       "top1": 1
     },
     "window": {
       "bins": [
-        65.233,
-        41.154,
+        65.122,
+        41.218,
         38.683,
-        34.31,
-        39.919,
-        32.4,
-        40.85,
-        36.813,
+        34.358,
+        39.911,
+        32.344,
+        40.842,
+        36.884,
         28.308,
         24.329
       ],
@@ -341,16 +341,16 @@
     },
     "lifetime": {
       "bins": [
-        136.75,
-        110.331,
-        128.287,
-        152.501,
-        141.671,
-        156.82,
-        161.239,
-        193.275,
-        193.236,
-        181.889
+        133.752,
+        114.373,
+        125.877,
+        152.64,
+        140.417,
+        158.559,
+        161.622,
+        193.43,
+        193.543,
+        182.786
       ],
       "top1": 13
     }
@@ -359,8 +359,8 @@
     "papers": 781,
     "outputBasis": "measured",
     "citations": 7054,
-    "top10": 46.953,
-    "top10ShareOfDivision": 0.04315,
+    "top10": 46.978,
+    "top10ShareOfDivision": 0.04317,
     "top1": 1,
     "top1ShareOfDivision": 0.00919,
     "first": {
@@ -430,11 +430,11 @@
     }
   },
   "lifetime": {
-    "papers": 1556,
+    "papers": 1557,
     "outputBasis": "measured",
-    "citations": 58121,
-    "top10": 176.278,
-    "top10ShareOfDivision": 0.11122,
+    "citations": 58148,
+    "top10": 177.157,
+    "top10ShareOfDivision": 0.11167,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -445,9 +445,9 @@
       "date": "1991-09-00"
     },
     "spread": {
-      "mean": 37.353,
+      "mean": 37.346,
       "median": 21,
-      "uncited": 103,
+      "uncited": 101,
       "i10": 1082,
       "i100": 129
     }
@@ -456,15 +456,15 @@
     "arms": "((((=abs:Galileo AND abs:(Jupiter OR Jovian OR Io OR Europa OR Ganymede OR Callisto OR Amalthea OR Thebe OR Gaspra OR Dactyl OR \"Shoemaker-Levy\" OR =abs:(\"Galilean satellites\" OR \"Galilean satellite\" OR \"Galilean moons\" OR \"Galilean moon\")) NOT =abs:(\"Telescopio Nazionale Galileo\" OR \"Telescopio Nazinale Galileo\")) OR (=abs:Galileo AND collection:astronomy AND (abs:(spacecraft OR flyby OR asteroid OR magnetometer) OR =abs:(\"entry probe\" OR orbiter)) NOT (=abs:(\"navigation satellite\" OR \"satellite navigation\" OR \"positioning system\" OR \"Galileo Project\" OR \"Galileo FOC\" OR \"Galileo IOV\" OR \"Galileo constellation\" OR \"Galileo for Science\" OR \"Telescopio Nazionale Galileo\" OR \"Telescopio Nazinale Galileo\") OR abs:(GLONASS OR BeiDou))) OR =abs:\"Galileo probe\" OR (collection:astronomy AND (=abs:(\"Near-Infrared Mapping Spectrometer\" OR \"Near Infrared Mapping Spectrometer\" OR \"Photopolarimeter-Radiometer\" OR \"Solid State Imaging\" OR \"Energetic Particles Detector\" OR \"Heavy Ion Counter\" OR \"Dust Detector System\" OR \"Probe Mass Spectrometer\" OR \"Net Flux Radiometer\") OR abs:(NIMS OR SSI OR PPR OR EPD)) AND abs:(Jupiter OR Jovian OR Io OR Europa OR Ganymede OR Callisto OR Amalthea OR Gaspra OR Ida OR Dactyl))) NOT =abs:(Galilei OR \"Sidereus Nuncius\" OR \"Galileo Avionica\")))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1996-01 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%28%3Dabs%3AGalileo+AND+abs%3A%28Jupiter+OR+Jovian+OR+Io+OR+Europa+OR+Ganymede+OR+Callisto+OR+Amalthea+OR+Thebe+OR+Gaspra+OR+Dactyl+OR+%22Shoemaker-Levy%22+OR+%3Dabs%3A%28%22Galilean+satellites%22+OR+%22Galilean+satellite%22+OR+%22Galilean+moons%22+OR+%22Galilean+moon%22%29%29+NOT+%3Dabs%3A%28%22Telescopio+Nazionale+Galileo%22+OR+%22Telescopio+Nazinale+Galileo%22%29%29+OR+%28%3Dabs%3AGalileo+AND+collection%3Aastronomy+AND+%28abs%3A%28spacecraft+OR+flyby+OR+asteroid+OR+magnetometer%29+OR+%3Dabs%3A%28%22entry+probe%22+OR+orbiter%29%29+NOT+%28%3Dabs%3A%28%22navigation+satellite%22+OR+%22satellite+navigation%22+OR+%22positioning+system%22+OR+%22Galileo+Project%22+OR+%22Galileo+FOC%22+OR+%22Galileo+IOV%22+OR+%22Galileo+constellation%22+OR+%22Galileo+for+Science%22+OR+%22Telescopio+Nazionale+Galileo%22+OR+%22Telescopio+Nazinale+Galileo%22%29+OR+abs%3A%28GLONASS+OR+BeiDou%29%29%29+OR+%3Dabs%3A%22Galileo+probe%22+OR+%28collection%3Aastronomy+AND+%28%3Dabs%3A%28%22Near-Infrared+Mapping+Spectrometer%22+OR+%22Near+Infrared+Mapping+Spectrometer%22+OR+%22Photopolarimeter-Radiometer%22+OR+%22Solid+State+Imaging%22+OR+%22Energetic+Particles+Detector%22+OR+%22Heavy+Ion+Counter%22+OR+%22Dust+Detector+System%22+OR+%22Probe+Mass+Spectrometer%22+OR+%22Net+Flux+Radiometer%22%29+OR+abs%3A%28NIMS+OR+SSI+OR+PPR+OR+EPD%29%29+AND+abs%3A%28Jupiter+OR+Jovian+OR+Io+OR+Europa+OR+Ganymede+OR+Callisto+OR+Amalthea+OR+Gaspra+OR+Ida+OR+Dactyl%29%29%29+NOT+%3Dabs%3A%28Galilei+OR+%22Sidereus+Nuncius%22+OR+%22Galileo+Avionica%22%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1996-01+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:05:06.796588+00:00",
+    "fetchedAt": "2026-12-17T21:03:31.915404+00:00",
     "reconciliation": {
-      "adsReturned": 1512,
+      "adsReturned": 1513,
       "curatedOut": 35,
       "curatedIn": 84,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 5,
-      "final": 1556
+      "final": 1557
     }
   },
   "curation": {
@@ -1469,7 +1469,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 333
+      "citations": 334
     },
     {
       "bibcode": "1998PhRvL..81.2858A",
@@ -1496,7 +1496,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 320
+      "citations": 321
     },
     {
       "bibcode": "2000Icar..147..329Z",
@@ -1505,7 +1505,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 309
+      "citations": 308
     },
     {
       "bibcode": "1999JGR...10424015P",
@@ -1526,18 +1526,18 @@
       "citations": 302
     },
     {
-      "bibcode": "1998Sci...280.1242M",
-      "title": "Salts on Europa's Surface Detected by Galileo's Near Infrared Mapping Spectrometer",
-      "firstAuthor": "McCord, T. B.",
-      "authors": null,
-      "authorCount": null,
-      "year": 1998,
-      "citations": 298
-    },
-    {
       "bibcode": "1998Natur.391..365P",
       "title": "Geological evidence for solid-state convection in Europa's ice shell",
       "firstAuthor": "Pappalardo, R. T.",
+      "authors": null,
+      "authorCount": null,
+      "year": 1998,
+      "citations": 297
+    },
+    {
+      "bibcode": "1998Sci...280.1242M",
+      "title": "Salts on Europa's Surface Detected by Galileo's Near Infrared Mapping Spectrometer",
+      "firstAuthor": "McCord, T. B.",
       "authors": null,
       "authorCount": null,
       "year": 1998,
@@ -1577,7 +1577,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 266
+      "citations": 267
     },
     {
       "bibcode": "1998JGR...10322857S",
@@ -1604,10 +1604,10 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 252
+      "citations": 253
     }
   ],
   "papersFile": {
-    "rows": 1556
+    "rows": 1557
   }
 }

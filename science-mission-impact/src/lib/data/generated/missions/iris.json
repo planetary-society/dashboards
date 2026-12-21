@@ -30,14 +30,14 @@
   "indices": {
     "h": 63,
     "m": 4.5,
-    "i100": 26,
+    "i100": 25,
     "g": 95,
-    "tori": 41.829,
+    "tori": 41.827,
     "riq": 461
   },
   "facts": {
     "papers": 682,
-    "citations": 18016,
+    "citations": 18015,
     "publicationYears": [
       2013,
       2026
@@ -90,13 +90,13 @@
       1765,
       1944,
       1837,
-      2154
+      2153
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 18016,
-      "observed": 18016,
+      "expected": 18015,
+      "observed": 18015,
       "missing": 0
     }
   },
@@ -147,32 +147,32 @@
       579,
       505,
       326,
-      221
+      222
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 7921,
-      "observed": 7921,
+      "expected": 7922,
+      "observed": 7922,
       "missing": 0
     }
   },
   "affiliations": {
     "papers": 682,
     "us": {
-      "mapped": 325,
+      "mapped": 321,
       "top": [
         {
-          "name": "Lockheed Martin Corporation",
-          "papers": 133
+          "name": "Lockheed Martin Advanced Technology Center",
+          "papers": 132
         },
         {
-          "name": "Bay Area Environmental Research Institute, California",
-          "papers": 89
+          "name": "NASA Goddard Space Flight Center",
+          "papers": 72
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
-          "papers": 69
+          "name": "Center for Astrophysics | Harvard & Smithsonian",
+          "papers": 71
         }
       ]
     },
@@ -184,8 +184,8 @@
           "papers": 138
         },
         {
-          "name": "Lockheed Martin Corporation",
-          "papers": 133
+          "name": "Lockheed Martin Advanced Technology Center",
+          "papers": 132
         },
         {
           "name": "Chinese Academy of Sciences, Beijing",
@@ -197,19 +197,19 @@
   "fullAffiliations": {
     "papers": 540,
     "us": {
-      "mapped": 264,
+      "mapped": 260,
       "top": [
         {
-          "name": "Lockheed Martin Corporation",
-          "papers": 112
+          "name": "Lockheed Martin Advanced Technology Center",
+          "papers": 111
         },
         {
-          "name": "Bay Area Environmental Research Institute, California",
-          "papers": 74
+          "name": "Center for Astrophysics | Harvard & Smithsonian",
+          "papers": 63
         },
         {
-          "name": "Harvard Smithsonian Center for Astrophysics",
-          "papers": 57
+          "name": "NASA Goddard Space Flight Center",
+          "papers": 60
         }
       ]
     },
@@ -217,8 +217,8 @@
       "mapped": 519,
       "top": [
         {
-          "name": "Lockheed Martin Corporation",
-          "papers": 112
+          "name": "Lockheed Martin Advanced Technology Center",
+          "papers": 111
         },
         {
           "name": "University of Oslo, Norway",
@@ -248,15 +248,15 @@
   "ranks": {
     "full": {
       "bins": [
-        18.322,
-        22.542,
-        35.687,
+        18.319,
+        22.524,
+        35.708,
         36.812,
-        47.933,
-        61.25,
-        58.376,
-        87.672,
-        83.343,
+        47.95,
+        61.166,
+        58.349,
+        87.817,
+        83.292,
         88.063
       ],
       "top1": 4
@@ -278,16 +278,16 @@
     },
     "lifetime": {
       "bins": [
-        54.635,
-        57.399,
-        61.919,
-        69.943,
-        69.366,
-        79.028,
-        89.556,
-        78.659,
-        68.376,
-        53.12
+        54.028,
+        57.466,
+        62.195,
+        68.889,
+        70.347,
+        79.005,
+        89.513,
+        78.881,
+        68.43,
+        53.245
       ],
       "top1": 2
     }
@@ -295,7 +295,7 @@
   "full": {
     "papers": 540,
     "outputBasis": "measured",
-    "citations": 7921,
+    "citations": 7922,
     "top10": 67.625,
     "top10ShareOfDivision": 0.04698,
     "top1": 3.5,
@@ -322,7 +322,7 @@
       "m": 3.264
     },
     "spread": {
-      "mean": 14.669,
+      "mean": 14.67,
       "median": 12,
       "uncited": 15,
       "i10": 316,
@@ -369,8 +369,8 @@
   "lifetime": {
     "papers": 682,
     "outputBasis": "measured",
-    "citations": 18016,
-    "top10": 41.726,
+    "citations": 18015,
+    "top10": 41.789,
     "top10ShareOfDivision": 0.02263,
     "top1": null,
     "top1ShareOfDivision": null,
@@ -382,18 +382,18 @@
       "date": "2013-08-00"
     },
     "spread": {
-      "mean": 26.416,
+      "mean": 26.415,
       "median": 15,
       "uncited": 43,
-      "i10": 436,
-      "i100": 26
+      "i10": 437,
+      "i100": 25
     }
   },
   "query": {
     "arms": "((=abs:\"Interface Region Imaging Spectrograph\" OR (abs:\"IRIS\" AND NOT =abs:Voyager AND NOT =abs:\"IRIS rocket\" AND NOT =abs:\"coronas-f\" AND NOT =abs:\"koronas-f\" AND (=abs:sun OR abs:chromosphere OR abs:corona OR abs:flare))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2013-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Interface+Region+Imaging+Spectrograph%22+OR+%28abs%3A%22IRIS%22+AND+NOT+%3Dabs%3AVoyager+AND+NOT+%3Dabs%3A%22IRIS+rocket%22+AND+NOT+%3Dabs%3A%22coronas-f%22+AND+NOT+%3Dabs%3A%22koronas-f%22+AND+%28%3Dabs%3Asun+OR+abs%3Achromosphere+OR+abs%3Acorona+OR+abs%3Aflare%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2013-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:22:22.444184+00:00",
+    "fetchedAt": "2026-12-17T21:24:40.267948+00:00",
     "reconciliation": {
       "adsReturned": 685,
       "curatedOut": 2,
@@ -604,7 +604,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 109
+      "citations": 108
     }
   ],
   "papersFile": {

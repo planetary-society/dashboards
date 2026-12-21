@@ -113,7 +113,7 @@ export class DistrictExplorer extends StateSelector {
             .sort((a, b) => (a.district < b.district ? -1 : 1));
         if (rows.length === 0) {
             const where = this.selectedState ? escapeHtml(this.getStateName(this.selectedState)) : 'the United States';
-            this.setPanel(`<p class="km-empty">No ${mission ? escapeHtml(mission.name) : 'NASA science mission'} paper lists an author who worked in ${where}.</p>`);
+            this.setPanel(`<p class="km-empty">No ${mission ? escapeHtml(mission.name) : 'NASA science mission'} paper could be traced to an institution in ${where}.</p>`);
             return;
         }
 
@@ -248,7 +248,7 @@ export class DistrictExplorer extends StateSelector {
         const { mission, details } = this.view;
         if (row.papers === 0) {
             const none = mission && noPapersText(mission);
-            return `<p class="km-empty">${none ? escapeHtml(none) : `No ${mission ? escapeHtml(mission.name) : 'NASA science mission'} paper lists an author who worked here.`}</p>`;
+            return `<p class="km-empty">${none ? escapeHtml(none) : `No ${mission ? escapeHtml(mission.name) : 'NASA science mission'} paper could be traced to an institution here.`}</p>`;
         }
         if (!details) {
             return '<div class="loading"><div class="loading-spinner"></div></div>';

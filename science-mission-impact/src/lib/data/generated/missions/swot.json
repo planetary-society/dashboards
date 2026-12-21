@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2031-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "SWOT",
   "fullName": "Surface Water and Ocean Topography",
@@ -37,12 +37,12 @@
     "m": 6,
     "i100": 2,
     "g": 39,
-    "tori": 5.146,
+    "tori": 5.136,
     "riq": 453
   },
   "facts": {
-    "papers": 505,
-    "citations": 2878,
+    "papers": 512,
+    "citations": 2887,
     "publicationYears": [
       2023,
       2026
@@ -59,47 +59,47 @@
       19,
       74,
       151,
-      261
+      268
     ],
     "citations": [
       2,
       123,
-      743,
-      2010
+      742,
+      2020
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 2878,
-      "observed": 2878,
+      "expected": 2887,
+      "observed": 2887,
       "missing": 0
     }
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 505,
+    "papers": 512,
     "us": {
-      "mapped": 136,
+      "mapped": 138,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 43
         },
         {
-          "name": "University of California, San Diego",
+          "name": "Scripps Institution of Oceanography",
           "papers": 24
         },
         {
-          "name": "University of North Carolina, Chapel Hill",
+          "name": "University of North Carolina at Chapel Hill",
           "papers": 18
         }
       ]
     },
     "world": {
-      "mapped": 396,
+      "mapped": 402,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 43
         },
         {
@@ -107,7 +107,7 @@
           "papers": 29
         },
         {
-          "name": "University of California, San Diego",
+          "name": "Scripps Institution of Oceanography",
           "papers": 24
         }
       ]
@@ -126,18 +126,18 @@
     ],
     "authorCount": 11,
     "year": 2024,
-    "citations": 311
+    "citations": 312
   },
   "ranks": {
     "full": {
       "bins": [
-        0.494,
-        2.691,
-        0.815,
+        0.493,
+        2.687,
+        0.82,
         0,
-        5.385,
-        4.748,
-        0.868,
+        5.371,
+        4.757,
+        0.872,
         3,
         0,
         1
@@ -146,30 +146,30 @@
     },
     "window": {
       "bins": [
-        177.736,
-        89.957,
-        54.325,
-        47.335,
-        31.339,
-        28.408,
-        14.581,
-        23.744,
-        18.056,
-        19.521
+        182.213,
+        91.732,
+        54.504,
+        47.545,
+        31.422,
+        26.648,
+        16.489,
+        23.826,
+        18.057,
+        19.565
       ],
       "top1": 2
     },
     "lifetime": {
       "bins": [
-        198.778,
-        102.656,
-        74.349,
-        46.034,
-        24.232,
-        24.119,
-        13.832,
-        12.238,
-        6.762,
+        203.385,
+        103.437,
+        74.874,
+        45.292,
+        25.682,
+        24.28,
+        14.05,
+        12.115,
+        6.885,
         2
       ],
       "top1": 1
@@ -178,7 +178,7 @@
   "full": {
     "papers": 19,
     "outputBasis": "measured",
-    "citations": 159,
+    "citations": 158,
     "top10": 1,
     "top10ShareOfDivision": 0.00025,
     "top1": 0,
@@ -205,7 +205,7 @@
       "m": 16.706
     },
     "spread": {
-      "mean": 8.368,
+      "mean": 8.316,
       "median": 7,
       "uncited": 0,
       "i10": 4,
@@ -213,13 +213,13 @@
     }
   },
   "window": {
-    "papers": 505,
+    "papers": 512,
     "outputBasis": "measured",
-    "citations": 2875,
-    "top10": 19.521,
-    "top10ShareOfDivision": 0.01696,
+    "citations": 2884,
+    "top10": 19.565,
+    "top10ShareOfDivision": 0.01698,
     "top1": 2,
-    "top1ShareOfDivision": 0.01738,
+    "top1ShareOfDivision": 0.01736,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.019,
@@ -242,17 +242,17 @@
       "m": 4.881
     },
     "spread": {
-      "mean": 5.693,
+      "mean": 5.633,
       "median": 1,
-      "uncited": 194,
-      "i10": 75,
+      "uncited": 201,
+      "i10": 77,
       "i100": 2
     }
   },
   "lifetime": {
-    "papers": 505,
+    "papers": 512,
     "outputBasis": "measured",
-    "citations": 2878,
+    "citations": 2887,
     "top10": 2,
     "top10ShareOfDivision": 0.00037,
     "top1": null,
@@ -265,10 +265,10 @@
       "date": "2024-02-00"
     },
     "spread": {
-      "mean": 5.699,
+      "mean": 5.639,
       "median": 1,
-      "uncited": 194,
-      "i10": 75,
+      "uncited": 201,
+      "i10": 77,
       "i100": 2
     }
   },
@@ -276,15 +276,15 @@
     "arms": "(((=abs:\"SWOT\" AND (=abs:\"satellite\" OR abs:\"KaRIn\")) OR =abs:\"Ka-band Radar Interferometer\" OR =abs:\"SWOT satellite\" OR =abs:\"Surface Water and Ocean Topography\" OR =abs:\"SWOT mission\") AND NOT =abs:\"SWOT─TOWS\")",
     "filters": "property:refereed AND doctype:article AND pubdate:[2023-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22SWOT%22+AND+%28%3Dabs%3A%22satellite%22+OR+abs%3A%22KaRIn%22%29%29+OR+%3Dabs%3A%22Ka-band+Radar+Interferometer%22+OR+%3Dabs%3A%22SWOT+satellite%22+OR+%3Dabs%3A%22Surface+Water+and+Ocean+Topography%22+OR+%3Dabs%3A%22SWOT+mission%22%29+AND+NOT+%3Dabs%3A%22SWOT%E2%94%80TOWS%22%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2023-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:17:39.531644+00:00",
+    "fetchedAt": "2026-12-17T21:39:08.597678+00:00",
     "reconciliation": {
-      "adsReturned": 505,
+      "adsReturned": 512,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 505
+      "final": 512
     }
   },
   "curation": {
@@ -299,7 +299,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 311
+      "citations": 312
     },
     {
       "bibcode": "2025Natur.640..691A",
@@ -308,7 +308,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 111
+      "citations": 112
     },
     {
       "bibcode": "2024Sci...386.1251Y",
@@ -326,7 +326,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 58
+      "citations": 59
     },
     {
       "bibcode": "2024ITGRS..6205343P",
@@ -338,21 +338,21 @@
       "citations": 48
     },
     {
-      "bibcode": "2024GeoRL..5110000Z",
-      "title": "Submesoscale Eddies Detected by SWOT and Moored Observations in the Northwestern Pacific",
-      "firstAuthor": "Zhang, Zhiwei",
-      "authors": null,
-      "authorCount": null,
-      "year": 2024,
-      "citations": 47
-    },
-    {
       "bibcode": "2025GeoRL..5214084M",
       "title": "Assessing the Accuracy of SWOT Measurements of Water Bodies in Australia",
       "firstAuthor": "Maubant, Louise",
       "authors": null,
       "authorCount": null,
       "year": 2025,
+      "citations": 48
+    },
+    {
+      "bibcode": "2024GeoRL..5110000Z",
+      "title": "Submesoscale Eddies Detected by SWOT and Moored Observations in the Northwestern Pacific",
+      "firstAuthor": "Zhang, Zhiwei",
+      "authors": null,
+      "authorCount": null,
+      "year": 2024,
       "citations": 47
     },
     {
@@ -428,15 +428,6 @@
       "citations": 34
     },
     {
-      "bibcode": "2023RemS...15.3939S",
-      "title": "Satellite Altimetry for Ocean and Coastal Applications: A Review",
-      "firstAuthor": "Srinivasan, Margaret",
-      "authors": null,
-      "authorCount": null,
-      "year": 2023,
-      "citations": 33
-    },
-    {
       "bibcode": "2025RemS...17.1330Z",
       "title": "Validation of Inland Water Surface Elevation from SWOT Satellite Products: A Case Study in the Middle and Lower Reaches of the Yangtze River",
       "firstAuthor": "Zhao, Yao",
@@ -444,6 +435,15 @@
       "authorCount": null,
       "year": 2025,
       "citations": 33
+    },
+    {
+      "bibcode": "2023RemS...15.3939S",
+      "title": "Satellite Altimetry for Ocean and Coastal Applications: A Review",
+      "firstAuthor": "Srinivasan, Margaret",
+      "authors": null,
+      "authorCount": null,
+      "year": 2023,
+      "citations": 32
     },
     {
       "bibcode": "2024JGRC..12921086Q",
@@ -474,6 +474,6 @@
     }
   ],
   "papersFile": {
-    "rows": 505
+    "rows": 512
   }
 }

@@ -32,12 +32,12 @@
     "m": 1.83,
     "i100": 65,
     "g": 144,
-    "tori": 455.845,
+    "tori": 455.42,
     "riq": 454
   },
   "facts": {
     "papers": 1014,
-    "citations": 35726,
+    "citations": 35720,
     "publicationYears": [
       1980,
       2026
@@ -158,7 +158,7 @@
       840,
       997,
       1020,
-      985,
+      984,
       1045,
       997,
       888,
@@ -189,13 +189,13 @@
       788,
       785,
       780,
-      862
+      857
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 35726,
-      "observed": 35726,
+      "expected": 35720,
+      "observed": 35720,
       "missing": 0
     }
   },
@@ -262,36 +262,36 @@
   "affiliations": {
     "papers": 1014,
     "us": {
-      "mapped": 622,
+      "mapped": 593,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 170
         },
         {
-          "name": "Lockheed Martin Corporation",
-          "papers": 100
+          "name": "Lockheed Martin Advanced Technology Center",
+          "papers": 94
         },
         {
-          "name": "U.S. Department of the Navy, Naval Research Laboratory, Washington DC",
-          "papers": 95
+          "name": "NCAR High Altitude Observatory",
+          "papers": 58
         }
       ]
     },
     "world": {
-      "mapped": 913,
+      "mapped": 890,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 170
         },
         {
-          "name": "Lockheed Martin Corporation",
-          "papers": 100
+          "name": "Lockheed Martin Advanced Technology Center",
+          "papers": 94
         },
         {
-          "name": "U.S. Department of the Navy, Naval Research Laboratory, Washington DC",
-          "papers": 95
+          "name": "NCAR High Altitude Observatory",
+          "papers": 58
         }
       ]
     }
@@ -299,36 +299,36 @@
   "fullAffiliations": {
     "papers": 673,
     "us": {
-      "mapped": 444,
+      "mapped": 421,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 128
         },
         {
-          "name": "Lockheed Martin Corporation",
-          "papers": 82
+          "name": "Lockheed Martin Advanced Technology Center",
+          "papers": 77
         },
         {
-          "name": "U.S. Department of the Navy, Naval Research Laboratory, Washington DC",
-          "papers": 64
+          "name": "NCAR High Altitude Observatory",
+          "papers": 50
         }
       ]
     },
     "world": {
-      "mapped": 630,
+      "mapped": 613,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 128
         },
         {
-          "name": "Lockheed Martin Corporation",
-          "papers": 82
+          "name": "Lockheed Martin Advanced Technology Center",
+          "papers": 77
         },
         {
-          "name": "U.S. Department of the Navy, Naval Research Laboratory, Washington DC",
-          "papers": 64
+          "name": "NCAR High Altitude Observatory",
+          "papers": 50
         }
       ]
     }
@@ -345,20 +345,20 @@
     ],
     "authorCount": 4,
     "year": 2002,
-    "citations": 2597
+    "citations": 2594
   },
   "ranks": {
     "full": {
       "bins": [
-        139.745,
-        85.593,
-        73.765,
+        139.719,
+        85.561,
+        73.822,
         70.064,
-        53.203,
-        52.924,
-        56.598,
-        58.732,
-        44.947,
+        53.217,
+        52.831,
+        56.594,
+        58.862,
+        44.9,
         37.43
       ],
       "top1": 3
@@ -380,18 +380,18 @@
     },
     "lifetime": {
       "bins": [
-        111.945,
-        96.219,
-        82.214,
-        85.4,
-        91.001,
-        94.296,
-        93.734,
-        111.795,
-        126.275,
-        121.12
+        110.906,
+        96.547,
+        82.236,
+        85.604,
+        90.626,
+        94.816,
+        93.819,
+        111.834,
+        126.365,
+        121.245
       ],
-      "top1": 16.356
+      "top1": 16.452
     }
   },
   "full": {
@@ -471,9 +471,9 @@
   "lifetime": {
     "papers": 1014,
     "outputBasis": "measured",
-    "citations": 35726,
-    "top10": 120.12,
-    "top10ShareOfDivision": 0.06514,
+    "citations": 35720,
+    "top10": 120.245,
+    "top10ShareOfDivision": 0.06513,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -484,7 +484,7 @@
       "date": "1980-08-00"
     },
     "spread": {
-      "mean": 35.233,
+      "mean": 35.227,
       "median": 16,
       "uncited": 92,
       "i10": 636,
@@ -495,7 +495,7 @@
     "arms": "((=abs:\"Solar Maximum Mission\" OR facility:SMM OR (abs:SMM AND collection:astronomy NOT abs:(submillimeter OR submillimetre OR submm OR SCUBA OR protostar OR protostars OR protostellar OR Serpens OR lensed OR multifragmentation OR ULIRG) NOT =abs:\"molecular gas\" NOT =abs:\"high redshift\" NOT =abs:\"high-redshift\" NOT =abs:\"mixture modeling\") OR (=abs:\"Solar Max\" AND abs:(ACRIM OR blankets OR louver OR repair OR \"space shuttle\")) OR ((abs:HXIS OR =abs:\"Hard X-ray Imaging Spectrometer\") AND abs:(flare OR flares OR solar OR sun OR coronal OR arch OR arches) NOT abs:(STIX OR \"Solar Orbiter\" OR \"ASO-S\" OR Hitomi OR NuSTAR)) OR ((abs:HXRBS OR =abs:\"Hard X-ray Burst Spectrometer\") AND (abs:(flare OR flares OR solar OR sun OR \"gamma-ray\") OR =abs:\"gamma rays\") NOT abs:binaries) OR ((abs:UVSP OR =abs:\"Ultraviolet Spectrometer and Polarimeter\") AND abs:(solar OR sun OR flare OR flares OR ozone OR filament OR \"transition region\") NOT abs:Mars) OR ((abs:XRP OR =abs:\"X-Ray Polychromator\") AND abs:(flare OR flares OR \"active region\") NOT abs:pulsar) OR (=abs:\"Coronagraph/Polarimeter\" AND abs:(CME OR CMEs)) OR =abs:\"ACRIM I\" OR (abs:(ACRIM1 OR \"ACRIM-1\") AND abs:(irradiance OR TSI OR solar))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1980-03 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Solar+Maximum+Mission%22+OR+facility%3ASMM+OR+%28abs%3ASMM+AND+collection%3Aastronomy+NOT+abs%3A%28submillimeter+OR+submillimetre+OR+submm+OR+SCUBA+OR+protostar+OR+protostars+OR+protostellar+OR+Serpens+OR+lensed+OR+multifragmentation+OR+ULIRG%29+NOT+%3Dabs%3A%22molecular+gas%22+NOT+%3Dabs%3A%22high+redshift%22+NOT+%3Dabs%3A%22high-redshift%22+NOT+%3Dabs%3A%22mixture+modeling%22%29+OR+%28%3Dabs%3A%22Solar+Max%22+AND+abs%3A%28ACRIM+OR+blankets+OR+louver+OR+repair+OR+%22space+shuttle%22%29%29+OR+%28%28abs%3AHXIS+OR+%3Dabs%3A%22Hard+X-ray+Imaging+Spectrometer%22%29+AND+abs%3A%28flare+OR+flares+OR+solar+OR+sun+OR+coronal+OR+arch+OR+arches%29+NOT+abs%3A%28STIX+OR+%22Solar+Orbiter%22+OR+%22ASO-S%22+OR+Hitomi+OR+NuSTAR%29%29+OR+%28%28abs%3AHXRBS+OR+%3Dabs%3A%22Hard+X-ray+Burst+Spectrometer%22%29+AND+%28abs%3A%28flare+OR+flares+OR+solar+OR+sun+OR+%22gamma-ray%22%29+OR+%3Dabs%3A%22gamma+rays%22%29+NOT+abs%3Abinaries%29+OR+%28%28abs%3AUVSP+OR+%3Dabs%3A%22Ultraviolet+Spectrometer+and+Polarimeter%22%29+AND+abs%3A%28solar+OR+sun+OR+flare+OR+flares+OR+ozone+OR+filament+OR+%22transition+region%22%29+NOT+abs%3AMars%29+OR+%28%28abs%3AXRP+OR+%3Dabs%3A%22X-Ray+Polychromator%22%29+AND+abs%3A%28flare+OR+flares+OR+%22active+region%22%29+NOT+abs%3Apulsar%29+OR+%28%3Dabs%3A%22Coronagraph%2FPolarimeter%22+AND+abs%3A%28CME+OR+CMEs%29%29+OR+%3Dabs%3A%22ACRIM+I%22+OR+%28abs%3A%28ACRIM1+OR+%22ACRIM-1%22%29+AND+abs%3A%28irradiance+OR+TSI+OR+solar%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1980-03+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:18:44.570852+00:00",
+    "fetchedAt": "2026-12-17T21:19:42.582302+00:00",
     "reconciliation": {
       "adsReturned": 1030,
       "curatedOut": 13,
@@ -623,7 +623,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 2597
+      "citations": 2594
     },
     {
       "bibcode": "1993SoPh..143..275C",
@@ -641,7 +641,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1993,
-      "citations": 417
+      "citations": 416
     },
     {
       "bibcode": "1985SoPh..100..465D",
@@ -668,7 +668,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1997,
-      "citations": 392
+      "citations": 391
     },
     {
       "bibcode": "2015JCAP...02..006P",
@@ -677,7 +677,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 337
+      "citations": 338
     },
     {
       "bibcode": "1982SoPh...78..107A",

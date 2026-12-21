@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2031-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "Landsat 9",
   "fullName": "Landsat 9",
@@ -37,12 +37,12 @@
     "m": 5,
     "i100": 2,
     "g": 44,
-    "tori": 15.643,
-    "riq": 659
+    "tori": 15.587,
+    "riq": 658
   },
   "facts": {
-    "papers": 477,
-    "citations": 3471,
+    "papers": 479,
+    "citations": 3461,
     "publicationYears": [
       2022,
       2026
@@ -61,52 +61,52 @@
       55,
       135,
       111,
-      161
+      163
     ],
     "citations": [
       16,
       165,
-      571,
+      570,
       1211,
-      1508
+      1499
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 3471,
-      "observed": 3471,
+      "expected": 3461,
+      "observed": 3461,
       "missing": 0
     }
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 477,
+    "papers": 479,
     "us": {
-      "mapped": 55,
+      "mapped": 54,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 17
         },
         {
-          "name": "U.S. Geological Survey",
+          "name": "USGS EROS Center",
           "papers": 8
         },
         {
-          "name": "Rochester Institute of Technology, New York",
+          "name": "Rochester Institute of Technology",
           "papers": 6
         }
       ]
     },
     "world": {
-      "mapped": 294,
+      "mapped": 295,
       "top": [
         {
           "name": "Chinese Academy of Sciences, Beijing",
           "papers": 18
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 17
         },
         {
@@ -129,50 +129,50 @@
     ],
     "authorCount": 27,
     "year": 2022,
-    "citations": 441
+    "citations": 440
   },
   "ranks": {
     "full": {
       "bins": [
-        2.235,
-        4.95,
-        3.726,
-        6.911,
-        4.563,
-        10.748,
-        9.683,
-        10.185,
-        6.127,
-        9.873
+        2.233,
+        4.947,
+        3.722,
+        6.897,
+        4.571,
+        10.757,
+        9.659,
+        10.213,
+        6.088,
+        9.912
       ],
       "top1": 2
     },
     "window": {
       "bins": [
-        136.508,
-        84.184,
-        52.795,
-        40.936,
-        31.714,
-        34.207,
-        30.607,
-        28.26,
+        136.886,
+        85.803,
+        52.262,
+        41.041,
+        32.707,
+        33.552,
+        30.633,
+        28.305,
         18.528,
-        18.26
+        18.282
       ],
       "top1": 4
     },
     "lifetime": {
       "bins": [
-        153.626,
-        101.429,
-        66.244,
-        51.749,
-        37.61,
-        29.731,
-        16.611,
-        11.238,
-        4.762,
+        153.347,
+        102.192,
+        66.512,
+        52.54,
+        38.147,
+        29.579,
+        16.683,
+        11.115,
+        4.885,
         4
       ],
       "top1": 1
@@ -182,8 +182,8 @@
     "papers": 69,
     "outputBasis": "measured",
     "citations": 1280,
-    "top10": 7.238,
-    "top10ShareOfDivision": 0.00183,
+    "top10": 7.267,
+    "top10ShareOfDivision": 0.00184,
     "top1": 2,
     "top1ShareOfDivision": 0.00506,
     "first": {
@@ -216,13 +216,13 @@
     }
   },
   "window": {
-    "papers": 476,
+    "papers": 478,
     "outputBasis": "measured",
-    "citations": 3248,
-    "top10": 18.26,
+    "citations": 3239,
+    "top10": 18.282,
     "top10ShareOfDivision": 0.01587,
     "top1": 4,
-    "top1ShareOfDivision": 0.03476,
+    "top1ShareOfDivision": 0.03472,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.057,
@@ -245,19 +245,19 @@
       "m": 3.945
     },
     "spread": {
-      "mean": 6.824,
+      "mean": 6.776,
       "median": 2,
-      "uncited": 149,
+      "uncited": 151,
       "i10": 95,
       "i100": 2
     }
   },
   "lifetime": {
-    "papers": 477,
+    "papers": 479,
     "outputBasis": "measured",
-    "citations": 3471,
+    "citations": 3461,
     "top10": 4,
-    "top10ShareOfDivision": 0.00075,
+    "top10ShareOfDivision": 0.00074,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -268,9 +268,9 @@
       "date": "2022-10-00"
     },
     "spread": {
-      "mean": 7.277,
+      "mean": 7.225,
       "median": 2,
-      "uncited": 149,
+      "uncited": 151,
       "i10": 98,
       "i100": 2
     }
@@ -279,15 +279,15 @@
     "arms": "((abs:\"Landsat 9\" OR abs:\"Landsat-9\" OR ((abs:\"TIRS-2\" OR abs:\"TIRS 2\" OR abs:\"OLI-2\" OR abs:\"OLI 2\") AND abs:\"Landsat\")))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2022-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28abs%3A%22Landsat+9%22+OR+abs%3A%22Landsat-9%22+OR+%28%28abs%3A%22TIRS-2%22+OR+abs%3A%22TIRS+2%22+OR+abs%3A%22OLI-2%22+OR+abs%3A%22OLI+2%22%29+AND+abs%3A%22Landsat%22%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2022-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:17:34.591400+00:00",
+    "fetchedAt": "2026-12-17T21:39:00.499620+00:00",
     "reconciliation": {
-      "adsReturned": 477,
+      "adsReturned": 479,
       "curatedOut": 0,
       "curatedIn": 1,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 1,
-      "final": 477
+      "final": 479
     }
   },
   "curation": {
@@ -311,7 +311,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 441
+      "citations": 440
     },
     {
       "bibcode": "2023SciRS...800103C",
@@ -329,7 +329,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 99
+      "citations": 97
     },
     {
       "bibcode": "2024EcInf..8202732A",
@@ -347,7 +347,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 70
+      "citations": 69
     },
     {
       "bibcode": "2022RemS...14.4596N",
@@ -486,6 +486,6 @@
     }
   ],
   "papersFile": {
-    "rows": 477
+    "rows": 479
   }
 }

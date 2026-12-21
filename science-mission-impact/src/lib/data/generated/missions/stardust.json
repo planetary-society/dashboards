@@ -32,12 +32,12 @@
     "m": 2.542,
     "i100": 30,
     "g": 102,
-    "tori": 63.534,
-    "riq": 332
+    "tori": 63.568,
+    "riq": 318
   },
   "facts": {
-    "papers": 406,
-    "citations": 15052,
+    "papers": 407,
+    "citations": 15058,
     "publicationYears": [
       2003,
       2026
@@ -94,7 +94,7 @@
       3,
       8,
       6,
-      7
+      8
     ],
     "citations": [
       2,
@@ -118,15 +118,15 @@
       863,
       743,
       651,
-      863,
+      862,
       640,
-      629
+      636
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 15052,
-      "observed": 15052,
+      "expected": 15058,
+      "observed": 15058,
       "missing": 0
     }
   },
@@ -185,16 +185,16 @@
     }
   },
   "affiliations": {
-    "papers": 406,
+    "papers": 407,
     "us": {
-      "mapped": 212,
+      "mapped": 211,
       "top": [
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 53
         },
         {
-          "name": "University of Washington, Seattle",
+          "name": "University of Washington-Seattle Campus",
           "papers": 53
         },
         {
@@ -207,11 +207,11 @@
       "mapped": 296,
       "top": [
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 53
         },
         {
-          "name": "University of Washington, Seattle",
+          "name": "University of Washington-Seattle Campus",
           "papers": 53
         },
         {
@@ -224,14 +224,14 @@
   "fullAffiliations": {
     "papers": 275,
     "us": {
-      "mapped": 126,
+      "mapped": 124,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 31
         },
         {
-          "name": "University of Washington, Seattle",
+          "name": "University of Washington-Seattle Campus",
           "papers": 28
         },
         {
@@ -241,14 +241,14 @@
       ]
     },
     "world": {
-      "mapped": 178,
+      "mapped": 177,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 31
         },
         {
-          "name": "University of Washington, Seattle",
+          "name": "University of Washington-Seattle Campus",
           "papers": 28
         },
         {
@@ -270,34 +270,34 @@
     ],
     "authorCount": 183,
     "year": 2006,
-    "citations": 650
+    "citations": 651
   },
   "ranks": {
     "full": {
       "bins": [
-        24.354,
-        27.466,
-        26.909,
+        24.338,
+        27.474,
+        26.859,
         31.163,
-        41.946,
-        25.388,
-        26.225,
-        26.47,
-        25.353,
-        19.726
+        41.981,
+        25.366,
+        26.207,
+        26.474,
+        25.399,
+        19.739
       ],
       "top1": 3
     },
     "window": {
       "bins": [
-        7.875,
-        10.023,
+        7.839,
+        10.051,
         5.947,
-        15.014,
+        15.022,
         6.141,
-        5.3,
-        4.921,
-        0.779,
+        5.293,
+        4.918,
+        0.789,
         5,
         13
       ],
@@ -305,15 +305,15 @@
     },
     "lifetime": {
       "bins": [
-        27.725,
-        34.563,
-        30.429,
-        37.088,
-        47.345,
-        51.134,
-        54.688,
-        45.001,
-        37.028,
+        28.6,
+        34.489,
+        30.431,
+        37.132,
+        47.363,
+        51.114,
+        54.598,
+        45.15,
+        37.123,
         41
       ],
       "top1": 5
@@ -323,8 +323,8 @@
     "papers": 275,
     "outputBasis": "measured",
     "citations": 3277,
-    "top10": 18.726,
-    "top10ShareOfDivision": 0.01721,
+    "top10": 18.739,
+    "top10ShareOfDivision": 0.01722,
     "top1": 3,
     "top1ShareOfDivision": 0.02757,
     "first": {
@@ -394,11 +394,11 @@
     }
   },
   "lifetime": {
-    "papers": 406,
+    "papers": 407,
     "outputBasis": "measured",
-    "citations": 15052,
+    "citations": 15058,
     "top10": 38,
-    "top10ShareOfDivision": 0.02397,
+    "top10ShareOfDivision": 0.02395,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -409,9 +409,9 @@
       "date": "2004-06-00"
     },
     "spread": {
-      "mean": 37.074,
-      "median": 19.5,
-      "uncited": 18,
+      "mean": 36.998,
+      "median": 19,
+      "uncited": 19,
       "i10": 288,
       "i100": 30
     }
@@ -420,15 +420,15 @@
     "arms": "(((=abs:\"Stardust\" AND (=abs:\"Wild 2\" OR =abs:\"Tempel 1\" OR =abs:\"aerogel\" OR abs:\"sample return\" OR abs:\"cometary coma\" OR =abs:\"Dust Flux Monitor\" OR abs:\"CIDA\")) OR =abs:(\"Stardust-NExT\" OR \"Stardust spacecraft\" OR \"Stardust mission\" OR \"Stardust capsule\" OR \"Stardust reentry\" OR \"Stardust entry\" OR \"Stardust heat shield\" OR \"Stardust vehicle\" OR \"Stardust sample\" OR \"Stardust samples\" OR \"Stardust tracks\" OR \"Stardust cometary\" OR \"Stardust Discovery\" OR \"Stardust and Deep Impact\") OR ((=title:\"Wild 2\" OR =title:Wild2 OR =title:81P) AND abs:(comet OR comets OR cometary))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2004-02 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Stardust%22+AND+%28%3Dabs%3A%22Wild+2%22+OR+%3Dabs%3A%22Tempel+1%22+OR+%3Dabs%3A%22aerogel%22+OR+abs%3A%22sample+return%22+OR+abs%3A%22cometary+coma%22+OR+%3Dabs%3A%22Dust+Flux+Monitor%22+OR+abs%3A%22CIDA%22%29%29+OR+%3Dabs%3A%28%22Stardust-NExT%22+OR+%22Stardust+spacecraft%22+OR+%22Stardust+mission%22+OR+%22Stardust+capsule%22+OR+%22Stardust+reentry%22+OR+%22Stardust+entry%22+OR+%22Stardust+heat+shield%22+OR+%22Stardust+vehicle%22+OR+%22Stardust+sample%22+OR+%22Stardust+samples%22+OR+%22Stardust+tracks%22+OR+%22Stardust+cometary%22+OR+%22Stardust+Discovery%22+OR+%22Stardust+and+Deep+Impact%22%29+OR+%28%28%3Dtitle%3A%22Wild+2%22+OR+%3Dtitle%3AWild2+OR+%3Dtitle%3A81P%29+AND+abs%3A%28comet+OR+comets+OR+cometary%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2004-02+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:06:32.341452+00:00",
+    "fetchedAt": "2026-12-17T21:05:11.110882+00:00",
     "reconciliation": {
-      "adsReturned": 409,
+      "adsReturned": 410,
       "curatedOut": 20,
       "curatedIn": 21,
       "libraryOut": 0,
       "otherOut": 4,
       "duplicates": 0,
-      "final": 406
+      "final": 407
     }
   },
   "curation": {
@@ -773,7 +773,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 650
+      "citations": 651
     },
     {
       "bibcode": "2006Sci...314.1735Z",
@@ -872,7 +872,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 167
+      "citations": 168
     },
     {
       "bibcode": "2008Sci...319..447I",
@@ -920,21 +920,21 @@
       "citations": 139
     },
     {
-      "bibcode": "2014AREPS..42..179B",
-      "title": "The Stardust Mission: Analyzing Samples from the Edge of the Solar System",
-      "firstAuthor": "Brownlee, Don",
-      "authors": null,
-      "authorCount": null,
-      "year": 2014,
-      "citations": 138
-    },
-    {
       "bibcode": "2010Sci...328..742D",
       "title": "Extreme Deuterium Excesses in Ultracarbonaceous Micrometeorites from Central Antarctic Snow",
       "firstAuthor": "Duprat, J.",
       "authors": null,
       "authorCount": null,
       "year": 2010,
+      "citations": 137
+    },
+    {
+      "bibcode": "2014AREPS..42..179B",
+      "title": "The Stardust Mission: Analyzing Samples from the Edge of the Solar System",
+      "firstAuthor": "Brownlee, Don",
+      "authors": null,
+      "authorCount": null,
+      "year": 2014,
       "citations": 137
     },
     {
@@ -948,6 +948,6 @@
     }
   ],
   "papersFile": {
-    "rows": 406
+    "rows": 407
   }
 }

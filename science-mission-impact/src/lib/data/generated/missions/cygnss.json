@@ -32,11 +32,11 @@
     "m": 4.6,
     "i100": 14,
     "g": 71,
-    "tori": 25.527,
-    "riq": 505
+    "tori": 25.5,
+    "riq": 459
   },
   "facts": {
-    "papers": 491,
+    "papers": 494,
     "citations": 8259,
     "publicationYears": [
       2017,
@@ -66,7 +66,7 @@
       72,
       71,
       74,
-      82
+      85
     ],
     "citations": [
       0,
@@ -76,9 +76,9 @@
       610,
       1079,
       1148,
-      1407,
+      1408,
       1779,
-      1662
+      1661
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
@@ -134,37 +134,37 @@
     }
   },
   "affiliations": {
-    "papers": 491,
+    "papers": 494,
     "us": {
-      "mapped": 154,
+      "mapped": 155,
       "top": [
         {
-          "name": "University of Michigan",
+          "name": "University of Michigan-Ann Arbor",
           "papers": 59
         },
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 50
         },
         {
-          "name": "The Ohio State University",
+          "name": "Ohio State University-Main Campus",
           "papers": 47
         }
       ]
     },
     "world": {
-      "mapped": 398,
+      "mapped": 400,
       "top": [
         {
-          "name": "University of Michigan",
+          "name": "University of Michigan-Ann Arbor",
           "papers": 59
         },
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 50
         },
         {
-          "name": "The Ohio State University",
+          "name": "Ohio State University-Main Campus",
           "papers": 47
         }
       ]
@@ -176,15 +176,15 @@
       "mapped": 108,
       "top": [
         {
-          "name": "University of Michigan",
+          "name": "University of Michigan-Ann Arbor",
           "papers": 37
         },
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 30
         },
         {
-          "name": "The Ohio State University",
+          "name": "Ohio State University-Main Campus",
           "papers": 30
         }
       ]
@@ -193,15 +193,15 @@
       "mapped": 200,
       "top": [
         {
-          "name": "University of Michigan",
+          "name": "University of Michigan-Ann Arbor",
           "papers": 37
         },
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 30
         },
         {
-          "name": "The Ohio State University",
+          "name": "Ohio State University-Main Campus",
           "papers": 30
         }
       ]
@@ -222,45 +222,45 @@
   "ranks": {
     "full": {
       "bins": [
-        5.67,
-        11.119,
-        16.578,
+        5.668,
+        11.099,
+        16.567,
         18.884,
-        20.271,
-        21.294,
-        42.444,
-        37.76,
-        36.842,
-        53.138
+        20.273,
+        21.3,
+        42.427,
+        37.767,
+        36.826,
+        53.19
       ],
       "top1": 1
     },
     "window": {
       "bins": [
         2.277,
-        3.816,
-        3.924,
-        7.429,
-        5.749,
+        3.811,
+        3.923,
+        7.436,
+        5.75,
         11.453,
-        11.246,
-        9.329,
-        12.833,
+        11.242,
+        9.325,
+        12.841,
         27.943
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        88.223,
-        67.342,
-        61.626,
-        56.787,
-        51.263,
-        58.06,
-        32.698,
-        27.992,
-        27.009,
+        89.934,
+        67.596,
+        62.051,
+        56.68,
+        50.931,
+        58.789,
+        32.55,
+        28.336,
+        27.135,
         20
       ],
       "top1": 0
@@ -270,7 +270,7 @@
     "papers": 264,
     "outputBasis": "measured",
     "citations": 4431,
-    "top10": 42.669,
+    "top10": 42.702,
     "top10ShareOfDivision": 0.01091,
     "top1": 0.5,
     "top1ShareOfDivision": 0.00128,
@@ -341,7 +341,7 @@
     }
   },
   "lifetime": {
-    "papers": 491,
+    "papers": 494,
     "outputBasis": "measured",
     "citations": 8259,
     "top10": 15.083,
@@ -356,9 +356,9 @@
       "date": "2018-05-00"
     },
     "spread": {
-      "mean": 16.821,
+      "mean": 16.719,
       "median": 7,
-      "uncited": 81,
+      "uncited": 84,
       "i10": 212,
       "i100": 14
     }
@@ -367,15 +367,15 @@
     "arms": "((=abs:\"Cyclone Global Navigation Satellite System\" OR (abs:CYGNSS AND (abs:satellite OR abs:GNSS OR abs:reflectometry OR abs:wind OR abs:soil OR abs:ocean OR abs:surface OR abs:data OR abs:retrieval OR abs:observations OR abs:cyclone OR abs:land OR abs:simulator OR abs:constellation OR abs:flood)) OR ((=abs:\"Delay Doppler Mapping Instrument\" OR abs:DDMI) AND (abs:CYGNSS OR abs:GNSS OR abs:reflectometry))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2017-04 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Cyclone+Global+Navigation+Satellite+System%22+OR+%28abs%3ACYGNSS+AND+%28abs%3Asatellite+OR+abs%3AGNSS+OR+abs%3Areflectometry+OR+abs%3Awind+OR+abs%3Asoil+OR+abs%3Aocean+OR+abs%3Asurface+OR+abs%3Adata+OR+abs%3Aretrieval+OR+abs%3Aobservations+OR+abs%3Acyclone+OR+abs%3Aland+OR+abs%3Asimulator+OR+abs%3Aconstellation+OR+abs%3Aflood%29%29+OR+%28%28%3Dabs%3A%22Delay+Doppler+Mapping+Instrument%22+OR+abs%3ADDMI%29+AND+%28abs%3ACYGNSS+OR+abs%3AGNSS+OR+abs%3Areflectometry%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2017-04+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:17:02.817790+00:00",
+    "fetchedAt": "2026-12-17T21:17:55.959721+00:00",
     "reconciliation": {
-      "adsReturned": 492,
+      "adsReturned": 495,
       "curatedOut": 1,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 491
+      "final": 494
     }
   },
   "curation": {
@@ -574,6 +574,6 @@
     }
   ],
   "papersFile": {
-    "rows": 491
+    "rows": 494
   }
 }

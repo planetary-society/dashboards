@@ -32,11 +32,11 @@
     "m": 2.364,
     "i100": 1,
     "g": 40,
-    "tori": 6.937,
+    "tori": 6.913,
     "riq": 219
   },
   "facts": {
-    "papers": 199,
+    "papers": 200,
     "citations": 2409,
     "publicationYears": [
       2016,
@@ -68,7 +68,7 @@
       13,
       16,
       30,
-      24
+      25
     ],
     "citations": [
       1,
@@ -143,21 +143,21 @@
     }
   },
   "affiliations": {
-    "papers": 199,
+    "papers": 200,
     "us": {
-      "mapped": 120,
+      "mapped": 121,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
-          "papers": 74
+          "name": "NASA Goddard Space Flight Center",
+          "papers": 75
         },
         {
-          "name": "Science Systems and Applications Inc., Maryland",
-          "papers": 19
+          "name": "University of Maryland-Baltimore County",
+          "papers": 30
         },
         {
-          "name": "University of Maryland, Baltimore County",
-          "papers": 16
+          "name": "Boston University",
+          "papers": 15
         }
       ]
     },
@@ -165,16 +165,16 @@
       "mapped": 163,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
-          "papers": 74
+          "name": "NASA Goddard Space Flight Center",
+          "papers": 75
         },
         {
-          "name": "Science Systems and Applications Inc., Maryland",
-          "papers": 19
+          "name": "University of Maryland-Baltimore County",
+          "papers": 30
         },
         {
-          "name": "University of Maryland, Baltimore County",
-          "papers": 16
+          "name": "Boston University",
+          "papers": 15
         }
       ]
     }
@@ -182,19 +182,19 @@
   "fullAffiliations": {
     "papers": 129,
     "us": {
-      "mapped": 82,
+      "mapped": 83,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 54
         },
         {
-          "name": "Boston University, Massachusetts",
-          "papers": 14
+          "name": "University of Maryland-Baltimore County",
+          "papers": 17
         },
         {
-          "name": "Joint Center for Earth Systems Technology, UMD, Baltimore",
-          "papers": 13
+          "name": "Boston University",
+          "papers": 14
         }
       ]
     },
@@ -202,16 +202,16 @@
       "mapped": 101,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 54
         },
         {
-          "name": "Boston University, Massachusetts",
-          "papers": 14
+          "name": "University of Maryland-Baltimore County",
+          "papers": 17
         },
         {
-          "name": "Joint Center for Earth Systems Technology, UMD, Baltimore",
-          "papers": 13
+          "name": "Boston University",
+          "papers": 14
         }
       ]
     }
@@ -233,43 +233,43 @@
   "ranks": {
     "full": {
       "bins": [
-        7.67,
-        11.119,
-        17.529,
-        13.411,
-        22.368,
-        15.545,
-        8.635,
-        9.395,
-        9.327,
+        7.668,
+        11.099,
+        17.516,
+        13.417,
+        22.348,
+        15.585,
+        8.633,
+        9.396,
+        9.338,
         14
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        6.386,
-        9.801,
-        15.849,
-        13.305,
-        24.051,
+        6.384,
+        9.791,
+        15.847,
+        13.318,
+        24.054,
         8.863,
-        7.535,
+        7.527,
         8.434,
-        7.795,
+        7.803,
         8.981
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        39.514,
-        32.87,
-        28.807,
-        27.105,
-        22.752,
-        14.812,
-        8.14,
+        39.887,
+        33.023,
+        28.671,
+        27.329,
+        22.838,
+        15.049,
+        8.204,
         11,
         8,
         6
@@ -352,7 +352,7 @@
     }
   },
   "lifetime": {
-    "papers": 199,
+    "papers": 200,
     "outputBasis": "measured",
     "citations": 2409,
     "top10": 3.333,
@@ -367,9 +367,9 @@
       "date": "2017-07-00"
     },
     "spread": {
-      "mean": 12.106,
+      "mean": 12.045,
       "median": 5,
-      "uncited": 36,
+      "uncited": 37,
       "i10": 68,
       "i100": 1
     }
@@ -378,15 +378,15 @@
     "arms": "((=abs:\"Deep Space Climate Observatory\" OR (abs:DSCOVR AND abs:(Earth OR solar OR wind OR climate OR satellite OR spacecraft OR EPIC OR NISTAR)) OR =abs:\"Earth Polychromatic Imaging Camera\" OR (abs:EPIC AND (=abs:polychromatic OR =abs:\"sunlit Earth\" OR (abs:aerosol AND abs:(satellite OR retrieval OR radiometric OR polarimetric)))) OR (abs:NISTAR AND abs:(Earth OR radiometer OR radiation))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2015-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Deep+Space+Climate+Observatory%22+OR+%28abs%3ADSCOVR+AND+abs%3A%28Earth+OR+solar+OR+wind+OR+climate+OR+satellite+OR+spacecraft+OR+EPIC+OR+NISTAR%29%29+OR+%3Dabs%3A%22Earth+Polychromatic+Imaging+Camera%22+OR+%28abs%3AEPIC+AND+%28%3Dabs%3Apolychromatic+OR+%3Dabs%3A%22sunlit+Earth%22+OR+%28abs%3Aaerosol+AND+abs%3A%28satellite+OR+retrieval+OR+radiometric+OR+polarimetric%29%29%29%29+OR+%28abs%3ANISTAR+AND+abs%3A%28Earth+OR+radiometer+OR+radiation%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2015-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:16:54.633189+00:00",
+    "fetchedAt": "2026-12-17T21:17:42.183668+00:00",
     "reconciliation": {
-      "adsReturned": 202,
+      "adsReturned": 203,
       "curatedOut": 3,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 199
+      "final": 200
     }
   },
   "curation": {
@@ -609,6 +609,6 @@
     }
   ],
   "papersFile": {
-    "rows": 199
+    "rows": 200
   }
 }

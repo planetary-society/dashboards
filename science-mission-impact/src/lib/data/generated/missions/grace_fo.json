@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2028-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "GRACE-FO",
   "fullName": "Gravity Recovery and Climate Experiment-Follow On",
@@ -36,13 +36,13 @@
     "h": 48,
     "m": 5.333,
     "i100": 20,
-    "g": 85,
-    "tori": 44.407,
-    "riq": 666
+    "g": 84,
+    "tori": 44.297,
+    "riq": 665
   },
   "facts": {
-    "papers": 1008,
-    "citations": 13269,
+    "papers": 1014,
+    "citations": 13199,
     "publicationYears": [
       2018,
       2026
@@ -69,7 +69,7 @@
       125,
       157,
       215,
-      249
+      255
     ],
     "citations": [
       2,
@@ -78,40 +78,40 @@
       608,
       1160,
       1734,
-      2195,
+      2204,
       3565,
-      3781
+      3702
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 13269,
-      "observed": 13269,
+      "expected": 13199,
+      "observed": 13199,
       "missing": 0
     }
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 1008,
+    "papers": 1014,
     "us": {
       "mapped": 209,
       "top": [
         {
-          "name": "University of Texas, Austin",
-          "papers": 46
-        },
-        {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 41
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
+          "papers": 34
+        },
+        {
+          "name": "University of Texas, Center for Space Research",
           "papers": 34
         }
       ]
     },
     "world": {
-      "mapped": 782,
+      "mapped": 786,
       "top": [
         {
           "name": "Wuhan University, China",
@@ -141,51 +141,51 @@
     ],
     "authorCount": 28,
     "year": 2020,
-    "citations": 616
+    "citations": 610
   },
   "ranks": {
     "full": {
       "bins": [
-        15.457,
-        19.43,
-        24.546,
-        35.122,
-        35.022,
-        38.312,
-        48.802,
-        51.038,
-        52.524,
-        66.746
+        15.454,
+        19.988,
+        24.938,
+        35.018,
+        33.455,
+        38.989,
+        49.267,
+        50.55,
+        53.472,
+        65.868
       ],
       "top1": 11
     },
     "window": {
       "bins": [
-        31.15,
-        52.172,
-        56.818,
-        66.048,
-        64.979,
-        78.294,
-        67.124,
-        74.018,
-        60.096,
-        73.301
+        30.822,
+        53.103,
+        56.763,
+        66.3,
+        63.983,
+        79.128,
+        67.67,
+        72.259,
+        60.561,
+        73.412
       ],
       "top1": 10
     },
     "lifetime": {
       "bins": [
-        265.281,
-        161.641,
-        117.126,
-        110.145,
-        107.392,
-        74.141,
-        58.224,
-        55.051,
-        32.779,
-        26.221
+        268.672,
+        165.696,
+        115.671,
+        109.522,
+        108.448,
+        72.841,
+        60.736,
+        54.414,
+        32,
+        26
       ],
       "top1": 2
     }
@@ -193,9 +193,9 @@
   "full": {
     "papers": 387,
     "outputBasis": "measured",
-    "citations": 6811,
-    "top10": 63.579,
-    "top10ShareOfDivision": 0.01608,
+    "citations": 6802,
+    "top10": 62.701,
+    "top10ShareOfDivision": 0.01586,
     "top1": 11,
     "top1ShareOfDivision": 0.02783,
     "first": {
@@ -220,7 +220,7 @@
       "m": 6.625
     },
     "spread": {
-      "mean": 17.599,
+      "mean": 17.576,
       "median": 11,
       "uncited": 12,
       "i10": 210,
@@ -230,11 +230,11 @@
   "window": {
     "papers": 624,
     "outputBasis": "measured",
-    "citations": 8830,
-    "top10": 72.801,
-    "top10ShareOfDivision": 0.06327,
+    "citations": 8812,
+    "top10": 72.912,
+    "top10ShareOfDivision": 0.06328,
     "top1": 10,
-    "top1ShareOfDivision": 0.0869,
+    "top1ShareOfDivision": 0.08679,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.676,
@@ -257,19 +257,19 @@
       "m": 5.571
     },
     "spread": {
-      "mean": 14.151,
+      "mean": 14.122,
       "median": 8,
       "uncited": 34,
-      "i10": 272,
+      "i10": 271,
       "i100": 8
     }
   },
   "lifetime": {
-    "papers": 1008,
+    "papers": 1014,
     "outputBasis": "measured",
-    "citations": 13269,
-    "top10": 14.471,
-    "top10ShareOfDivision": 0.0027,
+    "citations": 13199,
+    "top10": 14.25,
+    "top10ShareOfDivision": 0.00265,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -280,10 +280,10 @@
       "date": "2019-02-00"
     },
     "spread": {
-      "mean": 13.164,
+      "mean": 13.017,
       "median": 4,
-      "uncited": 258,
-      "i10": 330,
+      "uncited": 265,
+      "i10": 328,
       "i100": 20
     }
   },
@@ -291,15 +291,15 @@
     "arms": "(((=abs:\"Gravity Recovery and Climate Experiment\" AND =abs:\"Follow-On\") OR =abs:\"GRACE Follow-On\" OR ((abs:\"GRACE-FO\" OR abs:\"GRACE/GRACE-FO\") AND (abs:gravity OR abs:satellite OR abs:hydrology OR abs:water OR abs:groundwater OR abs:gravimetry OR abs:geoid OR abs:mass OR abs:thermosphere OR abs:ionosphere OR abs:mascon OR abs:gap OR abs:sea OR abs:inundation OR abs:orbit))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2018-06 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Gravity+Recovery+and+Climate+Experiment%22+AND+%3Dabs%3A%22Follow-On%22%29+OR+%3Dabs%3A%22GRACE+Follow-On%22+OR+%28%28abs%3A%22GRACE-FO%22+OR+abs%3A%22GRACE%2FGRACE-FO%22%29+AND+%28abs%3Agravity+OR+abs%3Asatellite+OR+abs%3Ahydrology+OR+abs%3Awater+OR+abs%3Agroundwater+OR+abs%3Agravimetry+OR+abs%3Ageoid+OR+abs%3Amass+OR+abs%3Athermosphere+OR+abs%3Aionosphere+OR+abs%3Amascon+OR+abs%3Agap+OR+abs%3Asea+OR+abs%3Ainundation+OR+abs%3Aorbit%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2018-06+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:17:19.569416+00:00",
+    "fetchedAt": "2026-12-17T21:38:52.013564+00:00",
     "reconciliation": {
-      "adsReturned": 1022,
+      "adsReturned": 1028,
       "curatedOut": 15,
       "curatedIn": 4,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 3,
-      "final": 1008
+      "final": 1014
     }
   },
   "curation": {
@@ -468,7 +468,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 616
+      "citations": 610
     },
     {
       "bibcode": "2019JSpRo..56..931K",
@@ -477,7 +477,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 361
+      "citations": 360
     },
     {
       "bibcode": "2020GeoRL..4785488L",
@@ -486,7 +486,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 251
+      "citations": 247
     },
     {
       "bibcode": "2019ESSD...11.1153H",
@@ -495,7 +495,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 245
+      "citations": 244
     },
     {
       "bibcode": "2022SGeo...43..305C",
@@ -504,16 +504,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 234
-    },
-    {
-      "bibcode": "2019PhRvL.123c1101A",
-      "title": "In-Orbit Performance of the GRACE Follow-on Laser Ranging Interferometer",
-      "firstAuthor": "Abich, Klaus",
-      "authors": null,
-      "authorCount": null,
-      "year": 2019,
-      "citations": 226
+      "citations": 232
     },
     {
       "bibcode": "2020GeoRL..4787291V",
@@ -523,6 +514,15 @@
       "authorCount": null,
       "year": 2020,
       "citations": 226
+    },
+    {
+      "bibcode": "2019PhRvL.123c1101A",
+      "title": "In-Orbit Performance of the GRACE Follow-on Laser Ranging Interferometer",
+      "firstAuthor": "Abich, Klaus",
+      "authors": null,
+      "authorCount": null,
+      "year": 2019,
+      "citations": 225
     },
     {
       "bibcode": "2020WRR....5626250S",
@@ -540,7 +540,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 193
+      "citations": 192
     },
     {
       "bibcode": "2021JGRB..12621227Y",
@@ -558,7 +558,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 171
+      "citations": 170
     },
     {
       "bibcode": "2019WRR....55.1179S",
@@ -567,7 +567,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 171
+      "citations": 170
     },
     {
       "bibcode": "2020GeoRL..4786926C",
@@ -643,6 +643,6 @@
     }
   ],
   "papersFile": {
-    "rows": 1008
+    "rows": 1014
   }
 }

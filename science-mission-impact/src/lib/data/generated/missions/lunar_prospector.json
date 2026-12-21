@@ -32,12 +32,12 @@
     "m": 2.172,
     "i100": 31,
     "g": 101,
-    "tori": 79.075,
+    "tori": 79.104,
     "riq": 306
   },
   "facts": {
-    "papers": 289,
-    "citations": 12854,
+    "papers": 290,
+    "citations": 12876,
     "publicationYears": [
       1998,
       2026
@@ -104,7 +104,7 @@
       2,
       5,
       5,
-      7
+      8
     ],
     "citations": [
       10,
@@ -135,13 +135,13 @@
       886,
       905,
       932,
-      897
+      919
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 12854,
-      "observed": 12854,
+      "expected": 12876,
+      "observed": 12876,
       "missing": 0
     }
   },
@@ -182,20 +182,20 @@
     }
   },
   "affiliations": {
-    "papers": 289,
+    "papers": 290,
     "us": {
-      "mapped": 146,
+      "mapped": 145,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 37
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 28
         },
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 21
         }
       ]
@@ -204,15 +204,15 @@
       "mapped": 223,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 37
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 28
         },
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 21
         }
       ]
@@ -224,15 +224,15 @@
       "mapped": 14,
       "top": [
         {
-          "name": "Los Alamos National Laboratory, New Mexico",
+          "name": "Los Alamos National Laboratory",
           "papers": 3
         },
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 2
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 2
         }
       ]
@@ -241,15 +241,15 @@
       "mapped": 18,
       "top": [
         {
-          "name": "Los Alamos National Laboratory, New Mexico",
+          "name": "Los Alamos National Laboratory",
           "papers": 3
         },
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "Karazin Kharkiv National University, Ukraine",
           "papers": 2
         },
         {
-          "name": "Karazin Kharkiv National University, Ukraine",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 2
         }
       ]
@@ -267,33 +267,33 @@
     ],
     "authorCount": 5,
     "year": 2000,
-    "citations": 735
+    "citations": 736
   },
   "ranks": {
     "full": {
       "bins": [
-        15.15,
-        3.252,
-        3.17,
-        1.894,
+        15.149,
+        3.253,
+        3.165,
+        1.899,
         0.972,
-        4.205,
-        5.468,
-        1.887,
-        4.274,
-        5.726
+        4.198,
+        5.461,
+        1.903,
+        4.261,
+        5.739
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        14.219,
-        3.047,
-        2.35,
-        1.385,
-        2.236,
-        3.364,
-        3.4,
+        14.21,
+        3.05,
+        2.352,
+        1.388,
+        2.235,
+        3.351,
+        3.414,
         3,
         4.835,
         2.165
@@ -302,14 +302,14 @@
     },
     "lifetime": {
       "bins": [
-        24.004,
-        21.961,
-        24.892,
-        19.229,
-        26.006,
-        29.077,
-        34.487,
-        29.343,
+        24.953,
+        21.864,
+        24.943,
+        19.083,
+        26.166,
+        29.068,
+        34.498,
+        29.424,
         37,
         43
       ],
@@ -320,8 +320,8 @@
     "papers": 46,
     "outputBasis": "measured",
     "citations": 455,
-    "top10": 5.726,
-    "top10ShareOfDivision": 0.00526,
+    "top10": 5.739,
+    "top10ShareOfDivision": 0.00527,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -391,11 +391,11 @@
     }
   },
   "lifetime": {
-    "papers": 289,
+    "papers": 290,
     "outputBasis": "measured",
-    "citations": 12854,
+    "citations": 12876,
     "top10": 40.333,
-    "top10ShareOfDivision": 0.02545,
+    "top10ShareOfDivision": 0.02542,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -406,10 +406,10 @@
       "date": "1998-09-00"
     },
     "spread": {
-      "mean": 44.478,
+      "mean": 44.4,
       "median": 23,
-      "uncited": 20,
-      "i10": 208,
+      "uncited": 21,
+      "i10": 209,
       "i100": 31
     }
   },
@@ -417,15 +417,15 @@
     "arms": "((=abs:\"Lunar Prospector\" OR (abs:LPNS AND abs:(lunar OR Moon OR neutron))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1998-02 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Lunar+Prospector%22+OR+%28abs%3ALPNS+AND+abs%3A%28lunar+OR+Moon+OR+neutron%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1998-02+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:06:02.309995+00:00",
+    "fetchedAt": "2026-12-17T21:04:54.242685+00:00",
     "reconciliation": {
-      "adsReturned": 307,
+      "adsReturned": 308,
       "curatedOut": 18,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 289
+      "final": 290
     }
   },
   "curation": {
@@ -585,7 +585,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 735
+      "citations": 736
     },
     {
       "bibcode": "1998Sci...281.1496F",
@@ -603,7 +603,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 305
+      "citations": 306
     },
     {
       "bibcode": "2011P&SS...59.1326S",
@@ -621,7 +621,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 245
+      "citations": 246
     },
     {
       "bibcode": "2001Icar..150....1K",
@@ -630,7 +630,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2001,
-      "citations": 244
+      "citations": 243
     },
     {
       "bibcode": "2001JGR...10623231F",
@@ -648,7 +648,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 212
+      "citations": 213
     },
     {
       "bibcode": "1998Sci...281.1480L",
@@ -684,7 +684,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 191
+      "citations": 192
+    },
+    {
+      "bibcode": "2000JGR...10520307L",
+      "title": "Thorium abundances on the lunar surface",
+      "firstAuthor": "Lawrence, D. J.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2000,
+      "citations": 169
     },
     {
       "bibcode": "2008Icar..194..401M",
@@ -694,15 +703,6 @@
       "authorCount": null,
       "year": 2008,
       "citations": 169
-    },
-    {
-      "bibcode": "2000JGR...10520307L",
-      "title": "Thorium abundances on the lunar surface",
-      "firstAuthor": "Lawrence, D. J.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2000,
-      "citations": 168
     },
     {
       "bibcode": "2012Icar..218..771F",
@@ -729,7 +729,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 144
+      "citations": 145
     },
     {
       "bibcode": "2004GeCoA..68.3791G",
@@ -738,7 +738,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 139
+      "citations": 140
     },
     {
       "bibcode": "2015JGRE..120.1160T",
@@ -760,6 +760,6 @@
     }
   ],
   "papersFile": {
-    "rows": 289
+    "rows": 290
   }
 }

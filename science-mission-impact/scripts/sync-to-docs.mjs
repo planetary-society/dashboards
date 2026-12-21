@@ -12,7 +12,7 @@
 // After a real sync it rebuilds the NASA Knowledge Generation Map's data, which
 // is computed from the papers published here (../scripts/knowledge-map/CLAUDE.md).
 
-import { execFileSync } from 'node:child_process';
+import { build } from '../../scripts/knowledge-map/build-data.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,7 +21,6 @@ import { formatSummary, syncToDocs } from './lib/sync-core.mjs';
 const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_SOURCE = path.join(APP_DIR, '.site');
 export const DEFAULT_TARGET = path.resolve(APP_DIR, '..', 'docs', 'science-mission-impact');
-const KNOWLEDGE_MAP_BUILD = path.resolve(APP_DIR, '..', 'scripts', 'knowledge-map', 'build-data.mjs');
 
 export function parseArgs(argv) {
 	const opts = { dryRun: false, source: DEFAULT_SOURCE, target: DEFAULT_TARGET };
@@ -37,14 +36,13 @@ export function parseArgs(argv) {
 
 function main() {
 	const opts = parseArgs(process.argv.slice(2));
-	const result = syncToDocs({
-		sourceDir: opts.source,
-		targetDir: opts.target,
-		dryRun: opts.dryRun
-	});
-	console.log(formatSummary(result));
+	const sync = () => console.log(formatSummary(syncToDocs({
+		sourceDir: opts.source, targetDir: opts.target, dryRun: opts.dryRun
+	})));
 	if (!opts.dryRun && opts.source === DEFAULT_SOURCE && opts.target === DEFAULT_TARGET) {
-		execFileSync(process.execPath, [KNOWLEDGE_MAP_BUILD], { stdio: 'inherit' });
+		build({ published: path.join(opts.source, 'data/papers') }, sync);
+	} else {
+		sync();
 	}
 }
 

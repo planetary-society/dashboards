@@ -19,6 +19,9 @@ on:
       - 'docs/science-mission-impact/data/papers/**'
       - 'science-mission-impact/src/lib/data/generated/**'
       - 'data/knowledge-map/**'
+      - 'data/reference/institutions/**'
+      # build-data.mjs imports papers.mjs, text.mjs and util.mjs from here
+      - 'science-mission-impact/scripts/lib/**'
       - 'scripts/knowledge-map/**'
       - 'docs/knowledge-map/js/knowledge-data.js'
   workflow_dispatch:
@@ -47,6 +50,9 @@ jobs:
 
       - name: Rebuild the map's data
         run: node scripts/knowledge-map/build-data.mjs
+
+      - name: Check the rebuilt map
+        run: node --test tests/knowledge-map*.test.mjs
 
       - name: Commit and push if changed
         run: |

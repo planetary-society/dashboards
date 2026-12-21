@@ -12,6 +12,10 @@ export function sourceFixture(rawDir, { compatible = true } = {}) {
 	const { names, thumbnails, ...config } = loadConfig(APP_DIR);
 	const policy = { citation_policy: 'refereed_articles_v1', filter_fingerprint: 'a'.repeat(64) };
 	const index = { kind: 'mission_index', schema_version: 8, ...policy, missions: [] };
+	const csv = 'aff_id,institution_id,name,country,city\nA00001,A00001,Example,US,Boston\n';
+	const directory = { sha256: createHash('sha256').update(csv).digest('hex') };
+	fs.mkdirSync(path.join(rawDir, 'institutions'), { recursive: true });
+	fs.writeFileSync(path.join(rawDir, 'institutions', directory.sha256 + '.csv'), csv);
 	const runs = [];
 	const write = (relative, doc) => {
 		const file = path.join(rawDir, relative);
@@ -29,12 +33,12 @@ export function sourceFixture(rawDir, { compatible = true } = {}) {
 		const corpus = {
 			kind: 'mission_corpus', schema_version: 8, mission_id: id, short_title: shortTitle,
 			division: division.name, image_url: label === 'bps' ? null : `https://example.test/${id}.jpg`,
-			provenance, mission: { mission_launch_date: '2000-01-01' }, files: {}
+			provenance, institutions: { directory }, mission: { mission_launch_date: '2000-01-01' }, files: {}
 		};
 		for (const kind of ['records', 'citations', 'records_window', 'citations_window', 'institutions']) {
 			const scope = kind === 'institutions' ? undefined : kind.endsWith('_window') ? 'window' : 'lifetime';
 			corpus.files[kind] = write(`payload/${label}/${kind}.json`, {
-				kind: `mission_${kind}`, schema_version: 8, mission_id: id, scope, provenance,
+				kind: `mission_${kind}`, schema_version: 8, mission_id: id, scope, provenance, directory,
 				window: { ...cohort, citation_window_years: 3, ...(compatible ? {} : { post_prime_years: 2 }) },
 				records: [], refereed_citing_bibcodes: {}, window_refereed_citing_bibcodes: {}
 			});
@@ -94,6 +98,22 @@ export function repin(f, i = 0) {
  * the fixture never reads the real upstream export.
  */
 export function fixtureApp(f, dir, clps = {}) {
+	const parent = path.dirname(dir);
+	for (const file of ['scripts/knowledge-map/references.mjs', 'docs/shared/js/utils.js', 'docs/shared/js/constants.js']) {
+		fs.cpSync(path.resolve(APP_DIR, '..', file), path.join(parent, file));
+	}
+	const ref = path.join(parent, 'data/reference/institutions');
+	fs.mkdirSync(path.join(ref, 'ipeds'), { recursive: true });
+	const ipeds = 'UNITID,INSTNM,STABBR,LONGITUD,LATITUDE\n';
+	const pins = { congress: 120, boundarySha256: 'e'.repeat(64) };
+	fs.writeFileSync(path.join(ref, 'ipeds/hd2023.csv'), ipeds);
+	fs.writeFileSync(path.join(ref, 'manifest.json'), JSON.stringify({
+		...pins, schema: 1, ipeds: { file: 'ipeds/hd2023.csv', sha256: createHash('sha256').update(ipeds).digest('hex') }
+	}));
+	fs.writeFileSync(path.join(ref, 'districts.json'), JSON.stringify({ ...pins, sites: {} }));
+	fs.writeFileSync(path.join(ref, 'facilities.csv'), 'facility_id,name,state,latitude,longitude,source\n');
+	fs.writeFileSync(path.join(ref, 'ads-crosswalk.csv'), 'aff_id,name,parent_id,country,city,decision,site,reason\n');
+	fs.writeFileSync(path.join(ref, 'affiliation-corrections.csv'), 'bibcode,aff_id,action,reason\n');
 	fs.cpSync(path.join(APP_DIR, 'scripts'), path.join(dir, 'scripts'), { recursive: true });
 	// The packager shares modules with the page (the affiliation maps' projections, for one), so the
 	// fixture carries the page's library too, all but its generated data.

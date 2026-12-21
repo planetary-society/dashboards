@@ -13,6 +13,7 @@ SvelteKit (Svelte 5, `adapter-static`) site at `dashboards.planetary.org/science
 ## Data
 
 - Input is the sibling `science-mission-citations` project: `dist/fixed/` (main dataset) and `dist/latest/` (`clps.rawDir`: the CLPS chart and missions awaiting inclusion). Positional dir > `SMI_RAW_DIR` > default; no fallback between datasets.
+- During each import follow the [institutional location workflow](../data/reference/institutions/README.md). Review newly unmatched or changed ADS IDs in the refresh report and update local references as needed. Packaging also writes `data/knowledge-map/paper-places.jsonl.gz` at the repository root.
 - Raw data is never in CI, so **packaging runs locally only**. Never delete or wipe the raw `dist/` folders.
 - Preflight fails on schema, manifest, checksum or citation-history mismatches. A dataset without the `full_mission` scope must be regenerated upstream with `process.py --full-mission-window`.
 - Editorial settings live in `smi.config.json`: `thresholdCost` ($150M), `analysis.costTiers`/`costGroups`, `storyDivision`, `names`, `clps.surface`/`comparators`, `thumbnails.overrides`.

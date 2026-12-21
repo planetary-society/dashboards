@@ -48,10 +48,13 @@ function identity(doc, expected, label) {
 	}
 }
 
-/** Hash the exact buffer being parsed, including on reads after preflight. */
-export function readReferencedJson(rawDir, reference, label) {
+/**
+ * Hash the exact buffer being parsed, including on reads after preflight.
+ * `sized` also requires the reference's byte count; a file named by its own hash has none.
+ */
+function verifiedBytes(rawDir, reference, label, sized = true) {
 	if (!reference || typeof reference.path !== 'string' || !reference.path ||
-		!Number.isSafeInteger(reference.bytes) || reference.bytes < 0 ||
+		(sized && (!Number.isSafeInteger(reference.bytes) || reference.bytes < 0)) ||
 		!(/^[a-f0-9]{64}$/i).test(reference.sha256 ?? '')) {
 		fail(`${label}: missing or invalid companion reference (path, bytes, sha256). Regenerate this dataset.`);
 	}
@@ -67,10 +70,19 @@ export function readReferencedJson(rawDir, reference, label) {
 	catch { fail(`${label}: companion not found: ${file}. Regenerate this dataset.`); }
 	if (!inside(realpathSync(root), realFile)) fail(`${label}: reference escapes dataset root: ${reference.path}`);
 	const bytes = readBytes(file);
-	if (bytes.length !== reference.bytes || createHash('sha256').update(bytes).digest('hex') !== reference.sha256.toLowerCase()) {
+	if ((sized && bytes.length !== reference.bytes) || createHash('sha256').update(bytes).digest('hex') !== reference.sha256.toLowerCase()) {
 		fail(`${label}: bytes/sha256 mismatch for ${file}; stale or altered companion. Regenerate this dataset.`);
 	}
-	return parse(bytes, file);
+	return bytes;
+}
+
+export function readReferencedJson(rawDir, reference, label) {
+	return parse(verifiedBytes(rawDir, reference, label), reference.path);
+}
+
+export function directorySnapshot(rawDir, sha256) {
+	if (!/^[a-f0-9]{64}$/.test(sha256)) fail('Invalid institution directory fingerprint');
+	return verifiedBytes(rawDir, { path: `institutions/${sha256}.csv`, sha256 }, 'institution directory', false);
 }
 
 /** The one as-of date a loaded dataset's runs share (`assertSingleAsOfDate`); `prefix` heads each run's label in the error. */

@@ -4,12 +4,13 @@ The Planetary Society's NASA spending and contract dashboards: a static site at 
 
 ## Project guides: read before working in that area
 
-| Area | Guide |
-|---|---|
-| Cancellations dashboard (`docs/cancellations/`), SEO bake, sitemap, daily data sync | [scripts/bake/CLAUDE.md](scripts/bake/CLAUDE.md) |
-| Day of Action (`docs/day-of-action/`, its build and workflow): private data in a public repo | [scripts/day-of-action/CLAUDE.md](scripts/day-of-action/CLAUDE.md) |
-| NASA Knowledge Generation Map (`docs/knowledge-map/`, `docs/data/knowledge-map/`, `data/knowledge-map/`) | [scripts/knowledge-map/CLAUDE.md](scripts/knowledge-map/CLAUDE.md) |
-| Science Mission Impact (`science-mission-impact/`, `docs/science-mission-impact/`) | [science-mission-impact/CLAUDE.md](science-mission-impact/CLAUDE.md) |
+| Area                                                                                                     | Guide                                                                |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Cancellations dashboard (`docs/cancellations/`), SEO bake, sitemap, daily data sync                      | [scripts/bake/CLAUDE.md](scripts/bake/CLAUDE.md)                     |
+| Day of Action (`docs/day-of-action/`, its build and workflow): private data in a public repo             | [scripts/day-of-action/CLAUDE.md](scripts/day-of-action/CLAUDE.md)   |
+| NASA Knowledge Generation Map (`docs/knowledge-map/`, `docs/data/knowledge-map/`, `data/knowledge-map/`) | [scripts/knowledge-map/CLAUDE.md](scripts/knowledge-map/CLAUDE.md)   |
+| Institutional locations and unmatched citations                                                          | [Reference maintenance](data/reference/institutions/README.md)       |
+| Science Mission Impact (`science-mission-impact/`, `docs/science-mission-impact/`)                       | [science-mission-impact/CLAUDE.md](science-mission-impact/CLAUDE.md) |
 
 The guides live outside `docs/` because everything in `docs/` is published.
 

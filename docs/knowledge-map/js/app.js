@@ -26,6 +26,7 @@ import { CardTabs, TabNavigation } from '../../shared/js/components/tabs.js';
 import { HashRouter } from '../../shared/js/components/hash-router.js';
 import {
     METRICS,
+    isVotingDistrict,
     buildRoute,
     createKnowledgeValueBoxes,
     districtEntry,
@@ -114,8 +115,8 @@ class KnowledgeMapDashboard {
                 mission: null,
                 rows,
                 details: null,
-                usPapers: this.metadata.papersWithUsAuthors,
-                usCitations: this.metadata.citationsWithUsAuthors
+                usPapers: this.metadata.mappedPapers,
+                usCitations: this.metadata.mappedCitations
             };
             this.view = this.national;
             this.renderValueBoxes();
@@ -331,7 +332,12 @@ class KnowledgeMapDashboard {
             this.districtExplorer.selectState(state);
         });
         this.map.setDistrictClickHandler(code => this.openDistrict(code));
-        return this.map.init(districtsUrl);
+        // The map takes the download itself, so a failed one shows the map's own
+        // message and this promise still resolves, as init() relies on
+        return this.map.init(fetchJSON(districtsUrl).then(geometry => ({
+            ...geometry,
+            features: geometry.features.filter(feature => isVotingDistrict(feature.properties.GEOID))
+        })));
     }
 
     /**
@@ -553,7 +559,7 @@ class KnowledgeMapDashboard {
     renderValueBoxes() {
         const { mission, rows, usPapers, usCitations, totals } = this.view;
         const first = mission
-            ? { title: `papers from ${mission.name}`, value: formatCount(totals.papers) }
+            ? { title: `papers worldwide from ${mission.name}`, value: formatCount(totals.papers) }
             : { title: 'NASA science missions', value: formatCount(this.metadata.missions.length) };
         ValueBox.render('value-boxes', createKnowledgeValueBoxes(rows, { first, usPapers, usCitations }));
     }
@@ -604,12 +610,12 @@ class KnowledgeMapDashboard {
      * Put the data's dates and counts into the page's own text
      */
     fillPageText() {
-        const { lastUpdated, missions, papers, papersWithUsAuthors } = this.metadata;
+        const { lastUpdated, missions, papers, mappedPapers } = this.metadata;
         const text = {
             'as-of': formatAsOf(lastUpdated),
             missions: formatCount(missions.length),
             papers: formatCount(papers),
-            placed: formatCount(papersWithUsAuthors)
+            placed: formatCount(mappedPapers)
         };
         document.querySelectorAll('[data-fill]').forEach(el => {
             el.textContent = text[el.dataset.fill];

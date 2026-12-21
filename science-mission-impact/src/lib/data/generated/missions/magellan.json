@@ -32,12 +32,12 @@
     "m": 1.595,
     "i100": 26,
     "g": 91,
-    "tori": 100.056,
-    "riq": 263
+    "tori": 99.856,
+    "riq": 262
   },
   "facts": {
     "papers": 380,
-    "citations": 12304,
+    "citations": 12296,
     "publicationYears": [
       1990,
       2026
@@ -156,16 +156,16 @@
       467,
       568,
       537,
-      778,
-      751,
-      770,
-      648
+      777,
+      750,
+      768,
+      644
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 12304,
-      "observed": 12304,
+      "expected": 12296,
+      "observed": 12296,
       "missing": 0
     }
   },
@@ -217,14 +217,14 @@
   "affiliations": {
     "papers": 380,
     "us": {
-      "mapped": 241,
+      "mapped": 240,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 65
         },
         {
-          "name": "Brown University, Rhode Island",
+          "name": "Brown University",
           "papers": 40
         },
         {
@@ -234,14 +234,14 @@
       ]
     },
     "world": {
-      "mapped": 303,
+      "mapped": 302,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 65
         },
         {
-          "name": "Brown University, Rhode Island",
+          "name": "Brown University",
           "papers": 40
         },
         {
@@ -257,11 +257,11 @@
       "mapped": 125,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 39
         },
         {
-          "name": "Brown University, Rhode Island",
+          "name": "Brown University",
           "papers": 24
         },
         {
@@ -274,11 +274,11 @@
       "mapped": 140,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 39
         },
         {
-          "name": "Brown University, Rhode Island",
+          "name": "Brown University",
           "papers": 24
         },
         {
@@ -305,29 +305,29 @@
   "ranks": {
     "full": {
       "bins": [
-        46.505,
-        29.316,
-        16.685,
-        13.767,
+        46.486,
+        29.326,
+        16.673,
+        13.775,
         13.367,
-        6.829,
-        8.039,
-        20.223,
-        17.544,
-        14.726
+        6.828,
+        7.982,
+        20.279,
+        17.546,
+        14.739
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        15.219,
-        7.679,
-        6.562,
-        5.272,
-        3.504,
-        4.064,
-        8.143,
-        12.92,
+        15.21,
+        7.68,
+        6.56,
+        5.283,
+        3.503,
+        4.058,
+        8.129,
+        12.941,
         9.473,
         9.165
       ],
@@ -335,14 +335,14 @@
     },
     "lifetime": {
       "bins": [
-        44.864,
-        31.711,
-        38.07,
-        39.92,
-        33.547,
-        34.115,
-        34.087,
-        49.686,
+        44.776,
+        31.401,
+        38.783,
+        39.422,
+        33.629,
+        34.092,
+        33.26,
+        50.637,
         34,
         40
       ],
@@ -353,8 +353,8 @@
     "papers": 187,
     "outputBasis": "measured",
     "citations": 1782,
-    "top10": 14.726,
-    "top10ShareOfDivision": 0.01353,
+    "top10": 14.739,
+    "top10ShareOfDivision": 0.01355,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -426,9 +426,9 @@
   "lifetime": {
     "papers": 380,
     "outputBasis": "measured",
-    "citations": 12304,
+    "citations": 12296,
     "top10": 40,
-    "top10ShareOfDivision": 0.02524,
+    "top10ShareOfDivision": 0.02521,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -439,7 +439,7 @@
       "date": "1991-04-00"
     },
     "spread": {
-      "mean": 32.379,
+      "mean": 32.358,
       "median": 17,
       "uncited": 38,
       "i10": 241,
@@ -450,7 +450,7 @@
     "arms": "(abs:(=Magellan AND Venus) NOT =abs:(\"Las Campanas\" OR \"Magellan Telescope\" OR \"Magellan Telescopes\" OR \"Magellan 6.5\" OR \"Magellan Province\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1990-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28abs%3A%28%3DMagellan+AND+Venus%29+NOT+%3Dabs%3A%28%22Las+Campanas%22+OR+%22Magellan+Telescope%22+OR+%22Magellan+Telescopes%22+OR+%22Magellan+6.5%22+OR+%22Magellan+Province%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1990-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:04:45.328624+00:00",
+    "fetchedAt": "2026-12-17T21:03:14.783938+00:00",
     "reconciliation": {
       "adsReturned": 393,
       "curatedOut": 10,
@@ -563,7 +563,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 319
+      "citations": 317
     },
     {
       "bibcode": "1992JGR....9713153H",
@@ -599,7 +599,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 244
+      "citations": 243
     },
     {
       "bibcode": "1992JGR....9713103F",
@@ -617,7 +617,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 194
+      "citations": 193
     },
     {
       "bibcode": "2011P&SS...59.1559I",
@@ -629,21 +629,21 @@
       "citations": 151
     },
     {
-      "bibcode": "2001Icar..150...19B",
-      "title": "The Recent Evolution of Climate on Venus",
-      "firstAuthor": "Bullock, Mark A.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2001,
-      "citations": 146
-    },
-    {
       "bibcode": "1992JGR....9713067S",
       "title": "Magellan mission summary",
       "firstAuthor": "Saunders, R. S.",
       "authors": null,
       "authorCount": null,
       "year": 1992,
+      "citations": 145
+    },
+    {
+      "bibcode": "2001Icar..150...19B",
+      "title": "The Recent Evolution of Climate on Venus",
+      "firstAuthor": "Bullock, Mark A.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2001,
       "citations": 145
     },
     {

@@ -18,10 +18,9 @@ const institutions = new Map(
 describe('scope-specific affiliations', () => {
 	it('uses exported membership, including uncited papers and papers with no affiliation record', () => {
 		const pooled = new Map();
-		const papers = collectAffiliations([{ bibcode: 'active' }, { bibcode: 'missing' }], [
-			{ bibcode: 'active', refereed_citations: 0, institution_ids: ['gsfc'] },
-			{ bibcode: 'outside', institution_ids: ['jpl'] }
-		], pooled);
+		const papers = collectAffiliations([{ bibcode: 'active' }, { bibcode: 'missing' }], new Map([
+			['active', ['gsfc']], ['outside', ['jpl']]
+		]), pooled);
 		const { summary, file } = affiliationMaps(papers, institutions, 'active');
 		assert.deepEqual([...papers.keys()], ['active', 'missing']);
 		assert.equal(summary.papers, 2);
@@ -32,15 +31,13 @@ describe('scope-specific affiliations', () => {
 
 	it('pools shared papers once, using affiliations only from missions where the paper is in scope', () => {
 		const pooled = new Map();
-		collectAffiliations([{ bibcode: 'shared' }, { bibcode: 'a' }], [
-			{ bibcode: 'shared', institution_ids: ['gsfc'] },
-			{ bibcode: 'a', institution_ids: ['gsfc'] }
-		], pooled);
-		collectAffiliations([{ bibcode: 'shared' }, { bibcode: 'b' }], [
-			{ bibcode: 'shared', institution_ids: ['gsfc', 'umd'] },
-			{ bibcode: 'b', institution_ids: ['estec'] }
-		], pooled);
-		collectAffiliations([], [{ bibcode: 'shared', institution_ids: ['jpl'] }], pooled);
+		collectAffiliations([{ bibcode: 'shared' }, { bibcode: 'a' }], new Map([
+			['shared', ['gsfc']], ['a', ['gsfc']]
+		]), pooled);
+		collectAffiliations([{ bibcode: 'shared' }, { bibcode: 'b' }], new Map([
+			['shared', ['gsfc', 'umd']], ['b', ['estec']]
+		]), pooled);
+		collectAffiliations([], new Map([['shared', ['jpl']]]), pooled);
 		const { summary, file } = affiliationMaps(pooled, institutions, 'division');
 		assert.equal(summary.papers, 3);
 		assert.equal(summary.us.mapped, 2);
@@ -51,7 +48,7 @@ describe('scope-specific affiliations', () => {
 	});
 
 	it('keeps an empty or unmapped active cohort null even when lifetime papers can be mapped', () => {
-		const records = [{ bibcode: 'lifetime', institution_ids: ['gsfc'] }, { bibcode: 'unmapped', institution_ids: ['lost'] }];
+		const records = new Map([['lifetime', ['gsfc']], ['unmapped', ['lost']]]);
 		for (const rows of [[], [{ bibcode: 'unmapped' }]]) {
 			assert.equal(affiliationMaps(collectAffiliations(rows, records, new Map()), institutions, 'active'), null);
 		}

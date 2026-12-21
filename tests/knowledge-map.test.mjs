@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { parseCSV } from '../docs/shared/js/utils.js';
 import {
     METRICS,
@@ -34,7 +36,7 @@ import {
     topDistricts
 } from '../docs/knowledge-map/js/knowledge-data.js';
 import { DistrictExplorer } from '../docs/knowledge-map/js/district-explorer.js';
-import { buildData, displayName, parsePlaces } from '../scripts/knowledge-map/build-data.mjs';
+import { buildData, displayName, parsePlaces, readPublished } from '../scripts/knowledge-map/build-data.mjs';
 
 const metric = id => METRICS.find(entry => entry.id === id);
 const measures = values => Object.fromEntries(METRICS.map(({ id }) => [id, String(values[id] ?? 0)]));
@@ -148,7 +150,7 @@ test('missionPapers joins the published papers to where their authors worked', (
         { institutions: ['X'], otherDivisions: { '2010A': ['astrophysics'] }, papers: { '2010A': [9, [['2404', 0, 'A. A; B. B'], ['0628', null, null], ['0802', 0, '']]] } }
     );
     assert.deepEqual(papers[0].divisions, ['earth', 'astrophysics']);
-    assert.deepEqual(papers[0].places, [['2404', 'X', ['A. A', 'B. B']], ['0628', null, null], ['0802', 'X', []]]);
+    assert.deepEqual(papers[0].places, [['2404', 'X', ['A. A', 'B. B'], 0], ['0628', null, null, null], ['0802', 'X', [], 0]]);
     assert.deepEqual([papers[1].citations, papers[1].places], [0, []]);
     // Older files without Science Mission Impact's bibliographic columns still load
     assert.deepEqual([papers[0].pubdate, papers[0].firstAuthor, papers[0].doi], [null, null, null]);
@@ -223,11 +225,11 @@ test('processDistrictRows reads what districtsToCsv writes', () => {
         { geoid: '1198', ...measures({ papers: 2 }) },
         { geoid: '9999', ...measures({}) }
     ]);
-    assert.deepEqual(rows.map(row => row.district), ['MD-04', 'DC-98']);
+    assert.deepEqual(rows.map(row => row.district), ['MD-04']);
     assert.equal(rows[0].n50, 4.5);
     // Written alphabetically by district code, as the page lists them
-    assert.deepEqual(processDistrictRows(parseCSV(districtsToCsv(rows))), [rows[1], rows[0]]);
-    assert.match(districtsToCsv(rows), /^1198,DC,District of Columbia,.*\n2404,MD-04,Maryland,3,0,4\.5,/m);
+    assert.deepEqual(processDistrictRows(parseCSV(districtsToCsv(rows))), [rows[0]]);
+    assert.match(districtsToCsv(rows), /^2404,MD-04,Maryland,3,0,4\.5,/m);
 });
 
 test('the boxes count voting districts only, and topDistricts leaves out empty ones', () => {
@@ -242,10 +244,10 @@ test('the boxes count voting districts only, and topDistricts leaves out empty o
     });
     assert.deepEqual(boxes.map(box => box.value), ['2', '17', '12,345', '2 of 435 (0%)']);
     assert.deepEqual(boxes.map(box => box.title), [
-        'NASA science missions', 'papers with U.S. authors', 'citations of papers with U.S. authors',
-        'House districts have authors'
+        'NASA science missions', 'papers mapped to districts', 'citations of papers mapped to districts',
+        'House districts represented'
     ]);
-    assert.deepEqual(topDistricts(rows, metric('papers')).map(row => row.district), ['DC-98', 'MD-03', 'MD-04']);
+    assert.deepEqual(topDistricts(rows, metric('papers')).map(row => row.district), ['MD-03', 'MD-04']);
 });
 
 test('hashes round-trip through parseRoute and buildRoute', () => {
@@ -311,10 +313,13 @@ test('displayName puts the family name last and leaves a team name alone', () =>
 });
 
 const PLACES = [
-    '{"congress": 120, "papersWithoutAffiliations": 1}',
-    '["2010A", 3, [["2404", "Goddard", ["Bennett, C. L."]], ["2404", "", null]]]',
+    '{"version": 3, "papersWithoutAffiliations": 1}',
+    '["2010A", 3, [["facility:gsfc", [[0, "Bennett, C. L."]]], ["facility:lab", null]]]',
     '["2011B"]'
 ].join('\n');
+/** The archive names sites; their districts come from the references */
+const sitesIn = geoid => new Map([['facility:gsfc', { geoid, name: 'Goddard' }], ['facility:lab', { geoid, name: 'Lab' }]]);
+const SITES = sitesIn('2404');
 
 function input(overrides = {}) {
     const cutoffs = [[50, 20], [10, 100], [1, 400]].map(([percent, citations]) => ({ percent, citations }));
@@ -334,23 +339,23 @@ function input(overrides = {}) {
             ['a', { asOf: '2026-12-14', columns: columns(['2010A', 100], ['2011B', 5]) }],
             ['b', { asOf: '2026-12-14', columns: columns(['2010A', 101], ['2026C', 1]) }]
         ]),
-        located: parsePlaces(PLACES),
+        located: parsePlaces(PLACES, SITES),
+        congress: 120,
         boundaries: new Set([
-            ...Array.from({ length: 434 }, (_, i) => `48${String(i + 1).padStart(3, '0')}`), '2404'
+            ...Array.from({ length: 435 }, (_, i) =>
+                ['01', '04', '06', '24', '48'][Math.floor(i / 87)] + String(i % 87).padStart(2, '0'))
         ]),
         ...overrides
     };
 }
 
-test('buildData counts a shared paper once and reports what is not located yet', () => {
+test('buildData counts a shared paper once and separates mapped and worldwide totals', () => {
     const { metadata, csv, details, missions } = buildData(input());
     assert.equal(metadata.papers, 3);
-    assert.equal(metadata.papersWithUsAuthors, 1);
-    assert.equal(metadata.papersNotYetLocated, 1); // 2026C: never looked for; 2011B was, and is abroad
+    assert.equal(metadata.mappedPapers, 1);
     assert.equal(metadata.fields.earth.c50, 20);
     assert.deepEqual(metadata.missions.map(({ papers }) => papers), [2, 2, 0]);
-    assert.equal(metadata.citationsWithUsAuthors, 101);
-    assert.equal(metadata.locatedWith, null); // The fixture's header names no code
+    assert.equal(metadata.mappedCitations, 101);
     assert.deepEqual(metadata.missions.map(({ failed }) => failed), [undefined, undefined, undefined]);
     const lost = buildData(input({ failed: new Set(['none']) })).metadata.missions.at(-1);
     assert.equal(lost.failed, true);
@@ -363,21 +368,21 @@ test('buildData counts a shared paper once and reports what is not located yet',
 
     assert.deepEqual([...missions.keys()], ['a', 'b']);
     assert.deepEqual(missions.get('a').otherDivisions, { '2010A': ['earth'] });
-    assert.deepEqual(missions.get('a').papers['2010A'], [3, [['2404', 0, 'C. L. Bennett'], ['2404', null, null]]]);
+    assert.deepEqual(missions.get('a').papers['2010A'], [3, [['2404', 0, [[0, 'C. L. Bennett']]], ['2404', 1, null]]]);
 });
 
 test('buildData writes each district\'s papers, and their citations apart', () => {
     const { districts, citations } = buildData(input());
     assert.deepEqual([...districts.keys()], ['2404']);
     const file = districts.get('2404');
-    assert.deepEqual(file.institutions, ['Goddard']);
+    assert.deepEqual(file.institutions, ['Goddard', 'Lab']);
     // One record for a paper two missions claim, naming both
-    assert.deepEqual(file.papers, [['2010A', 'T', null, null, null, 3, ['a', 'b'], [[0, 'C. L. Bennett'], [null, null]]]]);
+    assert.deepEqual(file.papers, [['2010A', 'T', null, null, null, 3, ['a', 'b'], [[0, [[0, 'C. L. Bennett']]], [1, null]]]]);
     // Only located papers, at the higher count
     assert.deepEqual(citations, { '2010A': 101 });
 
     const [paper] = districtFilePapers(file, citations);
-    assert.deepEqual(paper.places, [['2404', 'Goddard', ['C. L. Bennett']], ['2404', null, null]]);
+    assert.deepEqual(paper.places, [['2404', 'Goddard', [[0, 'C. L. Bennett']]], ['2404', 'Lab', null]]);
     assert.deepEqual([paper.citations, paper.year, paper.missions], [101, 2010, ['a', 'b']]);
 });
 
@@ -405,12 +410,50 @@ test('buildData refuses input that does not belong together', () => {
     stale.published.get('b').asOf = '2026-12-01';
     assert.throws(() => buildData(stale), /b's papers are as of 2026-12-01/);
     assert.throws(() => buildData(input({ boundaries: new Set(['2404']) })), /hold 1 voting districts/);
-    const elsewhere = parsePlaces(PLACES.replaceAll('"2404"', '"9901"'));
-    assert.throws(() => buildData(input({ located: elsewhere })), /unknown districts: 9901/);
+    const elsewhere = parsePlaces(PLACES, sitesIn('5697'));
+    assert.throws(() => buildData(input({ located: elsewhere })), /unknown districts: 5697/);
     assert.throws(() => buildData(input({
         divisions: [{ slug: 'astrophysics', name: 'Astrophysics', stats: { lifetime: { cutoffs: [] } } }]
     })), /no lifetime top-50% cutoff/);
-    assert.throws(() => parsePlaces('["2010A"]'), /no header/);
+    assert.throws(() => parsePlaces('["2010A"]', SITES), /no header/);
+});
+
+test('placement rows must match the site and identify each byline position once', () => {
+    assert.throws(() => parsePlaces(PLACES, new Map()), /invalid placement/);
+    assert.throws(() => parsePlaces(PLACES.replace('[[0,', '[[3,'), SITES), /author position/);
+    assert.throws(() => parsePlaces(PLACES.replace('[[0,', '[[0, "Other"], [0,'), SITES), /author position/);
+    assert.throws(() => parsePlaces(PLACES, sitesIn('1198')), /invalid placement/);
+    assert.throws(() => parsePlaces(PLACES + '\n["2010A"]', SITES), /Duplicate/);
+    assert.throws(() => parsePlaces(PLACES.replace('["2011B"]', '["2011B", 2, []]'), SITES), /invalid placement/);
+    // The same archive under new boundaries: a site on a district line earns none, with no repackaging
+    assert.equal(parsePlaces(PLACES, sitesIn('0612')).places.get('2010A')[1][0][0], '0612');
+    assert.equal(parsePlaces(PLACES, sitesIn(null)).places.get('2010A'), null);
+});
+
+test('mission site identity survives unnamed authors and repeated display names', () => {
+    const records = missionPapers(
+        { id: 'm', division: 'earth' },
+        { columns: { bibcode: ['a', 'b'], title: ['T', 'U'], year: [2010, 2011], citations: [5, 7] } },
+        { institutions: ['Lab', 'Lab'], otherDivisions: {}, papers: {
+            a: [2, [['2404', 0, [[0, 'A'], [1, 'A']]], ['2404', 1, [[0, 'A']]]]],
+            b: [1, [['2404', 0, null]]]
+        } }
+    );
+    const details = districtEntry(records, '2404', FIELDS);
+    assert.deepEqual(details.institutions.map(i => i.papers), [2, 1]);
+    assert.equal(details.papers.find(p => p.bibcode === 'a').localCount, 2);
+});
+
+test('a missing or truncated declared lifetime table cannot silently erase a mission', t => {
+    const root = mkdtempSync(join(tmpdir(), 'map-input-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    mkdirSync(join(root, 'missions'));
+    const read = () => readPublished([{ id: 'm' }], root, root);
+    writeFileSync(join(root, 'missions/m.json'), JSON.stringify({ id: 'm', papersFile: { rows: 1 } }));
+    assert.throws(read, /ENOENT/);
+    const columns = { bibcode: ['code'], year: [2020], citations: [], title: ['Title'] };
+    writeFileSync(join(root, 'm.json'), JSON.stringify({ id: 'm', rows: 1, columns }));
+    assert.throws(read, /citations/);
 });
 
 // --- Published files -------------------------------------------------------
@@ -436,8 +479,8 @@ test('the published files agree with one another', () => {
         const lines = read(`districts/${row.geoid}.json`).trimEnd().split('\n').length;
         assert.equal(lines - 2, row.papers, `${row.district}'s file and papers disagree`);
     }
-    const { papersWithUsAuthors } = JSON.parse(read('metadata.json'));
-    assert.equal(Object.keys(JSON.parse(read('citations.json'))).length, papersWithUsAuthors);
+    const { mappedPapers } = JSON.parse(read('metadata.json'));
+    assert.equal(Object.keys(JSON.parse(read('citations.json'))).length, mappedPapers);
     assert.equal(new Set(rows.map(row => row.geoid)).size, rows.length);
     for (const row of rows) {
         const entry = details[row.geoid];

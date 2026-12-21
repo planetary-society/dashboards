@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2028-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "OSIRIS-REx",
   "fullName": "Origins, Spectral Interpretation, Resource Identification, Security-Regolith Explorer",
@@ -37,12 +37,12 @@
     "m": 5.222,
     "i100": 15,
     "g": 77,
-    "tori": 15.574,
+    "tori": 15.573,
     "riq": 394
   },
   "facts": {
-    "papers": 458,
-    "citations": 8867,
+    "papers": 461,
+    "citations": 8876,
     "publicationYears": [
       2018,
       2026
@@ -69,7 +69,7 @@
       40,
       51,
       51,
-      94
+      97
     ],
     "citations": [
       7,
@@ -78,52 +78,52 @@
       1077,
       1289,
       881,
-      1217,
+      1216,
       1514,
-      2162
+      2172
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 8867,
-      "observed": 8867,
+      "expected": 8876,
+      "observed": 8876,
       "missing": 0
     }
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 458,
+    "papers": 461,
     "us": {
-      "mapped": 305,
+      "mapped": 307,
       "top": [
         {
           "name": "University of Arizona",
-          "papers": 177
+          "papers": 178
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 98
         },
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 84
+          "name": "Southwest Research Institute, Boulder",
+          "papers": 81
         }
       ]
     },
     "world": {
-      "mapped": 398,
+      "mapped": 401,
       "top": [
         {
           "name": "University of Arizona",
-          "papers": 177
+          "papers": 178
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 98
         },
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 84
+          "name": "Southwest Research Institute, Boulder",
+          "papers": 81
         }
       ]
     }
@@ -141,51 +141,51 @@
     ],
     "authorCount": 30,
     "year": 2019,
-    "citations": 460
+    "citations": 459
   },
   "ranks": {
     "full": {
       "bins": [
-        13.783,
-        27.973,
-        22.367,
-        27.645,
+        13.775,
+        27.974,
+        22.335,
+        27.659,
         19.565,
-        24.05,
-        26.565,
-        23.97,
-        32.734,
-        43.348
+        24.043,
+        26.564,
+        23.942,
+        32.782,
+        43.36
       ],
       "top1": 6
     },
     "window": {
       "bins": [
-        34.783,
-        47.994,
-        39.201,
-        39.527,
+        34.706,
+        47.461,
+        39.789,
+        39.549,
         28.951,
-        31.272,
-        28.725,
-        37.125,
-        23.227,
+        31.203,
+        28.731,
+        36.314,
+        24.102,
         41.194
       ],
       "top1": 7
     },
     "lifetime": {
       "bins": [
-        98.937,
-        65.585,
-        55.005,
-        50.127,
-        44.807,
-        42.28,
-        29.762,
-        24.61,
-        24.194,
-        22.692
+        100.353,
+        66.457,
+        55.441,
+        50.144,
+        44.909,
+        41.376,
+        30.68,
+        24.665,
+        24.245,
+        22.731
       ],
       "top1": 2
     }
@@ -194,8 +194,8 @@
     "papers": 262,
     "outputBasis": "measured",
     "citations": 4697,
-    "top10": 43.348,
-    "top10ShareOfDivision": 0.03811,
+    "top10": 43.36,
+    "top10ShareOfDivision": 0.03812,
     "top1": 6,
     "top1ShareOfDivision": 0.05275,
     "first": {
@@ -230,7 +230,7 @@
   "window": {
     "papers": 352,
     "outputBasis": "measured",
-    "citations": 5820,
+    "citations": 5826,
     "top10": 40.694,
     "top10ShareOfDivision": 0.07369,
     "top1": 7,
@@ -257,7 +257,7 @@
       "m": 5.162
     },
     "spread": {
-      "mean": 16.534,
+      "mean": 16.551,
       "median": 8,
       "uncited": 24,
       "i10": 159,
@@ -265,11 +265,11 @@
     }
   },
   "lifetime": {
-    "papers": 458,
+    "papers": 461,
     "outputBasis": "measured",
-    "citations": 8867,
-    "top10": 22.692,
-    "top10ShareOfDivision": 0.01344,
+    "citations": 8876,
+    "top10": 22.731,
+    "top10ShareOfDivision": 0.01345,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -280,9 +280,9 @@
       "date": "2018-10-00"
     },
     "spread": {
-      "mean": 19.36,
+      "mean": 19.254,
       "median": 7,
-      "uncited": 86,
+      "uncited": 88,
       "i10": 196,
       "i100": 15
     }
@@ -291,15 +291,15 @@
     "arms": "((=abs:\"OSIRIS REx\" OR (=abs:\"OSIRIS-APEX\" AND abs:(Apophis OR Bennu OR asteroid OR spacecraft)) OR =abs:\"Origins, Spectral Interpretation, Resource Identification and Security\" OR abs:\"Bennu\" OR (abs:101955 AND abs:asteroid)))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2018-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22OSIRIS+REx%22+OR+%28%3Dabs%3A%22OSIRIS-APEX%22+AND+abs%3A%28Apophis+OR+Bennu+OR+asteroid+OR+spacecraft%29%29+OR+%3Dabs%3A%22Origins%2C+Spectral+Interpretation%2C+Resource+Identification+and+Security%22+OR+abs%3A%22Bennu%22+OR+%28abs%3A101955+AND+abs%3Aasteroid%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2018-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:09:29.938589+00:00",
+    "fetchedAt": "2026-12-17T21:36:52.821297+00:00",
     "reconciliation": {
-      "adsReturned": 580,
+      "adsReturned": 583,
       "curatedOut": 120,
       "curatedIn": 1,
       "libraryOut": 0,
       "otherOut": 2,
       "duplicates": 1,
-      "final": 458
+      "final": 461
     }
   },
   "curation": {
@@ -1292,7 +1292,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 460
+      "citations": 459
     },
     {
       "bibcode": "2019NatAs...3..332H",
@@ -1328,7 +1328,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 224
+      "citations": 225
     },
     {
       "bibcode": "2019NatGe..12..242W",
@@ -1382,7 +1382,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 122
+      "citations": 123
     },
     {
       "bibcode": "2020Sci...370.3660D",
@@ -1436,7 +1436,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 97
+      "citations": 96
     },
     {
       "bibcode": "2021Natur.598...49C",
@@ -1463,10 +1463,10 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 84
+      "citations": 85
     }
   ],
   "papersFile": {
-    "rows": 458
+    "rows": 461
   }
 }

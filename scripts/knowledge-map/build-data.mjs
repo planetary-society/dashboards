@@ -3,8 +3,8 @@
  *
  * The papers, titles, citations, missions and division cutoffs are Science
  * Mission Impact's, read from the files that dashboard publishes. This script
- * adds where the authors worked (data/knowledge-map/paper-places.jsonl.gz, see
- * import-places.mjs) and counts by congressional district. Science Mission
+ * adds where the authors worked (data/knowledge-map/paper-places.jsonl.gz, from
+ * the Science Mission Impact packager) and counts by congressional district. Science Mission
  * Impact's sync runs it, so an update there updates this map too; so does
  * .github/workflows/knowledge-map-update.yml, for an update that arrives by merge.
  *
@@ -25,24 +25,26 @@
  * Usage: node scripts/knowledge-map/build-data.mjs
  */
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, renameSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { FIPS_STATE_MAP, NON_STATE_CODES, STATE_FIPS_MAP } from '../../docs/shared/js/constants.js';
+import { FIPS_STATE_MAP } from '../../docs/shared/js/constants.js';
 import {
-    VOTING_DISTRICTS,
+    VOTING_DISTRICTS, isVotingDistrict,
     districtEntry,
     districtsToCsv,
     measureDistricts,
     papersByDistrict
 } from '../../docs/knowledge-map/js/knowledge-data.js';
+import { membershipHash, loadReferences, placementInputs } from './references.mjs';
+import { assertColumnLengths } from '../../science-mission-impact/scripts/lib/papers.mjs';
 import { cleanTitle } from '../../science-mission-impact/scripts/lib/text.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const GENERATED = join(ROOT, 'science-mission-impact/src/lib/data/generated');
 const PUBLISHED = join(ROOT, 'docs/science-mission-impact/data/papers');
-export const PLACES = join(ROOT, 'data/knowledge-map/paper-places.jsonl.gz');
+const PLACES = join(ROOT, 'data/knowledge-map/paper-places.jsonl.gz');
 const OUTPUT = join(ROOT, 'docs/data/knowledge-map');
 
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -55,22 +57,52 @@ export function displayName(name) {
 
 /**
  * Read the author locations: a header line, then one line a paper,
- * [bibcode] or [bibcode, author count, [[GEOID, institution, authors or null]]]
+ * [bibcode] or [bibcode, author count, [[site id, [[position, name], ...] or null]]].
+ * The archive names sites only. Each site's district and name come from the
+ * references here, so new boundaries or a moved point need only this build.
  * @param {string} text
- * @returns {{header: Object, places: Map<string, Array|null>}} Null: no U.S. author
+ * @param {Map} sites Reference sites: id → { geoid, name }; a null geoid earns no district
+ * @returns {{header: Object, places: Map<string, Array|null>}} Null means no mapped site.
+ *   A place is [GEOID, institution, [[position, display name], ...] or null, site id]
  */
-export function parsePlaces(text) {
+export function parsePlaces(text, sites) {
     const [first, ...lines] = text.trim().split('\n');
     const header = JSON.parse(first);
-    if (!header.congress) throw new Error('The author locations have no header');
+    if (header.version !== 3) throw new Error('The author locations have no header');
     const places = new Map();
     for (const line of lines) {
-        const [bibcode, authorCount, found] = JSON.parse(line);
-        places.set(bibcode, found ? [authorCount, found.map(([geoid, institution, authors]) => [
-            geoid,
-            institution || null,
-            authors && authors.map(displayName)
-        ])] : null);
+        const row = JSON.parse(line);
+        const [bibcode, authorCount, found] = row;
+        if (typeof bibcode !== 'string' || !bibcode || places.has(bibcode)) throw new Error(`Duplicate or missing placement key ${bibcode}`);
+        if (row.length === 1) {
+            places.set(bibcode, null);
+            continue;
+        }
+        if (row.length !== 3 || !Array.isArray(found) || !found.length ||
+            (authorCount !== null && (!Number.isSafeInteger(authorCount) || authorCount < 0))) {
+            throw new Error(`${bibcode}: invalid placement row`);
+        }
+        const seen = new Set();
+        const located = found.map(([site, authors]) => {
+            const reference = sites.get(site);
+            if (!reference?.name || seen.has(site) ||
+                (reference.geoid !== null && !isVotingDistrict(reference.geoid)) ||
+                (authors !== null && (!Array.isArray(authors) || !authors.length))) {
+                throw new Error(`${bibcode}: invalid placement`);
+            }
+            seen.add(site);
+            const positions = new Set();
+            const names = authors && authors.map(author => {
+                const [position, name] = author;
+                if (!Number.isSafeInteger(position) || position < 0 || position >= authorCount || positions.has(position) || !name) {
+                    throw new Error(`${bibcode}: invalid local author position`);
+                }
+                positions.add(position);
+                return [position, displayName(name)];
+            });
+            return [reference.geoid, reference.name, names, site];
+        }).filter(([geoid]) => geoid !== null);
+        places.set(bibcode, located.length ? [authorCount, located] : null);
     }
     return { header, places };
 }
@@ -100,8 +132,9 @@ export function readFields(divisions) {
  * @param {Map<string, Object>} input.published - Mission id → its papers file
  * @param {{header: Object, places: Map}} input.located - parsePlaces() output
  * @param {Set<string>} input.boundaries - GEOIDs in the Congress's boundary file
+ * @param {number} input.congress - The Congress the references' districts belong to
  */
-export function buildData({ index, divisions, asOf, published, located, boundaries, failed = new Set() }) {
+export function buildData({ index, divisions, asOf, published, located, boundaries, congress, boundarySha256, failed = new Set() }) {
     const fields = readFields(divisions);
     const { header, places } = located;
 
@@ -130,16 +163,13 @@ export function buildData({ index, divisions, asOf, published, located, boundari
         });
     }
 
-    const geoids = [...new Set([
-        ...boundaries,
-        ...NON_STATE_CODES.map(code => `${STATE_FIPS_MAP[code]}98`)
-    ])].sort();
+    // The one place the boundary file is checked: 435 voting districts, no more
+    const geoids = [...boundaries].filter(isVotingDistrict).sort();
     const districts = geoids.map(geoid => {
         const state = FIPS_STATE_MAP[geoid.slice(0, 2)];
         return { geoid, state, district: `${state}-${geoid.slice(2)}` };
     });
-    const voting = geoids.filter(geoid => geoid.slice(2) !== '98').length;
-    if (voting !== VOTING_DISTRICTS) throw new Error(`The boundaries hold ${voting} voting districts`);
+    if (geoids.length !== VOTING_DISTRICTS) throw new Error(`The boundaries hold ${geoids.length} voting districts`);
 
     const byDistrict = papersByDistrict([...papers.values()]);
     const strays = [...byDistrict.keys()].filter(geoid => !geoids.includes(geoid));
@@ -162,21 +192,18 @@ export function buildData({ index, divisions, asOf, published, located, boundari
 
     const all = [...papers.values()];
     const usPapers = all.filter(paper => paper.places.length);
-    const citations = Object.fromEntries(all
-        .filter(paper => paper.places.length)
+    const citations = Object.fromEntries(usPapers
         .sort((a, b) => (a.bibcode < b.bibcode ? -1 : 1))
         .map(({ bibcode, citations: count }) => [bibcode, count]));
     const metadata = {
         lastUpdated: asOf,
-        congress: header.congress,
+        congress,
         papers: all.length,
-        papersWithUsAuthors: usPapers.length,
-        citationsWithUsAuthors: usPapers.reduce((sum, paper) => sum + paper.citations, 0),
+        mappedPapers: usPapers.length,
+        mappedCitations: usPapers.reduce((sum, paper) => sum + paper.citations, 0),
         papersWithoutAffiliations: header.papersWithoutAffiliations,
-        // The commit of the code that located the authors (science-mission-citations)
-        locatedWith: header.code ?? null,
-        // New in Science Mission Impact since the authors were last located
-        papersNotYetLocated: all.filter(paper => !places.has(paper.bibcode)).length,
+        directoryHashes: header.directories,
+        boundarySha256,
         fields,
         missions: index.map(({ id, name, fullName, division, launchYear }) => ({
             id, name, fullName, division, launchYear,
@@ -188,22 +215,29 @@ export function buildData({ index, divisions, asOf, published, located, boundari
     return { metadata, csv: districtsToCsv(rows), details, missions, districts: districtFiles, citations };
 }
 
+/** Number sites locally so the public files carry only the names they display. */
+function siteIndex() {
+    const institutions = [];
+    const numbers = new Map();
+    function number(site, name) {
+        if (!numbers.has(site)) numbers.set(site, institutions.push(name) - 1);
+        return numbers.get(site);
+    }
+    return { institutions, number };
+}
+
 /**
  * districts/<geoid>.json: each paper as [bibcode, title, pubdate, first author,
  * DOI, author count, mission ids, places], a place being [institution number,
- * "; "-joined local authors or null]. Citations are in citations.json.
+ * local author positions and display names or null]. Citations are in citations.json.
  */
 function districtFile(geoid, papers) {
-    const institutions = [];
-    const numbers = new Map();
+    const { institutions, number } = siteIndex();
     const rows = [...papers]
         .sort((a, b) => (a.bibcode < b.bibcode ? -1 : 1))
         .map(({ bibcode, title, pubdate, firstAuthor, doi, authorCount, missions, places }) => [
             bibcode, title, pubdate, firstAuthor, doi, authorCount, missions,
-            places.filter(([id]) => id === geoid).map(([, institution, authors]) => {
-                if (institution && !numbers.has(institution)) numbers.set(institution, institutions.push(institution) - 1);
-                return [institution ? numbers.get(institution) : null, authors && authors.join('; ')];
-            })
+            places.filter(([id]) => id === geoid).map(([, institution, authors, site]) => [number(site, institution), authors])
         ]);
     return { geoid, institutions, papers: rows };
 }
@@ -216,8 +250,7 @@ function districtLines({ geoid, institutions, papers }) {
 
 /** missions/<id>.json: compact, since the largest mission has 20,000 papers */
 function missionPlaces({ division }, codes, papers) {
-    const institutions = [];
-    const numbers = new Map();
+    const { institutions, number } = siteIndex();
     const located = {};
     const otherDivisions = {};
     for (const code of codes) {
@@ -225,10 +258,7 @@ function missionPlaces({ division }, codes, papers) {
         const others = divisions.filter(slug => slug !== division);
         if (others.length) otherDivisions[code] = others;
         if (!places.length) continue;
-        located[code] = [authorCount, places.map(([geoid, institution, authors]) => {
-            if (institution && !numbers.has(institution)) numbers.set(institution, institutions.push(institution) - 1);
-            return [geoid, institution ? numbers.get(institution) : null, authors && authors.join('; ')];
-        })];
+        located[code] = [authorCount, places.map(([geoid, institution, authors, site]) => [geoid, number(site, institution), authors])];
     }
     return { institutions, otherDivisions, papers: located };
 }
@@ -238,49 +268,82 @@ function lines(object) {
     return `{\n${Object.entries(object).map(([key, value]) => `${JSON.stringify(key)}:${JSON.stringify(value)}`).join(',\n')}\n}\n`;
 }
 
-/** Read the inputs, build, and replace the published files */
-export function build() {
-    const located = parsePlaces(gunzipSync(readFileSync(PLACES)).toString('utf8'));
-    const { congress } = located.header;
-    const index = readJson(join(GENERATED, 'index.json'));
-    const { metadata, csv, details, missions, districts, citations } = buildData({
-        index,
-        divisions: readdirSync(join(GENERATED, 'divisions')).sort()
-            .map(name => readJson(join(GENERATED, 'divisions', name))),
-        asOf: readJson(join(GENERATED, 'site.json')).asOf,
-        published: new Map(index
-            .map(({ id }) => [id, join(PUBLISHED, `${id}.json`)])
-            .filter(([, path]) => existsSync(path))
-            .map(([id, path]) => [id, readJson(path)])),
-        located,
-        boundaries: new Set(readJson(join(ROOT, `docs/data/${congress}-us_congressional_districts.geojson`))
-            .features.map(feature => feature.properties.GEOID)),
-        failed: new Set(index
-            .filter(({ id }) => readJson(join(GENERATED, 'missions', `${id}.json`)).meta?.failed)
-            .map(({ id }) => id))
+/** Validate the fixed catalog before touching either published dashboard. */
+export function readPublished(index, generated, published) {
+    const files = new Map();
+    const failed = new Set();
+    for (const { id } of index) {
+        const mission = readJson(join(generated, 'missions', id + '.json'));
+        if (mission.id !== id) throw new Error(`${id}: wrong mission document`);
+        if (mission.meta?.failed) failed.add(id);
+        const file = join(published, id + '.json');
+        if (mission.papersFile === null && !existsSync(file)) continue;
+        const doc = readJson(file);
+        if (doc.id !== id || !Number.isSafeInteger(doc.rows) || doc.rows <= 0 ||
+            doc.rows !== mission.papersFile?.rows || !['bibcode', 'year', 'citations', 'title'].every(k => Array.isArray(doc.columns[k])) ||
+            Object.values(doc.columns).some(values => !Array.isArray(values)) ||
+            new Set(doc.columns.bibcode).size !== doc.rows || doc.columns.bibcode.some(code => !code)) {
+            throw new Error(`${id}: published paper table does not match mission`);
+        }
+        assertColumnLengths(doc);
+        files.set(id, doc);
+    }
+    return { published: files, failed };
+}
+
+function prepareBuild({ generated = GENERATED, published = PUBLISHED, places = PLACES } = {}) {
+    const refs = loadReferences();
+    const located = parsePlaces(gunzipSync(readFileSync(places)).toString('utf8'), refs.sites);
+    const { header } = located;
+    const asOf = readJson(join(generated, 'site.json')).asOf;
+    const index = readJson(join(generated, 'index.json'));
+    const inputs = readPublished(index, generated, published);
+    const membership = new Map(index.map(({ id }) => [id, inputs.published.get(id)?.columns.bibcode ?? []]));
+    const codes = new Set([...membership.values()].flat());
+    // Districts are deliberately absent: the archive depends on the crosswalk and corrections alone
+    if (header.asOf !== asOf || header.membership !== membershipHash(membership) ||
+        JSON.stringify(header.references) !== JSON.stringify(placementInputs(refs)) ||
+        codes.size !== located.places.size || [...codes].some(code => !located.places.has(code))) {
+        throw new Error('Stale institution placements. Repackage Science Mission Impact with current references.');
+    }
+    const features = readJson(join(ROOT, `docs/data/${refs.congress}-us_congressional_districts.geojson`)).features;
+    return buildData({
+        index, asOf, located, ...inputs, boundaries: new Set(features.map(f => f.properties.GEOID)),
+        congress: refs.congress, boundarySha256: refs.boundarySha256,
+        divisions: readdirSync(join(generated, 'divisions')).sort().filter(f => f.endsWith('.json'))
+            .map(name => readJson(join(generated, 'divisions', name)))
     });
+}
 
-    for (const folder of ['missions', 'districts']) {
-        rmSync(join(OUTPUT, folder), { recursive: true, force: true });
-        mkdirSync(join(OUTPUT, folder), { recursive: true });
+/** Serialize to a sibling directory. The previous map stays intact on staging errors. */
+export function build(options = {}, sync = () => {}) {
+    const { metadata, csv, details, missions, districts, citations } = prepareBuild(options);
+    const output = options.output ?? OUTPUT;
+    mkdirSync(dirname(output), { recursive: true });
+    const temp = mkdtempSync(join(dirname(output), '.knowledge-map-'));
+    const stage = join(temp, 'ready');
+    const previous = join(temp, 'previous');
+    try {
+        for (const folder of ['missions', 'districts']) mkdirSync(join(stage, folder), { recursive: true });
+        writeFileSync(join(stage, 'metadata.json'), JSON.stringify(metadata, null, 2) + '\n');
+        writeFileSync(join(stage, metadata.congress + '-district-metrics.csv'), csv);
+        writeFileSync(join(stage, metadata.congress + '-district-details.json'), lines(details));
+        for (const [id, data] of missions) writeFileSync(join(stage, 'missions', id + '.json'), JSON.stringify(data) + '\n');
+        for (const [geoid, data] of districts) writeFileSync(join(stage, 'districts', geoid + '.json'), districtLines(data));
+        writeFileSync(join(stage, 'citations.json'), lines(citations));
+        sync();
+        if (existsSync(output)) renameSync(output, previous);
+        try {
+            renameSync(stage, output);
+        } catch (error) {
+            if (existsSync(previous)) renameSync(previous, output);
+            throw error;
+        }
+        if (existsSync(previous)) rmSync(previous, { recursive: true });
+    } finally {
+        if (!existsSync(previous)) rmSync(temp, { recursive: true, force: true });
     }
-    writeFileSync(join(OUTPUT, 'metadata.json'), `${JSON.stringify(metadata, null, 2)}\n`);
-    writeFileSync(join(OUTPUT, `${congress}-district-metrics.csv`), csv);
-    writeFileSync(join(OUTPUT, `${congress}-district-details.json`), lines(details));
-    for (const [id, data] of missions) {
-        writeFileSync(join(OUTPUT, 'missions', `${id}.json`), `${JSON.stringify(data)}\n`);
-    }
-    for (const [geoid, data] of districts) {
-        writeFileSync(join(OUTPUT, 'districts', `${geoid}.json`), districtLines(data));
-    }
-    writeFileSync(join(OUTPUT, 'citations.json'), lines(citations));
-
-    console.log(`knowledge-map: ${metadata.papersWithUsAuthors.toLocaleString('en-US')} papers in `
-        + `${Object.keys(details).length} districts, ${missions.size} missions with papers, as of ${metadata.lastUpdated}`);
-    if (metadata.papersNotYetLocated) {
-        console.warn(`knowledge-map: ${metadata.papersNotYetLocated.toLocaleString('en-US')} new papers are in no `
-            + 'district until their authors are located (scripts/knowledge-map/CLAUDE.md)');
-    }
+    console.log(`knowledge-map: ${metadata.mappedPapers} papers in ${Object.keys(details).length} districts, ${missions.size} missions with papers, as of ${metadata.lastUpdated}`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) build();

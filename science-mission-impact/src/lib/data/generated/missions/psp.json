@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2030-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "PSP",
   "fullName": "Parker Solar Probe",
@@ -13,7 +13,7 @@
   "meta": {
     "status": "Extended Mission",
     "failed": false,
-    "cost": 2098.9,
+    "cost": null,
     "lcc": 1558.2,
     "type": "In-Situ Probe",
     "selection": "directed",
@@ -36,13 +36,13 @@
     "h": 63,
     "m": 7,
     "i100": 28,
-    "g": 96,
-    "tori": 27.385,
-    "riq": 581
+    "g": 97,
+    "tori": 27.284,
+    "riq": 580
   },
   "facts": {
-    "papers": 1046,
-    "citations": 21505,
+    "papers": 1053,
+    "citations": 21616,
     "publicationYears": [
       2018,
       2026
@@ -69,7 +69,7 @@
       131,
       145,
       150,
-      140
+      147
     ],
     "citations": [
       5,
@@ -80,50 +80,50 @@
       3336,
       3294,
       4069,
-      4670
+      4781
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 21505,
-      "observed": 21505,
+      "expected": 21616,
+      "observed": 21616,
       "missing": 0
     }
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 1046,
+    "papers": 1053,
     "us": {
-      "mapped": 784,
+      "mapped": 793,
       "top": [
         {
-          "name": "University of California, Berkeley",
-          "papers": 423
+          "name": "University of California-Berkeley",
+          "papers": 426
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
-          "papers": 328
+          "name": "NASA Goddard Space Flight Center",
+          "papers": 331
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
-          "papers": 213
+          "name": "Johns Hopkins Applied Physics Laboratory",
+          "papers": 216
         }
       ]
     },
     "world": {
-      "mapped": 1005,
+      "mapped": 1014,
       "top": [
         {
-          "name": "University of California, Berkeley",
-          "papers": 423
+          "name": "University of California-Berkeley",
+          "papers": 426
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
-          "papers": 328
+          "name": "NASA Goddard Space Flight Center",
+          "papers": 331
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
-          "papers": 213
+          "name": "Johns Hopkins Applied Physics Laboratory",
+          "papers": 216
         }
       ]
     }
@@ -146,46 +146,46 @@
   "ranks": {
     "full": {
       "bins": [
-        14.622,
-        19.084,
-        41.317,
+        14.618,
+        19.072,
+        41.332,
         37.085,
-        33.152,
-        54.69,
-        63.591,
-        73.675,
-        102.676,
-        171.109
+        33.175,
+        55.294,
+        61.984,
+        74.694,
+        102.627,
+        171.118
       ],
       "top1": 27.5
     },
     "window": {
       "bins": [
-        131.258,
-        101.944,
-        101.343,
-        101.065,
-        100.679,
-        87.395,
-        94.601,
-        104.556,
-        101.528,
-        121.632
+        134.81,
+        101.584,
+        102.609,
+        99.139,
+        105.729,
+        83.096,
+        97.5,
+        104.733,
+        101.243,
+        122.557
       ],
-      "top1": 15.665
+      "top1": 15.807
     },
     "lifetime": {
       "bins": [
-        128.689,
-        112.097,
-        121.644,
-        127.479,
-        117.134,
-        100.119,
-        94.075,
-        106.67,
-        84.719,
-        53.375
+        132.268,
+        111.768,
+        119.64,
+        132.979,
+        109.668,
+        105.908,
+        94.668,
+        106.634,
+        85.653,
+        53.813
       ],
       "top1": 3
     }
@@ -193,8 +193,8 @@
   "full": {
     "papers": 611,
     "outputBasis": "measured",
-    "citations": 13056,
-    "top10": 152.347,
+    "citations": 13063,
+    "top10": 152.352,
     "top10ShareOfDivision": 0.10242,
     "top1": 26.333,
     "top1ShareOfDivision": 0.17703,
@@ -220,21 +220,21 @@
       "m": 9.332
     },
     "spread": {
-      "mean": 21.368,
+      "mean": 21.38,
       "median": 15,
       "uncited": 11,
-      "i10": 415,
+      "i10": 414,
       "i100": 13
     }
   },
   "window": {
-    "papers": 1046,
+    "papers": 1053,
     "outputBasis": "measured",
-    "citations": 15610,
-    "top10": 121.632,
-    "top10ShareOfDivision": 0.22807,
-    "top1": 15.665,
-    "top1ShareOfDivision": 0.29374,
+    "citations": 15671,
+    "top10": 122.557,
+    "top10ShareOfDivision": 0.22942,
+    "top1": 15.807,
+    "top1ShareOfDivision": 0.29589,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.287,
@@ -257,19 +257,19 @@
       "m": 5.716
     },
     "spread": {
-      "mean": 14.924,
+      "mean": 14.882,
       "median": 9,
-      "uncited": 107,
-      "i10": 503,
+      "uncited": 112,
+      "i10": 501,
       "i100": 13
     }
   },
   "lifetime": {
-    "papers": 1046,
+    "papers": 1053,
     "outputBasis": "measured",
-    "citations": 21505,
-    "top10": 48.708,
-    "top10ShareOfDivision": 0.02522,
+    "citations": 21616,
+    "top10": 49.147,
+    "top10ShareOfDivision": 0.02541,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -280,10 +280,10 @@
       "date": "2019-02-00"
     },
     "spread": {
-      "mean": 20.559,
+      "mean": 20.528,
       "median": 11,
-      "uncited": 103,
-      "i10": 549,
+      "uncited": 109,
+      "i10": 548,
       "i100": 28
     }
   },
@@ -291,15 +291,15 @@
     "arms": "((=abs:\"Parker Solar Probe\" OR (abs:WISPR AND abs:(solar OR corona OR coronal OR heliospheric))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2018-10 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Parker+Solar+Probe%22+OR+%28abs%3AWISPR+AND+abs%3A%28solar+OR+corona+OR+coronal+OR+heliospheric%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2018-10+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:22:38.200450+00:00",
+    "fetchedAt": "2026-12-17T21:40:26.177414+00:00",
     "reconciliation": {
-      "adsReturned": 1056,
+      "adsReturned": 1063,
       "curatedOut": 13,
       "curatedIn": 3,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 1046
+      "final": 1053
     }
   },
   "curation": {
@@ -486,7 +486,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 279
+      "citations": 281
     },
     {
       "bibcode": "2020ApJS..246...39D",
@@ -495,7 +495,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 232
+      "citations": 233
     },
     {
       "bibcode": "2020ApJS..246...43C",
@@ -504,7 +504,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 225
+      "citations": 226
     },
     {
       "bibcode": "2021PhRvL.127y5101K",
@@ -513,16 +513,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 188
-    },
-    {
-      "bibcode": "2020ApJS..246...74W",
-      "title": "The Solar Probe ANalyzers—Electrons on the Parker Solar Probe",
-      "firstAuthor": "Whittlesey, Phyllis L.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2020,
-      "citations": 183
+      "citations": 190
     },
     {
       "bibcode": "2022ApJ...938..138L",
@@ -531,7 +522,16 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 183
+      "citations": 186
+    },
+    {
+      "bibcode": "2020ApJS..246...74W",
+      "title": "The Solar Probe ANalyzers—Electrons on the Parker Solar Probe",
+      "firstAuthor": "Whittlesey, Phyllis L.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2020,
+      "citations": 185
     },
     {
       "bibcode": "2020ApJS..246...44M",
@@ -540,16 +540,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 177
-    },
-    {
-      "bibcode": "2023SSRv..219....8R",
-      "title": "Parker Solar Probe: Four Years of Discoveries at Solar Cycle Minimum",
-      "firstAuthor": "Raouafi, N. E.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2023,
-      "citations": 168
+      "citations": 179
     },
     {
       "bibcode": "2020ApJ...891L...2S",
@@ -558,6 +549,15 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
+      "citations": 167
+    },
+    {
+      "bibcode": "2023SSRv..219....8R",
+      "title": "Parker Solar Probe: Four Years of Discoveries at Solar Cycle Minimum",
+      "firstAuthor": "Raouafi, N. E.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2023,
       "citations": 167
     },
     {
@@ -585,7 +585,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 150
+      "citations": 151
     },
     {
       "bibcode": "2021A&A...650A...2D",
@@ -597,6 +597,15 @@
       "citations": 136
     },
     {
+      "bibcode": "2023Natur.618..252B",
+      "title": "Interchange reconnection as the source of the fast solar wind within coronal holes",
+      "firstAuthor": "Bale, S. D.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2023,
+      "citations": 128
+    },
+    {
       "bibcode": "2020ApJ...902...94R",
       "title": "Shear-driven Transition to Isotropically Turbulent Solar Wind Outside the Alfvén Critical Zone",
       "firstAuthor": "Ruffolo, D.",
@@ -606,18 +615,18 @@
       "citations": 127
     },
     {
-      "bibcode": "2023Natur.618..252B",
-      "title": "Interchange reconnection as the source of the fast solar wind within coronal holes",
-      "firstAuthor": "Bale, S. D.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2023,
-      "citations": 126
-    },
-    {
       "bibcode": "2020ApJS..248....5V",
       "title": "Parker Solar Probe Observations of Proton Beams Simultaneous with Ion-scale Waves",
       "firstAuthor": "Verniero, J. L.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2020,
+      "citations": 125
+    },
+    {
+      "bibcode": "2020ApJS..246...66B",
+      "title": "Ion-scale Electromagnetic Waves in the Inner Heliosphere",
+      "firstAuthor": "Bowen, Trevor A.",
       "authors": null,
       "authorCount": null,
       "year": 2020,
@@ -631,18 +640,9 @@
       "authorCount": null,
       "year": 2020,
       "citations": 122
-    },
-    {
-      "bibcode": "2020ApJS..246...66B",
-      "title": "Ion-scale Electromagnetic Waves in the Inner Heliosphere",
-      "firstAuthor": "Bowen, Trevor A.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2020,
-      "citations": 122
     }
   ],
   "papersFile": {
-    "rows": 1046
+    "rows": 1053
   }
 }

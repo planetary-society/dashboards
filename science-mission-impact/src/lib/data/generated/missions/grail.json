@@ -32,12 +32,12 @@
     "m": 3,
     "i100": 20,
     "g": 80,
-    "tori": 20.782,
-    "riq": 303
+    "tori": 20.765,
+    "riq": 284
   },
   "facts": {
-    "papers": 193,
-    "citations": 7124,
+    "papers": 194,
+    "citations": 7127,
     "publicationYears": [
       2012,
       2026
@@ -76,7 +76,7 @@
       9,
       12,
       11,
-      16
+      17
     ],
     "citations": [
       1,
@@ -93,13 +93,13 @@
       806,
       864,
       806,
-      895
+      898
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 7124,
-      "observed": 7124,
+      "expected": 7127,
+      "observed": 7127,
       "missing": 0
     }
   },
@@ -137,7 +137,7 @@
     }
   },
   "affiliations": {
-    "papers": 193,
+    "papers": 194,
     "us": {
       "mapped": 102,
       "top": [
@@ -146,28 +146,28 @@
           "papers": 47
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 31
         },
         {
-          "name": "Brown University, Rhode Island",
+          "name": "Brown University",
           "papers": 28
         }
       ]
     },
     "world": {
-      "mapped": 177,
+      "mapped": 178,
       "top": [
         {
           "name": "Massachusetts Institute of Technology",
           "papers": 47
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 31
         },
         {
-          "name": "Brown University, Rhode Island",
+          "name": "Brown University",
           "papers": 28
         }
       ]
@@ -183,11 +183,11 @@
           "papers": 17
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 14
         },
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 13
         }
       ]
@@ -200,11 +200,11 @@
           "papers": 17
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 14
         },
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 13
         }
       ]
@@ -227,27 +227,27 @@
   "ranks": {
     "full": {
       "bins": [
-        3.15,
-        4.051,
-        1.585,
+        3.149,
+        4.052,
+        1.583,
         2.148,
-        1.945,
+        1.944,
         3.943,
-        4.177,
+        4.182,
         1,
-        6.274,
-        8.726
+        6.261,
+        8.739
       ],
       "top1": 2
     },
     "window": {
       "bins": [
-        3.219,
-        2.414,
+        3.21,
+        2.42,
         0.982,
-        2.385,
-        3.118,
-        3.882,
+        2.388,
+        3.117,
+        3.883,
         0,
         3,
         1,
@@ -257,16 +257,16 @@
     },
     "lifetime": {
       "bins": [
-        25.576,
-        26.838,
-        29.444,
-        12.707,
-        10.453,
-        17.038,
-        15.943,
-        12.986,
-        16.292,
-        25.722
+        26.518,
+        27.388,
+        28.295,
+        13.182,
+        10.619,
+        17.024,
+        15.974,
+        12.959,
+        17.041,
+        25
       ],
       "top1": 2
     }
@@ -275,8 +275,8 @@
     "papers": 37,
     "outputBasis": "measured",
     "citations": 818,
-    "top10": 8.226,
-    "top10ShareOfDivision": 0.00756,
+    "top10": 8.239,
+    "top10ShareOfDivision": 0.00757,
     "top1": 2,
     "top1ShareOfDivision": 0.01838,
     "first": {
@@ -346,11 +346,11 @@
     }
   },
   "lifetime": {
-    "papers": 193,
+    "papers": 194,
     "outputBasis": "measured",
-    "citations": 7124,
-    "top10": 22.722,
-    "top10ShareOfDivision": 0.01434,
+    "citations": 7127,
+    "top10": 22,
+    "top10ShareOfDivision": 0.01387,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -361,10 +361,10 @@
       "date": "2012-11-00"
     },
     "spread": {
-      "mean": 36.912,
-      "median": 12,
-      "uncited": 21,
-      "i10": 105,
+      "mean": 36.737,
+      "median": 11.5,
+      "uncited": 22,
+      "i10": 104,
       "i100": 20
     }
   },
@@ -372,15 +372,15 @@
     "arms": "((=abs:\"Gravity Recovery and Interior Laboratory\" OR (abs:GRAIL AND (abs:Moon OR abs:lunar OR abs:gravity)) ))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2012-04 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Gravity+Recovery+and+Interior+Laboratory%22+OR+%28abs%3AGRAIL+AND+%28abs%3AMoon+OR+abs%3Alunar+OR+abs%3Agravity%29%29+%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2012-04+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:08:59.649336+00:00",
+    "fetchedAt": "2026-12-17T21:07:58.155111+00:00",
     "reconciliation": {
-      "adsReturned": 193,
+      "adsReturned": 194,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 193
+      "final": 194
     }
   },
   "curation": {
@@ -404,7 +404,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 388
+      "citations": 386
     },
     {
       "bibcode": "2015SciA....1E0852N",
@@ -440,7 +440,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 164
+      "citations": 163
     },
     {
       "bibcode": "2013Sci...340.1552M",
@@ -458,7 +458,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 155
+      "citations": 156
     },
     {
       "bibcode": "2014GeoRL..41.5771B",
@@ -467,7 +467,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 155
+      "citations": 156
     },
     {
       "bibcode": "2018GeCoA.234...50C",
@@ -503,16 +503,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 121
-    },
-    {
-      "bibcode": "2014GeoRL..41.1452K",
-      "title": "High-resolution lunar gravity fields from the GRAIL Primary and Extended Missions",
-      "firstAuthor": "Konopliv, Alex S.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2014,
-      "citations": 119
+      "citations": 120
     },
     {
       "bibcode": "2012JGRE..11711005J",
@@ -521,6 +512,15 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
+      "citations": 118
+    },
+    {
+      "bibcode": "2014GeoRL..41.1452K",
+      "title": "High-resolution lunar gravity fields from the GRAIL Primary and Extended Missions",
+      "firstAuthor": "Konopliv, Alex S.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2014,
       "citations": 118
     },
     {
@@ -557,7 +557,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 103
+      "citations": 104
     },
     {
       "bibcode": "2014Natur.514...68A",
@@ -570,6 +570,6 @@
     }
   ],
   "papersFile": {
-    "rows": 193
+    "rows": 194
   }
 }

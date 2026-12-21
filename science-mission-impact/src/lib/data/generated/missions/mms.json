@@ -32,12 +32,12 @@
     "m": 5.75,
     "i100": 28,
     "g": 127,
-    "tori": 41.248,
-    "riq": 535
+    "tori": 41.197,
+    "riq": 534
   },
   "facts": {
-    "papers": 1458,
-    "citations": 32336,
+    "papers": 1463,
+    "citations": 32366,
     "publicationYears": [
       2015,
       2026
@@ -70,7 +70,7 @@
       139,
       154,
       159,
-      115
+      120
     ],
     "citations": [
       0,
@@ -84,13 +84,13 @@
       3820,
       4273,
       4984,
-      3806
+      3836
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 32336,
-      "observed": 32336,
+      "expected": 32366,
+      "observed": 32366,
       "missing": 0
     }
   },
@@ -146,37 +146,37 @@
     }
   },
   "affiliations": {
-    "papers": 1458,
+    "papers": 1463,
     "us": {
-      "mapped": 967,
+      "mapped": 969,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 540
         },
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 490
+          "name": "Southwest Research Institute, San Antonio",
+          "papers": 489
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 447
         }
       ]
     },
     "world": {
-      "mapped": 1394,
+      "mapped": 1399,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 540
         },
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 490
+          "name": "Southwest Research Institute, San Antonio",
+          "papers": 489
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 447
         }
       ]
@@ -188,15 +188,15 @@
       "mapped": 756,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 468
         },
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 416
+          "name": "Southwest Research Institute, San Antonio",
+          "papers": 415
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 403
         }
       ]
@@ -205,15 +205,15 @@
       "mapped": 999,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 468
         },
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 416
+          "name": "Southwest Research Institute, San Antonio",
+          "papers": 415
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 403
         }
       ]
@@ -231,20 +231,20 @@
     ],
     "authorCount": 4,
     "year": 2016,
-    "citations": 1450
+    "citations": 1453
   },
   "ranks": {
     "full": {
       "bins": [
-        41.609,
-        64.221,
-        79.509,
+        41.593,
+        64.191,
+        79.556,
         96.178,
-        112.271,
-        120.24,
-        112.984,
-        142.262,
-        122.864,
+        111.306,
+        121.068,
+        114.321,
+        141.128,
+        122.799,
         137.86
       ],
       "top1": 16.086
@@ -266,16 +266,16 @@
     },
     "lifetime": {
       "bins": [
-        177.045,
-        191.338,
-        182.621,
-        177.67,
-        155.881,
-        150.74,
-        137.326,
-        97.085,
-        118.816,
-        69.478
+        179.357,
+        189.648,
+        184.089,
+        178.778,
+        155.899,
+        150.896,
+        137.444,
+        98.344,
+        118.565,
+        69.981
       ],
       "top1": 9
     }
@@ -355,11 +355,11 @@
     }
   },
   "lifetime": {
-    "papers": 1458,
+    "papers": 1463,
     "outputBasis": "measured",
-    "citations": 32336,
-    "top10": 68.311,
-    "top10ShareOfDivision": 0.03705,
+    "citations": 32366,
+    "top10": 68.814,
+    "top10ShareOfDivision": 0.03727,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -370,10 +370,10 @@
       "date": "2016-02-00"
     },
     "spread": {
-      "mean": 22.178,
+      "mean": 22.123,
       "median": 9,
-      "uncited": 133,
-      "i10": 725,
+      "uncited": 138,
+      "i10": 726,
       "i100": 28
     }
   },
@@ -381,15 +381,15 @@
     "arms": "((=abs:\"Magnetospheric Multiscale\" OR =abs:\"Magnetospheric Multi-scale\" OR (abs:MMS AND abs:(magnetos* OR magnetopause OR magnetotail OR \"magnetic reconnection\" OR \"plasma sheet\" OR \"current sheet\" OR \"bow shock\" OR \"solar wind\" OR whistler OR chorus))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2015-10 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Magnetospheric+Multiscale%22+OR+%3Dabs%3A%22Magnetospheric+Multi-scale%22+OR+%28abs%3AMMS+AND+abs%3A%28magnetos%2A+OR+magnetopause+OR+magnetotail+OR+%22magnetic+reconnection%22+OR+%22plasma+sheet%22+OR+%22current+sheet%22+OR+%22bow+shock%22+OR+%22solar+wind%22+OR+whistler+OR+chorus%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2015-10+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:22:32.062001+00:00",
+    "fetchedAt": "2026-12-17T21:24:50.773342+00:00",
     "reconciliation": {
-      "adsReturned": 1460,
+      "adsReturned": 1465,
       "curatedOut": 5,
       "curatedIn": 4,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 1,
-      "final": 1458
+      "final": 1463
     }
   },
   "curation": {
@@ -478,7 +478,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 1450
+      "citations": 1453
     },
     {
       "bibcode": "2016SSRv..199..331P",
@@ -487,7 +487,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 1315
+      "citations": 1318
     },
     {
       "bibcode": "2016SSRv..199..189R",
@@ -496,7 +496,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 1220
+      "citations": 1224
     },
     {
       "bibcode": "2016SSRv..199..137L",
@@ -505,7 +505,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 707
+      "citations": 711
     },
     {
       "bibcode": "2016SSRv..199..167E",
@@ -514,7 +514,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 640
+      "citations": 642
     },
     {
       "bibcode": "2016Sci...352.2939B",
@@ -523,7 +523,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 634
+      "citations": 635
     },
     {
       "bibcode": "2016SSRv..199..105T",
@@ -550,7 +550,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 263
+      "citations": 264
     },
     {
       "bibcode": "2016SSRv..199..407Y",
@@ -559,7 +559,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 204
+      "citations": 206
     },
     {
       "bibcode": "2016SSRv..199...77F",
@@ -622,7 +622,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 127
+      "citations": 128
     },
     {
       "bibcode": "2017JGRA..122.1990Y",
@@ -640,7 +640,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 120
+      "citations": 119
     },
     {
       "bibcode": "2016PhRvL.117p5101J",
@@ -649,10 +649,10 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 119
+      "citations": 117
     }
   ],
   "papersFile": {
-    "rows": 1458
+    "rows": 1463
   }
 }

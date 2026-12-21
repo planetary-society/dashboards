@@ -144,7 +144,7 @@
       href="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/theme/mermaid.min.css"
       rel="stylesheet"
       media="print"
-      onload="this.media='all'"
+      onload="this.media = 'all'"
     />
     <noscript>
       <link
@@ -235,9 +235,16 @@
               <p id="mission-filter" class="km-filter" role="status" hidden>
                 <span
                   >Showing <strong id="mission-filter-name"></strong> papers
-                  only<span id="mission-filter-note" class="km-filter-note"></span></span
+                  only<span
+                    id="mission-filter-note"
+                    class="km-filter-note"
+                  ></span
+                ></span>
+                <button
+                  type="button"
+                  id="mission-filter-reset"
+                  class="km-filter-reset"
                 >
-                <button type="button" id="mission-filter-reset" class="km-filter-reset">
                   Show all missions
                 </button>
               </p>
@@ -304,12 +311,18 @@
               <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Map
             </a>
             <div>
-              <h2 class="district-title" id="papers-title" tabindex="-1">Papers</h2>
+              <h2 class="district-title" id="papers-title" tabindex="-1">
+                Papers
+              </h2>
               <p id="papers-district" class="km-district-name"></p>
             </div>
           </div>
           <div class="info-bar">
-            <p id="papers-summary" class="district-summary-stats km-papers-summary" role="status">
+            <p
+              id="papers-summary"
+              class="district-summary-stats km-papers-summary"
+              role="status"
+            >
               Loading papers…
             </p>
             <div class="km-papers-controls">
@@ -326,7 +339,9 @@
           <ol id="papers-list" class="km-papers km-bibliography"></ol>
           <div id="papers-more-row" class="km-more-papers" hidden>
             <p id="papers-shown" aria-live="polite"></p>
-            <button type="button" id="papers-more" class="btn btn-secondary">Show more</button>
+            <button type="button" id="papers-more" class="btn btn-secondary">
+              Show more
+            </button>
           </div>
           <p id="papers-source" class="km-source" hidden></p>
         </div>
@@ -337,8 +352,8 @@
         <div class="info-bar">
           <span class="info-bar-text">
             <span id="last-updated-wrapper" hidden
-              >Citations as of <span data-fill="as-of"></span>.
-            </span>Sources: NASA ADS/SciX, OpenAlex, U.S. Census Bureau
+              >Citations as of <span data-fill="as-of"></span>. </span
+            >Sources: NASA ADS/SciX, NCES IPEDS, U.S. Census Bureau
           </span>
           <span class="info-bar-links">
             <a id="csv-download" href="../data/knowledge-map/" download
@@ -358,7 +373,12 @@
               </label>
             </div>
             <div class="card-body">
-              <p id="table-status" class="km-empty km-table-status" role="status" hidden></p>
+              <p
+                id="table-status"
+                class="km-empty km-table-status"
+                role="status"
+                hidden
+              ></p>
               <div id="district-table"></div>
             </div>
           </div>
@@ -375,10 +395,10 @@
                 This dashboard shows where in the United States the research
                 behind NASA’s science missions is done. It covers
                 <span data-fill="papers">the</span> papers from
-                <span data-fill="missions"></span> NASA science missions. The
-                <span data-fill="placed">papers</span> with an author in the
-                United States are placed in the congressional districts where
-                those authors worked.
+                <span data-fill="missions"></span> NASA science missions
+                worldwide. We could trace
+                <span data-fill="placed">papers</span> to at least one
+                institution in a voting House district in the 50 states.
               </p>
 
               <h3>How papers are counted</h3>
@@ -389,10 +409,12 @@
                 be added together.
               </p>
               <p>
-                Authors are placed at the institution printed on the paper, at
-                its own campus or office and not its headquarters. Papers and
-                citations cover each mission’s lifetime to date. Only citations
-                from refereed papers count.
+                We use the location of the campus or facility identified by a
+                paper’s affiliations. We omit affiliations we cannot place
+                reliably. A paper can still appear in another district or in
+                worldwide mission totals. Papers and citations cover the
+                mission’s lifetime to date. Only citations from refereed papers
+                count.
               </p>
 
               <h3>The measures</h3>
@@ -402,17 +424,20 @@
                   and how often other refereed papers cite them.
                 </li>
                 <li>
-                  <strong>N<sub>50</sub>:</strong> papers, plus citations divided by the
-                  median for papers in their NASA division. Dividing by the
-                  median makes fields with different citation habits comparable.
-                  A paper from missions in several divisions uses the highest of
-                  their medians; with a mission chosen, every paper is measured
-                  against that mission’s division. This is a lifetime
-                  N<sub>50</sub>: it uses citations to date and each division’s
-                  lifetime median. It differs from the N<sub>50</sub> in Science
-                  Mission Impact’s analysis, which counts only the papers in each
-                  mission’s Active Mission Window, and each paper’s citations in
-                  its publication year and the three years after.
+                  <strong>N<sub>50</sub>:</strong> papers, plus citations
+                  divided by the median for papers in their NASA division.
+                  Dividing by the median makes fields with different citation
+                  habits comparable. A paper from missions in several divisions
+                  uses the highest of their medians; with a mission chosen,
+                  every paper is measured against that mission’s division. This
+                  is a lifetime N<sub>50</sub>: it uses citations to date and
+                  each division’s lifetime median. It differs from the N<sub
+                    >50</sub
+                  >
+                  in Science Mission Impact’s analysis, which counts only the
+                  papers in each mission’s Active Mission Window, and each
+                  paper’s citations in its publication year and the three years
+                  after.
                 </li>
                 <li>
                   <strong>Top-10% and top-1% papers:</strong> papers among the
@@ -444,23 +469,22 @@
               <p>
                 Each district’s panel links to a list of every paper with an
                 author who worked in the district: every mission’s, or, with a
-                mission chosen, that mission’s. The list can be sorted by date or
-                by citations, and narrowed to one mission.
+                mission chosen, that mission’s. The list can be sorted by date
+                or by citations, and narrowed to one mission.
               </p>
 
               <h3>District panels</h3>
               <p>
-                The district table lists every district, with 0 where no paper
-                has an author who worked there. Select a column heading to sort
-                it, and a district to open its panel.
+                The district table lists every district, with 0 where we could
+                trace no papers to a campus or facility. Select a column heading
+                to sort it, and a district to open its panel.
               </p>
               <p>
-                Top institutions are ranked by papers. Departments and centers
-                count toward the institution they belong to when both are in the
-                district. Local authors are those whose paper lists an
-                institution in the district. They may have moved since. We
-                checked their names against a second source and left names out
-                where the two disagree.
+                Top institutions are ranked by distinct papers. Departments at
+                the same campus share a location. Local authors are matched by
+                their position on the paper’s byline. When the institution is
+                known but the author link is uncertain, we omit the name.
+                Affiliations describe where authors worked when they published.
               </p>
 
               <h3>Data sources</h3>
@@ -474,21 +498,16 @@
                 >. This map is updated whenever that dashboard is.
               </p>
               <p>
-                Most author affiliations come from the
+                Author affiliations come from the
                 <a
                   href="https://scixplorer.org"
                   target="_blank"
                   rel="noopener noreferrer"
                   >NASA Astrophysics Data System and Science Explorer</a
-                >.
-                <a
-                  href="https://openalex.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >OpenAlex</a
-                >
-                supplies affiliations that those records lack. District
-                boundaries are the U.S. Census Bureau’s for the 120th Congress.
+                >. We match these affiliations to the
+                <a href="https://nces.ed.gov/ipeds/">NCES IPEDS directory</a>
+                and a curated list of research facilities. We use the U.S.
+                Census Bureau’s boundaries for the 120th Congress.
               </p>
 
               <h3>About The Planetary Society</h3>
@@ -525,7 +544,9 @@
         <a href="../nasa-science/">NASA Science Spending</a>
         <span aria-current="page">NASA Knowledge Generation Map</span>
         <a href="../cancellations/">NASA Cancellations Tracker</a>
-        <a href="../science-mission-impact/">Impact and Productivity of NASA's Science Missions</a>
+        <a href="../science-mission-impact/"
+          >Impact and Productivity of NASA's Science Missions</a
+        >
         <a href="https://planetary.org" target="_blank" rel="noopener"
           >The Planetary Society</a
         >
@@ -541,10 +562,16 @@
     <script src="https://cdn.jsdelivr.net/npm/d3@7" defer></script>
 
     <!-- Grid.js -->
-    <script src="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/gridjs.production.min.js" defer></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gridjs@6.2.0/dist/gridjs.production.min.js"
+      defer
+    ></script>
 
     <!-- Tom Select -->
-    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js" defer></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"
+      defer
+    ></script>
 
     <!-- Dashboard Application -->
     <script type="module" src="js/app.js"></script>

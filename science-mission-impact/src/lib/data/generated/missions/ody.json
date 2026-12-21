@@ -32,12 +32,12 @@
     "m": 3.16,
     "i100": 49,
     "g": 130,
-    "tori": 131.923,
+    "tori": 131.932,
     "riq": 441
   },
   "facts": {
     "papers": 614,
-    "citations": 25515,
+    "citations": 25513,
     "publicationYears": [
       2002,
       2026
@@ -123,13 +123,13 @@
       1343,
       1365,
       1453,
-      1404
+      1402
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 25515,
-      "observed": 25515,
+      "expected": 25513,
+      "observed": 25513,
       "missing": 0
     }
   },
@@ -229,11 +229,11 @@
       "mapped": 420,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 83
         },
         {
-          "name": "Arizona State University",
+          "name": "Arizona State University Campus Immersion",
           "papers": 77
         },
         {
@@ -246,11 +246,11 @@
       "mapped": 541,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 83
         },
         {
-          "name": "Arizona State University",
+          "name": "Arizona State University Campus Immersion",
           "papers": 77
         },
         {
@@ -266,11 +266,11 @@
       "mapped": 393,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 76
         },
         {
-          "name": "Arizona State University",
+          "name": "Arizona State University Campus Immersion",
           "papers": 75
         },
         {
@@ -283,11 +283,11 @@
       "mapped": 496,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 76
         },
         {
-          "name": "Arizona State University",
+          "name": "Arizona State University Campus Immersion",
           "papers": 75
         },
         {
@@ -314,29 +314,29 @@
   "ranks": {
     "full": {
       "bins": [
-        66.311,
-        72.158,
-        70.563,
-        53.784,
-        51.42,
-        55.328,
-        55.056,
-        50.951,
-        34.25,
-        49.179
+        66.27,
+        72.171,
+        70.468,
+        53.871,
+        51.413,
+        55.259,
+        55.081,
+        50.906,
+        34.344,
+        49.216
       ],
       "top1": 2
     },
     "window": {
       "bins": [
-        23.531,
-        29.326,
-        25.753,
-        14.249,
-        9.85,
-        15.691,
-        12.821,
-        9.142,
+        23.468,
+        29.352,
+        25.754,
+        14.286,
+        9.845,
+        15.639,
+        12.868,
+        9.152,
         13.473,
         14.165
       ],
@@ -344,26 +344,26 @@
     },
     "lifetime": {
       "bins": [
-        51.585,
-        52.795,
-        58.304,
-        59.924,
-        58.541,
-        46.078,
-        65.916,
-        65.802,
-        80.889,
-        74.167
+        51.423,
+        52.435,
+        58.263,
+        60.183,
+        58.711,
+        46.088,
+        65.836,
+        65.897,
+        80.893,
+        74.271
       ],
-      "top1": 8.333
+      "top1": 8.433
     }
   },
   "full": {
     "papers": 559,
     "outputBasis": "measured",
     "citations": 6008,
-    "top10": 35.099,
-    "top10ShareOfDivision": 0.03226,
+    "top10": 35.13,
+    "top10ShareOfDivision": 0.03229,
     "top1": 2,
     "top1ShareOfDivision": 0.01838,
     "first": {
@@ -435,9 +435,9 @@
   "lifetime": {
     "papers": 614,
     "outputBasis": "measured",
-    "citations": 25515,
-    "top10": 49.561,
-    "top10ShareOfDivision": 0.03127,
+    "citations": 25513,
+    "top10": 49.631,
+    "top10ShareOfDivision": 0.03128,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -448,7 +448,7 @@
       "date": "2002-07-00"
     },
     "spread": {
-      "mean": 41.555,
+      "mean": 41.552,
       "median": 20,
       "uncited": 39,
       "i10": 411,
@@ -459,7 +459,7 @@
     "arms": "((=abs:\"Mars Odyssey\" OR ((abs:Odyssey OR abs:ODY OR abs:THEMIS OR abs:GRS OR =abs:\"Gamma Ray Spectrometer\" OR =abs:\"Thermal Emission Imaging System\") AND (abs:Mars OR abs:Martian)) OR (abs:HEND AND (abs:Mars OR abs:Odyssey)) OR =abs:\"Odyssey data\" OR =abs:\"Odyssey observations\" OR =abs:\"Odyssey spacecraft\" OR =abs:\"Gamma-Ray Spectrometer on Odyssey\" OR =abs:\"Odyssey Gamma-Ray Spectrometer\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2002-03 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Mars+Odyssey%22+OR+%28%28abs%3AOdyssey+OR+abs%3AODY+OR+abs%3ATHEMIS+OR+abs%3AGRS+OR+%3Dabs%3A%22Gamma+Ray+Spectrometer%22+OR+%3Dabs%3A%22Thermal+Emission+Imaging+System%22%29+AND+%28abs%3AMars+OR+abs%3AMartian%29%29+OR+%28abs%3AHEND+AND+%28abs%3AMars+OR+abs%3AOdyssey%29%29+OR+%3Dabs%3A%22Odyssey+data%22+OR+%3Dabs%3A%22Odyssey+observations%22+OR+%3Dabs%3A%22Odyssey+spacecraft%22+OR+%3Dabs%3A%22Gamma-Ray+Spectrometer+on+Odyssey%22+OR+%3Dabs%3A%22Odyssey+Gamma-Ray+Spectrometer%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2002-03+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:06:37.537175+00:00",
+    "fetchedAt": "2026-12-17T21:05:21.586893+00:00",
     "reconciliation": {
       "adsReturned": 632,
       "curatedOut": 17,

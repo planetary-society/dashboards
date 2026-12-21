@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2038-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "Lucy",
   "fullName": "Lucy",
@@ -36,13 +36,13 @@
     "h": 12,
     "m": 2.4,
     "i100": 0,
-    "g": 18,
-    "tori": 0.624,
-    "riq": 197
+    "g": 17,
+    "tori": 0.617,
+    "riq": 196
   },
   "facts": {
     "papers": 50,
-    "citations": 388,
+    "citations": 386,
     "publicationYears": [
       2022,
       2025
@@ -68,13 +68,13 @@
       22,
       65,
       166,
-      135
+      133
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 388,
-      "observed": 388,
+      "expected": 386,
+      "observed": 386,
       "missing": 0
     }
   },
@@ -85,15 +85,15 @@
       "mapped": 37,
       "top": [
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 23
+          "name": "Southwest Research Institute, Boulder",
+          "papers": 21
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 17
         },
         {
-          "name": "Arizona State University",
+          "name": "Arizona State University Campus Immersion",
           "papers": 10
         }
       ]
@@ -102,15 +102,15 @@
       "mapped": 38,
       "top": [
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 23
+          "name": "Southwest Research Institute, Boulder",
+          "papers": 21
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 17
         },
         {
-          "name": "Arizona State University",
+          "name": "Arizona State University Campus Immersion",
           "papers": 10
         }
       ]
@@ -129,30 +129,30 @@
     ],
     "authorCount": 9,
     "year": 2024,
-    "citations": 52
+    "citations": 51
   },
   "ranks": {
     "full": {
       "bins": [
-        0.578,
-        1.422,
-        1.589,
-        1.411,
-        1.487,
-        2.425,
-        1.088,
-        5.939,
-        0.061,
+        0.577,
+        1.423,
+        1.583,
+        1.417,
+        1.485,
+        2.422,
+        1.093,
+        5.929,
+        0.071,
         0
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        13.921,
-        9.19,
-        4.188,
-        4.091,
+        13.893,
+        9.221,
+        4.184,
+        4.092,
         3.399,
         3.212,
         5,
@@ -164,12 +164,12 @@
     },
     "lifetime": {
       "bins": [
-        12.957,
-        11.336,
-        6.392,
-        6.229,
-        5.179,
-        4.908,
+        12.907,
+        11.315,
+        6.404,
+        6.224,
+        5.212,
+        4.939,
         1,
         1,
         1,
@@ -181,7 +181,7 @@
   "full": {
     "papers": 16,
     "outputBasis": "measured",
-    "citations": 162,
+    "citations": 161,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": 0,
@@ -208,7 +208,7 @@
       "m": 4.702
     },
     "spread": {
-      "mean": 10.125,
+      "mean": 10.063,
       "median": 9.5,
       "uncited": 0,
       "i10": 8,
@@ -218,7 +218,7 @@
   "window": {
     "papers": 50,
     "outputBasis": "measured",
-    "citations": 386,
+    "citations": 384,
     "top10": 2,
     "top10ShareOfDivision": 0.00362,
     "top1": 0,
@@ -245,7 +245,7 @@
       "m": 0.873
     },
     "spread": {
-      "mean": 7.72,
+      "mean": 7.68,
       "median": 3.5,
       "uncited": 10,
       "i10": 15,
@@ -255,7 +255,7 @@
   "lifetime": {
     "papers": 50,
     "outputBasis": "measured",
-    "citations": 388,
+    "citations": 386,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -268,7 +268,7 @@
       "date": null
     },
     "spread": {
-      "mean": 7.76,
+      "mean": 7.72,
       "median": 3.5,
       "uncited": 10,
       "i10": 15,
@@ -279,7 +279,7 @@
     "arms": "((abs:\"Lucy\" AND (abs:\"Trojan asteroid\" OR abs:\"L'LORRI\" OR abs:\"L'Ralph\" OR abs:\"L'TES\" OR abs:\"Eurybates\" OR abs:\"Polymele\" OR abs:\"Leucus\" OR abs:\"Orus\" OR abs:\"Patroclus\" OR abs:\"Dinkinesh\" OR abs:\"Discovery mission\")) AND NOT abs:\"Lucy-Richardson\")",
     "filters": "property:refereed AND doctype:article AND pubdate:[2022-02 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28abs%3A%22Lucy%22+AND+%28abs%3A%22Trojan+asteroid%22+OR+abs%3A%22L%27LORRI%22+OR+abs%3A%22L%27Ralph%22+OR+abs%3A%22L%27TES%22+OR+abs%3A%22Eurybates%22+OR+abs%3A%22Polymele%22+OR+abs%3A%22Leucus%22+OR+abs%3A%22Orus%22+OR+abs%3A%22Patroclus%22+OR+abs%3A%22Dinkinesh%22+OR+abs%3A%22Discovery+mission%22%29%29+AND+NOT+abs%3A%22Lucy-Richardson%22%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2022-02+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:10:04.011564+00:00",
+    "fetchedAt": "2026-12-17T21:37:16.391634+00:00",
     "reconciliation": {
       "adsReturned": 50,
       "curatedOut": 0,
@@ -302,7 +302,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2024,
-      "citations": 52
+      "citations": 51
     },
     {
       "bibcode": "2024Natur.629.1015L",
@@ -347,7 +347,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 18
+      "citations": 17
     },
     {
       "bibcode": "2024SSRv..220...47O",

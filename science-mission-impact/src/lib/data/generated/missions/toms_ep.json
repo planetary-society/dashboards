@@ -32,12 +32,12 @@
     "m": 1.3,
     "i100": 13,
     "g": 69,
-    "tori": 34.088,
+    "tori": 34.057,
     "riq": 224
   },
   "facts": {
     "papers": 141,
-    "citations": 5294,
+    "citations": 5290,
     "publicationYears": [
       1997,
       2022
@@ -123,7 +123,7 @@
       201,
       224,
       232,
-      293,
+      291,
       234,
       254,
       254,
@@ -133,18 +133,18 @@
       253,
       210,
       220,
-      263,
+      262,
       206,
       181,
       210,
       182,
-      147
+      146
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 5294,
-      "observed": 5294,
+      "expected": 5290,
+      "observed": 5290,
       "missing": 0
     }
   },
@@ -214,36 +214,36 @@
   "affiliations": {
     "papers": 141,
     "us": {
-      "mapped": 51,
+      "mapped": 50,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 24
         },
         {
-          "name": "Joint Center for Earth Systems Technology, UMD, Baltimore",
+          "name": "University of Maryland-Baltimore County",
           "papers": 11
         },
         {
-          "name": "Science Systems and Applications Inc., Maryland",
-          "papers": 11
+          "name": "NOAA Boulder",
+          "papers": 6
         }
       ]
     },
     "world": {
-      "mapped": 98,
+      "mapped": 97,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 24
         },
         {
-          "name": "Joint Center for Earth Systems Technology, UMD, Baltimore",
+          "name": "University of Maryland-Baltimore County",
           "papers": 11
         },
         {
-          "name": "Science Systems and Applications Inc., Maryland",
-          "papers": 11
+          "name": "Royal Netherlands Meteorological Institute",
+          "papers": 7
         }
       ]
     }
@@ -251,36 +251,36 @@
   "fullAffiliations": {
     "papers": 98,
     "us": {
-      "mapped": 40,
+      "mapped": 39,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 17
         },
         {
-          "name": "Joint Center for Earth Systems Technology, UMD, Baltimore",
+          "name": "University of Maryland-Baltimore County",
           "papers": 9
         },
         {
-          "name": "Science Systems and Applications Inc., Maryland",
-          "papers": 6
+          "name": "Center for Astrophysics | Harvard & Smithsonian",
+          "papers": 4
         }
       ]
     },
     "world": {
-      "mapped": 64,
+      "mapped": 63,
       "top": [
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 17
         },
         {
-          "name": "Joint Center for Earth Systems Technology, UMD, Baltimore",
+          "name": "University of Maryland-Baltimore County",
           "papers": 9
         },
         {
-          "name": "Science Systems and Applications Inc., Maryland",
-          "papers": 6
+          "name": "Center for Astrophysics | Harvard & Smithsonian",
+          "papers": 4
         }
       ]
     }
@@ -297,19 +297,19 @@
     ],
     "authorCount": 6,
     "year": 2002,
-    "citations": 408
+    "citations": 407
   },
   "ranks": {
     "full": {
       "bins": [
-        21.147,
-        13.221,
-        15.096,
-        9.098,
-        6.698,
-        7.796,
-        4.221,
-        4.722,
+        21.145,
+        13.199,
+        15.093,
+        9.118,
+        6.691,
+        7.807,
+        4.213,
+        4.735,
         9,
         7
       ],
@@ -317,9 +317,9 @@
     },
     "window": {
       "bins": [
-        3.554,
-        2.992,
-        1.453,
+        3.553,
+        2.99,
+        1.456,
         0,
         1,
         1,
@@ -332,16 +332,16 @@
     },
     "lifetime": {
       "bins": [
-        6.976,
-        12.017,
-        11.44,
-        21.477,
-        12.122,
-        10.688,
-        13.28,
+        6.802,
+        11.975,
+        11.434,
+        21.257,
+        12.431,
+        10.897,
+        13.204,
         16,
-        13.838,
-        23.162
+        13.676,
+        23.324
       ],
       "top1": 1
     }
@@ -423,9 +423,9 @@
   "lifetime": {
     "papers": 141,
     "outputBasis": "measured",
-    "citations": 5294,
-    "top10": 15.698,
-    "top10ShareOfDivision": 0.00299,
+    "citations": 5290,
+    "top10": 15.779,
+    "top10ShareOfDivision": 0.003,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -436,7 +436,7 @@
       "date": "1997-11-00"
     },
     "spread": {
-      "mean": 37.546,
+      "mean": 37.518,
       "median": 16,
       "uncited": 6,
       "i10": 86,
@@ -447,7 +447,7 @@
     "arms": "(((=abs:\"Earth Probe\" AND (abs:TOMS OR =abs:\"Total Ozone Mapping Spectrometer\")) OR ((abs:\"TOMS-EP\" OR abs:\"EP-TOMS\" OR abs:EPTOMS) AND abs:(ozone OR aerosol OR ultraviolet OR UV OR SO2 OR volcanic OR satellite))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1996-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Earth+Probe%22+AND+%28abs%3ATOMS+OR+%3Dabs%3A%22Total+Ozone+Mapping+Spectrometer%22%29%29+OR+%28%28abs%3A%22TOMS-EP%22+OR+abs%3A%22EP-TOMS%22+OR+abs%3AEPTOMS%29+AND+abs%3A%28ozone+OR+aerosol+OR+ultraviolet+OR+UV+OR+SO2+OR+volcanic+OR+satellite%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1996-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:12:26.549155+00:00",
+    "fetchedAt": "2026-12-17T21:11:10.780304+00:00",
     "reconciliation": {
       "adsReturned": 140,
       "curatedOut": 0,
@@ -479,7 +479,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2002,
-      "citations": 408
+      "citations": 407
     },
     {
       "bibcode": "2003JGRD..108.8238T",

@@ -32,12 +32,12 @@
     "m": 2.148,
     "i100": 24,
     "g": 87,
-    "tori": 60.011,
+    "tori": 59.991,
     "riq": 286
   },
   "facts": {
     "papers": 496,
-    "citations": 13558,
+    "citations": 13554,
     "publicationYears": [
       2000,
       2026
@@ -129,13 +129,13 @@
       610,
       567,
       659,
-      460
+      456
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 13558,
-      "observed": 13558,
+      "expected": 13554,
+      "observed": 13554,
       "missing": 0
     }
   },
@@ -193,15 +193,15 @@
       "mapped": 311,
       "top": [
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 102
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 89
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 70
         }
       ]
@@ -210,15 +210,15 @@
       "mapped": 426,
       "top": [
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 102
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 89
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 70
         }
       ]
@@ -230,15 +230,15 @@
       "mapped": 170,
       "top": [
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 65
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 61
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 36
         }
       ]
@@ -247,15 +247,15 @@
       "mapped": 197,
       "top": [
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 65
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 61
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 36
         }
       ]
@@ -273,20 +273,20 @@
     ],
     "authorCount": 4,
     "year": 2005,
-    "citations": 272
+    "citations": 271
   },
   "ranks": {
     "full": {
       "bins": [
-        37.381,
-        31.632,
-        29.523,
+        37.37,
+        31.623,
+        29.543,
         38.827,
-        21.419,
-        23.775,
-        22.473,
-        15.882,
-        19.821,
+        21.427,
+        23.747,
+        22.482,
+        15.905,
+        19.81,
         13.266
       ],
       "top1": 0
@@ -308,16 +308,16 @@
     },
     "lifetime": {
       "bins": [
-        31.479,
-        37.271,
-        49.907,
-        64.121,
-        47.734,
-        59.776,
-        51.71,
-        55.202,
-        53.679,
-        45.12
+        31.09,
+        37.165,
+        50.014,
+        64.024,
+        47.846,
+        59.888,
+        51.972,
+        55.13,
+        53.625,
+        45.245
       ],
       "top1": 3
     }
@@ -399,9 +399,9 @@
   "lifetime": {
     "papers": 496,
     "outputBasis": "measured",
-    "citations": 13558,
-    "top10": 39.953,
-    "top10ShareOfDivision": 0.02167,
+    "citations": 13554,
+    "top10": 40.079,
+    "top10ShareOfDivision": 0.02171,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -412,7 +412,7 @@
       "date": "2000-07-00"
     },
     "spread": {
-      "mean": 27.335,
+      "mean": 27.327,
       "median": 15,
       "uncited": 24,
       "i10": 311,
@@ -423,7 +423,7 @@
     "arms": "((=abs:\"Imager for Magnetopause-to-Aurora Global Exploration\" OR =abs:\"Imager for Magnetopause to Aurora Global Exploration\" OR =abs:\"IMAGE mission\" OR (abs:\"IMAGE\" AND (abs:\"spacecraft\" OR abs:\"satellite\" OR abs:\"mission\") AND (abs:\"magnetosphere\" OR abs:\"magnetopause\" OR abs:\"aurora\" OR abs:\"plasmasphere\" OR abs:\"Radio Plasma Imager\" OR abs:\"Low Energy Neutral Atom\" OR abs:\"RPI\" OR abs:\"LENA\" OR abs:\"MENA\" OR abs:\"HENA\" OR abs:\"FUV\" OR abs:\"EUV\"))) AND NOT title:(\"image processing\" OR \"image reconstruction\" OR \"image analysis\" OR \"imaging algorithm\" OR \"medical imaging\" OR \"MAXI\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2000-04 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Imager+for+Magnetopause-to-Aurora+Global+Exploration%22+OR+%3Dabs%3A%22Imager+for+Magnetopause+to+Aurora+Global+Exploration%22+OR+%3Dabs%3A%22IMAGE+mission%22+OR+%28abs%3A%22IMAGE%22+AND+%28abs%3A%22spacecraft%22+OR+abs%3A%22satellite%22+OR+abs%3A%22mission%22%29+AND+%28abs%3A%22magnetosphere%22+OR+abs%3A%22magnetopause%22+OR+abs%3A%22aurora%22+OR+abs%3A%22plasmasphere%22+OR+abs%3A%22Radio+Plasma+Imager%22+OR+abs%3A%22Low+Energy+Neutral+Atom%22+OR+abs%3A%22RPI%22+OR+abs%3A%22LENA%22+OR+abs%3A%22MENA%22+OR+abs%3A%22HENA%22+OR+abs%3A%22FUV%22+OR+abs%3A%22EUV%22%29%29%29+AND+NOT+title%3A%28%22image+processing%22+OR+%22image+reconstruction%22+OR+%22image+analysis%22+OR+%22imaging+algorithm%22+OR+%22medical+imaging%22+OR+%22MAXI%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2000-04+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:20:26.945880+00:00",
+    "fetchedAt": "2026-12-17T21:22:06.628216+00:00",
     "reconciliation": {
       "adsReturned": 498,
       "curatedOut": 1,
@@ -455,7 +455,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 272
+      "citations": 271
     },
     {
       "bibcode": "2004JGRA..10910304F",

@@ -32,12 +32,12 @@
     "m": 3.278,
     "i100": 28,
     "g": 93,
-    "tori": 20.332,
+    "tori": 20.303,
     "riq": 237
   },
   "facts": {
     "papers": 376,
-    "citations": 13350,
+    "citations": 13340,
     "publicationYears": [
       2009,
       2026
@@ -102,13 +102,13 @@
       1159,
       651,
       1271,
-      962
+      952
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 13350,
-      "observed": 13350,
+      "expected": 13340,
+      "observed": 13340,
       "missing": 0
     }
   },
@@ -184,18 +184,18 @@
   "affiliations": {
     "papers": 376,
     "us": {
-      "mapped": 319,
+      "mapped": 318,
       "top": [
         {
-          "name": "Southwest Research Institute, Texas",
+          "name": "Southwest Research Institute, San Antonio",
           "papers": 195
         },
         {
-          "name": "University of New Hampshire",
+          "name": "University of New Hampshire-Main Campus",
           "papers": 175
         },
         {
-          "name": "University of Texas, San Antonio",
+          "name": "The University of Texas at San Antonio",
           "papers": 156
         }
       ]
@@ -204,15 +204,15 @@
       "mapped": 369,
       "top": [
         {
-          "name": "Southwest Research Institute, Texas",
+          "name": "Southwest Research Institute, San Antonio",
           "papers": 195
         },
         {
-          "name": "University of New Hampshire",
+          "name": "University of New Hampshire-Main Campus",
           "papers": 175
         },
         {
-          "name": "University of Texas, San Antonio",
+          "name": "The University of Texas at San Antonio",
           "papers": 156
         }
       ]
@@ -221,18 +221,18 @@
   "fullAffiliations": {
     "papers": 331,
     "us": {
-      "mapped": 280,
+      "mapped": 279,
       "top": [
         {
-          "name": "Southwest Research Institute, Texas",
+          "name": "Southwest Research Institute, San Antonio",
           "papers": 180
         },
         {
-          "name": "University of New Hampshire",
+          "name": "University of New Hampshire-Main Campus",
           "papers": 164
         },
         {
-          "name": "University of Texas, San Antonio",
+          "name": "The University of Texas at San Antonio",
           "papers": 144
         }
       ]
@@ -241,15 +241,15 @@
       "mapped": 325,
       "top": [
         {
-          "name": "Southwest Research Institute, Texas",
+          "name": "Southwest Research Institute, San Antonio",
           "papers": 180
         },
         {
-          "name": "University of New Hampshire",
+          "name": "University of New Hampshire-Main Campus",
           "papers": 164
         },
         {
-          "name": "University of Texas, San Antonio",
+          "name": "The University of Texas at San Antonio",
           "papers": 144
         }
       ]
@@ -272,15 +272,15 @@
   "ranks": {
     "full": {
       "bins": [
-        12.568,
-        16.64,
-        20.404,
+        12.563,
+        16.633,
+        20.415,
         18.96,
-        28.674,
-        33.932,
-        37.621,
-        52.853,
-        46.652,
+        28.684,
+        33.885,
+        37.61,
+        52.945,
+        46.609,
         62.696
       ],
       "top1": 6
@@ -302,16 +302,16 @@
     },
     "lifetime": {
       "bins": [
-        22.402,
-        22.653,
-        29.914,
-        29.98,
-        34.063,
-        38.634,
-        39.39,
-        63.167,
-        45.559,
-        50.239
+        22.12,
+        22.697,
+        30.317,
+        29.583,
+        33.993,
+        38.803,
+        39.375,
+        63.241,
+        45.38,
+        50.49
       ],
       "top1": 2
     }
@@ -393,9 +393,9 @@
   "lifetime": {
     "papers": 376,
     "outputBasis": "measured",
-    "citations": 13350,
-    "top10": 50.239,
-    "top10ShareOfDivision": 0.02725,
+    "citations": 13340,
+    "top10": 50.49,
+    "top10ShareOfDivision": 0.02735,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -406,7 +406,7 @@
       "date": "2009-06-00"
     },
     "spread": {
-      "mean": 35.505,
+      "mean": 35.479,
       "median": 22,
       "uncited": 17,
       "i10": 270,
@@ -417,7 +417,7 @@
     "arms": "(((abs:\"IBEX-Hi\" OR abs:\"IBEX-Lo\" OR abs:\"Interstellar Boundary Explorer\" OR (abs:IBEX AND (abs:\"energetic neutral atom\" OR abs:\"electrostatic analyzer\" OR abs:(ENA OR ENAs OR heliosphere OR heliospheric OR heliosheath OR heliopause OR interstellar OR ribbon OR \"pickup ion\" OR \"pick-up ion\" OR \"solar wind\" OR magnetosphere OR magnetospheric OR \"bow shock\" OR lunar OR Moon))))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2009-01 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28abs%3A%22IBEX-Hi%22+OR+abs%3A%22IBEX-Lo%22+OR+abs%3A%22Interstellar+Boundary+Explorer%22+OR+%28abs%3AIBEX+AND+%28abs%3A%22energetic+neutral+atom%22+OR+abs%3A%22electrostatic+analyzer%22+OR+abs%3A%28ENA+OR+ENAs+OR+heliosphere+OR+heliospheric+OR+heliosheath+OR+heliopause+OR+interstellar+OR+ribbon+OR+%22pickup+ion%22+OR+%22pick-up+ion%22+OR+%22solar+wind%22+OR+magnetosphere+OR+magnetospheric+OR+%22bow+shock%22+OR+lunar+OR+Moon%29%29%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2009-01+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:21:39.816339+00:00",
+    "fetchedAt": "2026-12-17T21:23:45.505801+00:00",
     "reconciliation": {
       "adsReturned": 383,
       "curatedOut": 8,
@@ -595,7 +595,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 166
+      "citations": 165
     },
     {
       "bibcode": "2009Sci...326..962F",

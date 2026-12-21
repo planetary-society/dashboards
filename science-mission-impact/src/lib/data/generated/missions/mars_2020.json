@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2028-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "Mars 2020",
   "fullName": "Mars Perseverance Rover",
@@ -37,12 +37,12 @@
     "m": 5.667,
     "i100": 6,
     "g": 53,
-    "tori": 6.84,
+    "tori": 6.841,
     "riq": 373
   },
   "facts": {
     "papers": 433,
-    "citations": 4839,
+    "citations": 4838,
     "publicationYears": [
       2021,
       2026
@@ -71,13 +71,13 @@
       699,
       905,
       1418,
-      1638
+      1637
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 4839,
-      "observed": 4839,
+      "expected": 4838,
+      "observed": 4838,
       "missing": 0
     }
   },
@@ -85,35 +85,35 @@
   "affiliations": {
     "papers": 433,
     "us": {
-      "mapped": 276,
+      "mapped": 275,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 180
         },
         {
-          "name": "Purdue University, Indiana",
+          "name": "Purdue University-Main Campus",
           "papers": 90
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 86
         }
       ]
     },
     "world": {
-      "mapped": 357,
+      "mapped": 356,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 180
         },
         {
-          "name": "Purdue University, Indiana",
+          "name": "Purdue University-Main Campus",
           "papers": 90
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 86
         }
       ]
@@ -137,44 +137,44 @@
   "ranks": {
     "full": {
       "bins": [
-        26.205,
-        23.158,
-        17.582,
-        17.852,
-        18.151,
-        11.787,
-        16.213,
-        14.011,
-        22.041,
+        26.197,
+        23.159,
+        17.561,
+        17.858,
+        18.165,
+        11.781,
+        16.194,
+        14.013,
+        22.071,
         28
       ],
       "top1": 5
     },
     "window": {
       "bins": [
-        37.332,
-        44.186,
-        34.368,
-        29.398,
+        37.273,
+        44.266,
+        34.333,
+        29.412,
         26.384,
-        26.115,
-        17.012,
-        13.018,
-        26.187,
+        26.059,
+        17.044,
+        13.081,
+        26.148,
         26
       ],
       "top1": 2
     },
     "lifetime": {
       "bins": [
-        112.459,
-        81.058,
-        63.591,
-        59.289,
-        36.344,
-        20.003,
-        22.759,
-        13.499,
+        112.263,
+        80.395,
+        64.093,
+        59.19,
+        36.546,
+        20.087,
+        22.88,
+        13.547,
         18,
         6
       ],
@@ -258,7 +258,7 @@
   "lifetime": {
     "papers": 433,
     "outputBasis": "measured",
-    "citations": 4839,
+    "citations": 4838,
     "top10": 6,
     "top10ShareOfDivision": 0.00355,
     "top1": null,
@@ -271,7 +271,7 @@
       "date": "2021-11-00"
     },
     "spread": {
-      "mean": 11.176,
+      "mean": 11.173,
       "median": 4,
       "uncited": 101,
       "i10": 130,
@@ -282,7 +282,7 @@
     "arms": "(((=abs:\"Perseverance rover\" OR (=abs:\"Mars 2020\" AND (abs:(rover OR spacecraft OR Jezero OR spectroscopy OR biosignature) OR =abs:martian OR =title:\"Mars 2020\")) OR (abs:Mars AND ((abs:Perseverance AND NOT =abs:\"Perseverance Valley\") OR abs:M2020 OR =abs:Mars2020 OR =abs:\"Mastcam-Z\" OR =abs:SuperCam OR abs:PIXL OR abs:SHERLOC OR abs:MEDA OR abs:RIMFAX)) OR ((=abs:Ingenuity OR =abs:\"Mars helicopter\") AND abs:Mars AND title:(wind OR dust OR sound OR acoustic) AND NOT =title:\"wind tunnel\")) AND NOT (=title:(segmentation OR backshell OR generator OR thermoelectric OR design OR hardware OR localization OR reliability OR propulsion OR testbed OR miniaturization OR ablation OR avionics OR batteries OR aerothermal OR monolithic OR retroreflector) OR title:(MOXIE OR SLAM OR GNC OR ISRU OR aerodynamic* OR aerothermodynamic* OR sailplane* OR calibrat* OR parachut* OR navigat*) OR =title:\"auto-focusing\" OR =title:\"landing site evaluation\" OR title:fertili* OR =title:\"parking orbit\" OR (=title:(sensor OR spectrometer) AND abs:(design AND calibration) AND NOT title:(results OR observation* OR mineral*)) OR =title:\"camera model\" OR =title:\"Moon Diver\" OR =title:\"communication link\" OR =title:\"risk assessment\" OR =title:\"risk classification\" OR =title:\"Sigma-Delta modulation\" OR =title:\"Internet of Things\" OR =title:\"oxygen production\" OR =title:\"producing oxygen\" OR =title:\"methane and oxygen\" OR =title:\"space habitats\" OR =title:\"cambered plate\" OR ((=title:(helicopter OR drone OR aircraft OR quadcopter OR quadrotor OR octocopter) OR title:(rotor* OR UAV OR UAS)) AND NOT title:(wind OR dust OR sound OR acoustic OR geology OR geomorphology)))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2021-07 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Perseverance+rover%22+OR+%28%3Dabs%3A%22Mars+2020%22+AND+%28abs%3A%28rover+OR+spacecraft+OR+Jezero+OR+spectroscopy+OR+biosignature%29+OR+%3Dabs%3Amartian+OR+%3Dtitle%3A%22Mars+2020%22%29%29+OR+%28abs%3AMars+AND+%28%28abs%3APerseverance+AND+NOT+%3Dabs%3A%22Perseverance+Valley%22%29+OR+abs%3AM2020+OR+%3Dabs%3AMars2020+OR+%3Dabs%3A%22Mastcam-Z%22+OR+%3Dabs%3ASuperCam+OR+abs%3APIXL+OR+abs%3ASHERLOC+OR+abs%3AMEDA+OR+abs%3ARIMFAX%29%29+OR+%28%28%3Dabs%3AIngenuity+OR+%3Dabs%3A%22Mars+helicopter%22%29+AND+abs%3AMars+AND+title%3A%28wind+OR+dust+OR+sound+OR+acoustic%29+AND+NOT+%3Dtitle%3A%22wind+tunnel%22%29%29+AND+NOT+%28%3Dtitle%3A%28segmentation+OR+backshell+OR+generator+OR+thermoelectric+OR+design+OR+hardware+OR+localization+OR+reliability+OR+propulsion+OR+testbed+OR+miniaturization+OR+ablation+OR+avionics+OR+batteries+OR+aerothermal+OR+monolithic+OR+retroreflector%29+OR+title%3A%28MOXIE+OR+SLAM+OR+GNC+OR+ISRU+OR+aerodynamic%2A+OR+aerothermodynamic%2A+OR+sailplane%2A+OR+calibrat%2A+OR+parachut%2A+OR+navigat%2A%29+OR+%3Dtitle%3A%22auto-focusing%22+OR+%3Dtitle%3A%22landing+site+evaluation%22+OR+title%3Afertili%2A+OR+%3Dtitle%3A%22parking+orbit%22+OR+%28%3Dtitle%3A%28sensor+OR+spectrometer%29+AND+abs%3A%28design+AND+calibration%29+AND+NOT+title%3A%28results+OR+observation%2A+OR+mineral%2A%29%29+OR+%3Dtitle%3A%22camera+model%22+OR+%3Dtitle%3A%22Moon+Diver%22+OR+%3Dtitle%3A%22communication+link%22+OR+%3Dtitle%3A%22risk+assessment%22+OR+%3Dtitle%3A%22risk+classification%22+OR+%3Dtitle%3A%22Sigma-Delta+modulation%22+OR+%3Dtitle%3A%22Internet+of+Things%22+OR+%3Dtitle%3A%22oxygen+production%22+OR+%3Dtitle%3A%22producing+oxygen%22+OR+%3Dtitle%3A%22methane+and+oxygen%22+OR+%3Dtitle%3A%22space+habitats%22+OR+%3Dtitle%3A%22cambered+plate%22+OR+%28%28%3Dtitle%3A%28helicopter+OR+drone+OR+aircraft+OR+quadcopter+OR+quadrotor+OR+octocopter%29+OR+title%3A%28rotor%2A+OR+UAV+OR+UAS%29%29+AND+NOT+title%3A%28wind+OR+dust+OR+sound+OR+acoustic+OR+geology+OR+geomorphology%29%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2021-07+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:09:55.227353+00:00",
+    "fetchedAt": "2026-12-17T21:37:06.268243+00:00",
     "reconciliation": {
       "adsReturned": 434,
       "curatedOut": 14,
@@ -615,7 +615,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 113
+      "citations": 112
     },
     {
       "bibcode": "2023Natur.619..724S",
@@ -654,21 +654,21 @@
       "citations": 75
     },
     {
-      "bibcode": "2022AcSpB.18806347A",
-      "title": "Post-landing major element quantification using SuperCam laser induced breakdown spectroscopy",
-      "firstAuthor": "Anderson, Ryan B.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2022,
-      "citations": 72
-    },
-    {
       "bibcode": "2025Natur.645..332H",
       "title": "Redox-driven mineral and organic associations in Jezero Crater, Mars",
       "firstAuthor": "Hurowitz, Joel A.",
       "authors": null,
       "authorCount": null,
       "year": 2025,
+      "citations": 73
+    },
+    {
+      "bibcode": "2022AcSpB.18806347A",
+      "title": "Post-landing major element quantification using SuperCam laser induced breakdown spectroscopy",
+      "firstAuthor": "Anderson, Ryan B.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2022,
       "citations": 72
     },
     {

@@ -190,16 +190,16 @@
       "mapped": 42,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 21
         },
         {
-          "name": "U.S. Geological Survey",
+          "name": "USGS Flagstaff Science Campus",
           "papers": 15
         },
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 13
+          "name": "Southwest Research Institute, San Antonio",
+          "papers": 11
         }
       ]
     },
@@ -207,16 +207,16 @@
       "mapped": 54,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 21
         },
         {
-          "name": "U.S. Geological Survey",
+          "name": "USGS Flagstaff Science Campus",
           "papers": 15
         },
         {
-          "name": "Southwest Research Institute, Texas",
-          "papers": 13
+          "name": "Helmholtz Association of German Research Centers",
+          "papers": 11
         }
       ]
     }
@@ -227,16 +227,16 @@
       "mapped": 16,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 7
         },
         {
-          "name": "Southwest Research Institute, Texas",
+          "name": "USGS Flagstaff Science Campus",
           "papers": 4
         },
         {
-          "name": "U.S. Geological Survey",
-          "papers": 4
+          "name": "Southwest Research Institute, San Antonio",
+          "papers": 3
         }
       ]
     },
@@ -244,7 +244,7 @@
       "mapped": 22,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 7
         },
         {
@@ -252,7 +252,7 @@
           "papers": 5
         },
         {
-          "name": "Southwest Research Institute, Texas",
+          "name": "USGS Flagstaff Science Campus",
           "papers": 4
         }
       ]
@@ -275,29 +275,29 @@
   "ranks": {
     "full": {
       "bins": [
-        4.301,
-        4.699,
-        2.359,
-        4.575,
-        2.505,
-        0.56,
-        2.056,
-        2.674,
-        0.27,
+        4.297,
+        4.703,
+        2.351,
+        4.581,
+        2.506,
+        0.562,
+        2.048,
+        2.667,
+        0.284,
         1
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        2.219,
-        0.781,
-        1.615,
-        1.385,
+        2.21,
+        0.79,
+        1.612,
+        1.388,
         0,
         1,
-        0.221,
-        0.779,
+        0.211,
+        0.789,
         0,
         0
       ],
@@ -306,15 +306,15 @@
     "lifetime": {
       "bins": [
         2,
-        5.483,
-        8.446,
-        5.832,
-        5.258,
-        10.038,
-        4.943,
+        5.408,
+        8.472,
+        5.85,
+        5.271,
+        10.024,
+        4.974,
         4,
-        7.278,
-        3.722
+        7.243,
+        3.757
       ],
       "top1": 0
     }
@@ -397,8 +397,8 @@
     "papers": 57,
     "outputBasis": "measured",
     "citations": 1569,
-    "top10": 3.722,
-    "top10ShareOfDivision": 0.00235,
+    "top10": 3.757,
+    "top10ShareOfDivision": 0.00237,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -420,7 +420,7 @@
     "arms": "(((=abs:\"Deep Space 1\" OR =abs:\"Deep Space-1\" OR abs:DS1 OR abs:\"DS-1\" OR =abs:\"Miniature Integrated Camera and Spectrometer\" OR =abs:\"Plasma Experiment for Planetary Exploration\") AND (abs:comet* OR abs:asteroid* OR abs:Borrelly OR abs:Braille)) AND NOT (title:propulsion OR title:thruster OR title:telecommunications OR =title:\"pointing control\" OR =title:\"mission design\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1998-11 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Deep+Space+1%22+OR+%3Dabs%3A%22Deep+Space-1%22+OR+abs%3ADS1+OR+abs%3A%22DS-1%22+OR+%3Dabs%3A%22Miniature+Integrated+Camera+and+Spectrometer%22+OR+%3Dabs%3A%22Plasma+Experiment+for+Planetary+Exploration%22%29+AND+%28abs%3Acomet%2A+OR+abs%3Aasteroid%2A+OR+abs%3ABorrelly+OR+abs%3ABraille%29%29+AND+NOT+%28title%3Apropulsion+OR+title%3Athruster+OR+title%3Atelecommunications+OR+%3Dtitle%3A%22pointing+control%22+OR+%3Dtitle%3A%22mission+design%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1998-11+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:06:06.489367+00:00",
+    "fetchedAt": "2026-12-17T21:05:03.455439+00:00",
     "reconciliation": {
       "adsReturned": 57,
       "curatedOut": 0,

@@ -754,8 +754,8 @@ export interface ClpsLander {
 
 /**
  * Where the authors of every tracked paper (lifetime) worked: upstream's ADS canonical
- * affiliations, located through ROR (scripts/lib/affiliations.mjs). The US map takes US
- * institutions inside its projection; the world map every located one.
+ * affiliations, matched to US campuses and facilities or international ROR
+ * locations. Both grids use the same resolved sites (scripts/lib/placements.mjs).
  */
 export type AffiliationMapKey = 'us' | 'world';
 export interface AffiliationSummary {

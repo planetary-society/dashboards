@@ -1,6 +1,6 @@
 /**
  * Where a mission's or division's publications were written: each paper's author
- * institutions (upstream's ADS canonical affiliations, located through ROR), binned
+ * institutions (reviewed U.S. sites and international ROR locations), binned
  * on each map's latitude/longitude grid (`MAPS` in src/lib/charts/affiliationmap.js).
  *
  * A cell counts a paper once however many of its authors or institutions fall in it,
@@ -18,10 +18,14 @@ const increment = (map, key) => map.set(key, (map.get(key) ?? 0) + 1);
 const byPapersThenName = (a, b) => b.papers - a.papers || byText(a.name, b.name); // code points, not the machine's locale
 
 /** Select the exported scope's papers and pool only their affiliations across missions. */
-export function collectAffiliations(rows, records, pooled) {
-	const papers = new Map(rows.map(({ bibcode }) => [bibcode, []]));
-	for (const record of records) if (papers.has(record.bibcode)) papers.set(record.bibcode, record.institution_ids ?? []);
-	for (const [bibcode, ids] of papers) pooled.set(bibcode, [...(pooled.get(bibcode) ?? []), ...ids]);
+export function collectAffiliations(rows, resolved, pooled) {
+	const papers = new Map();
+	for (const { bibcode } of rows) {
+		const ids = resolved.get(bibcode) ?? [];
+		papers.set(bibcode, ids);
+		const previous = pooled.get(bibcode);
+		pooled.set(bibcode, previous ? [...new Set([...previous, ...ids])] : ids);
+	}
 	return papers;
 }
 

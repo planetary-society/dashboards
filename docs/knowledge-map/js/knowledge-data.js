@@ -9,9 +9,9 @@
  * A paper record is
  *   { bibcode, title, year, citations, divisions, authorCount, places }
  * (plus pubdate, firstAuthor and doi on a mission's and a district's own
- * records, and on a district's the ids of its missions), with `places` a list of [GEOID, institution or null, authors]. `authors` is an
- * array of names; null where the records do not show who worked there, and empty
- * where the authors first placed there turned out to work elsewhere.
+ * records, and on a district's the ids of its missions), with `places` a list of
+ * [GEOID, institution, authors, site key]. Author entries are [position, name]
+ * pairs, or null for an uncertain byline. Older cached files use plain names.
  */
 
 import { FIPS_STATE_MAP, NON_STATE_CODES, STATE_NAMES } from '../../shared/js/constants.js';
@@ -19,6 +19,8 @@ import { escapeHtml, formatCount, formatDate } from '../../shared/js/utils.js';
 
 /** House districts with a voting member; DC and the territories have delegates. */
 export const VOTING_DISTRICTS = 435;
+export const isVotingDistrict = geoid => /^\d{4}$/.test(geoid) && !geoid.endsWith('98') &&
+    Boolean(FIPS_STATE_MAP[geoid.slice(0, 2)]) && !NON_STATE_CODES.includes(FIPS_STATE_MAP[geoid.slice(0, 2)]);
 
 const TOP_INSTITUTIONS = 3;
 const TOP_PAPERS = 5;
@@ -41,7 +43,7 @@ export const METRICS = [
         id: 'papers',
         label: 'Papers',
         breaks: [10, 50, 250, 1000, 5000],
-        note: 'Papers from NASA science missions with at least one author in the district.'
+        note: 'Papers from NASA science missions with an affiliation mapped to this district.'
     },
     {
         id: 'citations',
@@ -153,12 +155,11 @@ export function districtEntry(papers, geoid, fields) {
     const counts = new Map();
     for (const paper of papers) {
         const here = paper.places.filter(([id, name]) => id === geoid && name);
-        for (const name of new Set(here.map(([, institution]) => institution))) {
-            counts.set(name, (counts.get(name) ?? 0) + 1);
+        for (const [key, name] of new Map(here.map(([, label, , site]) => [site ?? label, label]))) {
+            counts.set(key, { name, papers: (counts.get(key)?.papers ?? 0) + 1 });
         }
     }
-    const institutions = [...counts]
-        .map(([name, count]) => ({ name, papers: count }))
+    const institutions = [...counts.values()]
         .sort((a, b) => b.papers - a.papers || a.name.localeCompare(b.name, 'en'))
         .slice(0, TOP_INSTITUTIONS);
 
@@ -187,9 +188,9 @@ function packageAuthors(known, here) {
     }
     return {
         local: known
-            .map(([, institution, authors]) => ({ institution, authors }))
+            .map(([, institution, authors]) => ({ institution, authors: authors.map(a => Array.isArray(a) ? a[1] : a) }))
             .sort((a, b) => b.authors.length - a.authors.length),
-        localCount: new Set(known.flatMap(([, , authors]) => authors)).size
+        localCount: new Set(known.flatMap(([, , authors]) => authors.map(a => Array.isArray(a) ? a[0] : a))).size
     };
 }
 
@@ -221,7 +222,8 @@ export function missionPapers(mission, published, located) {
             places: places.map(([geoid, index, names]) => [
                 geoid,
                 institutions[index] ?? null,
-                names === null ? null : names.split('; ').filter(Boolean)
+                typeof names === 'string' ? names.split('; ').filter(Boolean) : names,
+                index
             ])
         };
     });
@@ -263,7 +265,7 @@ export function districtFilePapers({ geoid, institutions, papers }, citations) {
         places: places.map(([index, names]) => [
             geoid,
             institutions[index] ?? null,
-            names === null ? null : names.split('; ').filter(Boolean)
+            typeof names === 'string' ? names.split('; ').filter(Boolean) : names
         ])
     }));
 }
@@ -433,13 +435,13 @@ function ordinal(n) {
  */
 export function processDistrictRows(rows) {
     return rows
-        .filter(row => FIPS_STATE_MAP[row.geoid?.slice(0, 2)])
+        .filter(row => isVotingDistrict(row.geoid))
         .map(row => {
             const state = FIPS_STATE_MAP[row.geoid.slice(0, 2)];
             return {
                 geoid: row.geoid,
                 state,
-                // The map component's codes: an at-large seat is 00, a delegate 98
+                // Keep at-large seats as 00.
                 district: `${state}-${row.geoid.slice(2)}`,
                 ...Object.fromEntries(METRICS.map(({ id }) => [id, Number(row[id]) || 0]))
             };
@@ -482,17 +484,17 @@ export function districtReach(districts) {
  * @param {Array<Object>} districts - Rows being mapped
  * @param {Object} counts
  * @param {Object} counts.first - The first box, the view's scope: { title, value }
- * @param {number} counts.usPapers - Papers with an author in the United States
+ * @param {number} counts.usPapers - Papers with a mapped affiliation in the 50 states
  * @param {number} counts.usCitations - Those papers' citations
  */
 export function createKnowledgeValueBoxes(districts, { first, usPapers, usCitations }) {
     const { reached, percent } = districtReach(districts);
     return [
         { icon: 'rocket-takeoff', ...first, type: 'value' },
-        { title: 'papers with U.S. authors', value: formatCount(usPapers), icon: 'journal-text', type: 'recipients' },
-        { title: 'citations of papers with U.S. authors', value: formatCount(usCitations), icon: 'chat-quote', type: 'districts' },
+        { title: 'papers mapped to districts', value: formatCount(usPapers), icon: 'journal-text', type: 'recipients' },
+        { title: 'citations of papers mapped to districts', value: formatCount(usCitations), icon: 'chat-quote', type: 'districts' },
         {
-            title: 'House districts have authors',
+            title: 'House districts represented',
             value: `${formatCount(reached)} of ${VOTING_DISTRICTS} (${percent}%)`,
             icon: 'geo-alt',
             type: 'contracts'

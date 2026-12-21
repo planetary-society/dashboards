@@ -32,12 +32,12 @@
     "m": 4.158,
     "i100": 51,
     "g": 111,
-    "tori": 48.979,
+    "tori": 48.953,
     "riq": 368
   },
   "facts": {
     "papers": 770,
-    "citations": 25157,
+    "citations": 25145,
     "publicationYears": [
       2008,
       2026
@@ -105,13 +105,13 @@
       2058,
       2129,
       2218,
-      2267
+      2255
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 25157,
-      "observed": 25157,
+      "expected": 25145,
+      "observed": 25145,
       "missing": 0
     }
   },
@@ -163,36 +163,36 @@
   "affiliations": {
     "papers": 770,
     "us": {
-      "mapped": 539,
+      "mapped": 536,
       "top": [
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 258
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 183
         },
         {
-          "name": "Carnegie Institution of Washington",
-          "papers": 174
+          "name": "Carnegie Institution of Washington, Department of Terrestrial Magnetism",
+          "papers": 168
         }
       ]
     },
     "world": {
-      "mapped": 735,
+      "mapped": 733,
       "top": [
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 258
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 183
         },
         {
-          "name": "Carnegie Institution of Washington",
-          "papers": 174
+          "name": "Carnegie Institution of Washington, Department of Terrestrial Magnetism",
+          "papers": 168
         }
       ]
     }
@@ -200,35 +200,35 @@
   "fullAffiliations": {
     "papers": 301,
     "us": {
-      "mapped": 236,
+      "mapped": 235,
       "top": [
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 149
         },
         {
-          "name": "Carnegie Institution of Washington",
-          "papers": 115
+          "name": "Carnegie Institution of Washington, Department of Terrestrial Magnetism",
+          "papers": 114
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 86
         }
       ]
     },
     "world": {
-      "mapped": 295,
+      "mapped": 294,
       "top": [
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 149
         },
         {
-          "name": "Carnegie Institution of Washington",
-          "papers": 115
+          "name": "Carnegie Institution of Washington, Department of Terrestrial Magnetism",
+          "papers": 114
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 86
         }
       ]
@@ -251,29 +251,29 @@
   "ranks": {
     "full": {
       "bins": [
-        15.027,
-        23.204,
-        33.285,
-        22.963,
-        31.679,
-        29.713,
-        31.636,
-        29.064,
-        50.524,
-        33.905
+        15.02,
+        23.198,
+        33.236,
+        22.997,
+        31.677,
+        29.689,
+        31.619,
+        29.003,
+        50.605,
+        33.955
       ],
       "top1": 1
     },
     "window": {
       "bins": [
-        7.828,
-        12.968,
+        7.815,
+        12.965,
         12.894,
-        16.704,
-        16.315,
-        13.191,
-        7.764,
-        16.88,
+        16.72,
+        16.31,
+        13.174,
+        7.755,
+        16.911,
         20.127,
         15.329
       ],
@@ -281,16 +281,16 @@
     },
     "lifetime": {
       "bins": [
-        67.589,
-        72.078,
-        71.34,
-        65.602,
-        76.671,
-        75.457,
-        90.206,
-        88.057,
-        84.278,
-        78.722
+        67.376,
+        71.571,
+        71.374,
+        65.983,
+        76.724,
+        75.333,
+        90.092,
+        88.547,
+        84.243,
+        78.757
       ],
       "top1": 1
     }
@@ -299,8 +299,8 @@
     "papers": 301,
     "outputBasis": "measured",
     "citations": 4225,
-    "top10": 33.405,
-    "top10ShareOfDivision": 0.0307,
+    "top10": 33.455,
+    "top10ShareOfDivision": 0.03075,
     "top1": 1,
     "top1ShareOfDivision": 0.00919,
     "first": {
@@ -372,9 +372,9 @@
   "lifetime": {
     "papers": 770,
     "outputBasis": "measured",
-    "citations": 25157,
-    "top10": 76.472,
-    "top10ShareOfDivision": 0.04825,
+    "citations": 25145,
+    "top10": 76.507,
+    "top10ShareOfDivision": 0.04822,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -385,7 +385,7 @@
       "date": "2008-03-00"
     },
     "spread": {
-      "mean": 32.671,
+      "mean": 32.656,
       "median": 19.5,
       "uncited": 51,
       "i10": 511,
@@ -396,7 +396,7 @@
     "arms": "((((=abs:\"Mercury Surface, Space Environment, Geochemistry, and Ranging\" OR (abs:MESSENGER AND (abs:Mercury OR abs:hermean OR abs:mission OR abs:probe OR abs:spacecraft)) OR =abs:\"Mercury Dual Imaging System\" OR =abs:\"MESSENGER X-Ray Spectrometer\" OR =abs:\"MESSENGER Gamma-Ray Spectrometer\" OR =abs:\"MESSENGER Neutron Spectrometer\" OR =abs:\"MESSENGER Magnetometer\" OR =abs:\"Mercury Laser Altimeter\" OR =abs:\"MESSENGER Energetic Particle and Plasma Spectrometer\")) OR =abs:\"Mercury Atmospheric and Surface Composition Spectrometer\" OR ((abs:MASCS OR abs:MDIS OR abs:FIPS OR abs:EPPS OR =abs:\"Fast Imaging Plasma Spectrometer\") AND (abs:Mercury OR abs:hermean OR abs:MESSENGER)) OR facility:MESSENGER))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2011-05 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%28%3Dabs%3A%22Mercury+Surface%2C+Space+Environment%2C+Geochemistry%2C+and+Ranging%22+OR+%28abs%3AMESSENGER+AND+%28abs%3AMercury+OR+abs%3Ahermean+OR+abs%3Amission+OR+abs%3Aprobe+OR+abs%3Aspacecraft%29%29+OR+%3Dabs%3A%22Mercury+Dual+Imaging+System%22+OR+%3Dabs%3A%22MESSENGER+X-Ray+Spectrometer%22+OR+%3Dabs%3A%22MESSENGER+Gamma-Ray+Spectrometer%22+OR+%3Dabs%3A%22MESSENGER+Neutron+Spectrometer%22+OR+%3Dabs%3A%22MESSENGER+Magnetometer%22+OR+%3Dabs%3A%22Mercury+Laser+Altimeter%22+OR+%3Dabs%3A%22MESSENGER+Energetic+Particle+and+Plasma+Spectrometer%22%29%29+OR+%3Dabs%3A%22Mercury+Atmospheric+and+Surface+Composition+Spectrometer%22+OR+%28%28abs%3AMASCS+OR+abs%3AMDIS+OR+abs%3AFIPS+OR+abs%3AEPPS+OR+%3Dabs%3A%22Fast+Imaging+Plasma+Spectrometer%22%29+AND+%28abs%3AMercury+OR+abs%3Ahermean+OR+abs%3AMESSENGER%29%29+OR+facility%3AMESSENGER%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2011-05+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:07:21.538563+00:00",
+    "fetchedAt": "2026-12-17T21:06:13.933478+00:00",
     "reconciliation": {
       "adsReturned": 710,
       "curatedOut": 9,
@@ -1071,15 +1071,6 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 235
-    },
-    {
-      "bibcode": "2012Sci...336..214S",
-      "title": "Gravity Field and Internal Structure of Mercury from MESSENGER",
-      "firstAuthor": "Smith, David E.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2012,
       "citations": 233
     },
     {
@@ -1092,13 +1083,22 @@
       "citations": 232
     },
     {
+      "bibcode": "2012Sci...336..214S",
+      "title": "Gravity Field and Internal Structure of Mercury from MESSENGER",
+      "firstAuthor": "Smith, David E.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2012,
+      "citations": 232
+    },
+    {
       "bibcode": "2018CeMDA.130...22A",
       "title": "Report of the IAU Working Group on Cartographic Coordinates and Rotational Elements: 2015",
       "firstAuthor": "Archinal, B. A.",
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 227
+      "citations": 226
     },
     {
       "bibcode": "2013JGRA..118.2213W",
@@ -1218,13 +1218,13 @@
       "citations": 149
     },
     {
-      "bibcode": "2017AJ....153..121P",
-      "title": "Precession of Mercury’s Perihelion from Ranging to the MESSENGER Spacecraft",
-      "firstAuthor": "Park, Ryan S.",
+      "bibcode": "2008Sci...321...69H",
+      "title": "Volcanism on Mercury: Evidence from the First MESSENGER Flyby",
+      "firstAuthor": "Head, James W.",
       "authors": null,
       "authorCount": null,
-      "year": 2017,
-      "citations": 144
+      "year": 2008,
+      "citations": 143
     }
   ],
   "papersFile": {

@@ -32,12 +32,12 @@
     "m": 1.533,
     "i100": 18,
     "g": 75,
-    "tori": 35.911,
+    "tori": 35.875,
     "riq": 199
   },
   "facts": {
     "papers": 157,
-    "citations": 6467,
+    "citations": 6461,
     "publicationYears": [
       1997,
       2026
@@ -138,13 +138,13 @@
       203,
       243,
       244,
-      259
+      253
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 6467,
-      "observed": 6467,
+      "expected": 6461,
+      "observed": 6461,
       "missing": 0
     }
   },
@@ -196,36 +196,36 @@
   "affiliations": {
     "papers": 157,
     "us": {
-      "mapped": 108,
+      "mapped": 107,
       "top": [
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 59
         },
         {
-          "name": "Cornell University, New York",
+          "name": "Cornell University",
           "papers": 43
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
-          "papers": 25
+          "name": "NASA Goddard Space Flight Center",
+          "papers": 26
         }
       ]
     },
     "world": {
-      "mapped": 125,
+      "mapped": 124,
       "top": [
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 59
         },
         {
-          "name": "Cornell University, New York",
+          "name": "Cornell University",
           "papers": 43
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
-          "papers": 25
+          "name": "NASA Goddard Space Flight Center",
+          "papers": 26
         }
       ]
     }
@@ -233,14 +233,14 @@
   "fullAffiliations": {
     "papers": 99,
     "us": {
-      "mapped": 73,
+      "mapped": 72,
       "top": [
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 44
         },
         {
-          "name": "Cornell University, New York",
+          "name": "Cornell University",
           "papers": 38
         },
         {
@@ -250,14 +250,14 @@
       ]
     },
     "world": {
-      "mapped": 75,
+      "mapped": 74,
       "top": [
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 44
         },
         {
-          "name": "Cornell University, New York",
+          "name": "Cornell University",
           "papers": 38
         },
         {
@@ -284,29 +284,29 @@
   "ranks": {
     "full": {
       "bins": [
-        19.027,
-        7.384,
-        11.095,
-        4.962,
-        5.292,
-        9.886,
-        9.58,
-        9.505,
-        12.544,
-        9.726
+        19.02,
+        7.386,
+        11.079,
+        4.981,
+        5.285,
+        9.885,
+        9.558,
+        9.522,
+        12.546,
+        9.739
       ],
       "top1": 0
     },
     "window": {
       "bins": [
-        19.265,
-        10.163,
-        11.417,
-        4.352,
-        11.039,
-        8.664,
-        9.543,
-        11.92,
+        19.234,
+        10.176,
+        11.427,
+        4.36,
+        11.038,
+        8.644,
+        9.544,
+        11.941,
         8.308,
         4.329
       ],
@@ -314,14 +314,14 @@
     },
     "lifetime": {
       "bins": [
-        16.148,
-        10.495,
-        8.821,
-        15.818,
-        10.811,
-        18.963,
-        14.6,
-        19.343,
+        16.082,
+        10.462,
+        8.896,
+        16.021,
+        10.548,
+        19.017,
+        14.55,
+        19.424,
         15,
         27
       ],
@@ -332,8 +332,8 @@
     "papers": 99,
     "outputBasis": "measured",
     "citations": 1141,
-    "top10": 9.726,
-    "top10ShareOfDivision": 0.00894,
+    "top10": 9.739,
+    "top10ShareOfDivision": 0.00895,
     "top1": 0,
     "top1ShareOfDivision": 0,
     "first": {
@@ -405,9 +405,9 @@
   "lifetime": {
     "papers": 157,
     "outputBasis": "measured",
-    "citations": 6467,
+    "citations": 6461,
     "top10": 26.25,
-    "top10ShareOfDivision": 0.01656,
+    "top10ShareOfDivision": 0.01655,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -418,7 +418,7 @@
       "date": "1997-12-00"
     },
     "spread": {
-      "mean": 41.191,
+      "mean": 41.153,
       "median": 21,
       "uncited": 11,
       "i10": 115,
@@ -429,7 +429,7 @@
     "arms": "((=abs:\"NEAR Shoemaker\" OR =abs:\"Near Earth Asteroid Rendezvous\" OR =abs:\"NEAR spacecraft\" OR =abs:\"NEAR mission\" OR =abs:\"NEAR probe\" OR =abs:\"NEAR probes\" OR (=abs:\"NEAR flyby\" AND (title:Mathilde OR abs:Mathilde)) OR =abs:\"NEAR target 253 Mathilde\" OR =abs:\"NEAR observations\" OR =abs:\"NEAR results\" OR =abs:\"NEAR data\" OR =abs:\"NEAR images\" OR =abs:\"NEAR imaging\" OR =abs:\"NEAR found Eros\" OR =abs:\"NEAR space probe\" OR =abs:\"NEAR spacecraft images\" OR =abs:\"NEAR Doppler tracking\" OR =abs:\"NEAR Multispectral Imager\" OR =abs:\"NEAR multispectral imaging\" OR =title:\"NEAR at Eros\" OR =title:\"NEAR at Mathilde\" OR (abs:\"Near-Earth Asteroid Rendezvous\" AND (=title:\"433 Eros\" OR =title:\"253 Mathilde\"))) AND (title:Eros OR title:Mathilde OR =abs:\"433 Eros\" OR =abs:\"253 Mathilde\" OR (abs:Eros AND abs:asteroid) OR (abs:Mathilde AND abs:asteroid)))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1997-07 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22NEAR+Shoemaker%22+OR+%3Dabs%3A%22Near+Earth+Asteroid+Rendezvous%22+OR+%3Dabs%3A%22NEAR+spacecraft%22+OR+%3Dabs%3A%22NEAR+mission%22+OR+%3Dabs%3A%22NEAR+probe%22+OR+%3Dabs%3A%22NEAR+probes%22+OR+%28%3Dabs%3A%22NEAR+flyby%22+AND+%28title%3AMathilde+OR+abs%3AMathilde%29%29+OR+%3Dabs%3A%22NEAR+target+253+Mathilde%22+OR+%3Dabs%3A%22NEAR+observations%22+OR+%3Dabs%3A%22NEAR+results%22+OR+%3Dabs%3A%22NEAR+data%22+OR+%3Dabs%3A%22NEAR+images%22+OR+%3Dabs%3A%22NEAR+imaging%22+OR+%3Dabs%3A%22NEAR+found+Eros%22+OR+%3Dabs%3A%22NEAR+space+probe%22+OR+%3Dabs%3A%22NEAR+spacecraft+images%22+OR+%3Dabs%3A%22NEAR+Doppler+tracking%22+OR+%3Dabs%3A%22NEAR+Multispectral+Imager%22+OR+%3Dabs%3A%22NEAR+multispectral+imaging%22+OR+%3Dtitle%3A%22NEAR+at+Eros%22+OR+%3Dtitle%3A%22NEAR+at+Mathilde%22+OR+%28abs%3A%22Near-Earth+Asteroid+Rendezvous%22+AND+%28%3Dtitle%3A%22433+Eros%22+OR+%3Dtitle%3A%22253+Mathilde%22%29%29%29+AND+%28title%3AEros+OR+title%3AMathilde+OR+%3Dabs%3A%22433+Eros%22+OR+%3Dabs%3A%22253+Mathilde%22+OR+%28abs%3AEros+AND+abs%3Aasteroid%29+OR+%28abs%3AMathilde+AND+abs%3Aasteroid%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1997-07+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:05:31.923038+00:00",
+    "fetchedAt": "2026-12-17T21:03:48.014088+00:00",
     "reconciliation": {
       "adsReturned": 141,
       "curatedOut": 1,
@@ -615,7 +615,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 225
+      "citations": 224
     },
     {
       "bibcode": "2000Sci...289.2088V",

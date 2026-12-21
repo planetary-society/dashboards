@@ -176,15 +176,15 @@ export class MissionExplorer {
             ${totals.papers === 0 ? `
             <p class="km-empty">${escapeHtml(noPapersText(mission))}</p>` : `
             <section aria-labelledby="km-mission-measures">
-                <h3 id="km-mission-measures" class="km-subhead">Citation metrics</h3>
+                <h3 id="km-mission-measures" class="km-subhead">Worldwide citation metrics</h3>
                 <dl class="km-measures">${METRICS.map(entry => `
                     <div><dt>${metricLabelHtml(entry)}</dt><dd>${formatMetric(entry, totals[entry.id])}</dd></div>`).join('')}
                 </dl>
-                <p class="km-source">All ${pluralCount(totals.papers, 'paper')}, ${formatCount(usPapers)} of them with an author in the United States.</p>
+                <p class="km-source">All ${pluralCount(totals.papers, 'paper')}, ${formatCount(usPapers)} of them mapped to districts in the 50 states.</p>
             </section>
             ${this.renderDistricts(view, metric)}
             <section aria-labelledby="km-mission-papers">
-                <h3 id="km-mission-papers" class="km-subhead">Most-cited papers, weighted by field</h3>
+                <h3 id="km-mission-papers" class="km-subhead">Most-cited papers worldwide, weighted by field</h3>
                 <ol class="km-papers">${view.topPapers.map(paper => this.renderPaper(paper)).join('')}</ol>
                 <p class="km-source">Lifetime citations by refereed papers, as of ${formatAsOf(this.options.asOf)}.</p>
             </section>`}
@@ -220,7 +220,7 @@ export class MissionExplorer {
                 <p class="km-meta">${year} · <strong>${pluralCount(citations, 'citation')}</strong> · ${formatWeight(weight)}</p>
                 <p class="km-authors-label">${districts
                     ? `Authors in ${pluralCount(districts, 'congressional district')}`
-                    : 'No author placed in the United States'}</p>
+                    : 'No district assignment'}</p>
             </li>
         `;
     }

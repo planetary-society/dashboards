@@ -25,10 +25,9 @@ serve port="8000":
 km-data:
     node scripts/knowledge-map/build-data.mjs
 
-# Defaults to ../science-mission-citations/dist/districts.
-# Bring in newly located authors, then rebuild
-km-places dir="":
-    node scripts/knowledge-map/import-places.mjs {{dir}}
+# Refresh institutional points only when coordinates or the Census release change
+km-locate boundaries:
+    uv run --locked python scripts/knowledge-map/locate_sites.py "{{boundaries}}"
 
 # --- Day of Action registrant dashboard (docs/day-of-action) ------------------
 

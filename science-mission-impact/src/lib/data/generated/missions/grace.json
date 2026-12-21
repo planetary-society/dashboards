@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 163,
-    "m": 6.52,
-    "i100": 336,
+    "h": 162,
+    "m": 6.48,
+    "i100": 335,
     "g": 281,
-    "tori": 722.542,
-    "riq": 1033
+    "tori": 722.917,
+    "riq": 1034
   },
   "facts": {
-    "papers": 4763,
-    "citations": 170779,
+    "papers": 4778,
+    "citations": 170504,
     "publicationYears": [
       2002,
       2026
@@ -96,7 +96,7 @@
       338,
       334,
       391,
-      439
+      454
     ],
     "citations": [
       8,
@@ -109,27 +109,27 @@
       1600,
       1847,
       2520,
-      3430,
+      3417,
       3668,
       4503,
       4999,
       5983,
-      6656,
+      6658,
       8111,
-      10112,
-      11558,
-      14480,
-      15536,
-      16485,
-      17036,
-      20577,
-      18316
+      10111,
+      11554,
+      14476,
+      15533,
+      16486,
+      17050,
+      20572,
+      18054
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 170779,
-      "observed": 170779,
+      "expected": 170504,
+      "observed": 170504,
       "missing": 0
     }
   },
@@ -191,42 +191,42 @@
       1004,
       989,
       1196,
-      1612,
+      1607,
       1612,
       1999,
       2056,
       2251,
-      2274,
+      2273,
       2611,
       3275,
       3136,
       2992,
-      1504
+      1503
     ],
     "partialFromYear": null,
     "citationCoverage": {
       "status": "complete",
-      "expected": 31386,
-      "observed": 31386,
+      "expected": 31379,
+      "observed": 31379,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 4763,
+    "papers": 4778,
     "us": {
-      "mapped": 1271,
+      "mapped": 1253,
       "top": [
         {
-          "name": "University of Texas, Austin",
-          "papers": 227
-        },
-        {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 207
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 193
+        },
+        {
+          "name": "University of Texas, Center for Space Research",
+          "papers": 162
         }
       ]
     },
@@ -251,36 +251,36 @@
   "fullAffiliations": {
     "papers": 2285,
     "us": {
-      "mapped": 794,
+      "mapped": 781,
       "top": [
         {
-          "name": "University of Texas, Austin",
-          "papers": 155
-        },
-        {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 154
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 138
+        },
+        {
+          "name": "University of Texas, Center for Space Research",
+          "papers": 119
         }
       ]
     },
     "world": {
-      "mapped": 1976,
+      "mapped": 1967,
       "top": [
         {
           "name": "Helmholtz Association of German Research Centers",
           "papers": 181
         },
         {
-          "name": "University of Texas, Austin",
-          "papers": 155
+          "name": "NASA Jet Propulsion Laboratory",
+          "papers": 154
         },
         {
-          "name": "Jet Propulsion Laboratory",
-          "papers": 154
+          "name": "Chinese Academy of Sciences, Beijing",
+          "papers": 146
         }
       ]
     }
@@ -299,56 +299,56 @@
   "ranks": {
     "full": {
       "bins": [
-        237.498,
-        203.92,
-        170.131,
-        219.379,
-        203.11,
-        237.948,
-        221.167,
-        253.358,
-        257.629,
-        280.86
+        237.46,
+        203.624,
+        170.183,
+        219.278,
+        203.686,
+        237.521,
+        221.182,
+        254.099,
+        256.782,
+        281.185
       ],
       "top1": 47.482
     },
     "window": {
       "bins": [
-        65.7,
-        50.82,
-        38.944,
-        28.659,
-        43.739,
+        65.685,
+        50.785,
+        38.941,
+        28.709,
+        43.743,
         52.436,
-        41.026,
-        42.471,
-        38.205,
+        40.963,
+        42.469,
+        38.27,
         33
       ],
       "top1": 5
     },
     "lifetime": {
       "bins": [
-        556.364,
-        494.585,
-        419.05,
-        445.873,
-        486.445,
-        452.914,
-        442.758,
-        491.797,
-        466.242,
-        506.971
+        562.536,
+        498.301,
+        420.181,
+        444.673,
+        489.505,
+        456.659,
+        439.378,
+        494.981,
+        465.872,
+        505.916
       ],
-      "top1": 67.057
+      "top1": 67.244
     }
   },
   "full": {
     "papers": 2285,
     "outputBasis": "measured",
-    "citations": 31386,
-    "top10": 273.343,
-    "top10ShareOfDivision": 0.06986,
+    "citations": 31379,
+    "top10": 273.661,
+    "top10ShareOfDivision": 0.06994,
     "top1": 46.482,
     "top1ShareOfDivision": 0.1188,
     "first": {
@@ -373,7 +373,7 @@
       "m": 3.696
     },
     "spread": {
-      "mean": 13.736,
+      "mean": 13.733,
       "median": 8,
       "uncited": 201,
       "i10": 964,
@@ -418,11 +418,11 @@
     }
   },
   "lifetime": {
-    "papers": 4763,
+    "papers": 4778,
     "outputBasis": "measured",
-    "citations": 170779,
-    "top10": 485.304,
-    "top10ShareOfDivision": 0.09241,
+    "citations": 170504,
+    "top10": 484.249,
+    "top10ShareOfDivision": 0.09204,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -433,26 +433,26 @@
       "date": "2002-05-00"
     },
     "spread": {
-      "mean": 35.855,
+      "mean": 35.685,
       "median": 13,
-      "uncited": 506,
-      "i10": 2800,
-      "i100": 336
+      "uncited": 521,
+      "i10": 2798,
+      "i100": 335
     }
   },
   "query": {
     "arms": "((((=abs:\"Gravity Recovery and Climate Experiment\" OR (abs:GRACE AND (abs:(satellite OR gravity OR geoid OR gravimetry OR mission OR hydrology OR mascon OR plasma OR ionosphere OR thermosphere) OR =abs:groundwater OR =abs:\"water storage\" OR =abs:\"mass concentration\" OR =abs:\"K-band ranging\" OR =abs:\"K-band range rate\"))) AND NOT =abs:\"GRACE-FO\") OR (=abs:\"GRACE/GRACE-FO\" AND abs:(data OR gravity OR water OR mass OR satellite OR mission)) OR =abs:\"GRACE and GRACE-FO\" OR =abs:\"GRACE and GRACE Follow-On\" OR =abs:\"GRACE and its successor\" OR =abs:\"GRACE data\" OR =abs:\"GRACE observations\" OR =abs:\"GRACE mission\" OR =abs:\"GRACE satellite\" OR =abs:\"GRACE satellites\" OR =abs:\"GRACE gravity\" OR =abs:\"GRACE measurements\" OR =abs:\"GRACE terrestrial\" OR =abs:\"GRACE mascon\" OR =abs:\"GRACE derived\" OR =abs:\"GRACE based\") AND NOT abs:(afterglow OR POLARCAT) AND NOT =abs:(coronary OR myocardial))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2002-04 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%28%3Dabs%3A%22Gravity+Recovery+and+Climate+Experiment%22+OR+%28abs%3AGRACE+AND+%28abs%3A%28satellite+OR+gravity+OR+geoid+OR+gravimetry+OR+mission+OR+hydrology+OR+mascon+OR+plasma+OR+ionosphere+OR+thermosphere%29+OR+%3Dabs%3Agroundwater+OR+%3Dabs%3A%22water+storage%22+OR+%3Dabs%3A%22mass+concentration%22+OR+%3Dabs%3A%22K-band+ranging%22+OR+%3Dabs%3A%22K-band+range+rate%22%29%29%29+AND+NOT+%3Dabs%3A%22GRACE-FO%22%29+OR+%28%3Dabs%3A%22GRACE%2FGRACE-FO%22+AND+abs%3A%28data+OR+gravity+OR+water+OR+mass+OR+satellite+OR+mission%29%29+OR+%3Dabs%3A%22GRACE+and+GRACE-FO%22+OR+%3Dabs%3A%22GRACE+and+GRACE+Follow-On%22+OR+%3Dabs%3A%22GRACE+and+its+successor%22+OR+%3Dabs%3A%22GRACE+data%22+OR+%3Dabs%3A%22GRACE+observations%22+OR+%3Dabs%3A%22GRACE+mission%22+OR+%3Dabs%3A%22GRACE+satellite%22+OR+%3Dabs%3A%22GRACE+satellites%22+OR+%3Dabs%3A%22GRACE+gravity%22+OR+%3Dabs%3A%22GRACE+measurements%22+OR+%3Dabs%3A%22GRACE+terrestrial%22+OR+%3Dabs%3A%22GRACE+mascon%22+OR+%3Dabs%3A%22GRACE+derived%22+OR+%3Dabs%3A%22GRACE+based%22%29+AND+NOT+abs%3A%28afterglow+OR+POLARCAT%29+AND+NOT+%3Dabs%3A%28coronary+OR+myocardial%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2002-04+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:14:17.180128+00:00",
+    "fetchedAt": "2026-12-17T21:13:54.908944+00:00",
     "reconciliation": {
-      "adsReturned": 4896,
+      "adsReturned": 4911,
       "curatedOut": 128,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 5,
-      "final": 4763
+      "final": 4778
     }
   },
   "curation": {
@@ -1517,7 +1517,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 1997
+      "citations": 1996
     },
     {
       "bibcode": "2009Natur.460..999R",
@@ -1526,7 +1526,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 1941
+      "citations": 1938
     },
     {
       "bibcode": "2004Sci...305..503T",
@@ -1535,7 +1535,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 1877
+      "citations": 1873
     },
     {
       "bibcode": "2012JGRB..117.4406P",
@@ -1544,7 +1544,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 1617
+      "citations": 1615
     },
     {
       "bibcode": "2018Natur.557..651R",
@@ -1553,7 +1553,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 1510
+      "citations": 1508
     },
     {
       "bibcode": "2016JGRB..121.7547S",
@@ -1571,7 +1571,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 1089
+      "citations": 1087
     },
     {
       "bibcode": "2015JGRB..120..450P",
@@ -1580,7 +1580,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 1081
+      "citations": 1078
     },
     {
       "bibcode": "2015JGRB..120.2648W",
@@ -1589,7 +1589,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 1024
+      "citations": 1023
     },
     {
       "bibcode": "2012WRR....48.4531L",
@@ -1598,7 +1598,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 1019
+      "citations": 1017
     },
     {
       "bibcode": "2023NRvEE...4...87S",
@@ -1607,7 +1607,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 882
+      "citations": 876
     },
     {
       "bibcode": "2019NatCC...9..358T",
@@ -1616,7 +1616,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2019,
-      "citations": 861
+      "citations": 860
     },
     {
       "bibcode": "2013QJRMS.139.1132B",
@@ -1625,7 +1625,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 854
+      "citations": 852
     },
     {
       "bibcode": "2012Natur.482..514J",
@@ -1634,7 +1634,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 733
+      "citations": 732
     },
     {
       "bibcode": "2011JGRD..11612115D",
@@ -1670,7 +1670,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 690
+      "citations": 689
     },
     {
       "bibcode": "2011GeoRL..38.3403F",
@@ -1683,6 +1683,6 @@
     }
   ],
   "papersFile": {
-    "rows": 4763
+    "rows": 4778
   }
 }

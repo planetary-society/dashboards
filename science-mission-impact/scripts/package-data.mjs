@@ -45,6 +45,8 @@ import { fullMissionPolicy, missionWindow, windowPolicy } from './lib/windows.mj
 import { assertKnownIds, displayNames, loadConfig, resolveRawDir, tierBounds } from './lib/config.mjs';
 import { assertScopeCitations, citationCoverage, citationRepresentatives } from './lib/citations.mjs';
 import { buildCostCurve } from './lib/costcurve.mjs';
+import { loadReferences } from '../../scripts/knowledge-map/references.mjs';
+import { placementCollector } from './lib/placements.mjs';
 import { formatReport } from './lib/report.mjs';
 import { buildIndexCorrelation } from './lib/stats.mjs';
 import { resolveRunMissions } from './lib/join.mjs';
@@ -934,12 +936,17 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 			}
 			const citations = paths.source.readMission(id, 'citations').refereed_citing_bibcodes;
 			if (own.length !== included.size) throw new PackagingError(`${id}: mission records do not match the lifetime paper table`);
-			const institutions = new Map((paths.source.readMission(id, 'institutions').institutions ?? []).map((inst) => [inst.id, inst]));
+			const companion = paths.source.readMission(id, 'institutions');
+			const institutions = new Map((companion.institutions ?? []).map((inst) => [inst.id, inst]));
+			if (institutions.size !== (companion.institutions ?? []).length) throw new PackagingError(`${id}: duplicate institution`);
+			const placedIds = !inclusions || inclusions.has(id)
+				? paths.placements.collect(id, paths.source.readMission(id), companion, own, institutions, !inclusions)
+				: null;
 			// A preview run maps only its awaiting missions, and only in lifetime (their pages have no active view).
-			const affiliations = !inclusions || inclusions.has(id) ? collectAffiliations(rowsByMission.get(shortTitle) ?? [], records, divisionAffiliations) : null;
-			const fullAffiliations = inclusions ? null : collectAffiliations(fullRowsByMission.get(shortTitle) ?? [], records, divisionFullAffiliations);
+			const affiliations = placedIds && collectAffiliations(rowsByMission.get(shortTitle) ?? [], placedIds, divisionAffiliations);
+			const fullAffiliations = inclusions ? null : collectAffiliations(fullRowsByMission.get(shortTitle) ?? [], placedIds, divisionFullAffiliations);
 			for (const [key, inst] of institutions) divisionInstitutions.set(key, inst);
-			// Bylines are read only for the mission's and the division's most-cited paper.
+			// Keep full bylines in memory only for the most-cited papers after placement.
 			const bylined = new Set([
 				paths.source.readMission(id).corpus?.top_cited?.[0]?.bibcode,
 				mostCitedRow?.bibcode,
@@ -1226,6 +1233,9 @@ function main() {
 	const { facts: clps, file: clpsFile } = loadClps({ rawDir: latestDir, config, asOf: snapshot.asOf, source: latest });
 	const inclusions = selectAwaitingMissions({ source, latest, asOf: snapshot.asOf });
 	assertKnownIds('names', Object.keys(config.names ?? {}), new Set([...source.missions.keys(), ...inclusions.keys(), ...clps.missions.map((m) => m.id), ...clps.comparators.map((m) => m.id)]));
+	const references = loadReferences();
+	paths.placements = placementCollector(rawDir, references);
+	const latestPlacements = placementCollector(latestDir, references);
 	paths.source = source;
 	const byTitle = source.byTitle;
 	pendingFiles.clear();
@@ -1253,7 +1263,7 @@ function main() {
 		try {
 			const awaiting = buildDivisionDoc({
 				run, snapshot: latestRuns.snapshot, config,
-				paths: { ...paths, source: latest }, byTitle: latest.byTitle,
+				paths: { ...paths, source: latest, placements: latestPlacements }, byTitle: latest.byTitle,
 				globalBest: new Map(), inclusions
 			});
 			const division = built.find((d) => d?.divisionDoc.slug === run.division.slug);
@@ -1305,10 +1315,18 @@ function main() {
 	writeJson(join(paths.generatedDir, 'clps.json'), clpsFile, { pretty: false });
 
 
+	const affiliations = paths.placements.report();
+	if (affiliations.rows.length) {
+		const message = `${affiliations.rows.length} unmatched or changed U.S. affiliations. See the refresh report.`;
+		warnings.add(message);
+		if (opts.check) console.warn(message);
+	}
 	if (opts.check) {
 		console.log('Source check passed: ' + source.missions.size + ' missions across ' + runs.length + ' divisions; all packaging calculations validated. No files written.');
 		return;
 	}
+	const placementRoot = outRoot === APP_ROOT ? resolve(APP_ROOT, '..') : outRoot;
+	pendingFiles.set(join(placementRoot, 'data/knowledge-map/paper-places.jsonl.gz'), paths.placements.snapshot(snapshot.asOf));
 	const previous = readPreviousPackage();
 
 	// ---- refresh-report.md -------------------------------------------------
@@ -1316,6 +1334,7 @@ function main() {
 	pendingFiles.set(
 		reportPath,
 		formatReport({
+			affiliations,
 			site,
 			divisions: divisionDocs,
 			index: indexEntries,

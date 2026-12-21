@@ -32,12 +32,12 @@
     "m": 2.455,
     "i100": 23,
     "g": 92,
-    "tori": 38.597,
+    "tori": 38.537,
     "riq": 282
   },
   "facts": {
     "papers": 271,
-    "citations": 10502,
+    "citations": 10499,
     "publicationYears": [
       2005,
       2026
@@ -114,13 +114,13 @@
       498,
       450,
       430,
-      505
+      502
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 10502,
-      "observed": 10502,
+      "expected": 10499,
+      "observed": 10499,
       "missing": 0
     }
   },
@@ -187,15 +187,15 @@
       "mapped": 187,
       "top": [
         {
-          "name": "University of Maryland, College Park",
+          "name": "University of Maryland-College Park",
           "papers": 94
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 59
         },
         {
-          "name": "University of Hawaii, Manoa",
+          "name": "University of Hawaii at Manoa",
           "papers": 46
         }
       ]
@@ -204,15 +204,15 @@
       "mapped": 256,
       "top": [
         {
-          "name": "University of Maryland, College Park",
+          "name": "University of Maryland-College Park",
           "papers": 94
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 59
         },
         {
-          "name": "University of Hawaii, Manoa",
+          "name": "University of Hawaii at Manoa",
           "papers": 46
         }
       ]
@@ -224,15 +224,15 @@
       "mapped": 156,
       "top": [
         {
-          "name": "University of Maryland, College Park",
+          "name": "University of Maryland-College Park",
           "papers": 78
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 52
         },
         {
-          "name": "University of Hawaii, Manoa",
+          "name": "University of Hawaii at Manoa",
           "papers": 46
         }
       ]
@@ -241,15 +241,15 @@
       "mapped": 218,
       "top": [
         {
-          "name": "University of Maryland, College Park",
+          "name": "University of Maryland-College Park",
           "papers": 78
         },
         {
-          "name": "Johns Hopkins University, Applied Physics Laboratory",
+          "name": "Johns Hopkins Applied Physics Laboratory",
           "papers": 52
         },
         {
-          "name": "University of Hawaii, Manoa",
+          "name": "University of Hawaii at Manoa",
           "papers": 46
         }
       ]
@@ -272,28 +272,28 @@
   "ranks": {
     "full": {
       "bins": [
-        26.328,
+        26.318,
         27.896,
-        26.933,
-        21.257,
-        19.346,
-        15.821,
-        21.532,
-        15.998,
-        23.889,
+        26.89,
+        21.279,
+        19.368,
+        15.794,
+        21.552,
+        15.912,
+        23.991,
         33
       ],
       "top1": 4
     },
     "window": {
       "bins": [
-        10.437,
-        12.256,
-        7.921,
-        9.582,
-        8.039,
-        6.064,
-        2.7,
+        10.42,
+        12.25,
+        7.942,
+        9.585,
+        8.038,
+        6.058,
+        2.707,
         4.181,
         5.654,
         13.165
@@ -302,16 +302,16 @@
     },
     "lifetime": {
       "bins": [
-        19.004,
-        21.766,
-        34.946,
-        28.849,
-        28.491,
-        25.171,
-        28.259,
-        24.5,
-        27.292,
-        32.722
+        18.953,
+        21.544,
+        35.023,
+        29.132,
+        28.354,
+        25.098,
+        28.26,
+        24.596,
+        27.284,
+        32.757
       ],
       "top1": 4
     }
@@ -393,8 +393,8 @@
   "lifetime": {
     "papers": 271,
     "outputBasis": "measured",
-    "citations": 10502,
-    "top10": 29.556,
+    "citations": 10499,
+    "top10": 29.59,
     "top10ShareOfDivision": 0.01865,
     "top1": null,
     "top1ShareOfDivision": null,
@@ -406,7 +406,7 @@
       "date": "2005-10-00"
     },
     "spread": {
-      "mean": 38.753,
+      "mean": 38.742,
       "median": 17,
       "uncited": 15,
       "i10": 182,
@@ -417,7 +417,7 @@
     "arms": "(((=abs:\"Deep Impact\" AND (=abs:\"Tempel 1\" OR abs:Tempel OR abs:Hartley OR abs:EPOXI OR abs:EPOCh OR abs:lunar OR abs:Moon OR =abs:\"Deep Impact spacecraft\" OR =abs:\"Deep Impact mission\" OR =abs:\"Deep Impact flyby\" OR =abs:\"Deep Impact experiment\" OR =abs:\"Deep Impact encounter\")) OR (abs:EPOXI AND (abs:comet OR abs:Hartley OR abs:exoplanet OR abs:transit OR abs:Earth OR abs:lunar OR abs:Moon OR abs:planet)) OR (abs:DIXI AND abs:Hartley)))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2005-07 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Deep+Impact%22+AND+%28%3Dabs%3A%22Tempel+1%22+OR+abs%3ATempel+OR+abs%3AHartley+OR+abs%3AEPOXI+OR+abs%3AEPOCh+OR+abs%3Alunar+OR+abs%3AMoon+OR+%3Dabs%3A%22Deep+Impact+spacecraft%22+OR+%3Dabs%3A%22Deep+Impact+mission%22+OR+%3Dabs%3A%22Deep+Impact+flyby%22+OR+%3Dabs%3A%22Deep+Impact+experiment%22+OR+%3Dabs%3A%22Deep+Impact+encounter%22%29%29+OR+%28abs%3AEPOXI+AND+%28abs%3Acomet+OR+abs%3AHartley+OR+abs%3Aexoplanet+OR+abs%3Atransit+OR+abs%3AEarth+OR+abs%3Alunar+OR+abs%3AMoon+OR+abs%3Aplanet%29%29+OR+%28abs%3ADIXI+AND+abs%3AHartley%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2005-07+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:07:29.342014+00:00",
+    "fetchedAt": "2026-12-17T21:06:29.474424+00:00",
     "reconciliation": {
       "adsReturned": 316,
       "curatedOut": 5,
@@ -685,7 +685,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 111
+      "citations": 110
     }
   ],
   "papersFile": {

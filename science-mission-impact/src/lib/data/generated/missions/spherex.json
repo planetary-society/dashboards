@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2032-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "SPHEREx",
   "fullName": "Spectro-Photometer for the History of the Universe, Epoch of Reionization and Ices Explorer",
@@ -37,12 +37,12 @@
     "m": 4.5,
     "i100": 0,
     "g": 16,
-    "tori": 0.505,
-    "riq": 355
+    "tori": 0.54,
+    "riq": 245
   },
   "facts": {
-    "papers": 68,
-    "citations": 353,
+    "papers": 69,
+    "citations": 349,
     "publicationYears": [
       2025,
       2026
@@ -55,53 +55,53 @@
     ],
     "papers": [
       10,
-      58
+      59
     ],
     "citations": [
       11,
-      342
+      338
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 353,
-      "observed": 353,
+      "expected": 349,
+      "observed": 349,
       "missing": 0
     }
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 68,
+    "papers": 69,
     "us": {
-      "mapped": 47,
+      "mapped": 48,
       "top": [
         {
           "name": "California Institute of Technology",
           "papers": 26
         },
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 18
         },
         {
-          "name": "Rochester Institute of Technology, New York",
+          "name": "Rochester Institute of Technology",
           "papers": 14
         }
       ]
     },
     "world": {
-      "mapped": 62,
+      "mapped": 63,
       "top": [
         {
           "name": "California Institute of Technology",
           "papers": 26
         },
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 18
         },
         {
-          "name": "Rochester Institute of Technology, New York",
+          "name": "Rochester Institute of Technology",
           "papers": 14
         }
       ]
@@ -120,7 +120,7 @@
     ],
     "authorCount": 114,
     "year": 2026,
-    "citations": 74
+    "citations": 73
   },
   "ranks": {
     "full": {
@@ -140,12 +140,12 @@
     },
     "window": {
       "bins": [
-        27.479,
-        18.742,
-        6.901,
-        4.936,
-        3.031,
-        0.913,
+        28.291,
+        18.672,
+        7.285,
+        5.755,
+        2.068,
+        0.929,
         3,
         1,
         1,
@@ -155,12 +155,12 @@
     },
     "lifetime": {
       "bins": [
-        30.448,
-        19.845,
-        8.553,
-        3.153,
-        2.843,
-        1.157,
+        31.189,
+        20.053,
+        9.127,
+        2.631,
+        2.782,
+        1.218,
         0,
         1,
         1,
@@ -203,9 +203,9 @@
     }
   },
   "window": {
-    "papers": 68,
+    "papers": 69,
     "outputBasis": "measured",
-    "citations": 336,
+    "citations": 332,
     "top10": 1,
     "top10ShareOfDivision": 0.0004,
     "top1": 0,
@@ -232,17 +232,17 @@
       "m": 2.117
     },
     "spread": {
-      "mean": 4.941,
+      "mean": 4.812,
       "median": 2,
-      "uncited": 22,
+      "uncited": 23,
       "i10": 8,
       "i100": 0
     }
   },
   "lifetime": {
-    "papers": 68,
+    "papers": 69,
     "outputBasis": "measured",
-    "citations": 353,
+    "citations": 349,
     "top10": 0,
     "top10ShareOfDivision": 0,
     "top1": null,
@@ -255,9 +255,9 @@
       "date": null
     },
     "spread": {
-      "mean": 5.191,
+      "mean": 5.058,
       "median": 2,
-      "uncited": 22,
+      "uncited": 23,
       "i10": 8,
       "i100": 0
     }
@@ -266,15 +266,15 @@
     "arms": "((abs:\"SPHEREx\" OR abs:\"Spectro-Photometer for the History of the Universe, Epoch of Reionization and Ices Explorer\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2025-06 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28abs%3A%22SPHEREx%22+OR+abs%3A%22Spectro-Photometer+for+the+History+of+the+Universe%2C+Epoch+of+Reionization+and+Ices+Explorer%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2025-06+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:31:52.605689+00:00",
+    "fetchedAt": "2026-12-17T22:38:59.177327+00:00",
     "reconciliation": {
-      "adsReturned": 68,
+      "adsReturned": 69,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 68
+      "final": 69
     }
   },
   "curation": {
@@ -289,7 +289,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2026,
-      "citations": 74
+      "citations": 73
     },
     {
       "bibcode": "2026PhRvD.113f3568B",
@@ -370,15 +370,6 @@
       "authors": null,
       "authorCount": null,
       "year": 2026,
-      "citations": 9
-    },
-    {
-      "bibcode": "2026ApJ..1009...15G",
-      "title": "A SPHEREx Pipeline and Spectral Library for Ultracool Dwarfs",
-      "firstAuthor": "Gagné, Jonathan",
-      "authors": null,
-      "authorCount": null,
-      "year": 2026,
       "citations": 8
     },
     {
@@ -412,6 +403,15 @@
       "bibcode": "2026ApJ..1004..176M",
       "title": "SPHEREx Mapping of Diffuse PAH and H II Emission in the Galactic Plane",
       "firstAuthor": "Murgia, Giulia",
+      "authors": null,
+      "authorCount": null,
+      "year": 2026,
+      "citations": 6
+    },
+    {
+      "bibcode": "2026ApJ..1009...15G",
+      "title": "A SPHEREx Pipeline and Spectral Library for Ultracool Dwarfs",
+      "firstAuthor": "Gagné, Jonathan",
       "authors": null,
       "authorCount": null,
       "year": 2026,
@@ -464,6 +464,6 @@
     }
   ],
   "papersFile": {
-    "rows": 68
+    "rows": 69
   }
 }

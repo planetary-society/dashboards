@@ -24,7 +24,7 @@ export function renderAuthors(paper) {
 function renderUnknownAuthors({ authorCount, localInstitutions }) {
     return `
         <p class="km-empty">${localInstitutions.length ? `Local affiliation: ${escapeHtml(localInstitutions.join('; '))}. ` : ''}The
-        records do not reliably show which of the ${formatCount(authorCount)} authors worked
+        records do not reliably show which of the ${authorCount == null ? '' : `${formatCount(authorCount)} `}authors worked
         here, so none are named.</p>
     `;
 }

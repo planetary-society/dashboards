@@ -32,12 +32,12 @@
     "m": 3.438,
     "i100": 27,
     "g": 89,
-    "tori": 23.569,
+    "tori": 23.605,
     "riq": 285
   },
   "facts": {
     "papers": 425,
-    "citations": 12818,
+    "citations": 12837,
     "publicationYears": [
       2011,
       2026
@@ -94,15 +94,15 @@
       1116,
       1218,
       799,
-      790,
+      789,
       877,
-      823
+      843
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 12818,
-      "observed": 12818,
+      "expected": 12837,
+      "observed": 12837,
       "missing": 0
     }
   },
@@ -166,15 +166,15 @@
       "mapped": 324,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 227
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 192
         },
         {
-          "name": "Planetary Science Institute, Arizona",
+          "name": "Planetary Science Institute, Tucson",
           "papers": 133
         }
       ]
@@ -183,15 +183,15 @@
       "mapped": 407,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 227
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 192
         },
         {
-          "name": "Planetary Science Institute, Arizona",
+          "name": "Planetary Science Institute, Tucson",
           "papers": 133
         }
       ]
@@ -203,15 +203,15 @@
       "mapped": 277,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 195
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 182
         },
         {
-          "name": "Planetary Science Institute, Arizona",
+          "name": "Planetary Science Institute, Tucson",
           "papers": 120
         }
       ]
@@ -220,15 +220,15 @@
       "mapped": 323,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 195
         },
         {
-          "name": "University of California, Los Angeles",
+          "name": "University of California-Los Angeles",
           "papers": 182
         },
         {
-          "name": "Planetary Science Institute, Arizona",
+          "name": "Planetary Science Institute, Tucson",
           "papers": 120
         }
       ]
@@ -251,29 +251,29 @@
   "ranks": {
     "full": {
       "bins": [
-        16.177,
-        22.255,
-        28.578,
-        28.066,
+        16.169,
+        22.25,
+        28.551,
+        28.085,
         22.761,
-        30.21,
-        40.515,
-        38.198,
-        43.881,
-        62.358
+        30.184,
+        40.486,
+        38.101,
+        43.981,
+        62.432
       ],
       "top1": 7
     },
     "window": {
       "bins": [
-        10.437,
-        20.95,
-        21.763,
-        16.442,
-        24.999,
-        15.409,
-        23.886,
-        27.84,
+        10.42,
+        20.92,
+        21.784,
+        16.468,
+        24.996,
+        15.342,
+        23.915,
+        27.881,
         29.11,
         34.165
       ],
@@ -281,16 +281,16 @@
     },
     "lifetime": {
       "bins": [
-        32.008,
-        38.762,
-        39.198,
-        49.119,
-        47.081,
-        54.172,
-        48.317,
-        45.287,
-        37.333,
-        33.722
+        31.906,
+        38.592,
+        39.103,
+        48.973,
+        47.443,
+        53.138,
+        49.421,
+        43.342,
+        38.325,
+        34.757
       ],
       "top1": 1
     }
@@ -299,8 +299,8 @@
     "papers": 333,
     "outputBasis": "measured",
     "citations": 5888,
-    "top10": 62.358,
-    "top10ShareOfDivision": 0.05731,
+    "top10": 62.432,
+    "top10ShareOfDivision": 0.05738,
     "top1": 7,
     "top1ShareOfDivision": 0.06433,
     "first": {
@@ -372,9 +372,9 @@
   "lifetime": {
     "papers": 425,
     "outputBasis": "measured",
-    "citations": 12818,
-    "top10": 33.722,
-    "top10ShareOfDivision": 0.02128,
+    "citations": 12837,
+    "top10": 34.757,
+    "top10ShareOfDivision": 0.02191,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -385,7 +385,7 @@
       "date": "2011-12-00"
     },
     "spread": {
-      "mean": 30.16,
+      "mean": 30.205,
       "median": 17,
       "uncited": 24,
       "i10": 285,
@@ -396,7 +396,7 @@
     "arms": "((=abs:\"Dawn mission\" OR =abs:\"Dawn spacecraft\" OR ((=abs:Dawn OR abs:VIR) AND (abs:Vesta OR abs:Ceres))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2011-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Dawn+mission%22+OR+%3Dabs%3A%22Dawn+spacecraft%22+OR+%28%28%3Dabs%3ADawn+OR+abs%3AVIR%29+AND+%28abs%3AVesta+OR+abs%3ACeres%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2011-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:08:26.332049+00:00",
+    "fetchedAt": "2026-12-17T21:07:14.361921+00:00",
     "reconciliation": {
       "adsReturned": 436,
       "curatedOut": 11,
@@ -597,7 +597,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 170
+      "citations": 169
     },
     {
       "bibcode": "2012Sci...336..694S",
@@ -636,21 +636,21 @@
       "citations": 150
     },
     {
-      "bibcode": "2016Sci...353.4279A",
-      "title": "Distribution of phyllosilicates on the surface of Ceres",
-      "firstAuthor": "Ammannito, E.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2016,
-      "citations": 146
-    },
-    {
       "bibcode": "2017Sci...355..719D",
       "title": "Localized aliphatic organic material on the surface of Ceres",
       "firstAuthor": "De Sanctis, M. C.",
       "authors": null,
       "authorCount": null,
       "year": 2017,
+      "citations": 147
+    },
+    {
+      "bibcode": "2016Sci...353.4279A",
+      "title": "Distribution of phyllosilicates on the surface of Ceres",
+      "firstAuthor": "Ammannito, E.",
+      "authors": null,
+      "authorCount": null,
+      "year": 2016,
       "citations": 146
     },
     {
@@ -687,7 +687,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 122
+      "citations": 123
     }
   ],
   "papersFile": {

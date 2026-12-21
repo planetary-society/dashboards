@@ -32,12 +32,12 @@
     "m": 1.222,
     "i100": 4,
     "g": 48,
-    "tori": 8.965,
+    "tori": 8.964,
     "riq": 110
   },
   "facts": {
     "papers": 75,
-    "citations": 2663,
+    "citations": 2662,
     "publicationYears": [
       2000,
       2026
@@ -129,13 +129,13 @@
       45,
       68,
       48,
-      46
+      45
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 2663,
-      "observed": 2663,
+      "expected": 2662,
+      "observed": 2662,
       "missing": 0
     }
   },
@@ -196,15 +196,15 @@
       "mapped": 58,
       "top": [
         {
-          "name": "Harvard Smithsonian Center for Astrophysics",
+          "name": "Center for Astrophysics | Harvard & Smithsonian",
           "papers": 45
         },
         {
-          "name": "Johns Hopkins University, Maryland",
+          "name": "Johns Hopkins University",
           "papers": 29
         },
         {
-          "name": "Cornell University, New York",
+          "name": "Cornell University",
           "papers": 24
         }
       ]
@@ -213,15 +213,15 @@
       "mapped": 75,
       "top": [
         {
-          "name": "Harvard Smithsonian Center for Astrophysics",
+          "name": "Center for Astrophysics | Harvard & Smithsonian",
           "papers": 45
         },
         {
-          "name": "Johns Hopkins University, Maryland",
+          "name": "Johns Hopkins University",
           "papers": 29
         },
         {
-          "name": "Cornell University, New York",
+          "name": "Cornell University",
           "papers": 24
         }
       ]
@@ -233,15 +233,15 @@
       "mapped": 46,
       "top": [
         {
-          "name": "Harvard Smithsonian Center for Astrophysics",
+          "name": "Center for Astrophysics | Harvard & Smithsonian",
           "papers": 36
         },
         {
-          "name": "Cornell University, New York",
+          "name": "Cornell University",
           "papers": 24
         },
         {
-          "name": "Johns Hopkins University, Maryland",
+          "name": "Johns Hopkins University",
           "papers": 23
         }
       ]
@@ -250,15 +250,15 @@
       "mapped": 59,
       "top": [
         {
-          "name": "Harvard Smithsonian Center for Astrophysics",
+          "name": "Center for Astrophysics | Harvard & Smithsonian",
           "papers": 36
         },
         {
-          "name": "Cornell University, New York",
+          "name": "Cornell University",
           "papers": 24
         },
         {
-          "name": "Johns Hopkins University, Maryland",
+          "name": "Johns Hopkins University",
           "papers": 23
         }
       ]
@@ -282,12 +282,12 @@
     "full": {
       "bins": [
         3.296,
-        6.326,
-        7.344,
+        6.322,
+        7.34,
         13.089,
         11.748,
-        5.955,
-        5.243,
+        5.951,
+        5.254,
         2,
         3,
         1
@@ -298,8 +298,8 @@
       "bins": [
         2.037,
         2.963,
-        4.955,
-        7.344,
+        4.953,
+        7.346,
         6.701,
         0.289,
         2.711,
@@ -311,14 +311,14 @@
     },
     "lifetime": {
       "bins": [
-        2.284,
-        7.176,
-        2.539,
-        6.301,
-        4.411,
-        16.149,
-        14.692,
-        11.445,
+        2.224,
+        7.148,
+        2.628,
+        6.254,
+        4.405,
+        16.098,
+        14.718,
+        11.525,
         6,
         4
       ],
@@ -402,7 +402,7 @@
   "lifetime": {
     "papers": 75,
     "outputBasis": "measured",
-    "citations": 2663,
+    "citations": 2662,
     "top10": 4,
     "top10ShareOfDivision": 0.00063,
     "top1": null,
@@ -415,7 +415,7 @@
       "date": "2000-08-00"
     },
     "spread": {
-      "mean": 35.507,
+      "mean": 35.493,
       "median": 29,
       "uncited": 2,
       "i10": 63,
@@ -426,7 +426,7 @@
     "arms": "((=abs:\"Submillimeter Wave Astronomy Satellite\" OR (abs:SWAS AND abs:(observation OR submillimeter OR interstellar OR water OR oxygen) AND NOT abs:\"southwestern atlantic\")) AND collection:astronomy)",
     "filters": "property:refereed AND doctype:article AND pubdate:[1999-01 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Submillimeter+Wave+Astronomy+Satellite%22+OR+%28abs%3ASWAS+AND+abs%3A%28observation+OR+submillimeter+OR+interstellar+OR+water+OR+oxygen%29+AND+NOT+abs%3A%22southwestern+atlantic%22%29%29+AND+collection%3Aastronomy%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1999-01+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:25:58.391997+00:00",
+    "fetchedAt": "2026-12-17T21:29:00.674595+00:00",
     "reconciliation": {
       "adsReturned": 79,
       "curatedOut": 3,
@@ -555,7 +555,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 67
+      "citations": 66
     },
     {
       "bibcode": "2000ApJ...539L..93S",

@@ -32,12 +32,12 @@
     "m": 1.559,
     "i100": 23,
     "g": 87,
-    "tori": 49.233,
+    "tori": 49.195,
     "riq": 206
   },
   "facts": {
     "papers": 214,
-    "citations": 8929,
+    "citations": 8925,
     "publicationYears": [
       1993,
       2026
@@ -147,16 +147,16 @@
       381,
       463,
       428,
-      349,
+      348,
       401,
       428,
-      303
+      300
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 8929,
-      "observed": 8929,
+      "expected": 8925,
+      "observed": 8925,
       "missing": 0
     }
   },
@@ -232,35 +232,35 @@
   "affiliations": {
     "papers": 214,
     "us": {
-      "mapped": 126,
+      "mapped": 125,
       "top": [
         {
-          "name": "Aerospace Corporation, California",
+          "name": "The Aerospace Corporation, El Segundo",
           "papers": 55
         },
         {
-          "name": "University of Colorado, Boulder",
+          "name": "University of Colorado Boulder",
           "papers": 46
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 39
         }
       ]
     },
     "world": {
-      "mapped": 166,
+      "mapped": 165,
       "top": [
         {
-          "name": "Aerospace Corporation, California",
+          "name": "The Aerospace Corporation, El Segundo",
           "papers": 55
         },
         {
-          "name": "University of Colorado, Boulder",
+          "name": "University of Colorado Boulder",
           "papers": 46
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 39
         }
       ]
@@ -269,10 +269,10 @@
   "fullAffiliations": {
     "papers": 128,
     "us": {
-      "mapped": 71,
+      "mapped": 70,
       "top": [
         {
-          "name": "Aerospace Corporation, California",
+          "name": "The Aerospace Corporation, El Segundo",
           "papers": 34
         },
         {
@@ -280,16 +280,16 @@
           "papers": 24
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 21
         }
       ]
     },
     "world": {
-      "mapped": 84,
+      "mapped": 83,
       "top": [
         {
-          "name": "Aerospace Corporation, California",
+          "name": "The Aerospace Corporation, El Segundo",
           "papers": 34
         },
         {
@@ -297,7 +297,7 @@
           "papers": 24
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 21
         }
       ]
@@ -320,15 +320,15 @@
   "ranks": {
     "full": {
       "bins": [
-        24.152,
-        13.503,
-        12.642,
+        24.148,
+        13.499,
+        12.651,
         13.603,
-        14.026,
-        8.63,
-        8.473,
-        8.94,
-        13.029,
+        14.029,
+        8.607,
+        8.482,
+        8.955,
+        13.025,
         11
       ],
       "top1": 0
@@ -350,16 +350,16 @@
     },
     "lifetime": {
       "bins": [
-        13.74,
-        17.391,
-        23.132,
-        13.386,
-        19.607,
-        13.672,
-        18.33,
-        17.943,
-        41.44,
-        35.359
+        13.545,
+        17.413,
+        22.991,
+        13.623,
+        20.283,
+        13.047,
+        17.542,
+        18.686,
+        41.134,
+        35.736
       ],
       "top1": 5
     }
@@ -441,9 +441,9 @@
   "lifetime": {
     "papers": 214,
     "outputBasis": "measured",
-    "citations": 8929,
-    "top10": 30.025,
-    "top10ShareOfDivision": 0.01628,
+    "citations": 8925,
+    "top10": 30.402,
+    "top10ShareOfDivision": 0.01647,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -454,7 +454,7 @@
       "date": "1993-05-00"
     },
     "spread": {
-      "mean": 41.724,
+      "mean": 41.706,
       "median": 21,
       "uncited": 10,
       "i10": 146,
@@ -465,7 +465,7 @@
     "arms": "(((abs:SAMPEX AND abs:(particle OR particles OR electron OR electrons OR proton OR protons OR ion OR ions OR cosmic OR magnetosphere OR magnetospheric OR radiation OR spacecraft OR satellite OR precipitation OR solar)) OR =abs:\"Solar Anomalous and Magnetospheric Particle Explorer\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1992-11 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28abs%3ASAMPEX+AND+abs%3A%28particle+OR+particles+OR+electron+OR+electrons+OR+proton+OR+protons+OR+ion+OR+ions+OR+cosmic+OR+magnetosphere+OR+magnetospheric+OR+radiation+OR+spacecraft+OR+satellite+OR+precipitation+OR+solar%29%29+OR+%3Dabs%3A%22Solar+Anomalous+and+Magnetospheric+Particle+Explorer%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1992-11+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:19:02.990528+00:00",
+    "fetchedAt": "2026-12-17T21:20:08.460381+00:00",
     "reconciliation": {
       "adsReturned": 220,
       "curatedOut": 5,
@@ -637,7 +637,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 151
+      "citations": 152
     },
     {
       "bibcode": "2005JGRA..110.9S18M",

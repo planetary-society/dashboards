@@ -96,9 +96,9 @@ export class PapersPage {
         const none = mission && noPapersText(mission);
         this.summary.innerHTML = papers.length
             ? `${pluralCount(papers.length, 'paper')} · ${pluralCount(citations, 'citation')}`
-            : none ? escapeHtml(none) : `No ${whose} paper lists an author who worked in this district.`;
+            : none ? escapeHtml(none) : `No ${whose} paper could be traced to an institution in this district.`;
         this.source.hidden = papers.length === 0;
-        this.source.textContent = 'Each paper lists at least one author who worked in the district'
+        this.source.textContent = 'Each paper has at least one affiliation mapped to this district'
             + `${mission ? '' : '. A paper from several missions is listed once'}. `
             + `Citations are lifetime citations by refereed papers, as of ${formatAsOf(asOf)}.`;
         this.renderList();

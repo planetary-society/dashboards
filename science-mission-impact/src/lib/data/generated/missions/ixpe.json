@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2029-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "IXPE",
   "fullName": "Imaging X-ray Polarimetry Explorer",
@@ -37,12 +37,12 @@
     "m": 7.8,
     "i100": 4,
     "g": 60,
-    "tori": 4.294,
-    "riq": 345
+    "tori": 4.65,
+    "riq": 359
   },
   "facts": {
-    "papers": 377,
-    "citations": 6154,
+    "papers": 379,
+    "citations": 6136,
     "publicationYears": [
       2022,
       2026
@@ -61,45 +61,45 @@
       67,
       104,
       99,
-      80
+      82
     ],
     "citations": [
       94,
       549,
       1509,
       1967,
-      2035
+      2017
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 6154,
-      "observed": 6154,
+      "expected": 6136,
+      "observed": 6136,
       "missing": 0
     }
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 377,
+    "papers": 379,
     "us": {
-      "mapped": 207,
+      "mapped": 208,
       "top": [
         {
           "name": "NASA Marshall Space Flight Center",
           "papers": 127
         },
         {
-          "name": "Harvard Smithsonian Center for Astrophysics",
-          "papers": 101
+          "name": "Stanford University",
+          "papers": 102
         },
         {
-          "name": "Kavli Institute for Particle Astrophysics and Cosmology, California",
-          "papers": 100
+          "name": "Center for Astrophysics | Harvard & Smithsonian",
+          "papers": 101
         }
       ]
     },
     "world": {
-      "mapped": 355,
+      "mapped": 357,
       "top": [
         {
           "name": "Institute of Space Astrophysics and Cosmic Physics",
@@ -107,7 +107,7 @@
         },
         {
           "name": "University of Turku, Finland",
-          "papers": 128
+          "papers": 129
         },
         {
           "name": "NASA Marshall Space Flight Center",
@@ -135,45 +135,45 @@
     "full": {
       "bins": [
         3.341,
-        4.35,
-        3.413,
-        3.857,
-        7.318,
-        7.72,
-        9.505,
-        8.768,
-        20.726,
+        4.347,
+        3.414,
+        3.859,
+        7.302,
+        7.737,
+        9.499,
+        9.628,
+        19.873,
         25
       ],
       "top1": 3
     },
     "window": {
       "bins": [
-        27.766,
-        42.279,
-        38.879,
-        36.388,
-        27.474,
-        21.919,
-        29.194,
-        27.992,
-        35.592,
-        24.517
+        27.994,
+        42.479,
+        38.771,
+        35.792,
+        28.533,
+        21.004,
+        28.879,
+        29.269,
+        34.733,
+        24.545
       ],
       "top1": 1
     },
     "lifetime": {
       "bins": [
-        80.222,
-        71.474,
-        59.229,
-        38.708,
-        34.423,
-        29.43,
-        25.092,
-        20.422,
-        13.998,
-        4.002
+        84.117,
+        69.238,
+        58.805,
+        41.218,
+        32.315,
+        29.396,
+        25.224,
+        20.686,
+        13.847,
+        4.153
       ],
       "top1": 1
     }
@@ -181,7 +181,7 @@
   "full": {
     "papers": 94,
     "outputBasis": "measured",
-    "citations": 3215,
+    "citations": 3209,
     "top10": 18.833,
     "top10ShareOfDivision": 0.00373,
     "top1": 3,
@@ -208,7 +208,7 @@
       "m": 17.764
     },
     "spread": {
-      "mean": 34.202,
+      "mean": 34.138,
       "median": 24,
       "uncited": 2,
       "i10": 77,
@@ -218,11 +218,11 @@
   "window": {
     "papers": 312,
     "outputBasis": "measured",
-    "citations": 5663,
-    "top10": 24.517,
+    "citations": 5650,
+    "top10": 24.545,
     "top10ShareOfDivision": 0.00982,
     "top1": 1,
-    "top1ShareOfDivision": 0.00401,
+    "top1ShareOfDivision": 0.004,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.219,
@@ -245,7 +245,7 @@
       "m": 9.321
     },
     "spread": {
-      "mean": 18.151,
+      "mean": 18.109,
       "median": 9.5,
       "uncited": 19,
       "i10": 156,
@@ -253,11 +253,11 @@
     }
   },
   "lifetime": {
-    "papers": 377,
+    "papers": 379,
     "outputBasis": "measured",
-    "citations": 6154,
-    "top10": 4.002,
-    "top10ShareOfDivision": 0.00059,
+    "citations": 6136,
+    "top10": 4.153,
+    "top10ShareOfDivision": 0.00061,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -268,9 +268,9 @@
       "date": "2022-04-00"
     },
     "spread": {
-      "mean": 16.324,
+      "mean": 16.19,
       "median": 7,
-      "uncited": 53,
+      "uncited": 55,
       "i10": 158,
       "i100": 4
     }
@@ -279,15 +279,15 @@
     "arms": "((=abs:\"Imaging X-ray Polarimetry Explorer\" OR abs:IXPE OR facility:IXPE))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2022-02 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Imaging+X-ray+Polarimetry+Explorer%22+OR+abs%3AIXPE+OR+facility%3AIXPE%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2022-02+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:31:36.294483+00:00",
+    "fetchedAt": "2026-12-17T22:38:34.998751+00:00",
     "reconciliation": {
-      "adsReturned": 377,
+      "adsReturned": 379,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 377
+      "final": 379
     }
   },
   "curation": {
@@ -395,22 +395,22 @@
       "citations": 87
     },
     {
-      "bibcode": "2022NatAs...6.1433D",
-      "title": "Determination of X-ray pulsar geometry with IXPE polarimetry",
-      "firstAuthor": "Doroshenko, Victor",
-      "authors": null,
-      "authorCount": null,
-      "year": 2022,
-      "citations": 73
-    },
-    {
       "bibcode": "2023ApJ...949L..10P",
       "title": "Polarized X-Rays from Windy Accretion in Cygnus X-1",
       "firstAuthor": "Poutanen, Juri",
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 73
+      "citations": 74
+    },
+    {
+      "bibcode": "2022NatAs...6.1433D",
+      "title": "Determination of X-ray pulsar geometry with IXPE polarimetry",
+      "firstAuthor": "Doroshenko, Victor",
+      "authors": null,
+      "authorCount": null,
+      "year": 2022,
+      "citations": 72
     },
     {
       "bibcode": "2022Sci...378..646T",
@@ -431,21 +431,21 @@
       "citations": 61
     },
     {
-      "bibcode": "2023NatAs...7..602B",
-      "title": "Simultaneous space and phase resolved X-ray polarimetry of the Crab pulsar and nebula",
-      "firstAuthor": "Bucciantini, Niccolò",
-      "authors": null,
-      "authorCount": null,
-      "year": 2023,
-      "citations": 60
-    },
-    {
       "bibcode": "2024ApJ...964...77R",
       "title": "X-Ray Polarization of the Black Hole X-Ray Binary 4U 1630─47 Challenges the Standard Thin Accretion Disk Scenario",
       "firstAuthor": "Ratheesh, Ajay",
       "authors": null,
       "authorCount": null,
       "year": 2024,
+      "citations": 61
+    },
+    {
+      "bibcode": "2023NatAs...7..602B",
+      "title": "Simultaneous space and phase resolved X-ray polarimetry of the Crab pulsar and nebula",
+      "firstAuthor": "Bucciantini, Niccolò",
+      "authors": null,
+      "authorCount": null,
+      "year": 2023,
       "citations": 60
     },
     {
@@ -458,15 +458,6 @@
       "citations": 59
     },
     {
-      "bibcode": "2022ApJ...941L..14T",
-      "title": "The X-Ray Polarimetry View of the Accreting Pulsar Cen X-3",
-      "firstAuthor": "Tsygankov, Sergey S.",
-      "authors": null,
-      "authorCount": null,
-      "year": 2022,
-      "citations": 53
-    },
-    {
       "bibcode": "2022MNRAS.516.5907M",
       "title": "Polarization constraints on the X-ray corona in Seyfert Galaxies: MCG-05-23-16",
       "firstAuthor": "Marinucci, A.",
@@ -474,9 +465,18 @@
       "authorCount": null,
       "year": 2022,
       "citations": 53
+    },
+    {
+      "bibcode": "2023A&A...674L..10C",
+      "title": "Discovery of strongly variable X-ray polarization in the neutron star low-mass X-ray binary transient XTE J1701‒462",
+      "firstAuthor": "Cocchi, Massimo",
+      "authors": null,
+      "authorCount": null,
+      "year": 2023,
+      "citations": 53
     }
   ],
   "papersFile": {
-    "rows": 377
+    "rows": 379
   }
 }

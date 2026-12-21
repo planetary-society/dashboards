@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2033-10-01",
     "basis": "window",
-    "asOf": "2026-12-14"
+    "asOf": "2026-12-17"
   },
   "name": "NISAR",
   "fullName": "NASA-ISRO Synthetic Aperture Radar",
@@ -41,7 +41,7 @@
     "riq": 155
   },
   "facts": {
-    "papers": 50,
+    "papers": 56,
     "citations": 38,
     "publicationYears": [
       2025,
@@ -55,7 +55,7 @@
     ],
     "papers": [
       4,
-      46
+      52
     ],
     "citations": [
       0,
@@ -71,37 +71,37 @@
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 50,
+    "papers": 56,
     "us": {
       "mapped": 20,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 10
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 9
         },
         {
-          "name": "Earth System Science Interdisciplinary Center",
+          "name": "University of Maryland-College Park",
           "papers": 4
         }
       ]
     },
     "world": {
-      "mapped": 35,
+      "mapped": 37,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 10
         },
         {
-          "name": "NASA Goddard Space Flight Center, Maryland",
+          "name": "NASA Goddard Space Flight Center",
           "papers": 9
         },
         {
-          "name": "Earth System Science Interdisciplinary Center",
+          "name": "University of Maryland-College Park",
           "papers": 4
         }
       ]
@@ -140,11 +140,11 @@
     },
     "window": {
       "bins": [
-        31.15,
-        9.947,
-        5.199,
-        2.222,
-        1.482,
+        36.261,
+        10.759,
+        5.226,
+        2.254,
+        1.5,
         0,
         0,
         0,
@@ -155,10 +155,10 @@
     },
     "lifetime": {
       "bins": [
-        34.455,
-        10.113,
-        4.271,
-        1.161,
+        40.227,
+        10.198,
+        4.359,
+        1.215,
         0,
         0,
         0,
@@ -203,7 +203,7 @@
     }
   },
   "window": {
-    "papers": 50,
+    "papers": 56,
     "outputBasis": "measured",
     "citations": 38,
     "top10": 0,
@@ -232,15 +232,15 @@
       "m": 0.6
     },
     "spread": {
-      "mean": 0.76,
+      "mean": 0.679,
       "median": 0,
-      "uncited": 34,
+      "uncited": 40,
       "i10": 0,
       "i100": 0
     }
   },
   "lifetime": {
-    "papers": 50,
+    "papers": 56,
     "outputBasis": "measured",
     "citations": 38,
     "top10": 0,
@@ -255,9 +255,9 @@
       "date": null
     },
     "spread": {
-      "mean": 0.76,
+      "mean": 0.679,
       "median": 0,
-      "uncited": 34,
+      "uncited": 40,
       "i10": 0,
       "i100": 0
     }
@@ -266,15 +266,15 @@
     "arms": "((=abs:\"NASA-ISRO Synthetic Aperture Radar\" OR abs:\"NISAR\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2025-12 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22NASA-ISRO+Synthetic+Aperture+Radar%22+OR+abs%3A%22NISAR%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2025-12+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:17:55.807152+00:00",
+    "fetchedAt": "2026-12-17T21:39:35.471608+00:00",
     "reconciliation": {
-      "adsReturned": 51,
+      "adsReturned": 57,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 1,
-      "final": 50
+      "final": 56
     }
   },
   "curation": {
@@ -464,6 +464,6 @@
     }
   ],
   "papersFile": {
-    "rows": 50
+    "rows": 56
   }
 }

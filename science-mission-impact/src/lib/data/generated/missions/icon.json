@@ -36,7 +36,7 @@
     "riq": 383
   },
   "facts": {
-    "papers": 216,
+    "papers": 217,
     "citations": 2361,
     "publicationYears": [
       2020,
@@ -60,7 +60,7 @@
       43,
       39,
       42,
-      28
+      29
     ],
     "citations": [
       1,
@@ -116,21 +116,21 @@
     }
   },
   "affiliations": {
-    "papers": 216,
+    "papers": 217,
     "us": {
       "mapped": 133,
       "top": [
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 68
         },
         {
           "name": "U.S. Department of the Navy, Naval Research Laboratory, Washington DC",
-          "papers": 43
+          "papers": 38
         },
         {
-          "name": "Virginia Polytechnic Institute and State University",
-          "papers": 36
+          "name": "University of Colorado Boulder",
+          "papers": 38
         }
       ]
     },
@@ -138,16 +138,16 @@
       "mapped": 198,
       "top": [
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 68
         },
         {
           "name": "U.S. Department of the Navy, Naval Research Laboratory, Washington DC",
-          "papers": 43
+          "papers": 38
         },
         {
-          "name": "Virginia Polytechnic Institute and State University",
-          "papers": 36
+          "name": "University of Colorado Boulder",
+          "papers": 38
         }
       ]
     }
@@ -155,35 +155,35 @@
   "fullAffiliations": {
     "papers": 107,
     "us": {
-      "mapped": 78,
+      "mapped": 77,
       "top": [
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 48
         },
         {
           "name": "U.S. Department of the Navy, Naval Research Laboratory, Washington DC",
-          "papers": 33
+          "papers": 29
         },
         {
-          "name": "Virginia Polytechnic Institute and State University",
+          "name": "University of Colorado Boulder",
           "papers": 23
         }
       ]
     },
     "world": {
-      "mapped": 100,
+      "mapped": 99,
       "top": [
         {
-          "name": "University of California, Berkeley",
+          "name": "University of California-Berkeley",
           "papers": 48
         },
         {
           "name": "U.S. Department of the Navy, Naval Research Laboratory, Washington DC",
-          "papers": 33
+          "papers": 29
         },
         {
-          "name": "Virginia Polytechnic Institute and State University",
+          "name": "University of Colorado Boulder",
           "papers": 23
         }
       ]
@@ -207,14 +207,14 @@
     "full": {
       "bins": [
         1.415,
-        6.539,
-        7.687,
+        6.533,
+        7.694,
         7.809,
-        12.672,
-        12.498,
-        16.471,
-        10.763,
-        13.512,
+        12.677,
+        12.476,
+        16.455,
+        10.815,
+        13.494,
         17.633
       ],
       "top1": 2.173
@@ -236,15 +236,15 @@
     },
     "lifetime": {
       "bins": [
-        44.479,
-        36.141,
-        32.922,
-        24.99,
-        19.473,
-        20.782,
-        13.73,
-        11.584,
-        8.899,
+        45.09,
+        36.207,
+        32.838,
+        25.296,
+        19.425,
+        20.853,
+        13.736,
+        11.621,
+        8.935,
         3
       ],
       "top1": 0
@@ -325,11 +325,11 @@
     }
   },
   "lifetime": {
-    "papers": 216,
+    "papers": 217,
     "outputBasis": "measured",
     "citations": 2361,
     "top10": 3,
-    "top10ShareOfDivision": 0.00163,
+    "top10ShareOfDivision": 0.00162,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -340,9 +340,9 @@
       "date": "2022-01-00"
     },
     "spread": {
-      "mean": 10.931,
-      "median": 5.5,
-      "uncited": 37,
+      "mean": 10.88,
+      "median": 5,
+      "uncited": 38,
       "i10": 77,
       "i100": 0
     }
@@ -351,15 +351,15 @@
     "arms": "(((=abs:\"Ionospheric Connection Explorer\" OR =abs:\"Ionospheric Connections Explorer\" OR =abs:\"ICON mission\" OR =abs:\"ICON satellite\" OR =abs:\"NASA ICON\" OR (abs:MIGHTI AND abs:(wind OR winds OR temperature OR thermosphere OR ICON)) OR (abs:ICON AND abs:(ionosphere OR ionospheric OR thermosphere OR IVM))) NOT (abs:(\"UA-ICON\" OR \"ICON-ART\" OR \"ICON-ESM\" OR \"ICON-LEM\" OR \"ICON-NWP\" OR \"ICON-Sapphire\" OR \"ICON general circulation model\" OR icosahedral) AND abs:(model OR models OR simulation OR simulations))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2020-01 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22Ionospheric+Connection+Explorer%22+OR+%3Dabs%3A%22Ionospheric+Connections+Explorer%22+OR+%3Dabs%3A%22ICON+mission%22+OR+%3Dabs%3A%22ICON+satellite%22+OR+%3Dabs%3A%22NASA+ICON%22+OR+%28abs%3AMIGHTI+AND+abs%3A%28wind+OR+winds+OR+temperature+OR+thermosphere+OR+ICON%29%29+OR+%28abs%3AICON+AND+abs%3A%28ionosphere+OR+ionospheric+OR+thermosphere+OR+IVM%29%29%29+NOT+%28abs%3A%28%22UA-ICON%22+OR+%22ICON-ART%22+OR+%22ICON-ESM%22+OR+%22ICON-LEM%22+OR+%22ICON-NWP%22+OR+%22ICON-Sapphire%22+OR+%22ICON+general+circulation+model%22+OR+icosahedral%29+AND+abs%3A%28model+OR+models+OR+simulation+OR+simulations%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2020-01+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:22:51.930168+00:00",
+    "fetchedAt": "2026-12-17T21:26:05.249733+00:00",
     "reconciliation": {
-      "adsReturned": 220,
+      "adsReturned": 221,
       "curatedOut": 4,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 216
+      "final": 217
     }
   },
   "curation": {
@@ -678,6 +678,6 @@
     }
   ],
   "papersFile": {
-    "rows": 216
+    "rows": 217
   }
 }

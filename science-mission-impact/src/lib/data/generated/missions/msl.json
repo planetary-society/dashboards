@@ -32,12 +32,12 @@
     "m": 6.267,
     "i100": 84,
     "g": 148,
-    "tori": 80.995,
+    "tori": 80.923,
     "riq": 562
   },
   "facts": {
     "papers": 1122,
-    "citations": 38431,
+    "citations": 38414,
     "publicationYears": [
       2012,
       2026
@@ -88,18 +88,18 @@
       2484,
       2634,
       3749,
-      3933,
-      4779,
-      3102,
+      3929,
+      4773,
+      3096,
       3831,
       3994,
-      3987
+      3986
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 38431,
-      "observed": 38431,
+      "expected": 38414,
+      "observed": 38414,
       "missing": 0
     }
   },
@@ -148,9 +148,9 @@
       1416,
       1313,
       1721,
-      1362,
-      1364,
-      723,
+      1358,
+      1358,
+      717,
       706,
       527,
       177
@@ -158,18 +158,18 @@
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 14448,
-      "observed": 14448,
+      "expected": 14432,
+      "observed": 14432,
       "missing": 0
     }
   },
   "affiliations": {
     "papers": 1122,
     "us": {
-      "mapped": 813,
+      "mapped": 807,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 346
         },
         {
@@ -183,10 +183,10 @@
       ]
     },
     "world": {
-      "mapped": 1000,
+      "mapped": 997,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 346
         },
         {
@@ -203,10 +203,10 @@
   "fullAffiliations": {
     "papers": 892,
     "us": {
-      "mapped": 670,
+      "mapped": 665,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 291
         },
         {
@@ -220,10 +220,10 @@
       ]
     },
     "world": {
-      "mapped": 800,
+      "mapped": 798,
       "top": [
         {
-          "name": "Jet Propulsion Laboratory",
+          "name": "NASA Jet Propulsion Laboratory",
           "papers": 291
         },
         {
@@ -254,29 +254,29 @@
   "ranks": {
     "full": {
       "bins": [
-        68.213,
-        81.457,
-        76.867,
-        90.236,
-        71.861,
-        80.801,
-        75.636,
-        93.691,
-        109.429,
-        143.81
+        68.162,
+        81.681,
+        78.335,
+        89.505,
+        71.45,
+        81.137,
+        75.652,
+        92.665,
+        109.504,
+        143.91
       ],
       "top1": 19
     },
     "window": {
       "bins": [
-        38.452,
-        36.242,
-        26.762,
-        24.601,
-        20.771,
-        24.573,
-        31.707,
-        26.256,
+        38.332,
+        36.338,
+        26.741,
+        24.646,
+        20.766,
+        24.521,
+        31.712,
+        26.307,
         28.473,
         38.165
       ],
@@ -284,16 +284,16 @@
     },
     "lifetime": {
       "bins": [
-        131.606,
-        126.993,
-        130.266,
-        101.787,
-        115.646,
-        92.269,
-        98.204,
-        103.09,
-        105.417,
-        116.722
+        131.188,
+        126.393,
+        130.501,
+        103.144,
+        114.804,
+        93.228,
+        97.983,
+        102.348,
+        105.654,
+        116.757
       ],
       "top1": 14
     }
@@ -301,9 +301,9 @@
   "full": {
     "papers": 892,
     "outputBasis": "measured",
-    "citations": 14448,
-    "top10": 137.647,
-    "top10ShareOfDivision": 0.1265,
+    "citations": 14432,
+    "top10": 137.741,
+    "top10ShareOfDivision": 0.12659,
     "top1": 19,
     "top1ShareOfDivision": 0.17462,
     "first": {
@@ -328,10 +328,10 @@
       "m": 4.501
     },
     "spread": {
-      "mean": 16.197,
+      "mean": 16.179,
       "median": 10,
       "uncited": 36,
-      "i10": 453,
+      "i10": 452,
       "i100": 11
     }
   },
@@ -375,9 +375,9 @@
   "lifetime": {
     "papers": 1122,
     "outputBasis": "measured",
-    "citations": 38431,
-    "top10": 110.589,
-    "top10ShareOfDivision": 0.06977,
+    "citations": 38414,
+    "top10": 110.624,
+    "top10ShareOfDivision": 0.06973,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -388,10 +388,10 @@
       "date": "2012-09-00"
     },
     "spread": {
-      "mean": 34.252,
+      "mean": 34.237,
       "median": 14,
       "uncited": 99,
-      "i10": 666,
+      "i10": 665,
       "i100": 84
     }
   },
@@ -399,7 +399,7 @@
     "arms": "((((=abs:\"Mars Science Laboratory\" OR =abs:\"Curiosity rover\" OR (=abs:Curiosity AND (abs:Mars OR abs:Gale OR abs:martian)) OR (abs:MSL AND (abs:Mars OR abs:Gale OR abs:martian)) OR (abs:Mars AND NOT (abs:Perseverance OR abs:Jezero OR =abs:\"Mars 2020\") AND (=abs:\"Radiation Assessment Detector\" OR =abs:ChemCam OR =abs:CheMin OR =abs:\"Sample Analysis at Mars\" OR =abs:\"Mast Camera\" OR =abs:Mastcam OR =abs:\"Mars Hand Lens Imager\" OR abs:MAHLI OR =abs:\"Rover Environmental Monitoring Station\" OR =abs:\"Dynamic Albedo of Neutrons\" OR (=abs:\"Alpha Particle X-ray Spectrometer\" AND abs:Gale))))) OR (=abs:\"Mars Descent Imager\" AND abs:(Mars OR martian OR Gale)) OR (abs:(REMS OR DAN) AND abs:Gale)))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2012-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%28%3Dabs%3A%22Mars+Science+Laboratory%22+OR+%3Dabs%3A%22Curiosity+rover%22+OR+%28%3Dabs%3ACuriosity+AND+%28abs%3AMars+OR+abs%3AGale+OR+abs%3Amartian%29%29+OR+%28abs%3AMSL+AND+%28abs%3AMars+OR+abs%3AGale+OR+abs%3Amartian%29%29+OR+%28abs%3AMars+AND+NOT+%28abs%3APerseverance+OR+abs%3AJezero+OR+%3Dabs%3A%22Mars+2020%22%29+AND+%28%3Dabs%3A%22Radiation+Assessment+Detector%22+OR+%3Dabs%3AChemCam+OR+%3Dabs%3ACheMin+OR+%3Dabs%3A%22Sample+Analysis+at+Mars%22+OR+%3Dabs%3A%22Mast+Camera%22+OR+%3Dabs%3AMastcam+OR+%3Dabs%3A%22Mars+Hand+Lens+Imager%22+OR+abs%3AMAHLI+OR+%3Dabs%3A%22Rover+Environmental+Monitoring+Station%22+OR+%3Dabs%3A%22Dynamic+Albedo+of+Neutrons%22+OR+%28%3Dabs%3A%22Alpha+Particle+X-ray+Spectrometer%22+AND+abs%3AGale%29%29%29%29%29+OR+%28%3Dabs%3A%22Mars+Descent+Imager%22+AND+abs%3A%28Mars+OR+martian+OR+Gale%29%29+OR+%28abs%3A%28REMS+OR+DAN%29+AND+abs%3AGale%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2012-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:09:12.925591+00:00",
+    "fetchedAt": "2026-12-17T21:08:14.963520+00:00",
     "reconciliation": {
       "adsReturned": 1184,
       "curatedOut": 55,

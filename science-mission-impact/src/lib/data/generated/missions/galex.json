@@ -32,12 +32,12 @@
     "m": 5.583,
     "i100": 187,
     "g": 240,
-    "tori": 162.141,
-    "riq": 530
+    "tori": 160.495,
+    "riq": 527
   },
   "facts": {
-    "papers": 1594,
-    "citations": 85823,
+    "papers": 1596,
+    "citations": 85737,
     "publicationYears": [
       2003,
       2026
@@ -94,7 +94,7 @@
       59,
       91,
       69,
-      84
+      86
     ],
     "citations": [
       0,
@@ -113,20 +113,20 @@
       4381,
       4663,
       4916,
-      4910,
+      4908,
       5190,
       5108,
       5692,
-      5392,
+      5389,
       6733,
-      6709,
-      7130
+      6708,
+      7050
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 85823,
-      "observed": 85823,
+      "expected": 85737,
+      "observed": 85737,
       "missing": 0
     }
   },
@@ -194,34 +194,34 @@
     }
   },
   "affiliations": {
-    "papers": 1594,
+    "papers": 1596,
     "us": {
-      "mapped": 1026,
+      "mapped": 1012,
       "top": [
         {
-          "name": "Johns Hopkins University, Maryland",
+          "name": "Johns Hopkins University",
           "papers": 257
         },
         {
           "name": "California Institute of Technology",
-          "papers": 251
+          "papers": 250
         },
         {
-          "name": "Carnegie Institution of Washington",
-          "papers": 167
+          "name": "Carnegie Science Observatories",
+          "papers": 160
         }
       ]
     },
     "world": {
-      "mapped": 1550,
+      "mapped": 1549,
       "top": [
         {
-          "name": "Johns Hopkins University, Maryland",
+          "name": "Johns Hopkins University",
           "papers": 257
         },
         {
           "name": "California Institute of Technology",
-          "papers": 251
+          "papers": 250
         },
         {
           "name": "Max Planck Society for the Advancement of Science, Germany",
@@ -233,19 +233,19 @@
   "fullAffiliations": {
     "papers": 779,
     "us": {
-      "mapped": 571,
+      "mapped": 565,
       "top": [
         {
           "name": "California Institute of Technology",
           "papers": 191
         },
         {
-          "name": "Johns Hopkins University, Maryland",
+          "name": "Johns Hopkins University",
           "papers": 189
         },
         {
-          "name": "Carnegie Institution of Washington",
-          "papers": 137
+          "name": "Carnegie Science Observatories",
+          "papers": 135
         }
       ]
     },
@@ -257,12 +257,12 @@
           "papers": 191
         },
         {
-          "name": "Johns Hopkins University, Maryland",
+          "name": "Johns Hopkins University",
           "papers": 189
         },
         {
-          "name": "Carnegie Institution of Washington",
-          "papers": 137
+          "name": "Aix-Marseille Universite, France",
+          "papers": 136
         }
       ]
     }
@@ -284,16 +284,16 @@
   "ranks": {
     "full": {
       "bins": [
-        67.061,
-        67.959,
-        80.808,
-        84.918,
-        65.075,
-        69.562,
-        82.817,
-        79.646,
-        96.025,
-        85.129
+        67.063,
+        67.909,
+        80.821,
+        84.919,
+        65.046,
+        69.55,
+        82.84,
+        79.67,
+        96.047,
+        85.134
       ],
       "top1": 8
     },
@@ -301,8 +301,8 @@
       "bins": [
         12.018,
         4.927,
-        8.965,
-        19.336,
+        8.96,
+        19.342,
         8.037,
         12.583,
         15.321,
@@ -314,16 +314,16 @@
     },
     "lifetime": {
       "bins": [
-        158.385,
-        181.56,
-        177.901,
-        158.993,
-        165.396,
-        147.595,
-        139.608,
-        144.067,
-        135.619,
-        184.878
+        159.486,
+        181.955,
+        173.569,
+        163.341,
+        164.045,
+        149.418,
+        139.514,
+        144.122,
+        135.412,
+        185.138
       ],
       "top1": 30
     }
@@ -332,7 +332,7 @@
     "papers": 779,
     "outputBasis": "measured",
     "citations": 15533,
-    "top10": 63.493,
+    "top10": 63.497,
     "top10ShareOfDivision": 0.01278,
     "top1": 5.833,
     "top1ShareOfDivision": 0.01174,
@@ -403,11 +403,11 @@
     }
   },
   "lifetime": {
-    "papers": 1594,
+    "papers": 1596,
     "outputBasis": "measured",
-    "citations": 85823,
-    "top10": 136.642,
-    "top10ShareOfDivision": 0.02143,
+    "citations": 85737,
+    "top10": 136.837,
+    "top10ShareOfDivision": 0.02144,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -418,10 +418,10 @@
       "date": "2004-06-00"
     },
     "spread": {
-      "mean": 53.841,
+      "mean": 53.72,
       "median": 19,
-      "uncited": 95,
-      "i10": 1078,
+      "uncited": 98,
+      "i10": 1081,
       "i100": 187
     }
   },
@@ -429,15 +429,15 @@
     "arms": "((facility:GALEX OR =abs:\"Galaxy Evolution Explorer\" OR abs:GALEX))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2003-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28facility%3AGALEX+OR+%3Dabs%3A%22Galaxy+Evolution+Explorer%22+OR+abs%3AGALEX%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2003-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-08T18:27:57.080895+00:00",
+    "fetchedAt": "2026-12-17T21:31:10.682276+00:00",
     "reconciliation": {
-      "adsReturned": 1596,
+      "adsReturned": 1598,
       "curatedOut": 1,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 1,
       "duplicates": 0,
-      "final": 1594
+      "final": 1596
     }
   },
   "curation": {
@@ -479,7 +479,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 1723
+      "citations": 1721
     },
     {
       "bibcode": "2008AJ....136.2846B",
@@ -488,7 +488,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 1578
+      "citations": 1577
     },
     {
       "bibcode": "2007ApJS..173..267S",
@@ -515,7 +515,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 1149
+      "citations": 1148
     },
     {
       "bibcode": "2009ApJ...690.1236I",
@@ -533,7 +533,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 1049
+      "citations": 1050
     },
     {
       "bibcode": "2007ApJS..173..185G",
@@ -551,7 +551,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 659
+      "citations": 660
     },
     {
       "bibcode": "2018ApJ...859...11S",
@@ -560,7 +560,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 610
+      "citations": 607
     },
     {
       "bibcode": "2020ApJS..250....8L",
@@ -569,7 +569,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 561
+      "citations": 559
     },
     {
       "bibcode": "2022ApJS..258...11W",
@@ -587,7 +587,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 541
+      "citations": 540
     },
     {
       "bibcode": "2007ApJ...660L...1D",
@@ -605,7 +605,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 531
+      "citations": 530
     },
     {
       "bibcode": "2017ApJS..233...22S",
@@ -614,7 +614,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 506
+      "citations": 505
     },
     {
       "bibcode": "2009ApJ...706..599L",
@@ -623,7 +623,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 501
+      "citations": 502
     },
     {
       "bibcode": "2009MNRAS.400.2070S",
@@ -632,10 +632,10 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 480
+      "citations": 479
     }
   ],
   "papersFile": {
-    "rows": 1594
+    "rows": 1596
   }
 }

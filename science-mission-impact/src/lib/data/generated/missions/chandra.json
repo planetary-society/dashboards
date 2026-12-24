@@ -8,7 +8,7 @@
   "meta": {
     "status": "Extended Mission",
     "failed": false,
-    "cost": 7473.6,
+    "cost": null,
     "lcc": 2700,
     "type": "Pointed Observatory",
     "selection": "directed",
@@ -32,12 +32,12 @@
     "m": 7.964,
     "i100": 920,
     "g": 341,
-    "tori": 1038.967,
+    "tori": 1038.716,
     "riq": 1111
   },
   "facts": {
     "papers": 9259,
-    "citations": 409090,
+    "citations": 409157,
     "publicationYears": [
       1999,
       2026
@@ -132,13 +132,13 @@
       20103,
       23493,
       24701,
-      25314
+      25381
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 409090,
-      "observed": 409090,
+      "expected": 409157,
+      "observed": 409157,
       "missing": 0
     }
   },
@@ -231,49 +231,49 @@
       3971,
       4057,
       3283,
-      1088
+      1091
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 137179,
-      "observed": 137179,
+      "expected": 137182,
+      "observed": 137182,
       "missing": 0
     }
   },
   "affiliations": {
     "papers": 9259,
     "us": {
-      "mapped": 6611,
+      "mapped": 6667,
       "top": [
         {
           "name": "Center for Astrophysics | Harvard & Smithsonian",
-          "papers": 2445
+          "papers": 2483
         },
         {
           "name": "NASA Goddard Space Flight Center",
-          "papers": 985
+          "papers": 996
         },
         {
           "name": "Pennsylvania State University-Main Campus",
-          "papers": 866
+          "papers": 869
         }
       ]
     },
     "world": {
-      "mapped": 9005,
+      "mapped": 9115,
       "top": [
         {
           "name": "Center for Astrophysics | Harvard & Smithsonian",
-          "papers": 2445
-        },
-        {
-          "name": "Max Planck Society for the Advancement of Science, Germany",
-          "papers": 1303
+          "papers": 2483
         },
         {
           "name": "NASA Goddard Space Flight Center",
-          "papers": 985
+          "papers": 996
+        },
+        {
+          "name": "Pennsylvania State University-Main Campus",
+          "papers": 869
         }
       ]
     }
@@ -281,36 +281,36 @@
   "fullAffiliations": {
     "papers": 8279,
     "us": {
-      "mapped": 5951,
+      "mapped": 5996,
       "top": [
         {
           "name": "Center for Astrophysics | Harvard & Smithsonian",
-          "papers": 2202
+          "papers": 2222
         },
         {
           "name": "NASA Goddard Space Flight Center",
-          "papers": 844
+          "papers": 850
         },
         {
           "name": "Pennsylvania State University-Main Campus",
-          "papers": 804
+          "papers": 807
         }
       ]
     },
     "world": {
-      "mapped": 8080,
+      "mapped": 8144,
       "top": [
         {
           "name": "Center for Astrophysics | Harvard & Smithsonian",
-          "papers": 2202
-        },
-        {
-          "name": "Max Planck Society for the Advancement of Science, Germany",
-          "papers": 1156
+          "papers": 2222
         },
         {
           "name": "NASA Goddard Space Flight Center",
-          "papers": 844
+          "papers": 850
+        },
+        {
+          "name": "Pennsylvania State University-Main Campus",
+          "papers": 807
         }
       ]
     }
@@ -333,14 +333,14 @@
       "bins": [
         740.319,
         871.286,
-        928.965,
-        976.269,
-        880.327,
-        866.335,
-        804.938,
-        796.752,
-        746.194,
-        667.615
+        929.065,
+        976.169,
+        880.43,
+        866.374,
+        804.796,
+        796.8,
+        746.175,
+        667.586
       ],
       "top1": 46.624
     },
@@ -361,16 +361,16 @@
     },
     "lifetime": {
       "bins": [
-        730.515,
-        812.201,
-        925.33,
-        979.191,
-        994.522,
-        1022.097,
-        1019.142,
-        937.798,
-        945.947,
-        892.258
+        730.884,
+        812.198,
+        926.32,
+        978.17,
+        995.236,
+        1020.871,
+        1020.116,
+        936.859,
+        946.398,
+        891.949
       ],
       "top1": 68.873
     }
@@ -378,8 +378,8 @@
   "full": {
     "papers": 8279,
     "outputBasis": "measured",
-    "citations": 137179,
-    "top10": 543.476,
+    "citations": 137182,
+    "top10": 543.453,
     "top10ShareOfDivision": 0.10935,
     "top1": 33.708,
     "top1ShareOfDivision": 0.06782,
@@ -452,9 +452,9 @@
   "lifetime": {
     "papers": 9259,
     "outputBasis": "measured",
-    "citations": 409090,
-    "top10": 739.505,
-    "top10ShareOfDivision": 0.11585,
+    "citations": 409157,
+    "top10": 739.238,
+    "top10ShareOfDivision": 0.11581,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -465,7 +465,7 @@
       "date": "2000-01-00"
     },
     "spread": {
-      "mean": 44.183,
+      "mean": 44.19,
       "median": 22,
       "uncited": 416,
       "i10": 6791,
@@ -593,7 +593,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 1571
+      "citations": 1573
     },
     {
       "bibcode": "2004ApJ...600L..93G",
@@ -602,7 +602,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 1478
+      "citations": 1479
     },
     {
       "bibcode": "2006ApJ...640..691V",
@@ -728,7 +728,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 634
+      "citations": 636
     }
   ],
   "papersFile": {

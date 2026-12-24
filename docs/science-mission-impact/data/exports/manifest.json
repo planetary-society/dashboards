@@ -1,7 +1,7 @@
 {
   "name": "Science Mission Impact: NASA Mission Costs, Publications and Citations",
-  "asOf": "2026-12-17",
-  "version": "2026-12-17-a20f2de99193",
+  "asOf": "2026-12-23",
+  "version": "2026-12-23-62ac361c34f5",
   "creators": [
     "A. H. D. Koeppel",
     "C. Dreier"
@@ -17,7 +17,7 @@
     "citationPolicy": "refereed_articles_v1",
     "filterFingerprint": "c66028f709ff35a38f584c5b78ae8568d5bc8fdb071ad4df4871c5831eedbf63",
     "missionMetadata": "The Planetary Society NASA science mission database",
-    "codeRevision": "9b71fc404bcfce6528d8e8ba78f0ab8b3d0cb5bf",
+    "codeRevision": "42eaadccaff3af6562f07800350a286e2bfe6188",
     "codeRevisionDirty": true,
     "dashboardCode": "https://github.com/planetary-society/dashboards/tree/main/science-mission-impact"
   },
@@ -27,8 +27,8 @@
       "kind": "missions",
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/science-mission-impact-missions.csv",
       "format": "text/csv",
-      "bytes": 33760,
-      "sha256": "471808861175a8ecaace6d6bafb545d9e7012a67f7dd7e5002454a331b6b7446",
+      "bytes": 33632,
+      "sha256": "f6d54b722c3c31b2ff9b317785fd030721585063e68c74d50c401ecebf6a3fec",
       "rows": 143,
       "page": "https://dashboards.planetary.org/science-mission-impact/download/"
     },
@@ -38,8 +38,8 @@
       "archive": "science-mission-impact-publications.csv",
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/science-mission-impact-publications.zip",
       "format": "application/zip",
-      "bytes": 12913649,
-      "sha256": "f0895fe90475eb9bf7ebc0ed6f7778d376a76ba18c3e829cf4981d0074cc5eda",
+      "bytes": 12913334,
+      "sha256": "d5d9aff8914f2031f964fc2bbdb34e3b8223b4d176c34ad12c7c971a685e0e7d",
       "rows": 181618,
       "page": "https://dashboards.planetary.org/science-mission-impact/download/"
     },
@@ -59,27 +59,11 @@
       "division": "astrophysics",
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/astrophysics-missions.csv",
       "format": "text/csv",
-      "bytes": 6124,
-      "sha256": "8669cfafb347672eeb503b6ed9a9170b7ae9115bbb6d6ed2ee62ff51700bb707",
+      "bytes": 5996,
+      "sha256": "9ac5c60cce1226717b13544150b125d3d7b569dbb0407a91a9acbccf77bfc242",
       "rows": 25,
       "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/lifetime/"
-    },
-    {
-      "filename": "halosat-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "halosat",
-      "missionKey": "HaloSat",
-      "name": "HaloSat",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/halosat-publications.csv",
-      "format": "text/csv",
-      "bytes": 3226,
-      "sha256": "fc4f6a0aca5635c1c1e05693406bede0a6f069881c2a3a2a2e267b4f46863a4e",
-      "rows": 15,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/halosat/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/halosat/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/halosat.json"
     },
     {
       "filename": "asteria-publications.csv",
@@ -114,166 +98,6 @@
       "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/chips.json"
     },
     {
-      "filename": "swas-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "swas",
-      "missionKey": "SWAS",
-      "name": "SWAS",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/swas-publications.csv",
-      "format": "text/csv",
-      "bytes": 16276,
-      "sha256": "7d3e7e682720cc3733f3a3b6b8deb82b09ce6c5fda72d19234408d521fca8dd3",
-      "rows": 75,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/swas/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/swas/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/swas.json"
-    },
-    {
-      "filename": "wire-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "wire",
-      "missionKey": "WIRE",
-      "name": "WIRE",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/wire-publications.csv",
-      "format": "text/csv",
-      "bytes": 5607,
-      "sha256": "92eee596221d3593d7bef33e04ee8f66ea61c3cc17602403f79e82f8845fd410",
-      "rows": 25,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wire/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wire/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/wire.json"
-    },
-    {
-      "filename": "hete_2-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "hete_2",
-      "missionKey": "HETE 2",
-      "name": "HETE 2",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/hete_2-publications.csv",
-      "format": "text/csv",
-      "bytes": 26565,
-      "sha256": "538f9882d1391c280646b82f8c9ddf8a242ccd034715d9a4992f0e6d823e9f91",
-      "rows": 127,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/hete_2/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/hete_2/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/hete_2.json"
-    },
-    {
-      "filename": "nustar-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "nustar",
-      "missionKey": "NuSTAR",
-      "name": "NuSTAR",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/nustar-publications.csv",
-      "format": "text/csv",
-      "bytes": 451145,
-      "sha256": "a5e81fe44b81ef2a79112e8beed581f5e25885643f06608389ad11e8f76795d0",
-      "rows": 1963,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/nustar/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/nustar/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/nustar.json"
-    },
-    {
-      "filename": "galex-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "galex",
-      "missionKey": "GALEX",
-      "name": "GALEX",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/galex-publications.csv",
-      "format": "text/csv",
-      "bytes": 364596,
-      "sha256": "056f720dd77640adb69e139bf2e7156484975670df8231a09dbb0b93632e6b6f",
-      "rows": 1596,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/galex/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/galex/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/galex.json"
-    },
-    {
-      "filename": "wmap-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "wmap",
-      "missionKey": "WMAP",
-      "name": "WMAP",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/wmap-publications.csv",
-      "format": "text/csv",
-      "bytes": 727894,
-      "sha256": "e7730f5a12ee135d39ad87eb36d29dac0de4104276baf5ada23eb386632f8f43",
-      "rows": 3298,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wmap/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wmap/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/wmap.json"
-    },
-    {
-      "filename": "swift-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "swift",
-      "missionKey": "Swift",
-      "name": "Swift",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/swift-publications.csv",
-      "format": "text/csv",
-      "bytes": 1265762,
-      "sha256": "8b40043e21f26e485df96dd2db0eb69d7d23bf16a9b78fa86a1eda7b31bb6f76",
-      "rows": 5574,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/swift/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/swift/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/swift.json"
-    },
-    {
-      "filename": "tess-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "tess",
-      "missionKey": "TESS",
-      "name": "TESS",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/tess-publications.csv",
-      "format": "text/csv",
-      "bytes": 852653,
-      "sha256": "882a80b23ccaeec74d33ebbc272855abd71f2467f5c1a6f49a4e704189dad5bf",
-      "rows": 3683,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/tess/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/tess/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/tess.json"
-    },
-    {
-      "filename": "fuse-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "fuse",
-      "missionKey": "FUSE",
-      "name": "FUSE",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/fuse-publications.csv",
-      "format": "text/csv",
-      "bytes": 179343,
-      "sha256": "b4922e0006ab3d4fe88794ed944c57da41f9c44a4031f88bc522a03f82854f39",
-      "rows": 799,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/fuse/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/fuse/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/fuse.json"
-    },
-    {
-      "filename": "wise-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "wise",
-      "missionKey": "WISE",
-      "name": "WISE",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/wise-publications.csv",
-      "format": "text/csv",
-      "bytes": 604500,
-      "sha256": "6eb6a6a099cd8085977646f0c00066b76da2d5aac41b9d0c02ac21b8a26cbb0d",
-      "rows": 2640,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wise/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wise/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/wise.json"
-    },
-    {
       "filename": "cobe-publications.csv",
       "kind": "publications",
       "division": "astrophysics",
@@ -283,27 +107,43 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/cobe-publications.csv",
       "format": "text/csv",
       "bytes": 303330,
-      "sha256": "e331080f8fec0ec68d73e4f14e4ccd39f1163449314db14ee9285f4ed951730d",
+      "sha256": "6dfd6bb999f021cf186d94f8c2632c27d05d900c05868b7be71296a728a96116",
       "rows": 1419,
       "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/cobe/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/cobe/lifetime/",
       "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/cobe.json"
     },
     {
-      "filename": "rxte-publications.csv",
+      "filename": "chandra-publications.csv",
       "kind": "publications",
       "division": "astrophysics",
-      "mission": "rxte",
-      "missionKey": "RXTE",
-      "name": "RXTE",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/rxte-publications.csv",
+      "mission": "chandra",
+      "missionKey": "Chandra",
+      "name": "Chandra",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/chandra-publications.csv",
       "format": "text/csv",
-      "bytes": 568243,
-      "sha256": "2114f8896c7aff7bfbe377619d4342ef2b1e6ff8e2f2396637d6a57cfad38d40",
-      "rows": 2576,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/rxte/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/rxte/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/rxte.json"
+      "bytes": 2072034,
+      "sha256": "e515d4ba96ffdfcc894d687301c924e94c44a123b833031dadd8ee81559ec551",
+      "rows": 9259,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/chandra/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/chandra/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/chandra.json"
+    },
+    {
+      "filename": "cgro-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "cgro",
+      "missionKey": "CGRO",
+      "name": "Compton",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/cgro-publications.csv",
+      "format": "text/csv",
+      "bytes": 574015,
+      "sha256": "3f7757cc1bfde1fe840b0ab67f1e1a36149ba1dd5cdf0be2b4bf294cd369b1a8",
+      "rows": 2766,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/cgro/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/cgro/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/cgro.json"
     },
     {
       "filename": "euve-publications.csv",
@@ -322,36 +162,20 @@
       "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/euve.json"
     },
     {
-      "filename": "iras-publications.csv",
+      "filename": "fuse-publications.csv",
       "kind": "publications",
       "division": "astrophysics",
-      "mission": "iras",
-      "missionKey": "IRAS",
-      "name": "IRAS",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/iras-publications.csv",
+      "mission": "fuse",
+      "missionKey": "FUSE",
+      "name": "FUSE",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/fuse-publications.csv",
       "format": "text/csv",
-      "bytes": 79291,
-      "sha256": "148762c2af4adb3b495d5d0e1c2281ae4d8564c73a5deddb006326571728e28e",
-      "rows": 372,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/iras/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/iras/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/iras.json"
-    },
-    {
-      "filename": "kepler-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "kepler",
-      "missionKey": "Kepler",
-      "name": "Kepler",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/kepler-publications.csv",
-      "format": "text/csv",
-      "bytes": 1050685,
-      "sha256": "deca1a990582e61776001c41aacb032fa4efcc0a14e0ca05c9e0192d64e3e2f4",
-      "rows": 4613,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/kepler/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/kepler/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/kepler.json"
+      "bytes": 179343,
+      "sha256": "dadfa25af9cf41d174d8cf706a87f69fb38b8d8f84c154689835d2430fbb3239",
+      "rows": 799,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/fuse/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/fuse/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/fuse.json"
     },
     {
       "filename": "fermi-publications.csv",
@@ -363,11 +187,27 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/fermi-publications.csv",
       "format": "text/csv",
       "bytes": 1511520,
-      "sha256": "6749086a667349d46315f5e1b0203cfbcf91d8fe07aedda6b1f82c2227151dc8",
+      "sha256": "188015818ccaad8affcd98f1c0444357c07e26cfcc7da6c1fc65a0211bf2613d",
       "rows": 6701,
       "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/fermi/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/fermi/lifetime/",
       "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/fermi.json"
+    },
+    {
+      "filename": "galex-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "galex",
+      "missionKey": "GALEX",
+      "name": "GALEX",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/galex-publications.csv",
+      "format": "text/csv",
+      "bytes": 364597,
+      "sha256": "a87c4d98138dc0e75fbded42c5dd8ce7cc2e1d1bf367250346da8d6f38eb964e",
+      "rows": 1596,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/galex/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/galex/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/galex.json"
     },
     {
       "filename": "gp_b-publications.csv",
@@ -386,52 +226,36 @@
       "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/gp_b.json"
     },
     {
-      "filename": "cgro-publications.csv",
+      "filename": "hete_2-publications.csv",
       "kind": "publications",
       "division": "astrophysics",
-      "mission": "cgro",
-      "missionKey": "CGRO",
-      "name": "Compton",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/cgro-publications.csv",
+      "mission": "hete_2",
+      "missionKey": "HETE 2",
+      "name": "HETE 2",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/hete_2-publications.csv",
       "format": "text/csv",
-      "bytes": 574015,
-      "sha256": "f60644ce426a6c3a807886c8de533dfb8875355defb3435f9861f1b8b9369d01",
-      "rows": 2766,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/cgro/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/cgro/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/cgro.json"
+      "bytes": 26565,
+      "sha256": "538f9882d1391c280646b82f8c9ddf8a242ccd034715d9a4992f0e6d823e9f91",
+      "rows": 127,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/hete_2/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/hete_2/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/hete_2.json"
     },
     {
-      "filename": "sirtf-publications.csv",
+      "filename": "halosat-publications.csv",
       "kind": "publications",
       "division": "astrophysics",
-      "mission": "sirtf",
-      "missionKey": "SIRTF",
-      "name": "Spitzer",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/sirtf-publications.csv",
+      "mission": "halosat",
+      "missionKey": "HaloSat",
+      "name": "HaloSat",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/halosat-publications.csv",
       "format": "text/csv",
-      "bytes": 1479262,
-      "sha256": "fdb82353fe77c0ad908437e1afda4d2a44a6a4fb24fe65df20eac5e484887613",
-      "rows": 6442,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/sirtf/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/sirtf/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/sirtf.json"
-    },
-    {
-      "filename": "chandra-publications.csv",
-      "kind": "publications",
-      "division": "astrophysics",
-      "mission": "chandra",
-      "missionKey": "Chandra",
-      "name": "Chandra",
-      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/chandra-publications.csv",
-      "format": "text/csv",
-      "bytes": 2072034,
-      "sha256": "dd816f2ded9d2009e02189b001391c29ef8413f68a70ca8efc9c687f850f8a0e",
-      "rows": 9259,
-      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/chandra/",
-      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/chandra/lifetime/",
-      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/chandra.json"
+      "bytes": 3226,
+      "sha256": "fc4f6a0aca5635c1c1e05693406bede0a6f069881c2a3a2a2e267b4f46863a4e",
+      "rows": 15,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/halosat/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/halosat/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/halosat.json"
     },
     {
       "filename": "hst-publications.csv",
@@ -442,12 +266,188 @@
       "name": "Hubble",
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/hst-publications.csv",
       "format": "text/csv",
-      "bytes": 4309981,
-      "sha256": "7034be5ccbdcca649a0da933abb52de310c696ff1c9a309db9196e1aa3c2202f",
+      "bytes": 4309984,
+      "sha256": "f62198e24386a8d023c8729ea87711205c36bec313b75691bb8a956b6f29174c",
       "rows": 18989,
       "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/hst/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/hst/lifetime/",
       "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/hst.json"
+    },
+    {
+      "filename": "iras-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "iras",
+      "missionKey": "IRAS",
+      "name": "IRAS",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/iras-publications.csv",
+      "format": "text/csv",
+      "bytes": 79291,
+      "sha256": "a6c1a3f6c8afff20a821b65832c9e59cfa97ca78b0de593bd4ab5d5781946b4e",
+      "rows": 372,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/iras/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/iras/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/iras.json"
+    },
+    {
+      "filename": "kepler-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "kepler",
+      "missionKey": "Kepler",
+      "name": "Kepler",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/kepler-publications.csv",
+      "format": "text/csv",
+      "bytes": 1050686,
+      "sha256": "411439fe007c892659aecd52acb7f5410db1f09a095ce9297937fedebb35ba81",
+      "rows": 4613,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/kepler/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/kepler/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/kepler.json"
+    },
+    {
+      "filename": "nustar-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "nustar",
+      "missionKey": "NuSTAR",
+      "name": "NuSTAR",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/nustar-publications.csv",
+      "format": "text/csv",
+      "bytes": 451146,
+      "sha256": "5baf6fdae7f7f7372f74fc87e480d7dba18b6094b0e21042915e6a5ba8ef4ca2",
+      "rows": 1963,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/nustar/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/nustar/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/nustar.json"
+    },
+    {
+      "filename": "rxte-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "rxte",
+      "missionKey": "RXTE",
+      "name": "RXTE",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/rxte-publications.csv",
+      "format": "text/csv",
+      "bytes": 568243,
+      "sha256": "6ffc06f7bdfd13550e9057279145c91844493186f0d2925bfad34af0ad0cc3bc",
+      "rows": 2576,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/rxte/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/rxte/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/rxte.json"
+    },
+    {
+      "filename": "swas-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "swas",
+      "missionKey": "SWAS",
+      "name": "SWAS",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/swas-publications.csv",
+      "format": "text/csv",
+      "bytes": 16276,
+      "sha256": "7d3e7e682720cc3733f3a3b6b8deb82b09ce6c5fda72d19234408d521fca8dd3",
+      "rows": 75,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/swas/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/swas/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/swas.json"
+    },
+    {
+      "filename": "sirtf-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "sirtf",
+      "missionKey": "SIRTF",
+      "name": "Spitzer",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/sirtf-publications.csv",
+      "format": "text/csv",
+      "bytes": 1479266,
+      "sha256": "0198238c7eccdc25bf9977f48a9b679066485b67aee3142529d33399cc66a7da",
+      "rows": 6442,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/sirtf/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/sirtf/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/sirtf.json"
+    },
+    {
+      "filename": "swift-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "swift",
+      "missionKey": "Swift",
+      "name": "Swift",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/swift-publications.csv",
+      "format": "text/csv",
+      "bytes": 1265762,
+      "sha256": "2c383a05d03a5444c1d13847a4532aa19f93a69b0787d821f4ab9e0f42b14bd2",
+      "rows": 5574,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/swift/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/swift/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/swift.json"
+    },
+    {
+      "filename": "tess-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "tess",
+      "missionKey": "TESS",
+      "name": "TESS",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/tess-publications.csv",
+      "format": "text/csv",
+      "bytes": 852653,
+      "sha256": "5f24c9b4d4204885abdf12c58fe8f888d3f48dc94d5e870ebb5313a3e2e02aa2",
+      "rows": 3683,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/tess/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/tess/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/tess.json"
+    },
+    {
+      "filename": "wire-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "wire",
+      "missionKey": "WIRE",
+      "name": "WIRE",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/wire-publications.csv",
+      "format": "text/csv",
+      "bytes": 5607,
+      "sha256": "92eee596221d3593d7bef33e04ee8f66ea61c3cc17602403f79e82f8845fd410",
+      "rows": 25,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wire/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wire/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/wire.json"
+    },
+    {
+      "filename": "wise-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "wise",
+      "missionKey": "WISE",
+      "name": "WISE",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/wise-publications.csv",
+      "format": "text/csv",
+      "bytes": 604503,
+      "sha256": "eea264994db3d694ee866291272617aa95e31408fe22d785f46dadff85f68f10",
+      "rows": 2640,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wise/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wise/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/wise.json"
+    },
+    {
+      "filename": "wmap-publications.csv",
+      "kind": "publications",
+      "division": "astrophysics",
+      "mission": "wmap",
+      "missionKey": "WMAP",
+      "name": "WMAP",
+      "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/wmap-publications.csv",
+      "format": "text/csv",
+      "bytes": 727894,
+      "sha256": "79956b1702e926b72aaa1c0ca9e7ab40194c5f47ce7e4f833a64f85cdf92709b",
+      "rows": 3298,
+      "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wmap/",
+      "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/wmap/lifetime/",
+      "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/wmap.json"
     },
     {
       "filename": "blackcat-publications.csv",
@@ -459,7 +459,7 @@
       "inclusion": {
         "date": "2032-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/blackcat-publications.csv",
       "format": "text/csv",
@@ -480,7 +480,7 @@
       "inclusion": {
         "date": "2029-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/burstcube-publications.csv",
       "format": "text/csv",
@@ -501,7 +501,7 @@
       "inclusion": {
         "date": "2027-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/cute-publications.csv",
       "format": "text/csv",
@@ -522,12 +522,12 @@
       "inclusion": {
         "date": "2029-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/ixpe-publications.csv",
       "format": "text/csv",
-      "bytes": 86702,
-      "sha256": "65973c7c3eaa71f0ea37e62892cbc8eb32bfb8acce03664dfc2220290363fbb6",
+      "bytes": 86704,
+      "sha256": "17ad481acf95da575bd6538eb293ec2d1228468699e6407d6346d8e9f81fa002",
       "rows": 379,
       "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/ixpe/lifetime/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/ixpe/lifetime/",
@@ -543,13 +543,13 @@
       "inclusion": {
         "date": "2032-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/jwst-publications.csv",
       "format": "text/csv",
-      "bytes": 1269170,
-      "sha256": "a3707d822e7affe19104692695901ca26cf42483e959babe943e036a5df064b0",
-      "rows": 5303,
+      "bytes": 1268896,
+      "sha256": "50101f961495b747ef0d43ef17212fc63c129e2249a6602e0d757a24ff103a8e",
+      "rows": 5302,
       "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/jwst/lifetime/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/jwst/lifetime/",
       "json": "https://dashboards.planetary.org/science-mission-impact/data/papers/jwst.json"
@@ -564,12 +564,12 @@
       "inclusion": {
         "date": "2032-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/spherex-publications.csv",
       "format": "text/csv",
       "bytes": 16249,
-      "sha256": "031a5c6a66c825a469ba0f850e47933a5b09d6d7fd2e0632bd6b84943e42781e",
+      "sha256": "b9664d774faa99eb1a063f238f86589a87d9a993699520b2ca78672ab83d9079",
       "rows": 69,
       "page": "https://dashboards.planetary.org/science-mission-impact/astrophysics/spherex/lifetime/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/astrophysics/spherex/lifetime/",
@@ -629,7 +629,7 @@
       "inclusion": {
         "date": "2028-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/biosentinel-publications.csv",
       "format": "text/csv",
@@ -1238,7 +1238,7 @@
       "inclusion": {
         "date": "2028-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/grace_fo-publications.csv",
       "format": "text/csv",
@@ -1259,7 +1259,7 @@
       "inclusion": {
         "date": "2031-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/landsat_9-publications.csv",
       "format": "text/csv",
@@ -1280,7 +1280,7 @@
       "inclusion": {
         "date": "2033-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/nisar-publications.csv",
       "format": "text/csv",
@@ -1301,7 +1301,7 @@
       "inclusion": {
         "date": "2032-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/pace-publications.csv",
       "format": "text/csv",
@@ -1322,7 +1322,7 @@
       "inclusion": {
         "date": "2030-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/prefire-publications.csv",
       "format": "text/csv",
@@ -1343,7 +1343,7 @@
       "inclusion": {
         "date": "2031-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/swot-publications.csv",
       "format": "text/csv",
@@ -1364,7 +1364,7 @@
       "inclusion": {
         "date": "2029-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/tropics-publications.csv",
       "format": "text/csv",
@@ -1813,7 +1813,7 @@
       "inclusion": {
         "date": "2030-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/3ucubed-publications.csv",
       "format": "text/csv",
@@ -1834,7 +1834,7 @@
       "inclusion": {
         "date": "2028-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/cirbe-publications.csv",
       "format": "text/csv",
@@ -1855,7 +1855,7 @@
       "inclusion": {
         "date": "2031-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/ezie-publications.csv",
       "format": "text/csv",
@@ -1876,7 +1876,7 @@
       "inclusion": {
         "date": "2033-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/glide-publications.csv",
       "format": "text/csv",
@@ -1897,7 +1897,7 @@
       "inclusion": {
         "date": "2033-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/imap-publications.csv",
       "format": "text/csv",
@@ -1918,7 +1918,7 @@
       "inclusion": {
         "date": "2029-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/llited-publications.csv",
       "format": "text/csv",
@@ -1939,7 +1939,7 @@
       "inclusion": {
         "date": "2030-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/psp-publications.csv",
       "format": "text/csv",
@@ -1960,7 +1960,7 @@
       "inclusion": {
         "date": "2032-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/punch-publications.csv",
       "format": "text/csv",
@@ -1981,7 +1981,7 @@
       "inclusion": {
         "date": null,
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/solar_1_swfo_l1-publications.csv",
       "format": "text/csv",
@@ -2002,7 +2002,7 @@
       "inclusion": {
         "date": "2028-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/sport-publications.csv",
       "format": "text/csv",
@@ -2023,7 +2023,7 @@
       "inclusion": {
         "date": "2031-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/tracers-publications.csv",
       "format": "text/csv",
@@ -2041,7 +2041,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/planetary-missions.csv",
       "format": "text/csv",
       "bytes": 8454,
-      "sha256": "71e47573c98618635fc82476ae4a38d06144c06378c1b8d0f64018573ce026a5",
+      "sha256": "9cdc8d4284bb0206c968260c0e627165d6eebf6db916fc76e96a133e011d2cdd",
       "rows": 37,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/lifetime/"
@@ -2136,7 +2136,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/stardust-publications.csv",
       "format": "text/csv",
       "bytes": 96967,
-      "sha256": "24a10d7da444e965a1f6e3885b578408f04549fba39fd448000ca0604f8db4a8",
+      "sha256": "e9580858e6074db8d1ff305c8bfa8318c4b19e718b985e7fbb31d9e313ec8bb5",
       "rows": 407,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/stardust/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/stardust/lifetime/",
@@ -2184,7 +2184,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/genesis-publications.csv",
       "format": "text/csv",
       "bytes": 16139,
-      "sha256": "1fbaa5d48001e8f4a256eda8b4d3980dfe521bd1cbc5fefceadd85bbecf5c36e",
+      "sha256": "d38615e5e185cadac854d8d2967b2980b831489943f1905388fc7b36cf2b3bc6",
       "rows": 69,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/genesis/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/genesis/lifetime/",
@@ -2216,7 +2216,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/ody-publications.csv",
       "format": "text/csv",
       "bytes": 145942,
-      "sha256": "656c87252ee018aa64dfb48efa8106b2c8576c19fc074dda19788d2bfeb35a73",
+      "sha256": "9bd74fa174f873410c10e129bfbeea8e609f109fad13c460d13ace4e69720116",
       "rows": 614,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/ody/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/ody/lifetime/",
@@ -2232,7 +2232,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/deep_impact_epoxi-publications.csv",
       "format": "text/csv",
       "bytes": 61385,
-      "sha256": "cb0be3c85bf685008fcbe1f05382a0ef394b3ec1fed7cf858bc53eef60046fe0",
+      "sha256": "c8bbbae6fcac0818d5e319928c8c61f9ee47482ce825153b66dbb2b98f62e722",
       "rows": 271,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/deep_impact_epoxi/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/deep_impact_epoxi/lifetime/",
@@ -2248,7 +2248,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/mars_pathfinder-publications.csv",
       "format": "text/csv",
       "bytes": 34598,
-      "sha256": "af547de6f764689e77ebd7960a59dda4c56c81058c50b51c27f6a0f747d8c9f8",
+      "sha256": "834daff5c96cb8c91289ca7bdb2bc6c3060fe743b481448e47c58d234bc8b645",
       "rows": 152,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/mars_pathfinder/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/mars_pathfinder/lifetime/",
@@ -2328,7 +2328,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/dawn-publications.csv",
       "format": "text/csv",
       "bytes": 95584,
-      "sha256": "68c6f7c8ba233e46a60c39a58dbb0aea5be0539c9d85c32e409660ca72713202",
+      "sha256": "1ebf6256383909f876fde30229e24eead75c8c53f91dff870cd8d24a37047b7f",
       "rows": 425,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/dawn/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/dawn/lifetime/",
@@ -2360,7 +2360,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/maven-publications.csv",
       "format": "text/csv",
       "bytes": 224384,
-      "sha256": "0e93d56f6ebbf0f376882fbb0653bbc97fdb4302b144411ef13ac9ec3ad51575",
+      "sha256": "65d631398dd91f04fa4d0c4d96b107c920cc3e5b6e3c9e62c16084aa1f941516",
       "rows": 973,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/maven/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/maven/lifetime/",
@@ -2392,7 +2392,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/new_horizons-publications.csv",
       "format": "text/csv",
       "bytes": 97719,
-      "sha256": "136d1045a1f429c383ff82c02c3be8e7542edf3f2861373c3f255a225021737b",
+      "sha256": "272078e0f68e1ba355719dacad5698e8d6988b055b013adf2d74468012fd6309",
       "rows": 441,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/new_horizons/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/new_horizons/lifetime/",
@@ -2408,7 +2408,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/mro-publications.csv",
       "format": "text/csv",
       "bytes": 310777,
-      "sha256": "cc313c4ce76472880d89f3ba1acb18fc5d68c3247321de0d2a782ff5fdd6ba0f",
+      "sha256": "27b2f569c1498e2981b1941add48d0125b47605c5c4d321e9caddd9abe56ac80",
       "rows": 1293,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/mro/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/mro/lifetime/",
@@ -2440,7 +2440,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/magellan-publications.csv",
       "format": "text/csv",
       "bytes": 81610,
-      "sha256": "52e7efd450190ee64899b0f51d75a92ec3985eefca648db9e60ad90a7828b4dc",
+      "sha256": "a2f461d61b5d325c45b0d030414adb6b315dbd5c6b6aeba18d2df7be9e2bcd42",
       "rows": 380,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/magellan/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/magellan/lifetime/",
@@ -2456,7 +2456,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/juno-publications.csv",
       "format": "text/csv",
       "bytes": 189290,
-      "sha256": "08f318b2264485a7c8bfe9f9546d8867ff0ee03d340df22176d8149502b3352f",
+      "sha256": "a141c31d8c21b7e6b6b72bb0a17a8ed967acafca6c904bf8f85c0c7a2b32980b",
       "rows": 850,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/juno/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/juno/lifetime/",
@@ -2504,7 +2504,7 @@
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/galileo-publications.csv",
       "format": "text/csv",
       "bytes": 337930,
-      "sha256": "7625468656948a5bd7088abbfac7434e5c9378b3de5c2601f79298ce644fdb6e",
+      "sha256": "aa920378324079f2a6bd698e6eac67027f979674a12cbeac8cbe6764249910b5",
       "rows": 1557,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/galileo/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/galileo/lifetime/",
@@ -2519,8 +2519,8 @@
       "name": "Cassini",
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/cassini-publications.csv",
       "format": "text/csv",
-      "bytes": 766331,
-      "sha256": "85bfa9ad2d4865d8a6b3dd8c168344dcc60b0b800af0afbcc6cc1f86e301f3b4",
+      "bytes": 766333,
+      "sha256": "fae43f653181120acf1b511568fa21919327a6cb71f78d0f7aa04cbc3e55ca79",
       "rows": 3418,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/cassini/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/cassini/lifetime/",
@@ -2536,7 +2536,7 @@
       "inclusion": {
         "date": "2027-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/dart-publications.csv",
       "format": "text/csv",
@@ -2557,7 +2557,7 @@
       "inclusion": {
         "date": "2029-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/im_1_odysseus-publications.csv",
       "format": "text/csv",
@@ -2578,7 +2578,7 @@
       "inclusion": {
         "date": "2030-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/im_2_athena-publications.csv",
       "format": "text/csv",
@@ -2599,12 +2599,12 @@
       "inclusion": {
         "date": "2038-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/lucy-publications.csv",
       "format": "text/csv",
       "bytes": 10946,
-      "sha256": "76b5679a551d64d79d10fd7d9dfa80e5b2aecda8893deea94ef849325bab745d",
+      "sha256": "e6529da52c54fd69327833e5ef97f41e5c23f7733a22989a73d6eb11ad7e36e9",
       "rows": 50,
       "page": "https://dashboards.planetary.org/science-mission-impact/planetary/lucy/lifetime/",
       "lifetimePage": "https://dashboards.planetary.org/science-mission-impact/planetary/lucy/lifetime/",
@@ -2620,7 +2620,7 @@
       "inclusion": {
         "date": "2028-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/lunah_map-publications.csv",
       "format": "text/csv",
@@ -2641,7 +2641,7 @@
       "inclusion": {
         "date": "2028-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/lunar_flashlight-publications.csv",
       "format": "text/csv",
@@ -2662,7 +2662,7 @@
       "inclusion": {
         "date": "2030-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/m1-publications.csv",
       "format": "text/csv",
@@ -2683,7 +2683,7 @@
       "inclusion": {
         "date": "2028-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/mars_2020-publications.csv",
       "format": "text/csv",
@@ -2704,7 +2704,7 @@
       "inclusion": {
         "date": "2028-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/osiris_rex-publications.csv",
       "format": "text/csv",
@@ -2725,7 +2725,7 @@
       "inclusion": {
         "date": "2029-10-01",
         "basis": "window",
-        "asOf": "2026-12-17"
+        "asOf": "2026-12-23"
       },
       "url": "https://dashboards.planetary.org/science-mission-impact/data/exports/peregrine-publications.csv",
       "format": "text/csv",

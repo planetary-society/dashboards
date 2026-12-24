@@ -13,10 +13,10 @@ pending evidence. The facility sources include [© OpenStreetMap contributors](h
 
 1. Run `just smi-check` then `just smi-data`. Review **Unmatched U.S. affiliations**
    in [the refresh report](../../../science-mission-impact/src/lib/data/generated/refresh-report.md).
-   Compare ADS IDs with the previous revision. Prioritize new IDs, changed identities,
+   Compare ADS and registry-only IDs with the previous revision. Prioritize new IDs, changed identities,
    and large paper counts. Counts overlap across IDs. A repeat entry can remain
    unmatched until there is better evidence.
-2. Check the original ADS affiliation against the institution's campus or facility
+2. Check the specific organization against the institution's campus or facility
    information. A reporting parent, inherited city, ZIP code, headquarters or
    name similarity alone cannot locate a branch. A scientific collaboration or
    a system with several campuses can span districts.
@@ -28,14 +28,17 @@ pending evidence. The facility sources include [© OpenStreetMap contributors](h
    city, state, latitude, longitude and evidence URL to `facilities.csv`.
    Use an institutional point and keep private addresses out of all files.
    Never refresh the list wholesale from a spending cache.
-4. Update `ads-crosswalk.csv` using the original `aff_id`. Copy the directory's
-   exact name, reporting parent (`institution_id`), country and city. Choose
+4. Update `ads-crosswalk.csv` using the organization's directory key
+   (`A12345` or `ror:<suffix>`). Copy its exact name, reporting parent
+   (`institution_id`) and country. Schema 9 omits ADS cities. Keep the city
+   as a hint for ADS rows. For registry-only keys use the country and city
+   from the pinned ROR release. A city change reopens those keys. Choose
    `ipeds` with the campus UNITID or `facility` with the facility key.
    Use `unresolved` for reviewed ambiguities and `excluded` for ineligible
    locations, with an empty site and a reason. Identity changes reopen review.
    A missing or ambiguous match contributes no U.S. point.
 5. For a paper-specific error, use `affiliation-corrections.csv` keyed by
-   bibcode and original ADS ID. Use `exclude` to reject that affiliation.
+   bibcode and organization key. Use `exclude` to reject that affiliation.
    Use `withhold` when the site is supported but naming the local authors
    would be unreliable. Record the evidence and leave other affiliations intact.
 6. Rebuild district points with `just km-locate` only if the site inventory,
@@ -69,10 +72,22 @@ pending evidence. The facility sources include [© OpenStreetMap contributors](h
   `just km-data`. No repackaging is needed, because the placement archive
   names sites and not districts. The simplified web outlines are for display.
 - Each citations prefix supplies `institutions/<sha256>.csv`, pinned by the
-  mission and institutions companion. The importer matches raw ADS IDs and
-  verifies the reported parents. It reads no private citations files. The
-  international overview still uses approximate ROR locations. Only fixed
-  lifetime papers enter district counts. Preview missions remain separate.
+  mission and institutions companion. Match every schema 9 `affiliations`
+  entry by `organization_id` and verify its reporting institution. This
+  includes OpenAlex matches with no raw ADS tokens. Only an eligible, non-null
+  byline position can supply a local name. A paper can still earn credit at a
+  verified site without named authors. Only fixed lifetime papers enter
+  district counts. Preview missions remain separate.
+- The world map can use an organization's own approximate city from
+  [ROR v2.15](https://zenodo.org/records/23500708), including U.S. organizations
+  awaiting site review. International departments without their own location
+  can use a reporting institution's city in the same country. Registry points
+  never appear on the U.S. grid or assign districts. To change releases, run
+  `uv run python scripts/knowledge-map/ror-locations.py /path/to/RELEASE-ror-data.zip`
+  on the public archive named by the companion. The script extracts single-city
+  locations and prints the count, archive SHA-256 and compressed table SHA-256.
+  Check the archive hash against the export and update both pins in
+  `manifest.json`. Packaging verifies both pins offline.
 - The packager writes `data/knowledge-map/paper-places.jsonl.gz` with a v3
   header and one row per distinct paper, including unmapped papers. A row
   lists site keys, never districts. Local authors retain zero-based byline

@@ -105,6 +105,9 @@ export function loadSourceCatalog(rawDir, config) {
 	identity(index, { kind: 'mission_index', citation_policy: 'refereed_articles_v1' }, indexPath);
 	if (!/^[a-f0-9]{64}$/.test(index.filter_fingerprint ?? '')) fail(`${indexPath}: invalid filter_fingerprint`);
 	const policy = { citation_policy: index.citation_policy, filter_fingerprint: index.filter_fingerprint };
+	const inputs = index.affiliation_inputs;
+	identity(inputs, { policy: 'institutional_identity_v1' }, indexPath);
+	if (!/^[a-f0-9]{64}$/.test(inputs.directory_sha256 ?? '')) fail(`${indexPath}: invalid directory_sha256`);
 	const byTitle = buildTitleIndex(index);
 	const missions = new Map();
 	const runs = config.divisions.map((division) => {
@@ -131,6 +134,8 @@ export function loadSourceCatalog(rawDir, config) {
 			identity(statsMission, { division: division.name }, `${label}/${shortTitle}`);
 			identity(indexEntry, { division: division.name }, `index/${shortTitle}`);
 			identity(corpus.provenance, { as_of_date: stats.run.as_of_date, ...policy }, `${ref.path} provenance`);
+			identity(corpus.provenance.affiliation_inputs, inputs, `${ref.path} affiliation_inputs`);
+			identity(corpus.institutions?.directory, { sha256: inputs.directory_sha256 }, `${ref.path} directory`);
 			for (const row of corpus.corpus?.top_cited ?? []) refereedCount(row, ref.path);
 			const indexed = indexEntry.files?.corpus;
 			if (!indexed || ['path', 'bytes', 'sha256'].some((key) => indexed[key] !== ref[key])) {
@@ -154,6 +159,7 @@ export function loadSourceCatalog(rawDir, config) {
 		assertSchemaVersion(`${id}/${kind}`, doc.schema_version, config.schemaVersions.mission);
 		identity(doc, { mission_id: id, kind: expected[0], scope: expected[1] }, `${id}/${kind}`);
 		identity(doc.provenance, policy, `${id}/${kind} provenance`);
+		identity(doc.provenance.affiliation_inputs, inputs, `${id}/${kind} affiliation_inputs`);
 		for (const key of citingMaps[kind] ?? []) {
 			if (!doc[key] || typeof doc[key] !== 'object' || Array.isArray(doc[key])) fail(`${id}/${kind}: missing or invalid ${key}`);
 		}

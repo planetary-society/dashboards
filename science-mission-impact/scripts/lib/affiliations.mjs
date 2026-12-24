@@ -44,7 +44,7 @@ function placeOf(id, institutions, label, placed) {
 	for (const k of ['latitude', 'longitude']) {
 		if (inst[k] != null && !Number.isFinite(inst[k])) throw new PackagingError(`${label}: institution ${id} has a non-numeric ${k}`);
 	}
-	const at = Object.fromEntries(Object.entries(MAPS).map(([key, { cell }]) => [key, onMap(key, inst) ? `${Math.floor(inst.longitude / cell)},${Math.floor(inst.latitude / cell)}` : null]));
+	const at = Object.fromEntries(Object.entries(MAPS).map(([key, { cell }]) => [key, !(inst.worldOnly && key === 'us') && onMap(key, inst) ? `${Math.floor(inst.longitude / cell)},${Math.floor(inst.latitude / cell)}` : null]));
 	placed.set(inst, (p = { inst, at }));
 	return p;
 }

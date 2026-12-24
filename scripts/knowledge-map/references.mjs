@@ -1,6 +1,7 @@
 /** Local reference tables. No live geocoder or external source checkout. */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NON_STATE_CODES, STATE_FIPS_MAP } from '../../docs/shared/js/constants.js';
@@ -31,16 +32,18 @@ function table(text, fields, key, label) {
     return result;
 }
 
-const identity = ['name', 'country', 'city'];
+// Schema 9 has no ADS city. A registry city is a geographic hint, not identity evidence.
+const identity = ['name', 'country'];
 /** One of the 50 states: DC and the territories elect no voting member. */
 const isState = abbr => Boolean(STATE_FIPS_MAP[abbr]) && !NON_STATE_CODES.includes(abbr);
-const adsPattern = /^A\d{5}$/;
+const organizationPattern = /^(?:A\d{5}|ror:0[a-z0-9]{6}\d{2})$/;
 
 export function parseDirectory(text) {
-    const directory = table(text, ['aff_id', 'institution_id', ...identity], r => r.aff_id, 'ADS directory');
+    const directory = table(text, ['aff_id', 'institution_id', 'ror', ...identity], r => r.aff_id, 'ADS directory');
     for (const [id, row] of directory) {
         const parent = row.institution_id;
-        if (!adsPattern.test(id) || (parent && directory.get(parent)?.institution_id !== parent)) {
+        if (!organizationPattern.test(id) || (id.startsWith('ror:') && row.ror !== 'https://ror.org/' + id.slice(4)) ||
+            (parent && directory.get(parent)?.institution_id !== parent)) {
             throw new Error(`Invalid ADS directory link ${id} → ${parent}`);
         }
     }
@@ -89,11 +92,11 @@ export function loadReferences(root = REFERENCES) {
         site('facility:' + id, r.name, r.state, r.longitude, r.latitude);
     }
     if (sites.size !== Object.keys(districts.sites).length) throw new Error('Orphaned sites in districts.json');
-    const decisions = table(read('ads-crosswalk.csv'), ['aff_id', ...identity, 'parent_id', 'decision', 'site', 'reason'],
+    const decisions = table(read('ads-crosswalk.csv'), ['aff_id', ...identity, 'city', 'parent_id', 'decision', 'site', 'reason'],
         r => r.aff_id, 'ADS crosswalk');
     for (const [id, r] of decisions) {
         const omit = ['excluded', 'unresolved'].includes(r.decision);
-        if ((!omit && r.country !== 'US') || !adsPattern.test(id) || !r.reason || !r.name || !adsPattern.test(r.parent_id) ||
+        if ((!omit && r.country !== 'US') || !organizationPattern.test(id) || !r.reason || !r.name || !organizationPattern.test(r.parent_id) ||
             (omit ? r.site !== '' : !sites.has(r.decision + ':' + r.site))) {
             throw new Error(`Invalid crosswalk decision for ${id}`);
         }
@@ -101,18 +104,30 @@ export function loadReferences(root = REFERENCES) {
     const corrections = table(read('affiliation-corrections.csv'), ['bibcode', 'aff_id', 'action', 'reason'],
         r => r.bibcode + '/' + r.aff_id, 'affiliation corrections');
     for (const [key, r] of corrections) {
-        if (!r.bibcode || !adsPattern.test(r.aff_id) || !['exclude', 'withhold'].includes(r.action) || !r.reason) {
+        if (!r.bibcode || !organizationPattern.test(r.aff_id) || !['exclude', 'withhold'].includes(r.action) || !r.reason) {
             throw new Error(`Invalid affiliation correction ${key}`);
         }
     }
-    return { congress, boundarySha256, fingerprints, sites, decisions, corrections };
+    // Only packaging needs the registry. The offline district build uses reviewed sites alone.
+    let points;
+    function rorLocations(digest) {
+        if (!digest || digest !== manifest.ror?.archiveSha256) throw new Error('ROR release mismatch. Refresh the location reference.');
+        if (!points) {
+            const bytes = readFileSync(join(root, 'ror-locations.json.gz'));
+            if (hash(bytes) !== manifest.ror.sha256) throw new Error('ROR locations checksum mismatch');
+            points = new Map(Object.entries(JSON.parse(gunzipSync(bytes))));
+        }
+        return points;
+    }
+    return { congress, boundarySha256, fingerprints, sites, decisions, corrections, rorLocations };
 }
 
 /** A reporting parent never establishes where a subsidiary was located. */
 export function resolveAffiliation(row, refs) {
     const entry = refs.decisions.get(row.aff_id);
     if (!entry) return { review: 'Unmatched' };
-    if (entry.parent_id !== row.institution_id || identity.some(k => row[k] !== entry[k])) {
+    if (entry.parent_id !== row.institution_id || (row.aff_id.startsWith('ror:') && entry.city !== row.city) ||
+        identity.some(k => row[k] !== entry[k])) {
         return { review: 'Identity changed' };
     }
     if (!entry.site) return { omitted: entry.decision };

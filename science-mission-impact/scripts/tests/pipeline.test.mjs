@@ -69,7 +69,7 @@ describe('loadConfig', () => {
 		assert.equal('smallestClass' in loaded, false);
 		assert.equal(loaded.rawDirDefault, '../../science-mission-citations/dist/fixed');
 		assert.deepEqual(loaded.divisions.map((d) => d.statsLabel), ['astro', 'bps', 'earth', 'helio', 'psd']);
-		assert.deepEqual(loaded.schemaVersions, { mission: 8, stats: 14 });
+		assert.deepEqual(loaded.schemaVersions, { mission: 9, stats: 14 });
 	});
 
 	it('fails loudly on a config that is not there', () => {

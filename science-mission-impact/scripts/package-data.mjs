@@ -937,8 +937,7 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 			const citations = paths.source.readMission(id, 'citations').refereed_citing_bibcodes;
 			if (own.length !== included.size) throw new PackagingError(`${id}: mission records do not match the lifetime paper table`);
 			const companion = paths.source.readMission(id, 'institutions');
-			const institutions = new Map((companion.institutions ?? []).map((inst) => [inst.id, inst]));
-			if (institutions.size !== (companion.institutions ?? []).length) throw new PackagingError(`${id}: duplicate institution`);
+			const institutions = new Map();
 			const placedIds = !inclusions || inclusions.has(id)
 				? paths.placements.collect(id, paths.source.readMission(id), companion, own, institutions, !inclusions)
 				: null;

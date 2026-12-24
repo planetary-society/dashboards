@@ -1,4 +1,4 @@
-/** Join the lifetime records before their bylines and original ADS IDs are discarded. */
+/** Join the lifetime records before their bylines and organization IDs are discarded. */
 import { gzipSync } from 'node:zlib';
 import { hash, membershipHash, parseDirectory, placementInputs, resolveAffiliation } from '../../../scripts/knowledge-map/references.mjs';
 import { directorySnapshot } from './source.mjs';
@@ -15,29 +15,36 @@ export function placementCollector(rawDir, refs) {
 
 	function directoryFor(id, corpus, companion) {
 		const digest = companion.directory?.sha256;
-		if (!digest || digest !== corpus.institutions?.directory?.sha256) {
+		if (!digest || digest !== corpus.institutions?.directory?.sha256 || companion.directory.ror_sha256 !== corpus.institutions.directory.ror_sha256) {
 			throw new PackagingError(`${id}: inconsistent institution directory fingerprints`);
 		}
+		const points = refs.rorLocations(companion.directory.ror_sha256);
 		if (!directories.has(digest)) {
 			const rows = parseDirectory(directorySnapshot(rawDir, digest).toString('utf8'));
 			for (const row of rows.values()) {
-				if (!row.institution_id || (row.country !== 'US' && !refs.decisions.has(row.aff_id))) continue;
-				Object.assign(row, resolveAffiliation(row, refs));
+				const location = points.get(row.ror);
+				if (location) {
+					const [country, city, latitude, longitude] = location;
+					row.country ||= country;
+					row.city = city;
+					row.point = { id: row.aff_id, name: row.name, country, latitude, longitude, worldOnly: true };
+				}
+				if (row.institution_id && (row.country === 'US' || refs.decisions.has(row.aff_id))) {
+					Object.assign(row, resolveAffiliation(row, refs));
+				}
 			}
 			directories.set(digest, rows);
 		}
 		return directories.get(digest);
 	}
 
-	/** The directory's own location for a row, as one record the grid can share. Inherited parent locations do not count. */
-	function ownPoint(row) {
-		if (row.point === undefined) {
-			const [latitude, longitude] = [row.latitude, row.longitude].map(value => (value ? Number(value) : NaN));
-			row.point = row.location_method === 'own_ror' && Number.isFinite(latitude) && Number.isFinite(longitude)
-				? { id: row.aff_id, name: row.name, country: row.country, latitude, longitude }
-				: null;
-		}
-		return row.point;
+	// Registry cities never give district credit. Only foreign departments can use a parent city.
+	function gridPoint(row, directory) {
+		if (row.site) return row.site;
+		if (row.review === 'Identity changed') return null;
+		// Compare the registry city to the authored unit, even when its reporting parent is abroad.
+		const point = row.point ?? (row.country !== 'US' ? directory.get(row.institution_id).point : null);
+		return point && (point.country === row.country || row.omitted === 'excluded') ? point : null;
 	}
 
 	function review(row, id, code) {
@@ -57,57 +64,55 @@ export function placementCollector(rawDir, refs) {
 
 	function collect(id, corpus, companion, records, institutions, districtScope) {
 		const directory = directoryFor(id, corpus, companion);
+		if (!Array.isArray(companion.institutions) || !Array.isArray(companion.organizations)) {
+			throw new PackagingError(`${id}: missing institution or organization list`);
+		}
+		const reportedIds = new Set(companion.institutions.map(inst => inst.id));
+		if (reportedIds.size !== companion.institutions.length) throw new PackagingError(`${id}: duplicate institution`);
+		const organizations = new Map(companion.organizations.map(org => [org.id, org.institution_id]));
+		if (organizations.size !== companion.organizations.length) throw new PackagingError(`${id}: duplicate organization`);
 		const codes = new Set();
 		const resolved = new Map();
 		for (const record of records) {
-			const { bibcode: code, aff_id: ids, author } = record;
+			const { bibcode: code, affiliations, author } = record;
 			if (!code || codes.has(code)) throw new PackagingError(`${id}: duplicate or missing bibcode ${code}`);
 			codes.add(code);
-			if (ids != null && !Array.isArray(ids)) throw new PackagingError(`${code}: invalid ADS affiliations`);
-			const aligned = Array.isArray(author) && author.length === ids?.length;
+			if (!Array.isArray(affiliations)) throw new PackagingError(`${code}: missing affiliations`);
 			const sites = new Map();
 			const grid = new Set();
 			const parents = new Set();
-			for (const [position, token] of (ids ?? []).entries()) {
-				for (const key of String(token).match(/A\d{5}/g) ?? []) {
-					const row = directory.get(key);
-					if (!row?.institution_id) continue; // Includes fellowship and other non-site roles.
-					parents.add(row.institution_id);
-					const correction = refs.corrections.get(code + '/' + key);
-					if (correction?.action === 'exclude') continue;
-					if (districtScope) review(row, id, code);
-					if (!row.site) {
-						// Only the broad world grid uses approximate ROR city locations.
-						if (row.omitted) {
-							// A reviewed U.S. row with no district still has a city: its own registry point, never a parent's.
-							const point = ownPoint(row);
-							if (point) {
-								if (row.aff_id !== row.institution_id) institutions.set(row.aff_id, point);
-								grid.add(row.aff_id);
-							}
-						} else if (!row.review && row.country !== 'US' && institutions.get(row.institution_id)?.country !== 'US') {
-							grid.add(row.institution_id);
-						}
-						continue;
+			for (const { organization_id: key, institution_id: parent, position, attribution_eligible } of affiliations) {
+				const row = directory.get(key);
+				if (!parent || row?.institution_id !== parent || organizations.get(key) !== parent || !reportedIds.has(parent)) {
+					throw new PackagingError(`${id}/${code}: invalid organization link ${key} → ${parent}`);
+				}
+				parents.add(parent);
+				const correction = refs.corrections.get(code + '/' + key);
+				if (correction?.action === 'exclude') continue;
+				if (districtScope) review(row, id, code);
+				const point = gridPoint(row, directory);
+				if (point) {
+					grid.add(point.id);
+					institutions.set(point.id, point);
+				}
+				const site = row.site;
+				if (!districtScope || !site) continue;
+				if (!sites.has(site)) sites.set(site, new Map());
+				if (attribution_eligible === true && position !== null && correction?.action !== 'withhold') {
+					if (!Number.isSafeInteger(position) || position < 0 || !Array.isArray(author) || !author[position]?.trim()) {
+						throw new PackagingError(`${code}: invalid local author position`);
 					}
-					const site = row.site;
-					grid.add(site.id);
-					institutions.set(site.id, site);
-					if (!districtScope) continue;
-					if (!sites.has(site)) sites.set(site, new Map());
-					if (aligned && author[position]?.trim() && correction?.action !== 'withhold') {
-						sites.get(site).set(position, author[position]);
-					}
+					sites.get(site).set(position, author[position]);
 				}
 			}
-			const reported = record.institution_ids ?? [];
-			if (parents.size !== reported.length || reported.some(key => !parents.has(key) || !institutions.has(key))) {
-				throw new PackagingError(`${id}/${code}: ADS directory disagrees with institution_ids`);
+			const reported = record.institution_ids;
+			if (!Array.isArray(reported) || parents.size !== reported.length || new Set(reported).size !== reported.length || reported.some(key => !parents.has(key))) {
+				throw new PackagingError(`${id}/${code}: directory disagrees with institution_ids`);
 			}
 			resolved.set(code, [...grid]);
 			if (!districtScope) continue;
 			const total = record.author_count ?? author?.length ?? null;
-			const signature = hash(JSON.stringify([ids, author, total, [...grid]]));
+			const signature = hash(JSON.stringify([affiliations, author, total, [...grid]]));
 			const previous = papers.get(code);
 			if (previous) {
 				if (signature !== previous.signature) throw new PackagingError(`${code}: conflicting shared affiliations or bylines`);

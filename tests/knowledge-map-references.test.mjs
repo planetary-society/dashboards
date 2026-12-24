@@ -11,6 +11,8 @@ test('the crosswalk resolves original sites, keeps branches separate and reopens
         const row = refs.decisions.get(id);
         return resolveAffiliation({ ...row, institution_id: row.parent_id, ...edits }, refs);
     };
+    assert.equal(resolve('ror:00ffy1726').site.id, 'facility:usgs-eros');
+    assert.equal(resolve('ror:00ffy1726', { city: 'Reston' }).review, 'Identity changed');
     assert.equal(resolve('A01473').site.id, 'facility:scripps');
     assert.equal(resolve('A01471').site.id, 'facility:ucsd-main');
     assert.equal(resolve('A00952').omitted, 'excluded'); // Abu Dhabi has a US parent and inherited city
@@ -18,6 +20,17 @@ test('the crosswalk resolves original sites, keeps branches separate and reopens
     assert.equal(resolve('A03987', { institution_id: 'A00000' }).review, 'Identity changed');
     refs.sites.get('facility:goddard').geoid = null;
     assert.equal(resolve('A03987').review, 'Ambiguous boundary');
+});
+
+test('the registry must match the release and checksum before supplying map points', t => {
+    const root = mkdtempSync(join(tmpdir(), 'ror-reference-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    cpSync(REFERENCES, root, { recursive: true });
+    const { ror } = JSON.parse(readFileSync(join(root, 'manifest.json')));
+    const refs = loadReferences(root);
+    assert.throws(() => refs.rorLocations('wrong'), /release mismatch/);
+    writeFileSync(join(root, 'ror-locations.json.gz'), 'altered');
+    assert.throws(() => refs.rorLocations(ror.archiveSha256), /checksum mismatch/);
 });
 
 test('stale facility coordinates and changed IPEDS bytes fail validation', t => {

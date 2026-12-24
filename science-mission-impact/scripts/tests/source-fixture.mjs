@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,14 +7,15 @@ import { loadConfig } from '../lib/config.mjs';
 
 export const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-/** Small schema-8/14 export with deliberately nonstandard companion paths. */
+/** Small schema-9/14 export with deliberately nonstandard companion paths. */
 export function sourceFixture(rawDir, { compatible = true } = {}) {
 	// The real config, less its per-mission maps: they name real missions, not the fixture's.
 	const { names, thumbnails, ...config } = loadConfig(APP_DIR);
 	const policy = { citation_policy: 'refereed_articles_v1', filter_fingerprint: 'a'.repeat(64) };
-	const index = { kind: 'mission_index', schema_version: 8, ...policy, missions: [] };
-	const csv = 'aff_id,institution_id,name,country,city\nA00001,A00001,Example,US,Boston\n';
-	const directory = { sha256: createHash('sha256').update(csv).digest('hex') };
+	const index = { kind: 'mission_index', schema_version: 9, ...policy, missions: [] };
+	const csv = 'aff_id,institution_id,name,country,ror\nA00001,A00001,Example,US,\n';
+	const directory = { sha256: createHash('sha256').update(csv).digest('hex'), ror_sha256: 'b'.repeat(64) };
+	index.affiliation_inputs = { policy: 'institutional_identity_v1', directory_sha256: directory.sha256 };
 	fs.mkdirSync(path.join(rawDir, 'institutions'), { recursive: true });
 	fs.writeFileSync(path.join(rawDir, 'institutions', directory.sha256 + '.csv'), csv);
 	const runs = [];
@@ -28,17 +30,17 @@ export function sourceFixture(rawDir, { compatible = true } = {}) {
 		const label = division.statsLabel;
 		const id = `fixture_${label}`;
 		const shortTitle = `Fixture ${label}`;
-		const provenance = { ...policy, as_of_date: '2026-10-02', input_fingerprint: `envelope-${label}` };
+		const provenance = { ...policy, affiliation_inputs: index.affiliation_inputs, as_of_date: '2026-10-02', input_fingerprint: `envelope-${label}` };
 		const cohort = { publication_start_date: '2000-01-01', publication_end_date: '2003-01-01', status: 'available' };
 		const corpus = {
-			kind: 'mission_corpus', schema_version: 8, mission_id: id, short_title: shortTitle,
+			kind: 'mission_corpus', schema_version: 9, mission_id: id, short_title: shortTitle,
 			division: division.name, image_url: label === 'bps' ? null : `https://example.test/${id}.jpg`,
 			provenance, institutions: { directory }, mission: { mission_launch_date: '2000-01-01' }, files: {}
 		};
 		for (const kind of ['records', 'citations', 'records_window', 'citations_window', 'institutions']) {
 			const scope = kind === 'institutions' ? undefined : kind.endsWith('_window') ? 'window' : 'lifetime';
 			corpus.files[kind] = write(`payload/${label}/${kind}.json`, {
-				kind: `mission_${kind}`, schema_version: 8, mission_id: id, scope, provenance, directory,
+				kind: `mission_${kind}`, schema_version: 9, mission_id: id, scope, provenance, directory, organizations: [], institutions: [],
 				window: { ...cohort, citation_window_years: 3, ...(compatible ? {} : { post_prime_years: 2 }) },
 				records: [], refereed_citing_bibcodes: {}, window_refereed_citing_bibcodes: {}
 			});
@@ -107,8 +109,11 @@ export function fixtureApp(f, dir, clps = {}) {
 	const ipeds = 'UNITID,INSTNM,STABBR,LONGITUD,LATITUDE\n';
 	const pins = { congress: 120, boundarySha256: 'e'.repeat(64) };
 	fs.writeFileSync(path.join(ref, 'ipeds/hd2023.csv'), ipeds);
+	const locations = gzipSync('{}');
+	fs.writeFileSync(path.join(ref, 'ror-locations.json.gz'), locations);
 	fs.writeFileSync(path.join(ref, 'manifest.json'), JSON.stringify({
-		...pins, schema: 1, ipeds: { file: 'ipeds/hd2023.csv', sha256: createHash('sha256').update(ipeds).digest('hex') }
+		...pins, schema: 1, ror: { archiveSha256: 'b'.repeat(64), sha256: createHash('sha256').update(locations).digest('hex') },
+		ipeds: { file: 'ipeds/hd2023.csv', sha256: createHash('sha256').update(ipeds).digest('hex') }
 	}));
 	fs.writeFileSync(path.join(ref, 'districts.json'), JSON.stringify({ ...pins, sites: {} }));
 	fs.writeFileSync(path.join(ref, 'facilities.csv'), 'facility_id,name,state,latitude,longitude,source\n');

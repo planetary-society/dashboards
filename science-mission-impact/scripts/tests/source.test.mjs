@@ -182,6 +182,13 @@ describe('namespaced source loader', () => {
 		assert.throws(() => load(f).verifyCompanions(), /citation_window_years mismatch/);
 	});
 
+	it('rejects a mission from a different enrichment snapshot', () => {
+		const f = fixture();
+		f.index.affiliation_inputs.openalex_sha256 = 'c'.repeat(64);
+		f.write('index.json', f.index);
+		assert.throws(() => load(f), /openalex_sha256 mismatch/);
+	});
+
 	it('rejects reference traversal and symlink escapes', () => {
 		const f = fixture();
 		const ref = f.runs[0].ref;
@@ -232,7 +239,7 @@ describe('dashboard compatibility preflight', () => {
 	it('packages filtered counts, timelines, top papers and standard indices despite incomplete classification', () => {
 		const f = fixture();
 		const { id, shortTitle, stats, corpus } = f.runs[0];
-		const row = { bibcode: '2000paper', year: 2000, refereed_citations: 2, all_citations: 5, mission: shortTitle, shared_by: 1 };
+		const row = { institution_ids: [], affiliations: [], bibcode: '2000paper', year: 2000, refereed_citations: 2, all_citations: 5, mission: shortTitle, shared_by: 1 };
 		const zero = { ...row, bibcode: '2000zero', refereed_citations: 0 };
 		const update = (files, key, values) => rewrite(f, files, key, (doc) => Object.assign(doc, values));
 		corpus.corpus = { top_cited: [row], publications_by_year: [{ year: 2000, refereed: 2 }] };

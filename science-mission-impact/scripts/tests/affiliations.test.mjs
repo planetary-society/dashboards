@@ -57,6 +57,13 @@ describe('scope-specific affiliations', () => {
 });
 
 describe('affiliationMaps', () => {
+	it('keeps approximate registry points off the reviewed US grid', () => {
+		const city = { ...institutions.get('gsfc'), worldOnly: true };
+		const { summary } = affiliationMaps(new Map([['paper', ['city']]]), new Map([['city', city]]), 'test');
+		assert.equal(summary.us.mapped, 0);
+		assert.equal(summary.world.mapped, 1);
+	});
+
 	const papers = new Map([
 		['a', ['gsfc', 'umd', 'gsfc']], // two institutions, one cell: counted once
 		['b', ['gsfc', 'estec']],

@@ -207,8 +207,8 @@ export function formatReport(input) {
 		const { rows, missing, reviewed } = input.affiliations;
 		out.push('', '## Unmatched U.S. affiliations', '',
 			`Fixed lifetime corpus. ${int(missing)} papers lack a matched institution. ${int(reviewed)} reviewed exclusions or unresolved IDs are suppressed.`,
-			'', 'Counts overlap. A listed city may be inherited from a parent. Verify the physical site before assigning a district.', '',
-			rows.length ? table(['ADS ID', 'Affiliation', 'City hint', 'Parent', 'Papers', 'Missions', 'Reason'], rows) : 'None.');
+			'', 'Counts overlap. Registry cities are approximate. Verify the physical site before assigning a district.', '',
+			rows.length ? table(['Organization ID', 'Affiliation', 'City hint', 'Parent', 'Papers', 'Missions', 'Reason'], rows) : 'None.');
 	}
 
 	// ---- divisions --------------------------------------------------------

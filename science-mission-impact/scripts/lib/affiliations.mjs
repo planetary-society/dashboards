@@ -31,12 +31,12 @@ export function collectAffiliations(rows, resolved, pooled) {
 
 /**
  * An institution record checked once and placed on each map: its cell key there, or null when the
- * map can't place it. Keyed by the record itself, so an id still has to be in each caller's own
- * institutions file, while a division's papers reuse what their missions already placed.
+ * map can't place it. Keyed by the record itself, so a division's papers reuse what their
+ * missions already placed.
  */
 function placeOf(id, institutions, label, placed) {
 	const inst = institutions.get(id);
-	if (!inst) throw new PackagingError(`${label}: institution ${id} is not in the institutions file`);
+	if (!inst) throw new PackagingError(`${label}: institution ${id} has no location record`);
 	let p = placed.get(inst);
 	if (p) return p;
 	if (typeof inst.name !== 'string' || !inst.name) throw new PackagingError(`${label}: institution ${id} has no name`);
@@ -44,7 +44,7 @@ function placeOf(id, institutions, label, placed) {
 	for (const k of ['latitude', 'longitude']) {
 		if (inst[k] != null && !Number.isFinite(inst[k])) throw new PackagingError(`${label}: institution ${id} has a non-numeric ${k}`);
 	}
-	const at = Object.fromEntries(Object.entries(MAPS).map(([key, { cell }]) => [key, !(inst.worldOnly && key === 'us') && onMap(key, inst) ? `${Math.floor(inst.longitude / cell)},${Math.floor(inst.latitude / cell)}` : null]));
+	const at = Object.fromEntries(Object.entries(MAPS).map(([key, { cell }]) => [key, onMap(key, inst) ? `${Math.floor(inst.longitude / cell)},${Math.floor(inst.latitude / cell)}` : null]));
 	placed.set(inst, (p = { inst, at }));
 	return p;
 }

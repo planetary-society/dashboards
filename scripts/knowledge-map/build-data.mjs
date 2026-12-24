@@ -31,7 +31,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { FIPS_STATE_MAP } from '../../docs/shared/js/constants.js';
 import {
-    VOTING_DISTRICTS, isVotingDistrict,
+    VOTING_DISTRICTS, isMappedArea, isVotingDistrict,
     districtEntry,
     districtsToCsv,
     measureDistricts,
@@ -86,7 +86,7 @@ export function parsePlaces(text, sites) {
         const located = found.map(([site, authors]) => {
             const reference = sites.get(site);
             if (!reference?.name || seen.has(site) ||
-                (reference.geoid !== null && !isVotingDistrict(reference.geoid)) ||
+                (reference.geoid !== null && !isMappedArea(reference.geoid)) ||
                 (authors !== null && (!Array.isArray(authors) || !authors.length))) {
                 throw new Error(`${bibcode}: invalid placement`);
             }
@@ -163,13 +163,14 @@ export function buildData({ index, divisions, asOf, published, located, boundari
         });
     }
 
-    // The one place the boundary file is checked: 435 voting districts, no more
-    const geoids = [...boundaries].filter(isVotingDistrict).sort();
+    // The one place the boundary file is checked: 435 voting districts, no more, beside D.C.
+    const geoids = [...boundaries].filter(isMappedArea).sort();
+    const voting = geoids.filter(isVotingDistrict).length;
     const districts = geoids.map(geoid => {
         const state = FIPS_STATE_MAP[geoid.slice(0, 2)];
         return { geoid, state, district: `${state}-${geoid.slice(2)}` };
     });
-    if (geoids.length !== VOTING_DISTRICTS) throw new Error(`The boundaries hold ${geoids.length} voting districts`);
+    if (voting !== VOTING_DISTRICTS) throw new Error(`The boundaries hold ${voting} voting districts`);
 
     const byDistrict = papersByDistrict([...papers.values()]);
     const strays = [...byDistrict.keys()].filter(geoid => !geoids.includes(geoid));

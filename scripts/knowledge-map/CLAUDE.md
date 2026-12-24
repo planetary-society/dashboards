@@ -52,7 +52,7 @@ Follow the [institutional location workflow](../../data/reference/institutions/R
 ### Rules to keep
 
 - Field weight is citations ÷ the division's lifetime c50. A paper from several divisions uses the highest c50, both in the ranking and in N50. With a mission chosen, its measures use its own division's cutoffs.
-- Match authors by their positions on the byline. A verified site with uncertain names uses `null`. A rejected affiliation gives no district credit. Only voting districts in the 50 states are included.
+- Match authors by their positions on the byline. A verified site with uncertain names uses `null`. A rejected affiliation gives no district credit. The map covers the 435 voting districts and Washington, D.C. (GEOID `1198`, shown as "DC"), through `isMappedArea()`. D.C. never counts toward "N of 435" (`isVotingDistrict()`). Puerto Rico and the other territories are left out.
 - Some authors print a home address. The source never passes a street address on; keep it that way.
 - Keep the page's About tab in step with all of this.
 

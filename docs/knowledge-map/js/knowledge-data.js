@@ -22,6 +22,9 @@ export const VOTING_DISTRICTS = 435;
 export const isVotingDistrict = geoid => /^\d{4}$/.test(geoid) && !geoid.endsWith('98') &&
     Boolean(FIPS_STATE_MAP[geoid.slice(0, 2)]) && !NON_STATE_CODES.includes(FIPS_STATE_MAP[geoid.slice(0, 2)]);
 
+/** What this map shows: the voting districts, and Washington, D.C. as an area of its own that never counts toward the 435. */
+export const isMappedArea = geoid => geoid === '1198' || isVotingDistrict(geoid);
+
 const TOP_INSTITUTIONS = 3;
 const TOP_PAPERS = 5;
 
@@ -429,13 +432,13 @@ function ordinal(n) {
 // --- Districts --------------------------------------------------------------
 
 /**
- * Parsed metrics CSV → one record per district, with numeric measures
+ * Parsed metrics CSV → one record per district, and one for D.C., with numeric measures
  * @param {Array<Object>} rows - parseCSV() output
  * @returns {Array<Object>} `{ geoid, state, district, n50, papers, ... }`
  */
 export function processDistrictRows(rows) {
     return rows
-        .filter(row => isVotingDistrict(row.geoid))
+        .filter(row => isMappedArea(row.geoid))
         .map(row => {
             const state = FIPS_STATE_MAP[row.geoid.slice(0, 2)];
             return {
@@ -484,7 +487,7 @@ export function districtReach(districts) {
  * @param {Array<Object>} districts - Rows being mapped
  * @param {Object} counts
  * @param {Object} counts.first - The first box, the view's scope: { title, value }
- * @param {number} counts.usPapers - Papers with a mapped affiliation in the 50 states
+ * @param {number} counts.usPapers - Papers with a mapped affiliation in the 50 states or D.C.
  * @param {number} counts.usCitations - Those papers' citations
  */
 export function createKnowledgeValueBoxes(districts, { first, usPapers, usCitations }) {

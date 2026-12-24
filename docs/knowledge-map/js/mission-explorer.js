@@ -180,7 +180,7 @@ export class MissionExplorer {
                 <dl class="km-measures">${METRICS.map(entry => `
                     <div><dt>${metricLabelHtml(entry)}</dt><dd>${formatMetric(entry, totals[entry.id])}</dd></div>`).join('')}
                 </dl>
-                <p class="km-source">All ${pluralCount(totals.papers, 'paper')}, ${formatCount(usPapers)} of them mapped to districts in the 50 states.</p>
+                <p class="km-source">All ${pluralCount(totals.papers, 'paper')}, ${formatCount(usPapers)} of them mapped to districts in the 50 states and Washington, D.C.</p>
             </section>
             ${this.renderDistricts(view, metric)}
             <section aria-labelledby="km-mission-papers">

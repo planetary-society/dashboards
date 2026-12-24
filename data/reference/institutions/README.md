@@ -1,12 +1,12 @@
 # Institutional locations
 
 The dashboard owns both reference lists. They describe physical campuses and
-facilities in the 50 states. They never determine which papers enter a mission's
-worldwide totals. The location of a campus is a proxy for work reported in an
-affiliation. It does not identify a particular building or a researcher's home.
+facilities in the 50 states and Washington, D.C. They never determine which
+papers enter a mission's worldwide totals. The location of a campus is a proxy
+for work reported in an affiliation. It does not identify a particular building
+or a researcher's home.
 
-See the [first import comparison](migration.md) for the origin of author holds
-and the [December 17 review](review-2026-12-17.md) for coverage changes and
+See the [December 17 review](review-2026-12-17.md) for coverage changes and
 pending evidence. The facility sources include [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 ## During each citations refresh
@@ -60,13 +60,20 @@ pending evidence. The facility sources include [© OpenStreetMap contributors](h
 - The initial crosswalk includes name and city matches, campus departments,
   named sites and explicit omissions. These are working assignments, with
   differing levels of evidence. Check affected rows against primary sources
-  when correcting them. The initial “Legacy district author withheld” entries
-  conservatively preserve missing or disputed author links from the old map
-  for matching papers and districts. Each hold needs separate evidence to lift.
+  when correcting them.
+- The “Legacy” holds in `affiliation-corrections.csv` keep doubtful author names
+  off the map. The first import carried 3,739 forward from the old map by paper,
+  district and original ADS ID. The December 17 review added 813.
+  Mapping D.C. on December 23 added 122, on 118 papers. The old map
+  recorded unknown and rejected author links separately, and both are held.
+  “Legacy district author withheld” preserves a missing or disputed author link.
+  “Legacy district credit had no confirmed author” marks a paper the old map
+  credited to the district without a confirmed local author. A hold does not
+  show that a particular name is wrong. Each needs separate evidence to lift.
 - `just km-locate /path/to/tl_2026_us_cd120.geojson` uses the full Census
   TIGER/Line geography pinned in the manifest. The file is in the folder that
   `CURRENT_DISTRICTS_GEOJSON_DIR` names in the repository's `.env`. Each point must fall strictly
-  inside one voting district. A boundary tie or no match yields a null district.
+  inside one voting district or D.C. (`1198`). A boundary tie or no match yields a null district.
   For a new Congress or a redrawn state, update the manifest, full boundary
   hash and shared display GeoJSON together, run `just km-locate`, then
   `just km-data`. No repackaging is needed, because the placement archive

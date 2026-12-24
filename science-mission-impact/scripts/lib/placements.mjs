@@ -20,15 +20,8 @@ export function placementCollector(rawDir, refs) {
 		}
 		const points = refs.rorLocations(companion.directory.ror_sha256);
 		if (!directories.has(digest)) {
-			const rows = parseDirectory(directorySnapshot(rawDir, digest).toString('utf8'));
+			const rows = parseDirectory(directorySnapshot(rawDir, digest).toString('utf8'), points);
 			for (const row of rows.values()) {
-				const location = points.get(row.ror);
-				if (location) {
-					const [country, city, latitude, longitude] = location;
-					row.country ||= country;
-					row.city = city;
-					row.point = { id: row.aff_id, name: row.name, country, latitude, longitude, worldOnly: true };
-				}
 				if (row.institution_id && (row.country === 'US' || refs.decisions.has(row.aff_id))) {
 					Object.assign(row, resolveAffiliation(row, refs));
 				}

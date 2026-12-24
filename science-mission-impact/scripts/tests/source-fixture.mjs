@@ -1,8 +1,8 @@
-import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hash } from '../../../scripts/knowledge-map/references.mjs';
 import { loadConfig } from '../lib/config.mjs';
 
 export const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -14,7 +14,7 @@ export function sourceFixture(rawDir, { compatible = true } = {}) {
 	const policy = { citation_policy: 'refereed_articles_v1', filter_fingerprint: 'a'.repeat(64) };
 	const index = { kind: 'mission_index', schema_version: 9, ...policy, missions: [] };
 	const csv = 'aff_id,institution_id,name,country,ror\nA00001,A00001,Example,US,\n';
-	const directory = { sha256: createHash('sha256').update(csv).digest('hex'), ror_sha256: 'b'.repeat(64) };
+	const directory = { sha256: hash(csv), ror_sha256: 'b'.repeat(64) };
 	index.affiliation_inputs = { policy: 'institutional_identity_v1', directory_sha256: directory.sha256 };
 	fs.mkdirSync(path.join(rawDir, 'institutions'), { recursive: true });
 	fs.writeFileSync(path.join(rawDir, 'institutions', directory.sha256 + '.csv'), csv);
@@ -24,7 +24,7 @@ export function sourceFixture(rawDir, { compatible = true } = {}) {
 		fs.mkdirSync(path.dirname(file), { recursive: true });
 		const bytes = Buffer.from(JSON.stringify(doc));
 		fs.writeFileSync(file, bytes);
-		return { path: relative, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
+		return { path: relative, bytes: bytes.length, sha256: hash(bytes) };
 	};
 	for (const division of config.divisions) {
 		const label = division.statsLabel;
@@ -112,8 +112,8 @@ export function fixtureApp(f, dir, clps = {}) {
 	const locations = gzipSync('{}');
 	fs.writeFileSync(path.join(ref, 'ror-locations.json.gz'), locations);
 	fs.writeFileSync(path.join(ref, 'manifest.json'), JSON.stringify({
-		...pins, schema: 1, ror: { archiveSha256: 'b'.repeat(64), sha256: createHash('sha256').update(locations).digest('hex') },
-		ipeds: { file: 'ipeds/hd2023.csv', sha256: createHash('sha256').update(ipeds).digest('hex') }
+		...pins, schema: 1, ror: { archiveSha256: 'b'.repeat(64), sha256: hash(locations) },
+		ipeds: { file: 'ipeds/hd2023.csv', sha256: hash(ipeds) }
 	}));
 	fs.writeFileSync(path.join(ref, 'districts.json'), JSON.stringify({ ...pins, sites: {} }));
 	fs.writeFileSync(path.join(ref, 'facilities.csv'), 'facility_id,name,state,latitude,longitude,source\n');

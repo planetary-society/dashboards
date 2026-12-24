@@ -223,16 +223,18 @@ test('processDistrictRows reads what districtsToCsv writes', () => {
     const rows = processDistrictRows([
         { geoid: '2404', ...measures({ papers: 3, n50: 4.5 }) },
         { geoid: '1198', ...measures({ papers: 2 }) },
+        { geoid: '7298', ...measures({ papers: 7 }) },
         { geoid: '9999', ...measures({}) }
     ]);
-    assert.deepEqual(rows.map(row => row.district), ['MD-04']);
+    // D.C. is mapped; Puerto Rico and unknown codes are not
+    assert.deepEqual(rows.map(row => row.district), ['MD-04', 'DC-98']);
     assert.equal(rows[0].n50, 4.5);
     // Written alphabetically by district code, as the page lists them
-    assert.deepEqual(processDistrictRows(parseCSV(districtsToCsv(rows))), [rows[0]]);
-    assert.match(districtsToCsv(rows), /^2404,MD-04,Maryland,3,0,4\.5,/m);
+    assert.deepEqual(processDistrictRows(parseCSV(districtsToCsv(rows))), [rows[1], rows[0]]);
+    assert.match(districtsToCsv(rows), /^1198,DC,District of Columbia,2,.*\n2404,MD-04,Maryland,3,0,4\.5,/m);
 });
 
-test('the boxes count voting districts only, and topDistricts leaves out empty ones', () => {
+test('the boxes count voting districts only, and topDistricts adds D.C. but no empty ones', () => {
     const rows = processDistrictRows([
         { geoid: '2404', ...measures({ papers: 3 }) },
         { geoid: '2403', ...measures({ papers: 5 }) },
@@ -247,7 +249,7 @@ test('the boxes count voting districts only, and topDistricts leaves out empty o
         'NASA science missions', 'papers mapped to districts', 'citations of papers mapped to districts',
         'House districts represented'
     ]);
-    assert.deepEqual(topDistricts(rows, metric('papers')).map(row => row.district), ['MD-03', 'MD-04']);
+    assert.deepEqual(topDistricts(rows, metric('papers')).map(row => row.district), ['DC-98', 'MD-03', 'MD-04']);
 });
 
 test('hashes round-trip through parseRoute and buildRoute', () => {
@@ -371,6 +373,20 @@ test('buildData counts a shared paper once and separates mapped and worldwide to
     assert.deepEqual(missions.get('a').papers['2010A'], [3, [['2404', 0, [[0, 'C. L. Bennett']]], ['2404', 1, null]]]);
 });
 
+test('buildData maps D.C. beside the 435 voting districts, and no other delegate district', () => {
+    const boundaries = new Set([...input().boundaries, '1198', '7298']);
+    const { csv, details, districts } = buildData(input({ boundaries, located: parsePlaces(PLACES, sitesIn('1198')) }));
+    const rows = processDistrictRows(parseCSV(csv));
+    assert.equal(rows.length, 436);
+    assert.equal(rows.find(row => row.district === 'DC-98').papers, 1);
+    assert.ok(!csv.includes('7298'));
+    assert.deepEqual(Object.keys(details), ['1198']);
+    assert.deepEqual([...districts.keys()], ['1198']);
+    // D.C. cannot stand in for a missing voting district
+    boundaries.delete('2404');
+    assert.throws(() => buildData(input({ boundaries })), /hold 434 voting districts/);
+});
+
 test('buildData writes each district\'s papers, and their citations apart', () => {
     const { districts, citations } = buildData(input());
     assert.deepEqual([...districts.keys()], ['2404']);
@@ -422,7 +438,7 @@ test('placement rows must match the site and identify each byline position once'
     assert.throws(() => parsePlaces(PLACES, new Map()), /invalid placement/);
     assert.throws(() => parsePlaces(PLACES.replace('[[0,', '[[3,'), SITES), /author position/);
     assert.throws(() => parsePlaces(PLACES.replace('[[0,', '[[0, "Other"], [0,'), SITES), /author position/);
-    assert.throws(() => parsePlaces(PLACES, sitesIn('1198')), /invalid placement/);
+    assert.throws(() => parsePlaces(PLACES, sitesIn('7298')), /invalid placement/);
     assert.throws(() => parsePlaces(PLACES + '\n["2010A"]', SITES), /Duplicate/);
     assert.throws(() => parsePlaces(PLACES.replace('["2011B"]', '["2011B", 2, []]'), SITES), /invalid placement/);
     // The same archive under new boundaries: a site on a district line earns none, with no repackaging

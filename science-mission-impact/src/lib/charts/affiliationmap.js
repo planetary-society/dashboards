@@ -9,10 +9,10 @@ export const MAPS = {
 	world: { ...FRAMES.world, projection: geoEqualEarth().fitWidth(FRAMES.world.width, { type: 'Sphere' }) }
 };
 
-/** Whether a located institution goes on a map: the US map takes US institutions its projection can place (not Puerto Rico or the Virgin Islands). */
-export function onMap(key, { latitude, longitude, country }) {
+/** Whether a located institution goes on a map: the US map takes US institutions its projection can place (not Puerto Rico or the Virgin Islands), and never an approximate registry point. */
+export function onMap(key, { latitude, longitude, country, worldOnly }) {
 	if (latitude == null || longitude == null) return false;
-	if (key === 'us' && country !== 'US') return false;
+	if (key === 'us' && (country !== 'US' || worldOnly)) return false;
 	return MAPS[key].projection([longitude, latitude]) != null;
 }
 

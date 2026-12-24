@@ -26,7 +26,7 @@ import { CardTabs, TabNavigation } from '../../shared/js/components/tabs.js';
 import { HashRouter } from '../../shared/js/components/hash-router.js';
 import {
     METRICS,
-    isVotingDistrict,
+    isMappedArea,
     buildRoute,
     createKnowledgeValueBoxes,
     districtEntry,
@@ -336,7 +336,7 @@ class KnowledgeMapDashboard {
         // message and this promise still resolves, as init() relies on
         return this.map.init(fetchJSON(districtsUrl).then(geometry => ({
             ...geometry,
-            features: geometry.features.filter(feature => isVotingDistrict(feature.properties.GEOID))
+            features: geometry.features.filter(feature => isMappedArea(feature.properties.GEOID))
         })));
     }
 

@@ -937,14 +937,12 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 			const citations = paths.source.readMission(id, 'citations').refereed_citing_bibcodes;
 			if (own.length !== included.size) throw new PackagingError(`${id}: mission records do not match the lifetime paper table`);
 			const companion = paths.source.readMission(id, 'institutions');
-			const institutions = new Map();
 			const placedIds = !inclusions || inclusions.has(id)
-				? paths.placements.collect(id, paths.source.readMission(id), companion, own, institutions, !inclusions)
+				? paths.placements.collect(id, paths.source.readMission(id), companion, own, divisionInstitutions, !inclusions)
 				: null;
 			// A preview run maps only its awaiting missions, and only in lifetime (their pages have no active view).
 			const affiliations = placedIds && collectAffiliations(rowsByMission.get(shortTitle) ?? [], placedIds, divisionAffiliations);
 			const fullAffiliations = inclusions ? null : collectAffiliations(fullRowsByMission.get(shortTitle) ?? [], placedIds, divisionFullAffiliations);
-			for (const [key, inst] of institutions) divisionInstitutions.set(key, inst);
 			// Keep full bylines in memory only for the most-cited papers after placement.
 			const bylined = new Set([
 				paths.source.readMission(id).corpus?.top_cited?.[0]?.bibcode,
@@ -959,8 +957,8 @@ export function buildDivisionDoc({ run, snapshot, config, paths, byTitle, global
 				pubdates: new Map(records.map((r) => [r.bibcode, r.pubdate])),
 				dois: new Map(records.map((r) => [r.bibcode, r.doi_primary ?? r.doi?.[0] ?? null])),
 				authors: new Map(records.filter((r) => bylined.has(r.bibcode)).map((r) => [r.bibcode, recordAuthors(r)])),
-				maps: affiliations && affiliationMaps(affiliations, institutions, id, placed),
-				fullMaps: fullAffiliations && affiliationMaps(fullAffiliations, institutions, id, placed)
+				maps: affiliations && affiliationMaps(affiliations, divisionInstitutions, id, placed),
+				fullMaps: fullAffiliations && affiliationMaps(fullAffiliations, divisionInstitutions, id, placed)
 			});
 			yield { name: shortTitle, records: own, citations };
 		}

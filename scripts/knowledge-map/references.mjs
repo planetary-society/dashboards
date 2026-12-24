@@ -34,17 +34,25 @@ function table(text, fields, key, label) {
 
 // Schema 9 has no ADS city. A registry city is a geographic hint, not identity evidence.
 const identity = ['name', 'country'];
-/** One of the 50 states: DC and the territories elect no voting member. */
-const isState = abbr => Boolean(STATE_FIPS_MAP[abbr]) && !NON_STATE_CODES.includes(abbr);
+/** Where a site can be mapped: the 50 states and D.C., not the territories. */
+const isMappedState = abbr => abbr === 'DC' || (Boolean(STATE_FIPS_MAP[abbr]) && !NON_STATE_CODES.includes(abbr));
 const organizationPattern = /^(?:A\d{5}|ror:0[a-z0-9]{6}\d{2})$/;
 
-export function parseDirectory(text) {
+/** The directory by organization ID. A registry point adds the city that resolveAffiliation checks and a map location. */
+export function parseDirectory(text, points = new Map()) {
     const directory = table(text, ['aff_id', 'institution_id', 'ror', ...identity], r => r.aff_id, 'ADS directory');
     for (const [id, row] of directory) {
         const parent = row.institution_id;
         if (!organizationPattern.test(id) || (id.startsWith('ror:') && row.ror !== 'https://ror.org/' + id.slice(4)) ||
             (parent && directory.get(parent)?.institution_id !== parent)) {
             throw new Error(`Invalid ADS directory link ${id} → ${parent}`);
+        }
+        const location = points.get(row.ror);
+        if (location) {
+            const [country, city, latitude, longitude] = location;
+            row.country ||= country;
+            row.city = city;
+            row.point = { id, name: row.name, country, latitude, longitude, worldOnly: true };
         }
     }
     return directory;
@@ -70,7 +78,7 @@ export function loadReferences(root = REFERENCES) {
         const point = districts.sites[key];
         const fips = STATE_FIPS_MAP[state];
         const geoid = point?.[3];
-        if (!name || !isState(state) || !lon || !lat ||
+        if (!name || !isMappedState(state) || !lon || !lat ||
             !(Math.abs(+lon) <= 180 && Math.abs(+lat) <= 90) || point?.length !== 4 ||
             point[0] !== state || point[1] !== +lon || point[2] !== +lat ||
             (geoid !== null && (!/^\d{4}$/.test(geoid) || !geoid.startsWith(fips)))) {
@@ -81,7 +89,7 @@ export function loadReferences(root = REFERENCES) {
     const schools = table(read(ipeds.file), ['UNITID', 'INSTNM', 'STABBR', 'LONGITUD', 'LATITUDE'], r => r.UNITID, ipeds.file);
     if (fingerprints[ipeds.file] !== ipeds.sha256) throw new Error('IPEDS checksum mismatch');
     for (const [id, r] of schools) {
-        if (isState(r.STABBR)) {
+        if (isMappedState(r.STABBR)) {
             site('ipeds:' + id, r.INSTNM, r.STABBR, r.LONGITUD, r.LATITUDE);
         }
     }

@@ -10,13 +10,15 @@ import shapely
 
 ROOT = Path(__file__).resolve().parents[2]
 REF = ROOT / "data/reference/institutions"
+# Mapped as its own area. The other delegate districts are territories.
+DC = "1198"
 
 
 def site_points(ipeds_file: Path):
-    """Only the 50 states. Use institutional points, never historic district codes."""
+    """Only the 50 states and D.C. Use institutional points, never historic district codes."""
     with ipeds_file.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
-            if int(row["FIPS"]) <= 56 and row["STABBR"] != "DC":
+            if int(row["FIPS"]) <= 56:
                 yield (
                     "ipeds:" + row["UNITID"],
                     row["STABBR"],
@@ -46,11 +48,12 @@ def main():
     features = [
         f
         for f in json.loads(raw)["features"]
-        if not f["properties"]["GEOID"].endswith(("ZZ", "98"))
+        if f["properties"]["GEOID"] == DC
+        or not f["properties"]["GEOID"].endswith(("ZZ", "98"))
     ]
     ids = [f["properties"]["GEOID"] for f in features]
-    if len(ids) != 435 or len(set(ids)) != 435:
-        parser.error("Expected 435 unique voting districts")
+    if len(ids) != 436 or len(set(ids)) != 436 or DC not in ids:
+        parser.error("Expected 435 unique voting districts and D.C.")
     tree = shapely.STRtree(
         shapely.from_geojson([json.dumps(f["geometry"]) for f in features])
     )

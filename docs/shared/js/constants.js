@@ -166,18 +166,9 @@ export const CONTACT = {
     website: 'https://planetary.org'
 };
 
-// Responsive breakpoints (match CSS)
-export const BREAKPOINTS = {
-    sm: 480,
-    md: 768,
-    lg: 1024,
-    xl: 1280
-};
-
 // Icon names (Bootstrap Icons)
 export const ICONS = {
     contracts: 'files',
-    value: 'chevron-double-down',
     recipients: 'building-down',
     districts: 'bank',
     download: 'download',

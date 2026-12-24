@@ -370,33 +370,6 @@ export function hasImpactReport(row, minSpending = IMPACT_REPORT_MIN_SPENDING) {
 }
 
 /**
- * Convert state abbreviation to FIPS code
- * @param {string} stateAbbr - Two-letter state abbreviation
- * @returns {string|null} 2-digit FIPS code or null if invalid
- */
-export function getStateFips(stateAbbr) {
-    if (!stateAbbr || typeof stateAbbr !== 'string') return null;
-    return STATE_FIPS_MAP[stateAbbr.toUpperCase()] || null;
-}
-
-/**
- * Get district display name from GEOID
- * @param {string} geoid - 4-digit GEOID
- * @param {Object} fipsToState - FIPS to state abbreviation mapping
- * @returns {string} Display name like 'CA-37'
- */
-export function getDistrictFromGeoid(geoid, fipsToState) {
-    if (!geoid || geoid.length < 4) return geoid;
-
-    const stateFips = geoid.substring(0, 2);
-    const districtNum = geoid.substring(2);
-    const stateAbbr = fipsToState[stateFips];
-
-    if (!stateAbbr) return geoid;
-    return `${stateAbbr}-${districtNum}`;
-}
-
-/**
  * Group array of objects by a key
  * @param {Array<Object>} array - Array to group
  * @param {string} key - Key to group by
@@ -424,16 +397,6 @@ export function sumBy(array, key) {
         const value = typeof item[key] === 'number' ? item[key] : parseCurrency(item[key]);
         return sum + (value || 0);
     }, 0);
-}
-
-/**
- * Count unique values in an array by a key
- * @param {Array<Object>} array - Array of objects
- * @param {string} key - Key to count unique values
- * @returns {number} Count of unique values
- */
-export function countUnique(array, key) {
-    return new Set(array.map(item => item[key])).size;
 }
 
 /**
@@ -472,22 +435,6 @@ export function throttle(func, limit) {
 }
 
 /**
- * Check if viewport is mobile
- * @returns {boolean} True if viewport width is less than 768px
- */
-export function isMobile() {
-    return window.innerWidth < 768;
-}
-
-/**
- * Check if viewport is tablet
- * @returns {boolean} True if viewport width is between 768px and 1024px
- */
-export function isTablet() {
-    return window.innerWidth >= 768 && window.innerWidth < 1024;
-}
-
-/**
  * Escape HTML to prevent XSS
  * @param {string} str - String to escape
  * @returns {string} Escaped string
@@ -512,17 +459,6 @@ export function escapeHtml(str) {
  */
 export function escapeAttr(value) {
     return escapeHtml(value).replace(/"/g, '&quot;');
-}
-
-/**
- * Create an HTML element from a string
- * @param {string} html - HTML string
- * @returns {Element} DOM element
- */
-export function htmlToElement(html) {
-    const template = document.createElement('template');
-    template.innerHTML = html.trim();
-    return template.content.firstChild;
 }
 
 /**

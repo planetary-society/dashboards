@@ -4,7 +4,6 @@
  * Updated with modern design patterns
  */
 
-import { ICONS } from '../constants.js';
 import { escapeAttr } from '../utils.js';
 
 export class ValueBox {
@@ -131,38 +130,6 @@ export class ValueBox {
 
         requestAnimationFrame(update);
     }
-}
-
-/**
- * Create common value box configurations for spending dashboard
- * @param {Object} stats - Statistics object
- * @param {number} stats.percentDistricts - Percentage of districts with spending
- * @param {number} stats.districtCount - Number of districts
- * @param {string} stats.totalSpending - Formatted total spending
- * @param {number} stats.stateCount - Number of states
- * @returns {Array} Array of value box configurations
- */
-export function createSpendingValueBoxes(stats) {
-    return [
-        {
-            title: 'Districts with Spending',
-            value: `${stats.percentDistricts}% (${stats.districtCount})`,
-            icon: ICONS.districts,
-            type: 'districts'
-        },
-        {
-            title: 'States with Spending',
-            value: `${stats.stateCount} of 50`,
-            icon: 'map',
-            type: 'recipients'
-        },
-        {
-            title: 'Total Obligations',
-            value: stats.totalSpending,
-            icon: ICONS.value,
-            type: 'value'
-        }
-    ];
 }
 
 /**

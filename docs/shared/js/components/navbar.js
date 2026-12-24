@@ -92,15 +92,3 @@ export class Navbar {
         }
     }
 }
-
-/**
- * Create a navbar with default settings
- * @param {string} containerId - ID of the container element
- * @param {string} title - Dashboard title
- * @returns {Navbar} Navbar instance
- */
-export function createNavbar(containerId, title) {
-    const navbar = new Navbar(containerId, { title });
-    navbar.render();
-    return navbar;
-}

@@ -253,9 +253,7 @@ const logError = (e) => console.error(e);
 const S = {
     event: null, // parsed event.json (or the saved copy when offline)
     eventP: null,
-    dataP: null,
     data: null, // parsed data.json last fetched
-    dataText: null,
     creds: null, // { seed, key } bytes
     saved: null, // what is in localStorage for this event
     unlocked: null, // { record, content }
@@ -1099,7 +1097,6 @@ async function onSubmit(e) {
 
         S.session++;
         S.data = data;
-        S.dataText = text;
         S.creds = creds;
         S.unlocked = result;
         S.landed = false;
@@ -1158,8 +1155,7 @@ function refresh(promise) {
         let text;
         try {
             text = await (promise ?? getFresh(URLS.data));
-            // Usually the same file as last time: no need to parse it again.
-            data = text === S.dataText ? S.data : parseData(text);
+            data = parseData(text);
         } catch {
             if (S.closed) return;
             if (S.unlocked && S.saved) showStale();
@@ -1169,7 +1165,6 @@ function refresh(promise) {
         // The file itself is good whoever is signed in now; only the unlock below belongs to one person.
         if (data.v !== VERSION) return reloadNotice();
         S.data = data;
-        S.dataText = text;
         if (data.closed) return showClosed();
         if (S.unlocked) clearNotice();
         if (!S.creds) return;
@@ -1216,9 +1211,9 @@ async function openSaved(entry) {
 
 async function start() {
     S.eventP = getFresh(URLS.event, 'json');
-    S.dataP = getFresh(URLS.data);
+    const dataP = getFresh(URLS.data);
     S.eventP.catch(() => {});
-    S.dataP.catch(() => {});
+    dataP.catch(() => {});
 
     // A saved copy draws at once, before (or without) the network.
     const [entry] = savedEntries();
@@ -1258,7 +1253,7 @@ async function start() {
         return showLoadError();
     }
     if (!S.unlocked && !S.closed) showForm();
-    await refresh(S.dataP);
+    await refresh(dataP);
 }
 
 async function retryStart() {

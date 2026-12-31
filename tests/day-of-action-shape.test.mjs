@@ -370,19 +370,24 @@ test('checkbox accepts boolean true and "TRUE" in any case; anything else is fal
     assert.equal(s.content.updates.find((u) => u.title === 'Not published'), undefined);
 });
 
+/** Append a Registrations row with the given cells by header name, unticked `Canceled` unless given. → its sheet row */
+function addRow(tabs, cells) {
+    const header = tabs.Registrations[0];
+    const row = Array(header.length).fill('');
+    row[header.indexOf('Canceled')] = false;
+    for (const [column, value] of Object.entries(cells)) row[header.indexOf(column)] = value;
+    return tabs.Registrations.push(row);
+}
+
+/** The same, plus a valid ticket. */
+function addRegistrant(tabs, cells) {
+    tabs._tickets.push({ email: cells.Email, firstName: cells['First Name'], eligible: true });
+    return addRow(tabs, cells);
+}
+
 test('state accepts codes and full names in any case, including DC and territories', () => {
     const tabs = sheet();
-    const header = tabs.Registrations[0];
-    const add = (email, state, district) => {
-        const row = Array(header.length).fill('');
-        row[header.indexOf('Canceled')] = false;
-        row[header.indexOf('First Name')] = 'X';
-        row[header.indexOf('Email')] = email;
-        row[header.indexOf('State')] = state;
-        row[header.indexOf('District')] = district;
-        tabs.Registrations.push(row);
-        tabs._tickets.push({ email, firstName: 'X', eligible: true });
-    };
+    const add = (email, State, District) => addRegistrant(tabs, { Email: email, 'First Name': 'X', State, District });
     add('a1@example.org', 'district of columbia', '');
     add('a2@example.org', 'PUERTO RICO', 'At Large');
     add('a3@example.org', 'u.s. virgin islands', 0);
@@ -610,13 +615,16 @@ test('stop conditions throw StopBuild with fixed labels and no cell text', () =>
     for (const values of [undefined, [], [['Email']], [['Cancelled']], [['Email','EMAIL','Cancelled']], [['Email','Cancelled',' cancelled ']]]) {
         errors.push(assertStops({ ...sheet(), Cancellations: values }, STOP.cancellations));
     }
+    for (const values of [undefined, [], [['Email']], [['Canceled']], [['Email','Cancelled']], [['Email','EMAIL','Canceled']], [['Email','Canceled',' canceled ']]]) {
+        errors.push(assertStops({ ...sheet(), Registrations: values }, STOP.registrations));
+    }
     for (const row of [null, ['ada@example.org', 'yes'], ['ada@example.org', ''], ['ada@example.org', 0]]) {
         errors.push(assertStops({ ...sheet(), Cancellations: [['Email','Cancelled'], row] }, STOP.flag));
     }
     for (const email of ['', 'secret-internal-note', 'x@', 'a@example.org,b@example.org']) {
         errors.push(assertStops({ ...sheet(), Cancellations: [['Email','Cancelled'], [email, true]] }, STOP.address));
     }
-    const empty = { ...sheet(), _tickets: [], Registrations: [] };
+    const empty = { ...sheet(), _tickets: [], Registrations: [['Email','Canceled']] };
     errors.push(assertStops(empty, STOP.emptyRoster));
 
     const leak = sheet();
@@ -632,10 +640,8 @@ test('stop conditions throw StopBuild with fixed labels and no cell text', () =>
     }
 });
 
-test('empty roster is allowed once the dashboard has closed', () => {
-    const tabs = sheet();
-    tabs._tickets = [];
-    const s = shape(tabs, new Date('2027-02-15T12:00:00Z'));
+test('a closed dashboard reads neither tickets nor sheet', () => {
+    const s = shape({}, new Date('2027-02-15T12:00:00Z'));
     assert.equal(s.closed, true);
     assert.equal(s.count, 0);
     assert.deepEqual(s.roster, []);
@@ -676,10 +682,7 @@ test('leak guard: published cells only, cancelled registrants included, with whe
 test('leak guard: registrants at staffDomain are exempt, others are not', () => {
     const withStaff = () => {
         const tabs = sheet();
-        const row = [...tabs.Registrations[1]];
-        row[tabs.Registrations[0].indexOf('Email')] = 'Helper@Planetary.org';
-        tabs.Registrations.push(row);
-        tabs._tickets.push({email: 'Helper@Planetary.org', eligible: true});
+        addRegistrant(tabs, { Email: 'Helper@Planetary.org' });
         tabs[DC][13][C.Body] += ' Or email helper@planetary.org.';
         return tabs;
     };
@@ -762,7 +765,6 @@ test('missing optional Registrations columns degrade to null', () => {
     };
     const people = (s) => s.roster.flatMap((e) => e.people);
 
-    assert.ok(people(without('Email')).every((p) => p.state === null && p.district === null));
     assert.ok(people(without('District')).every((p) => p.district === null));
     assert.equal(person(without('District'), 'ada@example.org', 'Ada').state, 'CA');
 
@@ -832,17 +834,6 @@ test('checkShrink allows any drop when overridden, closed or first build', () =>
 // ---------------------------------------------------------------------------
 // Hostile and oversized cells
 // ---------------------------------------------------------------------------
-
-/** Append a registrant row with the given cells by header name. */
-function addRegistrant(tabs, cells) {
-    const header = tabs.Registrations[0];
-    const row = Array(header.length).fill('');
-    row[header.indexOf('Canceled')] = false;
-    for (const [column, value] of Object.entries(cells)) row[header.indexOf(column)] = value;
-    tabs.Registrations.push(row);
-    tabs._tickets.push({ email: cells.Email, firstName: cells['First Name'], eligible: true });
-    return tabs.Registrations.length;
-}
 
 for (const word of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
     test(`"${word}" in sheet text is ordinary text, never an inherited property`, () => {
@@ -931,7 +922,7 @@ test('every single-seat place normalises a numeric district to ST-00; MT does no
     assert.equal(person(s, 'mt@seat.example.org', 'MT').district, 'MT-03');
 });
 
-test('ticket email alone grants access, even while Registrations is missing or stale', () => {
+test('ticket email alone grants access, even while Registrations is empty or stale', () => {
     const tabs = sheet();
     tabs.Registrations[1][2] = true;
     tabs.Registrations[1][3] = 'wrong name';
@@ -941,7 +932,7 @@ test('ticket email alone grants access, even while Registrations is missing or s
     assert.equal(result.count, 14);
     assert.equal(person(result, 'ada@example.org', 'Ada').district, 'CA-12');
     assert.equal(person(result, 'new@example.org', 'Ada').state, null);
-    delete tabs.Registrations;
+    tabs.Registrations.length = 1;
     assert.deepEqual(shape(tabs).roster.map(r => r.email), result.roster.map(r => r.email));
     tabs.Cancellations = [[' CANCELLED ', ' email '], [true, ' Sagan@EXAMPLE.org '], [false, 'sagan@example.org'], [], [false]];
     assert.equal(entry(shape(tabs), 'sagan@example.org'), undefined);
@@ -958,4 +949,31 @@ test('guard includes voided tickets, sheet-only and cancellation-only addresses'
         tabs[DC][8][C.Body] = email;
         assertStops(tabs, STOP.emailInContent);
     }
+});
+
+test('sheet-only household members each keep their own location; same-name rows that disagree do not', () => {
+    const tabs = sheet();
+    for (const [name, State, District] of [['Pat', 'CA', 12], ['Sam', 'NY', 19], ['Lee', 'WA', 2], ['Lee', 'WA', 7]]) {
+        addRow(tabs, { Email: 'home@example.org', 'First Name': name, State, District });
+    }
+    assert.deepEqual(entry(shape(tabs), 'home@example.org').people, [
+        { firstName: 'Lee', state: 'WA', district: null },
+        { firstName: 'Pat', state: 'CA', district: 'CA-12' },
+        { firstName: 'Sam', state: 'NY', district: 'NY-19' }
+    ]);
+});
+
+test('a cancelled row does not blank the location of the same email’s active row', () => {
+    const tabs = sheet();
+    const row = addRow(tabs, { Email: 'ada@example.org', 'First Name': 'Ada', Canceled: true, State: 'NY', District: 19 }); // now CA-12
+    const s = shape(tabs);
+    assert.deepEqual(entry(s, 'ada@example.org').people, [{ firstName: 'Ada', state: 'CA', district: 'CA-12' }]);
+    assert.ok(!has(s, 'Registrations', row, 'District', PROBLEMS.conflict));
+});
+
+test('a Cancellations row with nothing in the read columns is ignored', () => {
+    const tabs = sheet();
+    tabs.Cancellations[0].push('Notes');
+    tabs.Cancellations.push(['', '', 'secret-internal-note']);
+    assert.equal(shape(tabs).count, shape(sheet()).count);
 });

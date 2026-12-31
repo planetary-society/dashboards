@@ -3,6 +3,7 @@ import { StopBuild } from './shape.mjs';
 
 const ENDPOINT = 'https://api.tickettailor.com/v1/issued_tickets';
 const INVALID = 'Ticket Tailor returned invalid or incomplete ticket data';
+const NO_EMAILS = 'Ticket Tailor returned no email addresses; check the API key can read customer data';
 
 async function readPage(url, headers, deadline, request, wait) {
     for (let attempt = 0; ; attempt++) {
@@ -26,7 +27,7 @@ async function readPage(url, headers, deadline, request, wait) {
             const retryAfter = response.headers.get('Retry-After');
             if (status === 429 && retryAfter) delay = Number(retryAfter) * 1000;
             if (attempt === 2 || (status !== 429 && status < 500) ||
-                !Number.isFinite(delay) || delay < 0 || Date.now() + delay >= deadline) {
+                !(delay >= 0 && Date.now() + delay < deadline)) { // also catches an unreadable Retry-After
                 throw Object.assign(new Error(), { status });
             }
         }
@@ -67,14 +68,16 @@ export async function fetchTickets(eventId, apiKey, request = fetch, wait = slee
                 eligible: ticket.status === 'valid' && !!ticket.ticket_type_id && ticket.add_on_id == null
             });
         }
-        if (page.links.next === null) return tickets;
+        if (page.links.next === null) {
+            // No address at all points to a key without customer data; publishing would lift every void.
+            if (tickets.length && !tickets.some((t) => t.email?.trim())) throw new StopBuild(NO_EMAILS);
+            return tickets;
+        }
         // Live links omit /v1. Only accept the last ticket's cursor, never follow a supplied URL.
-        const next = page.links.next;
-        if (typeof next !== 'string' || !URL.canParse(next, ENDPOINT)) throw new StopBuild(INVALID);
-        const link = new URL(next, ENDPOINT);
-        const cursor = link.searchParams.get('starting_after');
-        if (link.origin !== url.origin || !/^\/(v1\/)?issued_tickets\/?$/.test(link.pathname) ||
-            link.searchParams.get('event_id') !== eventId || !cursor || cursor !== page.data.at(-1)?.id) {
+        const link = URL.parse(page.links.next, ENDPOINT);
+        const cursor = page.data.at(-1)?.id;
+        if (!cursor || link?.origin !== url.origin || !/^\/(v1\/)?issued_tickets\/?$/.test(link.pathname) ||
+            link.searchParams.get('event_id') !== eventId || link.searchParams.get('starting_after') !== cursor) {
             throw new StopBuild(INVALID);
         }
         url.searchParams.set('starting_after', cursor);

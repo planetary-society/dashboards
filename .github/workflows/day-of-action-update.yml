@@ -47,10 +47,13 @@ permissions:
   issues: write # the sheet-warnings and failure issues
 
 # Runs of this workflow queue rather than overlap or cancel: each one reads the
-# previous data.json, so two at once could undo each other.
+# previous data.json, so two at once could undo each other. `queue: max` keeps
+# every waiting run; by default the next scheduled run would cancel a waiting
+# manual one and lose its allow_shrink input.
 concurrency:
   group: day-of-action-update
   cancel-in-progress: false
+  queue: max
 
 jobs:
   build:
@@ -71,6 +74,13 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           persist-credentials: false
+          # Only what the tests and build read: the full tree is over 200 MB
+          # and this runs every five minutes.
+          sparse-checkout: |
+            docs/day-of-action
+            docs/shared
+            scripts
+            tests
 
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -131,7 +141,7 @@ jobs:
       - name: Verify published dashboard
         if: steps.push.outputs.changed == 'true'
         run: |
-          for attempt in {1..8}; do
+          for attempt in {1..24}; do
             sleep 10
             if curl --silent --fail --max-time 5 -H 'Cache-Control: no-cache' \
                 "https://dashboards.planetary.org/day-of-action/data.json?build=$(git rev-parse HEAD)-$attempt" \

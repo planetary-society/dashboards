@@ -23,10 +23,14 @@ const col = (header, type, required = false) => ({ header, type, required });
  * raw (parsed by the tab's own code). `required` means the column must
  * exist and, for non-checkbox columns, the cell must not be blank.
  * Columns not listed here are never read.
+ * `stop` names the columns that decide access: when the tab or one of them
+ * is missing or repeated the build stops, because guessing could admit or
+ * lock out people.
  */
 export const TABS = {
     registrations: {
         name: 'Registrations',
+        stop: { label: 'registrations', columns: ['email', 'canceled'] },
         columns: {
             email: col('Email', 'text', true),
             canceled: col('Canceled', 'raw'),
@@ -37,9 +41,10 @@ export const TABS = {
     },
     cancellations: {
         name: 'Cancellations',
+        stop: { label: 'cancellations', columns: ['email', 'cancelled'] },
         columns: {
-            email: col('Email', 'text', true),
-            cancelled: col('Cancelled', 'checkbox', true)
+            email: col('Email', 'raw'),
+            cancelled: col('Cancelled', 'raw')
         }
     },
     overview: {
@@ -121,6 +126,7 @@ export const PROBLEMS = {
 /** Fixed stop labels, safe to print publicly. */
 export const STOP = {
     cancellations: 'Cancellations tab or required columns missing or duplicated',
+    registrations: 'Registrations tab, Email column or Canceled column missing or duplicated',
     flag: 'Invalid cancellation checkbox',
     address: 'Checked cancellation needs a valid email',
     emptyRoster: 'No registrants left after filtering',
@@ -200,11 +206,12 @@ function parseCell(type, v) {
  * or a required column is missing or duplicated, else valid rows as
  * `{ row, ...values }` (a column that is missing reads as null). Rows that
  * `keep` rejects are dropped silently; rows with a bad cell are dropped
- * with a warning.
+ * with a warning. A tab with `stop` throws instead of returning null.
  */
 function readTable(tabs, spec, warn, keep = () => true) {
     const values = tabs[spec.name];
     if (!Array.isArray(values)) {
+        if (spec.stop) throw new StopBuild(STOP[spec.stop.label]);
         warn(spec.name, null, null, PROBLEMS.tabMissing);
         return null;
     }
@@ -214,6 +221,7 @@ function readTable(tabs, spec, warn, keep = () => true) {
     for (const [key, c] of Object.entries(spec.columns)) {
         const hits = header.flatMap((h, i) => (h === c.header.toLowerCase() ? [i] : []));
         if (hits.length === 1) index[key] = hits[0];
+        else if (spec.stop?.columns.includes(key)) throw new StopBuild(STOP[spec.stop.label]);
         else {
             warn(spec.name, null, c.header, hits.length ? PROBLEMS.columnDuplicated : PROBLEMS.columnMissing);
             if (c.required) usable = false;
@@ -266,32 +274,24 @@ const usableEmail = (email) => email.length <= 254 && /^[^\s@,;<>]+@[^\s@,;<>]+\
 
 function blockedEmails(tabs, remember) {
     const { name, columns } = TABS.cancellations;
-    const values = tabs[name];
-    if (!Array.isArray(values) || !Array.isArray(values[0])) throw new StopBuild(STOP.cancellations);
-    const header = headerOf(values);
-    const index = ({ header: label }) => {
-        const i = header.indexOf(label.toLowerCase());
-        if (i < 0 || i !== header.lastIndexOf(label.toLowerCase())) throw new StopBuild(STOP.cancellations);
-        return i;
-    };
-    const emailAt = index(columns.email);
-    const flagAt = index(columns.cancelled);
+    const rows = readTable(tabs, TABS.cancellations);
+    // readTable skips a malformed row; here that could drop a cancellation.
+    const bad = tabs[name].findIndex((cells) => !Array.isArray(cells));
+    if (bad >= 0) throw new StopBuild(STOP.flag, { tab: name, row: bad + 1, column: columns.cancelled.header });
     const blocked = new Set();
     // Collect every veto before admitting anyone, regardless of ticket order or pagination.
     for (const ticket of tabs._tickets) {
-        if (ticket.voided) blocked.add(remember(ticket.email));
+        const email = remember(ticket.email);
+        if (ticket.voided) blocked.add(email);
     }
-    values.slice(1).forEach((cells, i) => {
-        const where = { tab: name, row: i + 2, column: columns.cancelled.header };
-        if (!Array.isArray(cells)) throw new StopBuild(STOP.flag, where);
-        if (cells.every(isEmptyCell)) return;
-        const email = remember(cells[emailAt]);
-        const flag = cells[flagAt];
-        if (isFalse(flag)) return;
-        if (!isTrue(flag)) throw new StopBuild(STOP.flag, where);
+    for (const { row, email: address, cancelled } of rows) {
+        const where = { tab: name, row, column: columns.cancelled.header };
+        const email = remember(address);
+        if (isFalse(cancelled)) continue;
+        if (!isTrue(cancelled)) throw new StopBuild(STOP.flag, where);
         if (!usableEmail(email)) throw new StopBuild(STOP.address, { ...where, column: columns.email.header });
         blocked.add(email);
-    });
+    }
     return blocked;
 }
 
@@ -300,24 +300,15 @@ function firstNameOf(value) {
     return name && name.length <= MAX_FIRST_NAME ? name : null;
 }
 
+/** → Map of email → its sheet rows as `{ row, active, firstName, state, district }`; `active` means Canceled is unchecked. */
 function registrations(tabs, warn, remember) {
-    const { name, columns } = TABS.registrations;
-    const values = tabs[name];
-    // Guard addresses even if duplicated headers make the tab unusable for enrichment.
-    if (Array.isArray(values)) {
-        headerOf(values).forEach((label, i) => {
-            if (label !== columns.email.header.toLowerCase()) return;
-            for (const row of values.slice(1)) remember(row?.[i]);
-        });
-    }
-    const places = new Map();
-    for (const r of readTable(tabs, TABS.registrations, warn) ?? []) {
-        const email = normalizeEmail(r.email);
+    const { name } = TABS.registrations;
+    const rows = readTable(tabs, TABS.registrations, warn).map((r) => {
+        const email = remember(r.email);
         const text = (value, column) => {
-            const trimmed = value === null ? null : String(value).trim();
-            if (trimmed === null || trimmed.length <= MAX_TEXT) return trimmed;
-            warn(name, r.row, column, PROBLEMS.tooLong);
-            return null;
+            const [parsed, problem] = parseCell('text', value);
+            if (problem) warn(name, r.row, column, problem);
+            return parsed;
         };
         const stateText = text(r.state, 'State');
         const districtText = text(r.district, 'District');
@@ -332,19 +323,26 @@ function registrations(tabs, warn, remember) {
                 state = null;
             } else ({ state, district } = parsed);
         }
-        // A shared email cannot tell us which ticket belongs to which district.
-        const prior = places.get(email);
-        if (prior && (prior.state !== state || prior.district !== district)) {
-            warn(name, r.row, 'District', PROBLEMS.conflict);
-            if (state !== prior.state) state = null;
-            district = null;
-        }
-        const names = prior?.names ?? new Set();
-        if (isFalse(r.canceled)) names.add(firstNameOf(r.firstName));
-        else if (!isTrue(r.canceled) && r.canceled !== null) warn(name, r.row, 'Canceled', PROBLEMS.badFlag);
-        places.set(email, { state, district, names });
+        const active = isFalse(r.canceled);
+        if (!active && !isTrue(r.canceled) && r.canceled !== null) warn(name, r.row, 'Canceled', PROBLEMS.badFlag);
+        return { email, row: r.row, active, firstName: firstNameOf(r.firstName), state, district };
+    });
+    return Map.groupBy(rows, (r) => r.email);
+}
+
+/** The one location these rows agree on. Rows that disagree keep only a shared state, with a warning. */
+function placeOf(rows, warn) {
+    // Old cancelled rows must not cast doubt on a current one; alone, they still give a location.
+    const active = rows.filter((r) => r.active);
+    const [first, ...rest] = active.length ? active : rows;
+    let { state = null, district = null } = first ?? {};
+    for (const r of rest) {
+        if (r.state === state && r.district === district) continue;
+        warn(TABS.registrations.name, r.row, 'District', PROBLEMS.conflict);
+        if (r.state !== state) state = null;
+        district = null;
     }
-    return places;
+    return { state, district };
 }
 
 function shapeRoster(tabs, warn) {
@@ -356,22 +354,26 @@ function shapeRoster(tabs, warn) {
     };
     const blocked = blockedEmails(tabs, remember);
     const sheet = registrations(tabs, warn, remember);
-    const byEmail = new Map();
-    for (const ticket of tabs._tickets) {
-        const email = remember(ticket.email);
-        if (!ticket.eligible || !usableEmail(email) || blocked.has(email)) continue;
-        const { state = null, district = null } = sheet.get(email) ?? {};
-        if (!byEmail.has(email)) byEmail.set(email, []);
-        byEmail.get(email).push({ firstName: firstNameOf(ticket.firstName), state, district });
+    const holders = Map.groupBy(tabs._tickets.filter((t) => t.eligible), (t) => remember(t.email));
+    const roster = [];
+    for (const email of new Set([...holders.keys(), ...sheet.keys()])) {
+        if (!usableEmail(email) || blocked.has(email)) continue;
+        const rows = sheet.get(email) ?? [];
+        const tickets = holders.get(email);
+        let people;
+        if (tickets) {
+            // Ticket holders win over sheet names. A shared email cannot tell us which ticket
+            // belongs to which district, so all its rows must agree.
+            const place = placeOf(rows, warn);
+            people = tickets.map((t) => ({ firstName: firstNameOf(t.firstName), ...place }));
+        } else {
+            // Here each row holds its own person's location; only rows with the same name are merged.
+            const byName = Map.groupBy(rows.filter((r) => r.active), (r) => r.firstName);
+            people = [...byName].map(([firstName, own]) => ({ firstName, ...placeOf(own, warn) }));
+        }
+        if (people.length) roster.push({ email, people: people.sort(personOrder) });
     }
-    // Keep the ticket holder list when both sources have the same login.
-    for (const [email, { state, district, names }] of sheet) {
-        if (!names.size || !usableEmail(email) || blocked.has(email) || byEmail.has(email)) continue;
-        byEmail.set(email, [...names].map(firstName => ({ firstName, state, district })));
-    }
-    const roster = [...byEmail]
-        .map(([email, people]) => ({ email, people: people.sort(personOrder) }))
-        .sort((a, b) => compare(a.email, b.email));
+    roster.sort((a, b) => compare(a.email, b.email));
     return { roster, allEmails: [...allEmails] };
 }
 
@@ -500,7 +502,7 @@ export function shapeSheet(tabs, { now, timeZone, staffDomain, settings }) {
     const staff = staffDomain && `@${staffDomain.trim().toLowerCase()}`;
     const guarded = allEmails.filter((email) => !staff || !email.endsWith(staff));
     for (const { tab, row, column, text } of published) {
-        const lower = text.normalize('NFC').toLowerCase();
+        const lower = normalizeEmail(text); // the same spelling rules as the addresses it is searched for
         if (guarded.some((email) => lower.includes(email))) throw new StopBuild(STOP.emailInContent, { tab, row, column });
     }
 

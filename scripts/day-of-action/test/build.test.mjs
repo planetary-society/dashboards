@@ -205,16 +205,13 @@ test('changing salt or iterations in event.json forces a recompile', async () =>
 test('closing publishes a bare closed file, and moving the clock back reopens it', async () => {
     const { fileText } = await firstBuild();
     const closesDay = new Date('2027-02-15T15:00:00Z'); // Dashboard closes = 2027-02-15
-    // Half the roster gone at the same time: the shrink guard does not apply once closed.
-    const tabs = sheet();
-    tabs._tickets = tabs._tickets.filter((_, i) => i % 2 === 0);
-    const closed = await build(tabs, fileText, { now: closesDay });
+    const closed = await build(sheet(), fileText, { now: closesDay });
     assert.equal(closed.status, 'closed');
     const data = JSON.parse(closed.fileText);
     assert.deepEqual(Object.keys(data), ['v', 'closed', 'state']);
     assert.equal(data.closed, true);
 
-    const again = await build(tabs, closed.fileText, { now: new Date('2027-03-01T15:00:00Z') });
+    const again = await build(sheet(), closed.fileText, { now: new Date('2027-03-01T15:00:00Z') });
     assert.deepEqual([again.status, again.fileText], ['no change', null]);
 
     const reopened = await build(sheet(), closed.fileText, { now: new Date('2027-02-14T15:00:00Z') });
@@ -387,13 +384,13 @@ test('a tab missing from the spreadsheet is not requested', async () => {
         client: {
             request: async ({ url }) => {
                 requests.push(url);
-                if (url.includes('fields=')) return { data: { sheets: [{ properties: { title: 'Cancellations' } }] } };
-                return { data: { valueRanges: [{ values: FIXTURE.Cancellations }] } };
+                if (url.includes('fields=')) return { data: { sheets: ['Registrations', 'Cancellations'].map((title) => ({ properties: { title } })) } };
+                return { data: { valueRanges: [{ values: FIXTURE.Registrations }, { values: FIXTURE.Cancellations }] } };
             }
         }
     });
     assert.equal(code, 0);
-    assert.deepEqual(new URL(requests[1]).searchParams.getAll('ranges'), ["'Cancellations'"]);
+    assert.deepEqual(new URL(requests[1]).searchParams.getAll('ranges'), ["'Registrations'", "'Cancellations'"]);
 });
 
 test('sign-in and sheet failures print only a fixed label and a class name', async () => {
@@ -566,7 +563,7 @@ test('new ticket unlocks before enrichment, then gets its district without chang
     const first = await build(tabs);
     const people = async text => (await unlockAs(text, 'zed@example.org')).record.people;
     assert.deepEqual(await people(first.fileText), [{ firstName: 'Zed', state: null, district: null }]);
-    tabs.Registrations = [['Email','State','District'], ['zed@example.org','WA',2]];
+    tabs.Registrations = [['Email','Canceled','State','District'], ['zed@example.org',false,'WA',2]];
     const next = await build(tabs, first.fileText);
     assert.deepEqual(await people(next.fileText), [{ firstName: 'Zed', state: 'WA', district: 'WA-02' }]);
 });

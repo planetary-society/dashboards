@@ -187,7 +187,8 @@ function decodeSecret(b64) {
 
 /**
  * CLI. Returns the exit code. `deps` exists for tests: `createClient` replaces the
- * Google client, `event` replaces event.json, `stdout`/`stderr` capture output.
+ * Google client, `fetch` the Ticket Tailor request, `event` event.json and `now`
+ * the clock; `stdout`/`stderr` capture output.
  */
 export async function main({ argv = process.argv.slice(2), env = process.env, deps = {} } = {}) {
     const stdout = deps.stdout ?? ((line) => console.log(line));

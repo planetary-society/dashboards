@@ -584,7 +584,7 @@ const DISTRICTS = [
     { ...big('district', 'NY-19'), state: 'NY' }
 ];
 const STATES = ['CA', 'NY', 'AK', 'WY', 'DC'].map((s) => big('state', s));
-const SOURCES = { members: [...SENATE, ...HOUSE], sentiment: SENTIMENT, districtRows: DISTRICTS, stateRows: STATES, contactEmail: 'advocacy@example.org' };
+const SOURCES = { members: [...SENATE, ...HOUSE], sentiment: SENTIMENT, districtRows: DISTRICTS, stateRows: STATES };
 const P = (state, district, firstName = 'Pat') => ({ firstName, state, district });
 const deleg = (people, sources = {}) => {
     return keep(delegationView(people, { ...SOURCES, ...sources }));
@@ -781,8 +781,7 @@ WY,WY-00,1120086.00,961123.00,986907.29
 CA,2596219100.33,2718643658.87,2162168178.36
 WY,1120086.00,961123.00,986907.29
 AS,0.00,0.00,0.00
-`),
-    contactEmail: 'advocacy@example.org'
+`)
 };
 
 test('frozen manifest: multi-word, accented and hyphenated names match; new members do not', () => {
@@ -1102,7 +1101,7 @@ test('no returned string contains undefined, null or NaN', () => {
         }
         keep(delegationView(people, SOURCES));
         keep(delegationView(people, REAL));
-        keep(delegationView(people, { contactEmail: contactEmail(null) }));
+        keep(delegationView(people, {}));
         keep(greeting(people));
     }
     const blank = content((c) => Object.keys(c.settings).forEach((k) => (c.settings[k] = null)));

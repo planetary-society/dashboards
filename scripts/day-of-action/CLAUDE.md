@@ -27,16 +27,16 @@ Give `doa-fixture` and `doa-dry-run` a path outside the repo.
 
 ## Where things live
 
-| File | Role |
-|---|---|
-| `shape.mjs` | Tickets and sheet → clean data. Its `TABS` constant is the sheet contract (tabs, columns, required cells) |
-| `tickets.mjs` | Fetches all pages of issued tickets for the configured event, checks each page and retains email, first name and eligibility in memory |
-| `build.mjs` | Reads both providers, decides no change / content only / full recompile and makes the one write |
-| `fetch-members.mjs` | Builds the roster of Congress |
-| `docs/day-of-action/js/vault.js` | Encryption, shared by the browser and the build (WebCrypto only) |
-| `docs/day-of-action/js/views.js` | Pure display copy and view models, including the fallback text for every missing setting and empty state |
-| `docs/day-of-action/js/app.js` | Owns the DOM: unlock, saved copy, refresh, rendering |
-| `docs/day-of-action/event.json` | Event id, salt, iterations, contact, and the `settings` object |
+| File                             | Role                                                                                                                                   |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `shape.mjs`                      | Tickets and sheet → clean data. Its `TABS` constant is the sheet contract (tabs, columns, required cells)                              |
+| `tickets.mjs`                    | Fetches all pages of issued tickets for the configured event, checks each page and retains email, first name and eligibility in memory |
+| `build.mjs`                      | Reads both providers, decides no change / content only / full recompile and makes the one write                                        |
+| `fetch-members.mjs`              | Builds the roster of Congress                                                                                                          |
+| `docs/day-of-action/js/vault.js` | Encryption, shared by the browser and the build (WebCrypto only)                                                                       |
+| `docs/day-of-action/js/views.js` | Pure display copy and view models, including the fallback text for every missing setting and empty state                               |
+| `docs/day-of-action/js/app.js`   | Owns the DOM: unlock, saved copy, refresh, rendering                                                                                   |
+| `docs/day-of-action/event.json`  | Event id, salt, iterations, contact, and the `settings` object                                                                         |
 
 ## How unlock works
 
@@ -64,7 +64,7 @@ So nothing goes in the `Event` tabs that would be harmful if a registrant forwar
 - `Event Info` holds two kinds of row: `Section` = `Updates` is an update (`Pin` keeps it on top); any other row is an info card under its `Section` heading (`Title` required; `Body`, `Link label`/`Link URL` optional; `Order` sorts). Exception: the first `Section` = `Schedules` row is never a card but the meeting-schedule button, shown at the top of the page in every open phase: `Link URL` is the portal, `Link label` the button text, `Body` the note under it. Without a `Link URL` only the note shows and the page says schedules come by email.
 - Section names the page places by name (`SECTIONS` in `views.js`, matched ignoring case and punctuation): `Training`, `Locations & check-in`, `Day-of contacts` and `After the event` go under "Need to know" (After the event first once the event is over), `The Ask` leads Resources on the Day of Action, and any other section is a resource, so renaming one of these moves it.
 - Settings are not in the sheet: they are `settings` in `event.json`. An unknown key or a bad date there stops the build.
-- Stop publication on missing or duplicated `Cancellations` Email or Cancelled columns, malformed checkboxes, checked rows without a usable address, provider errors, incomplete pagination, empty roster, more than 20% loss of distinct emails, or a registrant email in published content. The email guard covers both providers, including voided and canceled addresses, except the exact staff domain of `contactEmail`.
+- Stop publication on missing or duplicated `Cancellations` (Email, Cancelled) or `Registrations` (Email, Canceled) tabs or columns, malformed checkboxes, checked rows without a usable address, provider errors, incomplete pagination, empty roster, more than 20% loss of distinct emails, or a registrant email in published content. The email guard covers both providers, including voided and canceled addresses, except the exact staff domain of `contactEmail`.
 - Missing or malformed geographic enrichment columns and bad Event cells produce warnings. Warnings identify only public schema names, row numbers and fixed phrases.
 
 ## Operations

@@ -56,3 +56,10 @@ test('honors Retry-After and retries transient errors at most twice', async () =
     await assert.rejects(run(() => { calls++; throw new DOMException('timeout', 'TimeoutError'); }));
     assert.equal(calls, 3);
 });
+
+test('stops when no ticket has an email, but accepts one missing among others', async () => {
+    const blank = { ...ticket, id: 'it_2', email: null };
+    await assert.rejects(run(() => page([blank])), { name: 'StopBuild' });
+    assert.equal((await run(() => page([ticket, blank]))).length, 2);
+    assert.deepEqual(await run(() => page([])), []);
+});

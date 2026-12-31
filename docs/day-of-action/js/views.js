@@ -76,7 +76,7 @@
  *   agendaView(agenda, now, timeZone)
  *        → { emptyText: string|null, upcoming: DayGroup[], past: DayGroup[], pastLabel: string|null }
  *        upcoming starts with today, so today's agenda is always first; fold `past`.
- *   delegationView(people, { members, sentiment, districtRows, stateRows, contactEmail })
+ *   delegationView(people, { members, sentiment, districtRows, stateRows, congress })
  *        → { groups: [{ heading: string|null, place: string|null,
  *                       rows: [{ label, party: string|null, note: string|null, sentiment: Link|null }],
  *                       reports: Link[], notes: Line[] }] }
@@ -127,8 +127,7 @@ export const COPY = {
     dayOfHeadline: 'Today is the day.',
     afterFallback: 'Thank you for speaking up for space science.',
     // Delegation and schedule
-    matchingDistrict: "We're still matching your district.",
-    noState: "We don't have your state on file. Email",
+    matchingDistrict: "We're still matching your congressional district. Check back soon.",
     seatNotListed: 'Vacant or not yet listed.',
     unverifiedSeat: 'Listing not yet confirmed.',
     membersFailed: "Couldn't load your members of Congress.",
@@ -222,7 +221,7 @@ export const contactLine = (email, text = 'Questions? Email') => ({ text, link: 
 export function notFoundView(typed, event) {
     const email = String(typed ?? '').trim();
     if (!email) return { text: 'Enter your email address.', link: null };
-    return contactLine(contactEmail(event), `No registration found for ${email}. For help, email`);
+    return contactLine(contactEmail(event), `No registration found for ${email}. If you just registered, wait a few minutes and try again. For help, email`);
 }
 
 export function staleNotice(savedAt, now, timeZone) {
@@ -646,8 +645,8 @@ export function delegationView(people, sources) {
 }
 
 /** `firstInState` false: an earlier group on this email already shows this state's senators and report. */
-function delegationFor(state, district, { members, sentiment, districtRows, stateRows, congress = null, contactEmail: email }, firstInState) {
-    if (!state) return { place: null, rows: [], reports: [], notes: [contactLine(email, COPY.noState)] };
+function delegationFor(state, district, { members, sentiment, districtRows, stateRows, congress = null }, firstInState) {
+    if (!state) return { place: null, rows: [], reports: [], notes: [{ text: COPY.matchingDistrict }] };
     const num = district?.slice(3) ?? null;
     const name = STATE_NAMES[state] ?? state;
     const rows = [];

@@ -105,7 +105,7 @@ test('fixture: named person records', () => {
     assert.deepEqual(entry(s, 'grace@example.org').people, [{ firstName: 'Grace', state: 'VA', district: 'VA-08' }]);
     assert.deepEqual(entry(s, 'sagan@example.org').people, [
         { firstName: 'Ann', state: 'NY', district: null },
-        { firstName: 'Carl', state: 'NY', district: 'NY-19' }
+        { firstName: 'Carl', state: 'NY', district: null }
     ]);
     assert.equal(person(s, 'bob@example.org', 'Bob').district, 'AK-00');
     assert.deepEqual(person(s, 'katherine@example.org', 'Katherine'), { firstName: 'Katherine', state: null, district: null });
@@ -120,7 +120,7 @@ test('fixture: named person records', () => {
     );
     assert.deepEqual(
         [person(s, 'ivy@example.org', 'Ivy').state, person(s, 'ivy@example.org', 'Ivy').district],
-        ['TX', 'TX-07']
+        [null, null]
     );
     assert.deepEqual(
         [person(s, 'jo@example.org', 'Jo').state, person(s, 'jo@example.org', 'Jo').district],
@@ -187,6 +187,7 @@ test('fixture: exact warnings, ordered by tab then row', () => {
             `Event Info | 5 | Date | ${PROBLEMS.notDate}`,
             `Event Info | 6 | Title | ${PROBLEMS.blank}`,
             `Event Info | 19 | Title | ${PROBLEMS.blank}`,
+            `Registrations | 5 | District | ${PROBLEMS.conflict}`,
             `Registrations | 7 | Email | ${PROBLEMS.blank}`,
             `Registrations | 10 | District | ${PROBLEMS.badDistrict}`,
             `Registrations | 10 | State | ${PROBLEMS.badState}`,
@@ -199,12 +200,12 @@ test('fixture: exact warnings, ordered by tab then row', () => {
 
 test('whole-tab warnings come before row warnings', () => {
     const tabs = sheet();
-    renameHeader(tabs, 'Registrations', 'First Name', 'Old First Name');
+    renameHeader(tabs, 'Registrations', 'District', 'Old District');
     const reg = shape(tabs).warnings.filter((w) => w.tab === 'Registrations');
-    assert.deepEqual([reg[0].row, reg[0].column], [null, 'First Name']);
+    assert.deepEqual([reg[0].row, reg[0].column], [null, 'District']);
     assert.deepEqual(
         reg.slice(1).map((w) => w.row),
-        [7, 10, 10, 16, 17]
+        [7, 10]
     );
 });
 
@@ -241,6 +242,7 @@ test('fixture: output holds only contract fields and no canaries', () => {
 test('WANTED_TABS lists every contract tab', () => {
     assert.deepEqual(WANTED_TABS, [
         'Registrations',
+        'Cancellations',
         'Overview',
         'Event Info',
         'Event Agenda'
@@ -379,6 +381,7 @@ test('state accepts codes and full names in any case, including DC and territori
         row[header.indexOf('State')] = state;
         row[header.indexOf('District')] = district;
         tabs.Registrations.push(row);
+        tabs._tickets.push({ email, firstName: 'X', eligible: true });
     };
     add('a1@example.org', 'district of columbia', '');
     add('a2@example.org', 'PUERTO RICO', 'At Large');
@@ -604,29 +607,16 @@ test('Overview label missing, repeated or not followed by a date: warning and nu
 test('stop conditions throw StopBuild with fixed labels and no cell text', () => {
     const errors = [];
 
-    const noTab = sheet();
-    delete noTab.Registrations;
-    errors.push(assertStops(noTab, STOP.noRegistrations));
-
-    const noEmail = sheet();
-    renameHeader(noEmail, 'Registrations', 'Email', 'E-mail address');
-    errors.push(assertStops(noEmail, STOP.emailColumn));
-
-    const twoEmails = sheet();
-    renameHeader(twoEmails, 'Registrations', 'Notes', ' email ');
-    errors.push(assertStops(twoEmails, STOP.emailColumn));
-
-    const noCanceled = sheet();
-    renameHeader(noCanceled, 'Registrations', 'Canceled', 'Cancelled');
-    errors.push(assertStops(noCanceled, STOP.canceledColumn));
-
-    const twoCanceled = sheet();
-    renameHeader(twoCanceled, 'Registrations', 'Helper', 'CANCELED');
-    errors.push(assertStops(twoCanceled, STOP.canceledColumn));
-
-    const empty = sheet();
-    const at = empty.Registrations[0].indexOf('Canceled');
-    for (const row of empty.Registrations.slice(1)) row[at] = true;
+    for (const values of [undefined, [], [['Email']], [['Cancelled']], [['Email','EMAIL','Cancelled']], [['Email','Cancelled',' cancelled ']]]) {
+        errors.push(assertStops({ ...sheet(), Cancellations: values }, STOP.cancellations));
+    }
+    for (const row of [null, ['ada@example.org', 'yes'], ['ada@example.org', ''], ['ada@example.org', 0]]) {
+        errors.push(assertStops({ ...sheet(), Cancellations: [['Email','Cancelled'], row] }, STOP.flag));
+    }
+    for (const email of ['', 'secret-internal-note', 'x@', 'a@example.org,b@example.org']) {
+        errors.push(assertStops({ ...sheet(), Cancellations: [['Email','Cancelled'], [email, true]] }, STOP.address));
+    }
+    const empty = { ...sheet(), _tickets: [] };
     errors.push(assertStops(empty, STOP.emptyRoster));
 
     const leak = sheet();
@@ -644,8 +634,7 @@ test('stop conditions throw StopBuild with fixed labels and no cell text', () =>
 
 test('empty roster is allowed once the dashboard has closed', () => {
     const tabs = sheet();
-    const at = tabs.Registrations[0].indexOf('Canceled');
-    for (const row of tabs.Registrations.slice(1)) row[at] = true;
+    tabs._tickets = [];
     const s = shape(tabs, new Date('2027-02-15T12:00:00Z'));
     assert.equal(s.closed, true);
     assert.equal(s.count, 0);
@@ -690,6 +679,7 @@ test('leak guard: registrants at staffDomain are exempt, others are not', () => 
         const row = [...tabs.Registrations[1]];
         row[tabs.Registrations[0].indexOf('Email')] = 'Helper@Planetary.org';
         tabs.Registrations.push(row);
+        tabs._tickets.push({email: 'Helper@Planetary.org', eligible: true});
         tabs[DC][13][C.Body] += ' Or email helper@planetary.org.';
         return tabs;
     };
@@ -772,7 +762,7 @@ test('missing optional Registrations columns degrade to null', () => {
     };
     const people = (s) => s.roster.flatMap((e) => e.people);
 
-    assert.ok(people(without('First Name')).every((p) => p.firstName === null));
+    assert.ok(people(without('Email')).every((p) => p.state === null && p.district === null));
     assert.ok(people(without('District')).every((p) => p.district === null));
     assert.equal(person(without('District'), 'ada@example.org', 'Ada').state, 'CA');
 
@@ -812,7 +802,7 @@ test('blankness is judged on read columns only', () => {
 
     const named = sheet();
     const row = Array(header.length).fill('');
-    row[header.indexOf('First Name')] = 'Zed';
+    row[header.indexOf('State')] = 'NY';
     named.Registrations.push(row);
     assert.ok(has(shape(named), 'Registrations', named.Registrations.length, 'Email', PROBLEMS.blank));
 });
@@ -850,6 +840,7 @@ function addRegistrant(tabs, cells) {
     row[header.indexOf('Canceled')] = false;
     for (const [column, value] of Object.entries(cells)) row[header.indexOf(column)] = value;
     tabs.Registrations.push(row);
+    tabs._tickets.push({ email: cells.Email, firstName: cells['First Name'], eligible: true });
     return tabs.Registrations.length;
 }
 
@@ -879,13 +870,12 @@ for (const word of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
     });
 }
 
-test('first names over 100 characters are dropped with a warning; the person stays', () => {
+test('first names over 100 characters are dropped; the person stays', () => {
     const tabs = sheet();
-    const long = addRegistrant(tabs, { Email: 'long@example.org', 'First Name': 'x'.repeat(101), State: 'CA' });
+    addRegistrant(tabs, { Email: 'long@example.org', 'First Name': 'x'.repeat(101), State: 'CA' });
     addRegistrant(tabs, { Email: 'ok@example.org', 'First Name': 'y'.repeat(100), State: 'CA' });
     const s = shape(tabs);
     assert.deepEqual(entry(s, 'long@example.org').people.map((p) => [p.firstName, p.state]), [[null, 'CA']]);
-    assert.ok(has(s, 'Registrations', long, 'First Name', PROBLEMS.tooLong));
     assert.equal(entry(s, 'ok@example.org').people[0].firstName.length, 100);
 });
 
@@ -896,7 +886,7 @@ test('text cells over 20,000 characters are bad cells', () => {
     tabs[DC][9][C.Body] = 'w'.repeat(20000);
     const at = (column) => tabs.Registrations[0].indexOf(column);
     tabs.Registrations[1][at('State')] = huge; // Ada
-    tabs.Registrations[2][at('First Name')] = huge; // Grace
+    tabs._tickets[1].firstName = huge; // Grace
     tabs.Registrations[3][at('Email')] = huge; // Carl
     tabs.Registrations[7][at('District')] = huge; // Bob
     const s = shape(tabs);
@@ -907,10 +897,9 @@ test('text cells over 20,000 characters are bad cells', () => {
     assert.equal(person(s, 'ada@example.org', 'Ada').state, null);
     assert.ok(has(s, 'Registrations', 2, 'State', PROBLEMS.tooLong));
     assert.deepEqual(entry(s, 'grace@example.org').people, [{ firstName: null, state: 'VA', district: 'VA-08' }]);
-    assert.ok(has(s, 'Registrations', 3, 'First Name', PROBLEMS.tooLong));
     assert.equal(person(s, 'bob@example.org', 'Bob').district, null);
     assert.ok(has(s, 'Registrations', 8, 'District', PROBLEMS.tooLong));
-    assert.deepEqual(entry(s, 'sagan@example.org').people.map((p) => p.firstName), ['Ann']);
+    assert.deepEqual(entry(s, 'sagan@example.org').people.map((p) => p.firstName), ['Ann', 'Carl']);
     assert.ok(has(s, 'Registrations', 4, 'Email', PROBLEMS.tooLong));
     assert.equal(s.count, 13);
     assert.ok(!JSON.stringify(s).includes('zzzz'));
@@ -940,4 +929,33 @@ test('every single-seat place normalises a numeric district to ST-00; MT does no
     const s = shape(tabs);
     for (const st of singles) assert.equal(person(s, `${st.toLowerCase()}@seat.example.org`, st).district, `${st}-00`);
     assert.equal(person(s, 'mt@seat.example.org', 'MT').district, 'MT-03');
+});
+
+test('ticket email alone grants access, even while Registrations is missing or stale', () => {
+    const tabs = sheet();
+    tabs.Registrations[1][2] = true;
+    tabs.Registrations[1][3] = 'wrong name';
+    tabs._tickets.push({ email: '  NEW@example.org ', firstName: 'Ada', eligible: true });
+    tabs._tickets.push({ email: 'unusable', firstName: 'X', eligible: true });
+    const result = shape(tabs);
+    assert.equal(result.count, 14);
+    assert.equal(person(result, 'ada@example.org', 'Ada').district, 'CA-12');
+    assert.equal(person(result, 'new@example.org', 'Ada').state, null);
+    delete tabs.Registrations;
+    assert.deepEqual(shape(tabs).roster.map(r => r.email), result.roster.map(r => r.email));
+    tabs.Cancellations = [[' CANCELLED ', ' email '], [true, ' Sagan@EXAMPLE.org '], [false, 'sagan@example.org'], [], [false]];
+    assert.equal(entry(shape(tabs), 'sagan@example.org'), undefined);
+    tabs.Cancellations[1][0] = false;
+    assert.equal(entry(shape(tabs), 'sagan@example.org').people.length, 2);
+});
+
+test('guard includes voided tickets, sheet-only and cancellation-only addresses', () => {
+    const tabs = sheet();
+    tabs._tickets.push({ eligible: false, email: 'voided@example.org' });
+    tabs._tickets = tabs._tickets.filter(t => t.firstName !== 'Ada');
+    tabs.Cancellations.push(['former@example.org', false]);
+    for (const email of ['former@example.org', 'ada@example.org', 'voided@example.org']) {
+        tabs[DC][8][C.Body] = email;
+        assertStops(tabs, STOP.emailInContent);
+    }
 });

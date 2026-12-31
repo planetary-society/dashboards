@@ -31,8 +31,8 @@ doa-test:
 doa-members *flags:
     node {{doa}}/fetch-members.mjs {{flags}}
 
-# Needs GOOGLE_SERVICE_ACCOUNT_B64, DOA_SHEET_ID and DOA_BUILD_SECRET in a git-ignored .env.
-# Real megasheet, read-only, written to a path of your choice (not the repo): prints only a status line and sheet warnings
+# Needs TICKET_TAILOR_API_KEY, GOOGLE_SERVICE_ACCOUNT_B64, DOA_SHEET_ID and DOA_BUILD_SECRET in a git-ignored .env.
+# Real Ticket Tailor and megasheet, read-only, written to a path of your choice (not the repo): prints only a status line and sheet warnings
 doa-dry-run out:
     node --env-file=.env scripts/build-day-of-action.mjs --out {{out}}
 

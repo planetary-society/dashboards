@@ -1,9 +1,9 @@
 /**
- * Day of Action: turn the megasheet's raw tab values into the plain, sorted
+ * Day of Action: turn Ticket Tailor tickets and raw sheet values into the plain, sorted
  * data the build encrypts, plus a list of warnings for staff.
  *
  * Pure: no I/O, no clock (the caller passes `now`), Node built-ins only.
- * Input is `{ [tabName]: values[][] }` as the Sheets API returns it with
+ * Input includes _tickets plus tab arrays as the Sheets API returns it with
  * UNFORMATTED_VALUE + SERIAL_NUMBER. `TABS` below is the sheet contract.
  *
  * Nothing thrown or warned here may contain a cell value: both end up in a
@@ -28,13 +28,16 @@ export const TABS = {
     registrations: {
         name: 'Registrations',
         columns: {
-            email: col('Email', 'text', true), // missing or duplicated stops the build
-            canceled: col('Canceled', 'checkbox', true), // missing or duplicated stops the build
-            // Raw: an over-long cell nulls only that field (First Name over 100, others over 20,000);
-            // only an unusable Email removes a registrant.
-            firstName: col('First Name', 'raw'),
-            state: col('State', 'raw'), // two-letter code or full name
-            district: col('District', 'raw') // 12, CA-12, CA12, At-Large, AL, 0
+            email: col('Email', 'text', true),
+            state: col('State', 'raw'),
+            district: col('District', 'raw')
+        }
+    },
+    cancellations: {
+        name: 'Cancellations',
+        columns: {
+            email: col('Email', 'text', true),
+            cancelled: col('Cancelled', 'checkbox', true)
         }
     },
     overview: {
@@ -102,6 +105,7 @@ export const PROBLEMS = {
     notDate: 'is not a date',
     notTime: 'is not a time',
     notNumber: 'is not a number',
+    conflict: 'has conflicting locations for the same email',
     badState: 'is not a recognised state',
     badDistrict: 'is not a recognised district',
     districtState: 'is in a different state from the State column',
@@ -113,9 +117,9 @@ export const PROBLEMS = {
 
 /** Fixed stop labels, safe to print publicly. */
 export const STOP = {
-    noRegistrations: 'Registrations tab is missing',
-    emailColumn: 'Registrations Email column is missing or duplicated',
-    canceledColumn: 'Registrations Canceled column is missing or duplicated',
+    cancellations: 'Cancellations tab or required columns missing or duplicated',
+    flag: 'Invalid cancellation checkbox',
+    address: 'Checked cancellation needs a valid email',
     emptyRoster: 'No registrants left after filtering',
     emailInContent: 'A published Event-tab cell contains a registrant email',
     shrink: 'Registrant count fell by more than 20%',
@@ -254,23 +258,51 @@ function parseDistrict(raw, state) {
     return { state: st, district: `${st}-${pad2(n)}` };
 }
 
-function shapeRoster(tabs, warn) {
+const usableEmail = (email) => email.length <= 254 && /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email);
+
+function blockedEmails(tabs, remember) {
+    const { name, columns } = TABS.cancellations;
+    const values = tabs[name];
+    if (!Array.isArray(values) || !Array.isArray(values[0])) throw new StopBuild(STOP.cancellations);
+    const header = headerOf(values);
+    const index = ({ header: label }) => {
+        const i = header.indexOf(label.toLowerCase());
+        if (i < 0 || i !== header.lastIndexOf(label.toLowerCase())) throw new StopBuild(STOP.cancellations);
+        return i;
+    };
+    const emailAt = index(columns.email);
+    const flagAt = index(columns.cancelled);
+    const blocked = new Set();
+    values.slice(1).forEach((cells, i) => {
+        const where = { tab: name, row: i + 2, column: columns.cancelled.header };
+        if (!Array.isArray(cells)) throw new StopBuild(STOP.flag, where);
+        if (cells.every(isEmptyCell)) return;
+        const email = remember(cells[emailAt]);
+        const flag = cells[flagAt];
+        if (flag === false || (typeof flag === 'string' && flag.trim().toUpperCase() === 'FALSE')) return;
+        if (!isTrue(flag)) throw new StopBuild(STOP.flag, where);
+        if (!usableEmail(email)) throw new StopBuild(STOP.address, { ...where, column: columns.email.header });
+        blocked.add(email);
+    });
+    return blocked;
+}
+
+function locations(tabs, warn, remember) {
     const { name, columns } = TABS.registrations;
     const values = tabs[name];
-    if (!Array.isArray(values)) throw new StopBuild(STOP.noRegistrations);
-    const header = headerOf(values);
-    const count = (c) => header.filter((h) => h === c.header.toLowerCase()).length;
-    if (count(columns.email) !== 1) throw new StopBuild(STOP.emailColumn);
-    if (count(columns.canceled) !== 1) throw new StopBuild(STOP.canceledColumn);
-    const emailAt = header.indexOf(columns.email.header.toLowerCase());
-    const rows = readTable(tabs, TABS.registrations, warn, (r) => !r.canceled);
-
-    const byEmail = new Map();
-    for (const r of rows) {
+    // Guard addresses even if duplicated headers make the tab unusable for enrichment.
+    if (Array.isArray(values)) {
+        headerOf(values).forEach((label, i) => {
+            if (label !== columns.email.header.toLowerCase()) return;
+            for (const row of values.slice(1)) remember(row?.[i]);
+        });
+    }
+    const places = new Map();
+    for (const r of readTable(tabs, TABS.registrations, warn) ?? []) {
         const email = normalizeEmail(r.email);
-        const text = (value, column, max = MAX_TEXT) => {
-            const t = value === null ? null : String(value).trim();
-            if (t === null || t.length <= max) return t;
+        const text = (value, column) => {
+            const trimmed = value === null ? null : String(value).trim();
+            if (trimmed === null || trimmed.length <= MAX_TEXT) return trimmed;
             warn(name, r.row, column, PROBLEMS.tooLong);
             return null;
         };
@@ -282,26 +314,45 @@ function shapeRoster(tabs, warn) {
         if (districtText !== null) {
             const parsed = parseDistrict(districtText, state);
             if (!parsed) warn(name, r.row, 'District', PROBLEMS.badDistrict);
-            else {
-                if (state && parsed.state !== state) warn(name, r.row, 'District', PROBLEMS.districtState);
-                ({ state, district } = parsed);
-            }
+            else if (state && parsed.state !== state) {
+                warn(name, r.row, 'District', PROBLEMS.districtState);
+                state = null;
+            } else ({ state, district } = parsed);
         }
-        // Everything a registrant's record holds: nothing else from the sheet reaches data.json.
-        const person = { firstName: text(r.firstName, 'First Name', MAX_FIRST_NAME), state, district };
-        if (!byEmail.has(email)) byEmail.set(email, []);
-        byEmail.get(email).push(person);
+        // A shared email cannot tell us which ticket belongs to which district.
+        const prior = places.get(email);
+        if (prior && (prior.state !== state || prior.district !== district)) {
+            warn(name, r.row, 'District', PROBLEMS.conflict);
+            if (state !== prior.state) state = null;
+            district = null;
+        }
+        places.set(email, { state, district });
     }
-    // Cancelled rows too: the leak guard covers everyone who ever registered.
-    const allEmails = values.slice(1).flatMap((cells) => {
-        const v = Array.isArray(cells) ? cells[emailAt] : '';
-        // Without an @ a stray cell ("TBD") would match ordinary words and stop every build.
-        return typeof v === 'string' && v.includes('@') ? [normalizeEmail(v)] : [];
-    });
+    return places;
+}
+
+function shapeRoster(tabs, warn) {
+    const allEmails = new Set();
+    const remember = (value) => {
+        const email = typeof value === 'string' ? normalizeEmail(value) : '';
+        if (email.includes('@')) allEmails.add(email);
+        return email;
+    };
+    const blocked = blockedEmails(tabs, remember);
+    const places = locations(tabs, warn, remember);
+    const byEmail = new Map();
+    for (const ticket of tabs._tickets) {
+        const email = remember(ticket.email);
+        if (!ticket.eligible || !usableEmail(email) || blocked.has(email)) continue;
+        const firstName = typeof ticket.firstName === 'string' ? ticket.firstName.trim() : '';
+        const { state = null, district = null } = places.get(email) ?? {};
+        if (!byEmail.has(email)) byEmail.set(email, []);
+        byEmail.get(email).push({ firstName: firstName && firstName.length <= MAX_FIRST_NAME ? firstName : null, state, district });
+    }
     const roster = [...byEmail]
         .map(([email, people]) => ({ email, people: people.sort(personOrder) }))
         .sort((a, b) => compare(a.email, b.email));
-    return { roster, allEmails };
+    return { roster, allEmails: [...allEmails] };
 }
 
 const personOrder = (a, b) =>
@@ -396,6 +447,11 @@ function shapeInfo(tabs, warn, published) {
         .sort((a, b) => (a.order === null) - (b.order === null) || (a.order ?? 0) - (b.order ?? 0)); // stable: ties keep sheet order
 }
 
+export function dashboardClosed({ settings, timeZone }, now) {
+    const closes = shapeSettings(settings, []).dashboardCloses;
+    return closes !== null && closes <= localParts(now, timeZone).date;
+}
+
 export function shapeSheet(tabs, { now, timeZone, staffDomain, settings }) {
     const warnings = [];
     const seen = new Set();
@@ -407,6 +463,9 @@ export function shapeSheet(tabs, { now, timeZone, staffDomain, settings }) {
         warnings.push({ tab, row, column, problem });
     };
 
+    if (dashboardClosed({ settings, timeZone }, now)) {
+        return { closed: true, count: 0, roster: [], content: null, warnings };
+    }
     const { roster, allEmails } = shapeRoster(tabs, warn);
     const published = [];
     const content = {
@@ -416,15 +475,12 @@ export function shapeSheet(tabs, { now, timeZone, staffDomain, settings }) {
         agenda: shapeAgenda(tabs, warn, published),
         info: shapeInfo(tabs, warn, published)
     };
-    const closes = content.settings.dashboardCloses;
-    const closed = closes !== null && closes <= localParts(now, timeZone).date;
-
-    if (roster.length === 0 && !closed) throw new StopBuild(STOP.emptyRoster);
+    if (roster.length === 0) throw new StopBuild(STOP.emptyRoster);
     // Staff addresses (exactly staffDomain) may appear in content even when staff also register.
     const staff = staffDomain && `@${staffDomain.trim().toLowerCase()}`;
     const guarded = allEmails.filter((email) => !staff || !email.endsWith(staff));
     for (const { tab, row, column, text } of published) {
-        const lower = text.toLowerCase();
+        const lower = text.normalize('NFC').toLowerCase();
         if (guarded.some((email) => lower.includes(email))) throw new StopBuild(STOP.emailInContent, { tab, row, column });
     }
 
@@ -432,7 +488,7 @@ export function shapeSheet(tabs, { now, timeZone, staffDomain, settings }) {
         (a, b) =>
             compare(a.tab, b.tab) || compare(a.row, b.row) || compare(a.column, b.column) || compare(a.problem, b.problem)
     );
-    return { closed, count: roster.length, roster, content, warnings };
+    return { closed: false, count: roster.length, roster, content, warnings };
 }
 
 export function checkShrink(previousCount, count, { allowShrink, closed }) {

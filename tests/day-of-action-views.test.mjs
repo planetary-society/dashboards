@@ -619,15 +619,15 @@ test('delegation with district blank: senators, state report, matching note', ()
     assert.equal(g.place, 'California');
     assert.deepEqual(g.rows.map((r) => r.label), ['Senator Alex Padilla', 'Senator Adam Schiff']);
     assert.deepEqual(g.reports.map((r) => r.label), ['NASA Science in California (PDF)']);
-    assert.deepEqual(notes(g), ["We're still matching your district."]);
+    assert.deepEqual(notes(g), ["We're still matching your congressional district. Check back soon."]);
 });
 
-test('delegation with state blank: no personal rows, contact line', () => {
+test('delegation with state blank: no personal rows, pending district', () => {
     const g = only(deleg([P(null, null)]));
     assert.deepEqual(g.rows, []);
     assert.deepEqual(g.reports, []);
     assert.equal(g.place, null);
-    assert.deepEqual(g.notes, [{ text: "We don't have your state on file. Email", link: { label: 'advocacy@example.org', href: 'mailto:advocacy@example.org' } }]);
+    assert.deepEqual(g.notes, [{ text: COPY.matchingDistrict }]);
     only(deleg([]));
     only(deleg(null, { members: null, sentiment: null, districtRows: null, stateRows: null }));
 });
@@ -736,13 +736,10 @@ test('household in one state: senators and state report shown once', () => {
     assert.deepEqual(second.rows.map((r) => r.label), ['Representative Mike Thompson']);
     assert.deepEqual(second.reports, []);
     assert.deepEqual(notes(second), ['No NASA Science report for California, district 4: under $300,000 over three years.']);
-    // Fixture household: Ann (no district) then Carl (NY-19).
-    const [ann, carl] = deleg(peopleOf('sagan@example.org')).groups;
-    assert.deepEqual([ann.heading, ann.rows.map((r) => r.label.split(' ')[0])], ['Ann', ['Senator', 'Senator']]);
-    assert.deepEqual([carl.heading, carl.rows.map((r) => r.label), carl.reports.map((r) => r.label)], [
-        'Carl', ['House seat'], ['NASA Science in New York, district 19 (PDF)']
-    ]);
-    assert.deepEqual(notes(carl), []);
+    // Shared email with inconsistent districts: only the state is reliable.
+    const family = only(deleg(peopleOf('sagan@example.org')));
+    assert.deepEqual(family.rows.map((r) => r.label.split(' ')[0]), ['Senator', 'Senator']);
+    assert.deepEqual(notes(family), [COPY.matchingDistrict]);
     // Different states each get their own senators.
     assert.ok(deleg([P('CA', 'CA-12'), P('NY', 'NY-19')]).groups.every((g) => g.rows.some((r) => r.label.startsWith('Senator '))));
 });
@@ -1035,7 +1032,7 @@ test('greeting', () => {
 
 test('not-found: one line with the typed address and the contact', () => {
     assert.deepEqual(keep(notFoundView('  Someone@Example.org ', EVENT)), {
-        text: 'No registration found for Someone@Example.org. For help, email',
+        text: 'No registration found for Someone@Example.org. If you just registered, wait a few minutes and try again. For help, email',
         link: { label: EVENT.contactEmail, href: `mailto:${EVENT.contactEmail}` }
     });
     assert.deepEqual(keep(notFoundView('', EVENT)), { text: 'Enter your email address.', link: null });

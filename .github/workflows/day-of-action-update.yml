@@ -1,14 +1,13 @@
 # GitHub Action Workflow: Day of Action Update
 #
-# Every hour (and on demand) this job reads the Day of Action megasheet with a
-# read-only Google service account, encrypts the registrant dashboard and, only
-# when something changed, commits the one generated file,
-# docs/day-of-action/data.json. That push publishes it through the Pages
-# branch build like any other push to main. Most runs find nothing changed and
+# Every five minutes and on demand, this job reads Ticket Tailor and the
+# megasheet, encrypts the dashboard and commits only changed data to
+# docs/day-of-action/data.json. Verify the Pages branch build serves the
+# pushed file before reporting success. Most runs find nothing changed and
 # commit nothing.
 #
 # THIS REPO IS PUBLIC AND SO ARE THESE LOGS. The build prints only fixed status
-# words and step labels, never sheet contents, and the two issues it keeps
+# words and step labels, never provider data, and the two issues it keeps
 # (sheet warnings, failures) carry only tab / row / column names and a run link.
 # Keep it that way when editing: no `set -x`, no printing env, no uploading
 # artifacts or caches, no `git add` of anything but data.json.
@@ -18,7 +17,7 @@
 # run code from a fork with them, or publish an unreviewed data.json.
 #
 # Secrets (build step only): GOOGLE_SERVICE_ACCOUNT_B64, DOA_SHEET_ID,
-# DOA_BUILD_SECRET. They belong in the `day-of-action` Environment (Settings →
+# DOA_BUILD_SECRET, TICKET_TAILOR_API_KEY. They belong in the `day-of-action` Environment (Settings →
 # Environments), NOT at repository level, and that environment's deployment
 # branches must be limited to `main`. Otherwise any collaborator could run an
 # edited copy of this workflow from a branch and print the Google key.
@@ -35,7 +34,7 @@ name: Day of Action Update
 
 on:
   schedule:
-    - cron: '23 * * * *' # hourly, off the top of the hour
+    - cron: '3-58/5 * * * *' # every five minutes, off the top of the hour
   workflow_dispatch:
     inputs:
       allow_shrink:
@@ -57,7 +56,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment: day-of-action # holds the three secrets; restricted to main
+    environment: day-of-action # holds the build secrets; restricted to main
     env:
       GH_REPO: ${{ github.repository }}
       # The open issue titled $TITLE that this job opened (anyone can open one
@@ -92,7 +91,9 @@ jobs:
       # $RUNNER_TEMP (outside the checkout), and prints one status line.
       - name: Build data.json
         id: build
+        timeout-minutes: 4
         env:
+          TICKET_TAILOR_API_KEY: ${{ secrets.TICKET_TAILOR_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_B64: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_B64 }}
           DOA_SHEET_ID: ${{ secrets.DOA_SHEET_ID }}
           DOA_BUILD_SECRET: ${{ secrets.DOA_BUILD_SECRET }}
@@ -101,6 +102,7 @@ jobs:
         run: node scripts/build-day-of-action.mjs
 
       - name: Commit and push if changed
+        id: push
         env:
           PUSH_TOKEN: ${{ github.token }}
         run: |
@@ -122,8 +124,25 @@ jobs:
           # head, and nothing else writes data.json, so the rebase normally just
           # replays this commit. If two runs ever both wrote data.json, the
           # rebase conflicts and this step fails loudly (failure issue); the
-          # next hourly run then starts from the file that was pushed.
+          # next run then starts from the file that was pushed.
           bash scripts/ci/push-with-retry.sh "$REMOTE"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Verify published dashboard
+        if: steps.push.outputs.changed == 'true'
+        run: |
+          for attempt in {1..8}; do
+            sleep 10
+            if curl --silent --fail --max-time 5 -H 'Cache-Control: no-cache' \
+                "https://dashboards.planetary.org/day-of-action/data.json?build=$(git rev-parse HEAD)-$attempt" \
+                -o "$RUNNER_TEMP/published.json" &&
+                cmp -s docs/day-of-action/data.json "$RUNNER_TEMP/published.json"; then
+              echo "Dashboard publication verified"
+              exit 0
+            fi
+          done
+          echo "::error::Dashboard publication could not be verified"
+          exit 1
 
       # One issue, kept current: opened when warnings appear, edited when they
       # change, closed when the sheet is clean. Runs whether or not anything was
@@ -146,7 +165,7 @@ jobs:
           fi
           BODY_FILE="$RUNNER_TEMP/doa-warnings-body.md"
           {
-            echo "The hourly Day of Action build left these rows or settings out of the dashboard. Fix them in the megasheet; this issue updates itself and closes when the list is empty."
+            echo "The Day of Action build left these rows or settings out of the dashboard. Fix them in the megasheet; this issue updates itself and closes when the list is empty."
             echo
             cat "$WARNINGS_FILE"
           } > "$BODY_FILE"
@@ -160,7 +179,7 @@ jobs:
 
       # Failure emails reach only whoever last edited the cron, so open one
       # issue (run link and job name only; the log says which step). While it
-      # is open, later failures add nothing, to avoid an hourly notification;
+      # is open, later failures add nothing, to avoid repeated notifications;
       # close it once fixed so the next failure opens a fresh one.
       - name: Report failure
         if: failure()

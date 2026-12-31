@@ -12,6 +12,7 @@ const FIXTURE = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
 // A literal, not event.json: that file is edited for each event. Settings are the fixture's stand-in.
 const EVENT = {
     event: '2027-02',
+    ticketTailorEventId: 'ev_123',
     title: '2027 Day of Action',
     congress: 120,
     salt: 'tps-doa-2027-02',
@@ -37,14 +38,13 @@ const CANARIES = [
 ];
 
 // Registrations columns (0-based) in the fixture.
-const COL = { canceled: 2, firstName: 3, state: 30, district: 32, email: 34 };
+const COL = { firstName: 3, district: 32 };
 
 const sheet = () => structuredClone(FIXTURE);
 const build = (tabs = sheet(), previousText = null, opts = {}) =>
     buildData({ tabs, event: EVENT, previousText, secret: SECRET, now: NOW, ...opts });
 const creds = (email, event = EVENT) => deriveCredentials(email, { salt: event.salt, iterations: event.iterations });
 const unlockAs = async (fileText, email, event) => unlock(JSON.parse(fileText), await creds(email, event));
-const regRow = (tabs, email) => tabs.Registrations.find((r) => r[COL.email] === email);
 
 /** Rows 2+ of a tab in reverse, header kept. */
 function shuffle(tabs, name) {
@@ -94,6 +94,7 @@ test('the same input, re-sorted rows or a new Last Updated change nothing', asyn
     const [header, ...rows] = tabs['Event Info'];
     const isUpdate = (r) => r[1] === 'Updates';
     tabs['Event Info'] = [header, ...rows.filter((r) => !isUpdate(r)), ...rows.filter(isUpdate).reverse()];
+    tabs._tickets.reverse();
     const lastUpdated = tabs.Overview.find((r) => r.includes('Last Updated'));
     lastUpdated[lastUpdated.indexOf('Last Updated') + 1] += 1.25;
     const shuffled = await build(tabs, fileText);
@@ -140,13 +141,10 @@ test('an event.json settings change is a content update; a past close date close
 
 const LISTING_CHANGES = {
     'a new registrant': (tabs) => {
-        const row = [...regRow(tabs, 'ada@example.org')];
-        row[COL.firstName] = 'Zed';
-        row[COL.email] = 'zed@example.org';
-        tabs.Registrations.push(row);
+        tabs._tickets.push({ email: 'zed@example.org', firstName: 'Zed', eligible: true });
     },
     'a cancellation': (tabs) => {
-        regRow(tabs, 'ada@example.org')[COL.canceled] = true;
+        tabs.Cancellations.push(['ada@example.org', true]);
     },
     'a district filled in': (tabs) => {
         tabs.Registrations.find((r) => r[COL.firstName] === 'Ann')[COL.district] = 19;
@@ -209,7 +207,7 @@ test('closing publishes a bare closed file, and moving the clock back reopens it
     const closesDay = new Date('2027-02-15T15:00:00Z'); // Dashboard closes = 2027-02-15
     // Half the roster gone at the same time: the shrink guard does not apply once closed.
     const tabs = sheet();
-    tabs.Registrations = tabs.Registrations.filter((r, i) => i === 0 || i % 2 === 0);
+    tabs._tickets = tabs._tickets.filter((_, i) => i % 2 === 0);
     const closed = await build(tabs, fileText, { now: closesDay });
     assert.equal(closed.status, 'closed');
     const data = JSON.parse(closed.fileText);
@@ -228,7 +226,7 @@ test('the shrink guard stops a large drop unless allowShrink is set', async () =
     const { fileText } = await firstBuild();
     const tabs = sheet();
     const gone = new Set(['bob@example.org', 'dana@example.org', 'eli@example.org']); // 13 → 10
-    tabs.Registrations = tabs.Registrations.filter((r) => !gone.has(r[COL.email]));
+    tabs._tickets = tabs._tickets.filter(t => !gone.has(t.email));
     await assert.rejects(build(tabs, fileText), (err) => err.label === STOP.shrink);
     const allowed = await build(tabs, fileText, { allowShrink: true });
     assert.equal(allowed.status, 'recompiled');
@@ -264,12 +262,7 @@ test('a previous file whose state and closed flag disagree counts as no previous
 
 test('the sealed state is the same length whatever the registrant count', async () => {
     const tabs = sheet();
-    const template = regRow(tabs, 'kim@example.org');
-    for (let i = 0; i < 117; i++) {
-        const row = [...template];
-        row[COL.email] = `extra${i}@example.org`;
-        tabs.Registrations.push(row);
-    }
+    for (let i = 0; i < 117; i++) tabs._tickets.push({ email: `extra${i}@example.org`, eligible: true });
     const big = JSON.parse((await build(tabs)).fileText);
     const small = JSON.parse((await firstBuild()).fileText);
     assert.equal(Object.keys(big.people).length, 150); // 130 registrants, padded to a multiple of 25
@@ -280,11 +273,8 @@ test('the sealed state is the same length whatever the registrant count', async 
 
 test('an email holding many tickets still gives entries all of one length', async () => {
     const tabs = sheet();
-    const ada = regRow(tabs, 'ada@example.org');
     for (let i = 0; i < 8; i++) {
-        const row = [...ada];
-        row[COL.firstName] = `Ticketholder-with-a-long-name-${i}`;
-        tabs.Registrations.push(row);
+        tabs._tickets.push({ email: 'ada@example.org', firstName: `Ticketholder-with-a-long-name-${i}`, eligible: true });
     }
     const { fileText } = await build(tabs);
     const entries = Object.values(JSON.parse(fileText).people);
@@ -311,14 +301,23 @@ test('the file holds only ciphertext: no canary, no @, no name', async () => {
 
 const FAKE_KEY = '-----BEGIN PRIVATE KEY-----\nMIIfakeKEYmaterialDoNotPrint\n-----END PRIVATE KEY-----\n';
 const ENV = {
+    TICKET_TAILOR_API_KEY: 'fakeKEY',
     GOOGLE_SERVICE_ACCOUNT_B64: Buffer.from(JSON.stringify({ client_email: 'svc@proj.iam.gserviceaccount.com', private_key: FAKE_KEY })).toString('base64'),
     DOA_SHEET_ID: 'sheet-id-123',
     DOA_BUILD_SECRET: Buffer.from(SECRET).toString('base64')
 };
 const LEAKS = ['@', 'PRIVATE', 'fakeKEY', 'secret-internal-note', 'Lovelace', 'Ada', 'sheet-id-123', '{', 'Unexpected'];
 
-/** Run main with stubbed Google; → { code, lines, requests, dir }. */
-async function runMain({ argv = [], env = ENV, client = {}, event = EVENT } = {}) {
+const fetchTickets = async () => Response.json({
+    links: { next: null },
+    data: FIXTURE._tickets.map((t, i) => ({
+        id: 'it_' + i, event_id: EVENT.ticketTailorEventId, ticket_type_id: 'tt_1',
+        email: t.email, first_name: t.firstName, status: t.eligible ? 'valid' : 'voided'
+    }))
+});
+
+/** Run main with stubbed Ticket Tailor and Google clients. */
+async function runMain({ argv = [], env = ENV, client = {}, event = EVENT, fetch = fetchTickets } = {}) {
     const dir = mkdtempSync(join(tmpdir(), 'doa-build-'));
     const lines = [];
     const requests = [];
@@ -338,7 +337,7 @@ async function runMain({ argv = [], env = ENV, client = {}, event = EVENT } = {}
     const code = await main({
         argv: ['--out', join(dir, 'data.json'), ...argv],
         env,
-        deps: { event, createClient: async () => stub, stdout: (l) => lines.push(l), stderr: (l) => lines.push(l) }
+        deps: { event, fetch, now: NOW, createClient: async () => stub, stdout: (l) => lines.push(l), stderr: (l) => lines.push(l) }
     });
     return { code, lines, requests, dir };
 }
@@ -373,13 +372,13 @@ test('a tab missing from the spreadsheet is not requested', async () => {
         client: {
             request: async ({ url }) => {
                 requests.push(url);
-                if (url.includes('fields=')) return { data: { sheets: [{ properties: { title: 'Registrations' } }] } };
-                return { data: { valueRanges: [{ values: FIXTURE.Registrations }] } };
+                if (url.includes('fields=')) return { data: { sheets: [{ properties: { title: 'Cancellations' } }] } };
+                return { data: { valueRanges: [{ values: FIXTURE.Cancellations }] } };
             }
         }
     });
     assert.equal(code, 0);
-    assert.deepEqual(new URL(requests[1]).searchParams.getAll('ranges'), ["'Registrations'"]);
+    assert.deepEqual(new URL(requests[1]).searchParams.getAll('ranges'), ["'Cancellations'"]);
 });
 
 test('sign-in and sheet failures print only a fixed label and a class name', async () => {
@@ -418,6 +417,8 @@ test('bad configuration prints a fixed label', async () => {
     const cases = [
         [{ env: { ...ENV, GOOGLE_SERVICE_ACCOUNT_B64: Buffer.from(`{"private_key": "${FAKE_KEY}`).toString('base64') } }, `${LABELS.config} (SyntaxError)`],
         [{ env: { ...ENV, DOA_BUILD_SECRET: 'c2hvcnQ=' } }, `${LABELS.config} (RangeError)`],
+        [{ env: { ...ENV, TICKET_TAILOR_API_KEY: '' } }, `${LABELS.config} (TypeError)`],
+        [{ event: { ...EVENT, ticketTailorEventId: '2027-02' } }, `${LABELS.config} (TypeError)`],
         [{ env: { ...ENV, DOA_SHEET_ID: '' } }, `${LABELS.config} (TypeError)`],
         [{ argv: ['--iterations', '10'] }, LABELS.fixtureOnly],
         [{ argv: ['--now', '2027-03-01T00:00:00Z'] }, LABELS.fixtureOnly],
@@ -494,6 +495,7 @@ test('warnings file: the fixture list, and empty for a clean sheet', async () =>
             '- Event Info row 5: Date is not a date',
             '- Event Info row 6: Title is blank',
             '- Event Info row 19: Title is blank',
+            '- Registrations row 5: District has conflicting locations for the same email',
             '- Registrations row 7: Email is blank',
             '- Registrations row 10: District is not a recognised district',
             '- Registrations row 10: State is not a recognised state',
@@ -505,6 +507,8 @@ test('warnings file: the fixture list, and empty for a clean sheet', async () =>
     assert.ok(!fixtureRun.lines.some((l) => l.startsWith('Sheet warnings')));
 
     const clean = {
+        _tickets: FIXTURE._tickets,
+        Cancellations: FIXTURE.Cancellations,
         Registrations: [
             ['Email', 'Canceled', 'First Name', 'State', 'District', 'Status', 'Sent to AA'],
             ['a@example.org', false, 'A', 'CA', 12, 'First Time', true]
@@ -522,4 +526,32 @@ test('warnings file: the fixture list, and empty for a clean sheet', async () =>
     // Whole-tab problems have no row.
     const { warningLine } = await import('../build.mjs');
     assert.equal(warningLine({ tab: 'Event Info', row: null, column: null, problem: 'tab is missing' }), 'Event Info: tab is missing');
+});
+
+test('a closed event publishes without either provider', async () => {
+    const event = { ...EVENT, settings: { dashboardCloses: '2026-11-30' } };
+    const run = await runMain({ event, env: { DOA_BUILD_SECRET: ENV.DOA_BUILD_SECRET } });
+    assert.deepEqual(run.lines, ['closed']);
+    assert.deepEqual(run.requests, []);
+});
+
+test('Ticket Tailor failures stop before writing and never log response data', async () => {
+    for (const response of [new Response('ada@example.org', { status: 401 }), Response.json({ data: [], links: {} })]) {
+        const run = await runMain({ fetch: async () => response });
+        assert.equal(run.code, 1);
+        assertClean(run.lines);
+        assert.match(run.lines[0], /^Stopped: Ticket Tailor/);
+        assert.deepEqual(readdirSync(run.dir), []);
+    }
+});
+
+test('new ticket unlocks before enrichment, then gets its district without changing login', async () => {
+    const tabs = sheet();
+    LISTING_CHANGES['a new registrant'](tabs);
+    const first = await build(tabs);
+    const people = async text => (await unlockAs(text, 'zed@example.org')).record.people;
+    assert.deepEqual(await people(first.fileText), [{ firstName: 'Zed', state: null, district: null }]);
+    tabs.Registrations = [['Email','State','District'], ['zed@example.org','WA',2]];
+    const next = await build(tabs, first.fileText);
+    assert.deepEqual(await people(next.fileText), [{ firstName: 'Zed', state: 'WA', district: 'WA-02' }]);
 });

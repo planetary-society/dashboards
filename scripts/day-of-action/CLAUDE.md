@@ -9,7 +9,7 @@ just doa-install               # once: this folder's dependencies
 just doa-test                  # roster and build tests (scripts/day-of-action/test/)
 just test                      # root suite, includes tests/day-of-action-*.test.mjs
 just doa-fixture <path>        # encrypted file from the synthetic fixture, for local development
-just doa-dry-run <path>        # real megasheet, read-only; needs the three secrets in a git-ignored .env
+just doa-dry-run <path>        # live tickets and megasheet, read-only; needs the four secrets in a git-ignored .env
 just doa-members               # rebuild docs/day-of-action/members.csv (add --sworn once the House is seated)
 ```
 
@@ -29,8 +29,9 @@ Give `doa-fixture` and `doa-dry-run` a path outside the repo.
 
 | File | Role |
 |---|---|
-| `shape.mjs` | Sheet → clean data. Its `TABS` constant is the sheet contract (tabs, columns, required cells) |
-| `build.mjs` | Decides no change / content only / full recompile, reads Google, makes the one write |
+| `shape.mjs` | Tickets and sheet → clean data. Its `TABS` constant is the sheet contract (tabs, columns, required cells) |
+| `tickets.mjs` | Fetches all pages of issued tickets for the configured event, checks each page and retains email, first name and eligibility in memory |
+| `build.mjs` | Reads both providers, decides no change / content only / full recompile and makes the one write |
 | `fetch-members.mjs` | Builds the roster of Congress |
 | `docs/day-of-action/js/vault.js` | Encryption, shared by the browser and the build (WebCrypto only) |
 | `docs/day-of-action/js/views.js` | Pure display copy and view models, including the fallback text for every missing setting and empty state |
@@ -50,25 +51,32 @@ Known limits, accepted by design:
 
 So nothing goes in the `Event` tabs that would be harmful if a registrant forwarded it.
 
+## Access and cancellations
+
+- Use the email on a valid Ticket Tailor issued ticket for `ticketTailorEventId`. This is often the purchaser's address. A shared email opens one record with all eligible ticket holders. Voids and add-ons do not grant access. Reserved seating is allowed.
+- To block an address, enter the ticket email on `Cancellations` and check `Cancelled`. This blocks **every** ticket for the address, even a new registration. Clear all matching checkboxes to restore eligibility. A refund or a note alone has no effect.
+- Match only by email (NFC, trimmed, lowercase). `Registrations` supplies State and District only. Its Canceled column has no effect. If the tab is missing or matching rows disagree, the person can still enter and sees only reliable geographic details. Never pair people by name or row position.
+- Sign-in checks the latest published data. Open, visible sessions recheck every five minutes, on return and when back online. Revocation clears the saved session on successful refresh. Previously downloaded copies can remain accessible offline.
+
 ## Sheet behaviour
 
-- Headers are matched trimmed and case-insensitively; columns not in `TABS` are never read. A `Event` row is published only when `Publish` is ticked. `Body` and `Details` are Markdown. Dates and times are real date/time cells in Eastern time.
+- Headers are matched trimmed and case-insensitively; columns not in `TABS` are never read. An `Event` row is published only when `Publish` is ticked. `Body` and `Details` are Markdown. Dates and times are real date/time cells in Eastern time.
 - `Event Info` holds two kinds of row: `Section` = `Updates` is an update (`Pin` keeps it on top); any other row is an info card under its `Section` heading (`Title` required; `Body`, `Link label`/`Link URL` optional; `Order` sorts). Exception: the first `Section` = `Schedules` row is never a card but the meeting-schedule button, shown at the top of the page in every open phase: `Link URL` is the portal, `Link label` the button text, `Body` the note under it. Without a `Link URL` only the note shows and the page says schedules come by email.
 - Section names the page places by name (`SECTIONS` in `views.js`, matched ignoring case and punctuation): `Training`, `Locations & check-in`, `Day-of contacts` and `After the event` go under "Need to know" (After the event first once the event is over), `The Ask` leads Resources on the Day of Action, and any other section is a resource, so renaming one of these moves it.
 - Settings are not in the sheet: they are `settings` in `event.json`. An unknown key or a bad date there stops the build.
-- **Stops the build** (site stays on the last good file): `Registrations` or its `Email`/`Canceled` column missing or duplicated; no registrants; the count down more than 20% from the last build; a registrant's email inside a published `Event` cell (addresses at the staff domain of `contactEmail` are exempt).
-- **Warning only** (the rest still publishes): a missing `Event` tab, a bad or blank required cell (that row is left out), an unrecognised state or district (that field is blank), a registrant row with data but no email. A bad cell never removes a registrant; only an unusable email does.
+- Stop publication on missing or duplicated `Cancellations` Email or Cancelled columns, malformed checkboxes, checked rows without a usable address, provider errors, incomplete pagination, empty roster, more than 20% loss of distinct emails, or a registrant email in published content. The email guard covers both providers, including voided and canceled addresses, except the exact staff domain of `contactEmail`.
+- Missing or malformed geographic enrichment columns and bad Event cells produce warnings. Warnings identify only public schema names, row numbers and fixed phrases.
 
 ## Operations
 
-`day-of-action-update.yml` runs hourly at minute 23 and on demand, and commits `data.json` only when it changed. It keeps two GitHub issues: sheet warnings (opened, updated and closed automatically) and build failures (opened once; close it by hand after the fix so the next failure opens a fresh one).
+`day-of-action-update.yml` checks every five minutes starting at :03 and on demand. GitHub may delay or skip scheduled runs. Only changed data is committed. After a push, the workflow compares the published encrypted file with the commit. Check the failure issue if verification fails. Close that issue after fixing the cause. The sheet warnings issue updates and closes automatically.
 
-- **Secrets:** `GOOGLE_SERVICE_ACCOUNT_B64` (base64 of the service-account key JSON; the megasheet is shared with that account as Viewer), `DOA_SHEET_ID`, `DOA_BUILD_SECRET` (base64 of 32 random bytes).
-- **Urgent edit:** press Run workflow; otherwise changes appear within the hour.
+- Configure `TICKET_TAILOR_API_KEY` (read issued tickets with customer data), `GOOGLE_SERVICE_ACCOUNT_B64` (base64 service account JSON with Viewer access), `DOA_SHEET_ID` and `DOA_BUILD_SECRET` (base64 of 32 random bytes) in the main-only environment. Never pass these to the browser.
+- Ticket Tailor requests time out after 10 seconds. Retry network errors, HTTP 429 and 5xx at most twice within a 90-second total budget. A failed build leaves the last published grants in effect, including pending revocations. Fix the source or credentials, then use Run workflow and confirm publication.
 - **Closing:** set `settings.dashboardCloses` in `event.json` and push. From that date the job publishes a closed file and the page clears what phones have saved.
-- **Recovery:** reverting a `data.json` commit is undone the next hour, so fix the megasheet or run `gh workflow disable` first. Use the `allow_shrink` input after a deliberate large cut.
+- **Recovery:** reverting a `data.json` commit is undone on the next refresh, so fix the source or run `gh workflow disable` first. Use the `allow_shrink` input after a deliberate large cut.
 - **Rotating keys:** disable the workflow before rotating the Google key and re-enable it after updating the secret. Changing `DOA_BUILD_SECRET` forces a full recompile and skips the shrink guard for that one run.
-- **Next event:** copy the megasheet and clear the `Event` rows; in `event.json` set a new `event` id and salt, title and congress, and **clear `dashboardCloses`** or the new event publishes closed; point `DOA_SHEET_ID` at the new sheet and share it with the service account; then run once with `allow_shrink`. Nobody can unlock between the salt change and the end of that run.
+- **Next event:** copy the megasheet and clear old cancellations, registrations and `Event` rows; in `event.json` set the new Ticket Tailor occurrence ID in `ticketTailorEventId`, a new `event` id and salt, title and congress, and **clear `dashboardCloses`** or the new event publishes closed; point `DOA_SHEET_ID` at the new sheet and share it with the service account; then run once with `allow_shrink`. Nobody can unlock between the salt change and the end of that run.
 - **Event id:** `event` is an opaque id, not a year. Use `YYYY-MM` (`2027-02`) and a salt that includes it. A phone that saved an earlier event's data drops it when the id changes.
 
 ## Roster of Congress

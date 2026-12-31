@@ -346,20 +346,6 @@ function parseData(text) {
     return data;
 }
 
-async function currentData() {
-    if (S.data) return S.data;
-    let text;
-    try {
-        text = await S.dataP;
-    } catch {
-        S.dataP = getFresh(URLS.data);
-        text = await S.dataP;
-    }
-    S.data = parseData(text);
-    S.dataText = text;
-    return S.data;
-}
-
 const LOADERS = {
     members: async () => parseCSV(await fetchText(URLS.members)),
     sentiment: async () => {
@@ -525,6 +511,7 @@ function resetButton() {
 function showClosed() {
     S.closed = true;
     forget();
+    setContact(null);
     forgetOffline({ pause: true });
     const text = V.closedText(S.event);
     $('closed-text').textContent = text ?? '';
@@ -845,8 +832,7 @@ function buildDelegation(s, { people }) {
             sentiment: src.sentiment.value,
             districtRows: src.science.value?.districtRows ?? null,
             stateRows: src.science.value?.stateRows ?? null,
-            congress: src.science.value?.congress ?? null,
-            contactEmail: V.contactEmail(S.event)
+            congress: src.science.value?.congress ?? null
         });
         for (const g of view.groups) {
             const box = el('div', 'doa-place-group');
@@ -1101,13 +1087,19 @@ async function onSubmit(e) {
             S.event = await S.eventP;
             applyEvent();
         }
-        const [creds, data] = await Promise.all([deriveCredentials(typed, S.event), currentData()]);
+        // A form left open across a refresh may have either a new grant or a revocation.
+        await S.refreshing;
+        if (S.closed) return;
+        const [creds, text] = await Promise.all([deriveCredentials(typed, S.event), getFresh(URLS.data)]);
+        const data = parseData(text);
         if (data.v !== VERSION) return reloadNotice();
         if (data.closed) return showClosed();
         const result = await unlock(data, creds);
         if (!result) return notFound(typed);
 
         S.session++;
+        S.data = data;
+        S.dataText = text;
         S.creds = creds;
         S.unlocked = result;
         S.landed = false;
@@ -1115,7 +1107,7 @@ async function onSubmit(e) {
             event: S.event,
             seed: toBase64(creds.seed),
             key: toBase64(creds.key),
-            data: S.dataText,
+            data: text,
             savedAt: new Date().toISOString(),
             // A first unlock shows nothing as "new"; the marks are for what arrives between visits.
             seen: (result.content.updates ?? []).map((u) => u.id)
@@ -1160,6 +1152,7 @@ function signOut() {
 
 function refresh(promise) {
     if (S.refreshing) return S.refreshing;
+    if (!$('unlock').hidden && $('unlock-button').disabled) return;
     S.refreshing = (async () => {
         let data;
         let text;
@@ -1193,8 +1186,7 @@ function refresh(promise) {
         if (session !== S.session) return;
         if (!result) {
             // Cancelled, or a new event: quietly back to the form.
-            forget();
-            showForm();
+            signOut();
             return;
         }
         S.unlocked = result;
@@ -1311,6 +1303,9 @@ function init() {
     document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && back());
     window.addEventListener('focus', back);
     window.addEventListener('online', () => refresh());
+    setInterval(() => {
+        if (S.unlocked && document.visibilityState === 'visible') refresh();
+    }, 5 * 60 * 1000);
 
     // Print everything, folded or not.
     let folded = [];

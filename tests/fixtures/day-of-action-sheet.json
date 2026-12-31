@@ -7,8 +7,8 @@
     "Rows are ragged (trailing empty cells omitted). Keys starting with _ are not tabs.",
     "Never-publish canaries: any address ('Example St'), phone ('555-01'), last name, 'secret-internal-note', 'DRAFT-NOT-PUBLISHED', 'Unpublished agenda row', 'Unpublished info row'.",
     "Never-read canaries: the Registrations columns 'Status' and 'Sent to AA' and the whole 'Virtual Training Attendance' tab are real megasheet columns the build no longer reads. They stay here so tests can prove none of it reaches the output.",
-    "Registrations cases by row: 2 Ada (full data); 3 Grace (state as full name, district as VA-08, email with spaces and capitals, numeric-free); 4+5 Carl and Ann share one email (Ann has no district); 6 Mae cancelled (boolean); 7 no email; 8 Bob at-large; 9 Katherine no state or district; 10 Dana unrecognised state; 11 Eli odd Status; 12 Fay cancelled as the string TRUE; 13 Gus in DC with district 98; 14 blank first name; 15 Hal district 'AL' in Wyoming; 16 Ivy district TX-07 but State CA (warning, district wins); 17 Jo district 'banana' (warning, null); 18 Kim Sent to AA as the string FALSE; 19 and 20 are empty template rows exactly as the real megasheet returns them (unticked checkboxes and a '-' placeholder from a filled-down formula in 'Prev. D of As'): they are not registrants and must produce no warning.",
-    "Expected: 13 distinct registrant emails, 14 people. Dropped: rows 6, 7, 12.",
+    "Registrations cases by row: 2 Ada (full data); 3 Grace (state as full name, district as VA-08, email with spaces and capitals, numeric-free); 4+5 Carl and Ann share one email (Ann has no district); 6 Mae cancelled (boolean); 7 no email; 8 Bob at-large; 9 Katherine no state or district; 10 Dana unrecognised state; 11 Eli odd Status; 12 Fay cancelled as the string TRUE; 13 Gus in DC with district 98; 14 blank first name; 15 Hal district 'AL' in Wyoming; 16 Ivy district TX-07 but State CA (warning, withhold location); 17 Jo district 'banana' (warning, null); 18 Kim Sent to AA as the string FALSE; 19 and 20 are empty template rows exactly as the real megasheet returns them (unticked checkboxes and a '-' placeholder from a filled-down formula in 'Prev. D of As'): they are not registrants and must produce no warning.",
+    "Expected: 13 distinct registrant emails, 14 people. Mae is blocked, Nobody has no email, and Fay has a voided ticket. _tickets holds the projected Ticket Tailor records.",
     "Event Info: rows 2-8 have Section 'Updates' and are updates; rows 9-20 are info. Updates: rows 5 and 6 are invalid (bad date, missing title); row 4 is an unpublished draft; row 7 is empty; row 8 carries hostile Markdown for the browser check. Info: row 17 unpublished; row 18 has no Body (valid: a title and a link); row 19 has no Title (warning, left out); row 20 is the Schedules row (the meeting-schedule portal button, never an info card). Event Agenda: row 8 unpublished, row 9 bad date.",
     "_settings is NOT a tab: it stands in for event.json's settings (fixture mode merges it over them; tests pass it as event settings). It has no contactEmail: that is event.json's top-level key.",
     "The leak guard (a registrant email inside a published Event-tab cell or setting) is NOT triggered by this fixture; tests add such a cell themselves."
@@ -21,6 +21,32 @@
     "scheduleReleaseDate": "2027-01-25",
     "dayOfPhone": "+1 202-555-0199"
   },
+
+  "_tickets": [
+    {"email": "ada@example.org", "firstName": "Ada", "eligible": true},
+    {"email": "grace@example.org", "firstName": "Grace", "eligible": true},
+    {"email": "sagan@example.org", "firstName": "Carl", "eligible": true},
+    {"email": "sagan@example.org", "firstName": "Ann", "eligible": true},
+    {"email": "mae@example.org", "firstName": "Mae", "eligible": true},
+    {"email": null, "firstName": "Nobody", "eligible": true},
+    {"email": "bob@example.org", "firstName": "Bob", "eligible": true},
+    {"email": "katherine@example.org", "firstName": "Katherine", "eligible": true},
+    {"email": "dana@example.org", "firstName": "Dana", "eligible": true},
+    {"email": "eli@example.org", "firstName": "Eli", "eligible": true},
+    {"email": "fay@example.org", "firstName": "Fay", "eligible": false},
+    {"email": "gus@example.org", "firstName": "Gus", "eligible": true},
+    {"email": "noname@example.org", "firstName": "", "eligible": true},
+    {"email": "hal@example.org", "firstName": "Hal", "eligible": true},
+    {"email": "ivy@example.org", "firstName": "Ivy", "eligible": true},
+    {"email": "jo@example.org", "firstName": "Jo", "eligible": true},
+    {"email": "kim@example.org", "firstName": "Kim", "eligible": true}
+  ],
+
+  "Cancellations": [
+    ["Email", "Cancelled"],
+    [" Mae@Example.org ", true],
+    ["ada@example.org", false]
+  ],
 
   "Registrations": [
     ["Order Date", "No Show", "Canceled", "First Name", "Last Name", "Helper", "VIP", "Sent to AA", 2026, 30, "2025-10", 36, "2025-03", 17, 2024, 9, 2023, 8, 2022, 11, 2021, 10, 2020, 5, 2019, 5, "Status", "Prev. D of As", "Address Line 1", "City", "State", "ZIP", "District", "Phone", "Email", "Notes"],

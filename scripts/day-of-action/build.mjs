@@ -1,11 +1,11 @@
 /**
- * Day of Action build: sheet → encrypted `docs/day-of-action/data.json`.
+ * Day of Action build: tickets and sheet → encrypted `docs/day-of-action/data.json`.
  *
  * `buildData` is the decision (pure apart from crypto randomness): given the
- * sheet's tabs and the previous file, it says what to write. `main` is the
- * thin outer layer: arguments, secrets, the two Google requests, one write.
+ * tickets, sheet tabs and the previous file, it says what to write. `main` is the
+ * thin outer layer: arguments, secrets, provider reads, one write.
  *
- * The Actions log is public. Nothing derived from the sheet may be printed:
+ * The Actions log is public. Nothing derived from either provider may be printed:
  * only fixed status words, StopBuild labels with their `where`, warning lines
  * (tab, row, column, fixed phrase), and fixed step labels with an error's
  * class name. Never print `err.message`: Google and JSON errors embed input.
@@ -17,7 +17,8 @@ import {
     VERSION, canonicalJson, deriveCredentials, deriveStateKey, framedLength, fromBase64, open, randomBytes, seal,
     sealPeople, sha256Hex, toBase64
 } from '../../docs/day-of-action/js/vault.js';
-import { StopBuild, WANTED_TABS, checkShrink, shapeSheet } from './shape.mjs';
+import { StopBuild, WANTED_TABS, checkShrink, dashboardClosed, shapeSheet } from './shape.mjs';
+import { fetchTickets } from './tickets.mjs';
 
 const REPO = new URL('../../', import.meta.url);
 const EVENT_PATH = new URL('docs/day-of-action/event.json', REPO);
@@ -115,6 +116,7 @@ export const LABELS = {
     fixture: 'Fixture not readable',
     signIn: 'Google sign-in failed',
     sheet: 'Sheet not readable',
+    tickets: 'Ticket Tailor retrieval failed',
     build: 'Build failed',
     write: 'Writing output failed'
 };
@@ -215,25 +217,26 @@ export async function main({ argv = process.argv.slice(2), env = process.env, de
             if (typeof event.salt !== 'string' || !Number.isInteger(event.iterations) || !event.timeZone) {
                 throw new TypeError('event.json');
             }
-            const now = opts.now === undefined ? new Date() : new Date(opts.now);
+            const now = opts.now === undefined ? (deps.now ?? new Date()) : new Date(opts.now);
             if (Number.isNaN(now.getTime())) throw new RangeError('now');
             const secret = fixtureMode && !env.DOA_BUILD_SECRET ? DEV_SECRET : decodeSecret(env.DOA_BUILD_SECRET);
             return { event, secret, now, outPath: opts.out ?? DATA_PATH };
         });
         if (secret === DEV_SECRET) stderr('Using the DEVELOPMENT secret (fixture mode only)');
 
-        let tabs;
+        let tabs = {};
         if (fixtureMode) {
             tabs = await step(LABELS.fixture, () => JSON.parse(readFileSync(opts.fixture, 'utf8')));
             // Fixture only: `_settings` stands in for event.json settings in local browser checks.
             if (tabs?._settings !== undefined) event.settings = { ...event.settings, ...tabs._settings };
-        } else {
+        } else if (!dashboardClosed(event, now)) {
             const { credentials, sheetId } = await step(LABELS.config, () => {
                 const credentials = JSON.parse(Buffer.from(env.GOOGLE_SERVICE_ACCOUNT_B64 ?? '', 'base64').toString('utf8'));
                 if (typeof credentials?.client_email !== 'string' || typeof credentials?.private_key !== 'string') {
                     throw new TypeError('service account key');
                 }
-                if (!env.DOA_SHEET_ID) throw new TypeError('sheet id');
+                if (!env.DOA_SHEET_ID || !env.TICKET_TAILOR_API_KEY?.trim() ||
+                    !/^ev_[0-9]+$/.test(event.ticketTailorEventId)) throw new TypeError('provider configuration');
                 return { credentials, sheetId: env.DOA_SHEET_ID };
             });
             const client = await step(LABELS.signIn, async () => {
@@ -243,6 +246,9 @@ export async function main({ argv = process.argv.slice(2), env = process.env, de
                 return c;
             });
             tabs = await step(LABELS.sheet, () => fetchTabs(client, sheetId));
+            tabs._tickets = await step(LABELS.tickets, () =>
+                fetchTickets(event.ticketTailorEventId, env.TICKET_TAILOR_API_KEY, deps.fetch)
+            );
         }
 
         const previousText = await step(LABELS.build, () => {

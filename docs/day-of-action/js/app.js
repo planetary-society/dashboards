@@ -6,28 +6,26 @@
  * goes through marked, then DOMPurify with a short allow-list, and is the only
  * HTML that reaches the page.
  *
- * Saved on the device under `doa:<event>`: the derived credentials, the last
- * data.json text, when it was fetched, and the update ids already shown. Never
- * the email address.
+ * Saved on the device under `doa:<event>`, to stay signed in between visits:
+ * the derived credentials and the update ids already shown. Never the email
+ * address or any of the data.
  */
 
 import { marked } from '../vendor/marked.esm.js';
 import DOMPurify from '../vendor/purify.es.mjs';
 import { VERSION, deriveCredentials, unlock, toBase64, fromBase64 } from './vault.js';
 import * as V from './views.js';
-import { registerWorker, forgetOffline } from './offline.js';
 import { fetchJSON, fetchText, parseCSV, escapeHtml, scienceCsvUrl } from '../../shared/js/utils.js';
 import { DATA_URLS } from '../../shared/js/constants.js';
 
 const URLS = { event: 'event.json', data: 'data.json', members: 'members.csv' };
 const PREFIX = 'doa:';
-const { COPY, PAGE_IDS } = V;
+const { COPY, PAGE_IDS, SAFE_HREF } = V;
 
 const $ = (id) => document.getElementById(`doa-${id}`);
 
 // ---- Markdown: marked → DOMPurify, nothing else ----
 
-const SAFE_HREF = /^(?:https?:|mailto:|tel:|#)/i;
 const PURIFY = {
     ALLOWED_TAGS: ['p', 'br', 'strong', 'b', 'em', 'i', 'ul', 'ol', 'li', 'a', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'code'],
     ALLOWED_ATTR: ['href'],
@@ -159,9 +157,9 @@ function details(key, label, children) {
     return d;
 }
 
-/** A badge of `kind` (a key of COPY.badges); `text` when the view model already says it. */
-function badge(kind, text = COPY.badges[kind]) {
-    return el('span', `doa-badge doa-badge--${kind}`, text);
+/** An update's badge, by key of COPY.badges. */
+function badge(kind) {
+    return el('span', `doa-badge doa-badge--${kind}`, COPY.badges[kind]);
 }
 
 /** A heading that a jump or a Retry can move focus to. */
@@ -175,21 +173,11 @@ function heading(level, text, id, cls) {
 const sr = (text) => el('span', 'sr-only', text);
 
 const SECONDARY = 'btn btn-secondary doa-btn';
-// Logistics links are buttons; resource links are quiet text links.
-const OUTLINE = 'btn doa-btn doa-btn-outline';
-const ON_DARK = 'btn doa-btn doa-btn-light';
 
-/**
- * The event line as a button: what it is on one line, the number on the next, so neither wraps mid-way.
- * Hidden at phone width when the bottom bar carries its own call button.
- */
+/** The event line as a button: what it is on one line, the number on the next, so neither wraps mid-way. */
 function phoneButton(phone) {
-    const p = el('p', 'doa-action doa-band-phone');
-    const a = el('a', `${ON_DARK} doa-phone`);
-    a.href = phone.href;
-    a.dataset.key = `phone ${phone.href}`;
-    a.append(el('span', null, phone.label), el('span', 'doa-phone-number', phone.number));
-    p.append(a);
+    const p = actionLink(phone, 'btn doa-btn doa-btn-light doa-phone');
+    p.firstChild.append(el('span', 'doa-phone-number', phone.number));
     return p;
 }
 
@@ -251,61 +239,52 @@ const logError = (e) => console.error(e);
 // ---- state ----
 
 const S = {
-    event: null, // parsed event.json (or the saved copy when offline)
-    eventP: null,
-    data: null, // parsed data.json last fetched
+    event: null, // parsed event.json
+    data: null, // text of the last data.json that was good and, for someone signed in, unlocked
     creds: null, // { seed, key } bytes
-    saved: null, // what is in localStorage for this event
+    saved: null, // { seed, key, seen } as in localStorage for this event (seed and key in base64)
     unlocked: null, // { record, content }
     session: 0, // bumped whenever the unlocked person changes or is cleared; async work started under another session is dropped
     sources: {},
-    sessionNew: new Set(), // updates that were new when first shown in this visit keep their mark until reload
+    seen: [], // update ids seen before this visit: any other is marked new until reload
     refreshing: null,
     retrying: false,
     closed: false,
     landTarget: null, // the #section an incoming link asked for, held in view while data loads
-    landed: false,
-    trackShown: false, // the today marker slides into place only the first time the band is drawn
-    observers: [],
-    navUpdate: null // marks the zone being read in the jump nav (set by watchNav)
+    trackShown: false // the today marker slides into place only the first time the band is drawn
 };
 
 // ---- storage (every access guarded: private mode and blocked storage throw) ----
 
-const storeKey = (ev) => PREFIX + ev.event;
+const storeKey = () => PREFIX + S.event.event;
 
-/** Every usable saved copy, newest first. */
-function savedEntries() {
-    const out = [];
+/** Take up the sign-in saved for this event. → false when there is none, or it is unreadable. */
+function restoreSignIn() {
     try {
-        for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (!k?.startsWith(PREFIX)) continue;
-            try {
-                const v = JSON.parse(localStorage.getItem(k));
-                if (v?.event?.event && v.seed && v.key && v.data) out.push(v);
-            } catch {
-                /* unreadable entry: ignored */
-            }
-        }
+        const { seed, key, seen } = JSON.parse(localStorage.getItem(storeKey()));
+        if (!seed || !key) return false;
+        S.creds = { seed: fromBase64(seed), key: fromBase64(key) };
+        S.seen = Array.isArray(seen) ? seen : [];
+        S.saved = { seed, key, seen: S.seen };
     } catch {
-        /* storage unavailable */
+        return false;
     }
-    return out.sort((a, b) => String(b.savedAt).localeCompare(String(a.savedAt)));
+    // Entries from earlier versions of the page also held the data; writing back only these fields removes it.
+    persist();
+    return true;
 }
 
 function persist() {
-    if (!S.saved || !S.event) return;
     try {
-        localStorage.setItem(storeKey(S.event), JSON.stringify(S.saved));
+        localStorage.setItem(storeKey(), JSON.stringify(S.saved));
     } catch {
         /* full or blocked: the page still works, it just won't remember */
     }
 }
 
-function forget(ev = S.event) {
+function forget() {
     try {
-        if (ev) localStorage.removeItem(storeKey(ev));
+        localStorage.removeItem(storeKey());
     } catch {
         /* nothing to clear */
     }
@@ -316,14 +295,10 @@ function forget(ev = S.event) {
     mdCache.clear();
 }
 
-function dropOtherEvents(current) {
+function dropOtherEvents() {
     try {
-        const stale = [];
-        for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (k?.startsWith(PREFIX) && k !== storeKey(current)) stale.push(k);
-        }
-        stale.forEach((k) => localStorage.removeItem(k));
+        const others = Object.keys(localStorage).filter((k) => k.startsWith(PREFIX) && k !== storeKey());
+        others.forEach((k) => localStorage.removeItem(k));
     } catch {
         /* nothing to clear */
     }
@@ -331,11 +306,11 @@ function dropOtherEvents(current) {
 
 // ---- fetching ----
 
-async function getFresh(url, as) {
+async function getFresh(url) {
     // Revalidate with the server every time; GitHub Pages otherwise serves a 10-minute-old copy.
     const r = await fetch(url, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return as === 'json' ? r.json() : r.text();
+    return r.text();
 }
 
 function parseData(text) {
@@ -346,11 +321,6 @@ function parseData(text) {
 
 const LOADERS = {
     members: async () => parseCSV(await fetchText(URLS.members)),
-    sentiment: async () => {
-        const entries = (await fetchJSON(DATA_URLS.sentimentManifest)).entries;
-        if (!Array.isArray(entries)) throw new Error('bad manifest');
-        return entries;
-    },
     science: async () => {
         const meta = await fetchJSON(DATA_URLS.scienceMetadata).catch(() => null);
         const congress = meta?.congress ?? null;
@@ -385,7 +355,7 @@ function ensureSources() {
 
 function retryButton(name) {
     const b = el('button', `${SECONDARY} doa-btn-small`, COPY.retry);
-    if (COPY.retryLabels?.[name]) b.append(sr(` ${COPY.retryLabels[name]}`));
+    b.append(sr(` ${COPY.retryLabels[name]}`));
     b.type = 'button';
     b.addEventListener('click', async () => {
         const p = load(name);
@@ -408,72 +378,49 @@ function fillCopy() {
 }
 
 function show(which) {
-    const views = { unlock: $('unlock'), closed: $('closed'), dashboard: $('dashboard'), error: $('load-error') };
-    $('booting').hidden = true;
-    for (const [name, node] of Object.entries(views)) node.hidden = name !== which;
+    for (const name of ['booting', 'unlock', 'closed', 'load-error', 'dashboard']) $(name).hidden = name !== which;
     const on = which === 'dashboard';
     if (!on) {
         // Leaving the dashboard: drop the personal details from the DOM, not just from view.
         $('dashboard').replaceChildren();
         $('band-body').replaceChildren();
         $('latest').replaceChildren();
-        $('latest').hidden = true;
-        $('jump-list').replaceChildren();
-        delete $('jump-list').dataset.nav;
-        $('footer-contact').replaceChildren();
-        renderBar(null);
         $('greeting').textContent = '';
-        S.observers.forEach((o) => o.disconnect());
-        S.observers = [];
-        clearNotice();
+        $('notice').replaceChildren();
     }
     $('band').classList.toggle('doa-band--dashboard', on);
-    $('jump').hidden = !on;
     $('footer').hidden = !on;
-    $('greeting').hidden = !on;
-    $('band-body').hidden = !on;
 }
 
 /** Dashboard content lives in two places: the band at the top and the zones below it. */
 const inPage = (node) => Boolean(node) && ($('dashboard').contains(node) || $('band-body').contains(node));
-
-function clearNotice() {
-    $('notice').replaceChildren();
-    $('jump-stale').hidden = true;
-    document.documentElement.classList.remove('doa-is-stale');
-}
-
-/** Offline: shown once, in the sticky bar; the status region below announces it to screen readers. */
-function showStale() {
-    const text = V.staleNotice(new Date(S.saved.savedAt), new Date(), S.event.timeZone);
-    $('notice').replaceChildren(sr(text));
-    $('jump-stale').textContent = text;
-    $('jump-stale').hidden = false;
-    document.documentElement.classList.add('doa-is-stale');
-}
 
 /** A newer data.json format than this page reads: say so, with a Reload button. */
 function reloadNotice() {
     const b = el('button', SECONDARY, COPY.reloadButton);
     b.type = 'button';
     b.addEventListener('click', () => location.reload());
-    const box = el('div', 'doa-notice doa-notice--info');
+    const box = el('div', 'doa-notice');
     box.append(el('p', null, COPY.reload), b);
+    $('booting').hidden = true;
     $('notice').replaceChildren(box);
 }
 
-/** `card`: this render's nowView(), when the caller has one. */
-function applyEvent(card) {
-    if (!S.event) return;
+/** The text that depends only on event.json, filled once. */
+function applyEvent() {
     if (S.event.title) {
         $('title').textContent = S.event.title;
         document.title = `${S.event.title} - The Planetary Society`;
     }
-    setContact(card);
+    const text = V.closedText(S.event);
+    $('closed-text').textContent = text ?? '';
+    $('closed-text').hidden = !text;
+    for (const id of ['closed-contact', 'footer-contact']) $(id).replaceChildren(lineEl(V.contactLine(V.contactEmail(S.event))));
+    setContact(null);
 }
 
 /** The header link: "Call event line" on the two event days when there is a phone, else email. */
-function setContact(card = S.unlocked ? nowView() : null) {
+function setContact(card) {
     const c = V.headerContact(card, V.contactEmail(S.event));
     const a = $('nav-contact');
     a.href = c.href;
@@ -495,26 +442,22 @@ function setInvalid(on) {
 
 function showForm() {
     resetButton();
-    $('unlock-status').textContent = '';
     show('unlock');
     return $('email');
 }
 
+/** The Open button ready to use again, and its screen-reader "Checking…" cleared. */
 function resetButton() {
     const b = $('unlock-button');
     b.disabled = false;
     b.textContent = COPY.unlockButton;
+    $('unlock-status').textContent = '';
 }
 
 function showClosed() {
     S.closed = true;
     forget();
     setContact(null);
-    forgetOffline({ pause: true });
-    const text = V.closedText(S.event);
-    $('closed-text').textContent = text ?? '';
-    $('closed-text').hidden = !text;
-    $('closed-contact').replaceChildren(lineEl(V.contactLine(V.contactEmail(S.event))));
     show('closed');
 }
 
@@ -524,9 +467,16 @@ function showLoadError(focus = S.retrying) {
     if (focus) p.removeAttribute('role');
     else p.setAttribute('role', 'alert');
     p.textContent = '';
-    show('error');
+    show('load-error');
     p.textContent = COPY.loadFailed;
     if (focus) p.focus();
+}
+
+/** Start-up or a refresh threw: never leave the visitor on the loading skeleton. */
+function onFailure(e) {
+    logError(e);
+    // Once something good is on screen it stays; the next refresh tries again.
+    if (!S.closed && (!S.data || !$('booting').hidden)) showLoadError();
 }
 
 // ---- the dashboard ----
@@ -545,14 +495,6 @@ function zone(id, title, labelledBy = `${id}-heading`) {
     return s;
 }
 
-const nowView = () => {
-    const { content, now, tz } = ctx();
-    return V.nowCard(content, now, tz);
-};
-
-/** Update ids to treat as seen: the saved list, minus those first shown as new in this visit (they stay new until reload). */
-const seenIds = () => (S.saved?.seen ?? []).filter((id) => !S.sessionNew.has(id));
-
 /** A band heading such as "Next", read as "Next on the agenda". */
 function agendaHeading(text, cls) {
     const h = heading(2, text, null, cls);
@@ -569,7 +511,6 @@ function buildNow(s, v) {
     if (v.emptyText) lead.append(el('p', 'doa-phase doa-phase--quiet', v.emptyText));
     if (v.bannerMarkdown && v.bannerSmall) lead.append(markdown(v.bannerMarkdown, 'doa-prose doa-band-note', 3));
     if (v.beforeYouGo) lead.append(beforeEl(v.beforeYouGo));
-    if (v.primaryAction) lead.append(actionLink(v.primaryAction, ON_DARK));
     s.append(lead);
 
     if (v.track) s.append(trackEl(v.track));
@@ -640,7 +581,6 @@ function trackEl(t) {
     rail.setAttribute('aria-hidden', 'true');
     const marker = el('span', 'doa-track-today');
     if (t.todayAt <= 8) marker.classList.add('is-start');
-    else if (t.todayAt >= 92) marker.classList.add('is-end');
     if (t.stops.some((x) => x.state === 'today')) marker.classList.add('is-on-stop');
     marker.append(el('span', 'doa-track-today-label', COPY.trackToday), el('span', 'doa-track-today-dot'));
     rail.append(el('span', 'doa-track-progress'), marker);
@@ -662,50 +602,21 @@ function trackEl(t) {
     return box;
 }
 
-/** The strip under the band: "N new updates" when there are any, else the latest update. */
-function renderLatest(u) {
-    const strip = $('latest');
-    if (!u) {
-        strip.replaceChildren();
-        strip.hidden = true;
-        return;
-    }
-    swap(strip, (box) => {
-        const a = el('a', 'doa-latest-link');
-        a.dataset.key = 'latest';
-        if (u.newText) {
-            a.href = u.newHref;
-            a.append(el('span', 'doa-latest-title', u.newText));
-        } else {
-            a.href = u.href;
-            a.append(el('span', 'doa-latest-label', `${COPY.latestUpdate}, ${u.dateLabel}:`), ' ', el('span', 'doa-latest-title', u.title));
-        }
-        const inner = el('p', 'doa-latest-inner');
-        inner.append(a);
-        box.append(inner);
+/** The strip under the band: "2 new updates", linking to them. Nothing new, no strip. */
+function renderLatest(link) {
+    swap($('latest'), (box) => {
+        if (!link) return;
+        const p = el('p', 'doa-latest-inner');
+        p.append(linkEl(link, 'doa-latest-link'));
+        box.append(p);
     });
-    strip.hidden = false;
-}
-
-/** Phone width: the meeting-schedule button (and on the two event days the call button) fixed at the bottom. */
-function renderBar(bar) {
-    const box = $('bar');
-    swap(box, (b) => {
-        if (!bar) return;
-        const inner = el('div', 'doa-bar-inner');
-        inner.append(linkEl(bar.schedule, 'btn doa-btn doa-bar-btn doa-bar-btn--schedule'));
-        if (bar.call) inner.append(linkEl(bar.call, `${OUTLINE} doa-bar-btn doa-bar-btn--call`));
-        b.append(inner);
-    });
-    box.hidden = !bar;
-    document.documentElement.classList.toggle('doa-has-bar', Boolean(bar));
 }
 
 // ---- schedule zone: the meeting-schedule panel ----
 
 /** The meeting-schedule panel, first in page order. */
 function scheduleZone(v) {
-    const s = zone('schedule', null);
+    const s = zone(PAGE_IDS.schedule, null);
     const panel = el('div');
     panel.id = PAGE_IDS.panel;
     const p = v.portal;
@@ -724,16 +635,11 @@ function scheduleZone(v) {
 // ---- updates zone ----
 
 function updatesZone({ content }) {
-    const s = zone('updates', COPY.zones.updates);
-    const v = V.updatesView(content.updates, seenIds());
-    if (v.emptyText) {
-        s.append(el('p', 'doa-empty', v.emptyText));
-        return s;
-    }
+    const s = zone(PAGE_IDS.updates, COPY.zones.updates);
+    const v = V.updatesView(content.updates, S.seen);
     const card = (u) => {
         const a = el('article', 'doa-update');
         a.id = V.updateAnchor(u.id);
-        if (u.isNew) S.sessionNew.add(u.id);
         const meta = el('p', 'doa-update-meta', u.dateLabel);
         if (u.pinned) meta.append(' ', badge('pinned'));
         if (u.isNew) meta.append(' ', badge('new'));
@@ -745,69 +651,10 @@ function updatesZone({ content }) {
     return s;
 }
 
-// ---- logistics zone: the agenda as a timeline, then "Need to know" ----
-
-function dayGroup(g) {
-    const box = el('div', `doa-day${g.isToday ? ' is-today' : ''}`);
-    box.append(el('h3', 'doa-day-label', g.label));
-    const list = el('ol', 'doa-timeline');
-    for (const it of g.items) {
-        const li = el('li', `doa-tl-item${it.status ? ` is-${it.status}` : ''}`);
-        // No start time means all day or a deadline, so say nothing rather than guess.
-        const when = el('p', 'doa-tl-when', it.timeLabel);
-        if (it.badge) when.append(' ', badge(it.status, it.badge));
-        if (when.textContent) li.append(when);
-        li.append(titleEl('p', 'doa-tl-title', it.title, it.link));
-        // A place with no link stays text: no invented map links.
-        if (it.location) li.append(el('p', 'doa-meta doa-tl-where', it.location));
-        if (it.detailsMarkdown) li.append(markdown(it.detailsMarkdown, 'doa-prose', 5));
-        list.append(li);
-    }
-    box.append(list);
-    return box;
-}
-
-/** One staff section ("Training", "Travel"…): its rows, as logistics (button links) or a resource (text links). */
-function infoGroup(info, level, kind) {
-    const g = el('div', `doa-group doa-group--${kind}`);
-    g.id = info.id;
-    g.append(heading(level, info.label, null, 'doa-group-title'));
-    for (const r of info.rows) {
-        const row = el('div', 'doa-row');
-        // A link labelled with the row's own title is the title, not a second line saying the same.
-        if (r.title) row.append(titleEl(`h${level + 1}`, 'doa-row-title', r.title, r.linkOnTitle ? r.link : null));
-        if (r.bodyMarkdown) row.append(markdown(r.bodyMarkdown, 'doa-prose', Math.min(level + 2, 6)));
-        if (r.link && !r.linkOnTitle) row.append(actionLink(r.link, kind === 'logistics' ? OUTLINE : 'doa-row-link'));
-        g.append(row);
-    }
-    return g;
-}
-
-/** Titled "Today" on the two event days and "Agenda" otherwise, like its jump-nav entry. */
-function logisticsZone(groups, phase, { content, now, tz }) {
-    const s = zone('logistics', V.zoneTitle(phase));
-    const agenda = el('div', 'doa-agenda');
-    agenda.id = PAGE_IDS.agenda;
-    const v = V.agendaView(content.agenda, now, tz);
-    if (v.emptyText) agenda.append(el('p', 'doa-empty', v.emptyText));
-    agenda.append(...v.upcoming.map(dayGroup));
-    if (v.past.length) agenda.append(details('agenda-past', v.pastLabel, v.past.map(dayGroup)));
-    s.append(agenda);
-    if (groups.length) {
-        const need = el('div', 'doa-need');
-        need.id = PAGE_IDS.need;
-        const grid = el('div', 'doa-need-grid');
-        grid.append(...groups.map((g) => infoGroup(g, 4, 'logistics')));
-        need.append(heading(3, COPY.needToKnowHeading, null, 'doa-sub-title'), grid);
-        s.append(need);
-    }
-    return s;
-}
-
 // ---- members zone: your members of Congress ----
 
 function membersZone(c) {
-    const s = zone('members', null, 'delegation-heading');
+    const s = zone(PAGE_IDS.members, null, 'delegation-heading');
     const members = el('div', 'doa-delegation');
     members.id = PAGE_IDS.delegation;
     buildDelegation(members, c);
@@ -822,16 +669,10 @@ function buildDelegation(s, { people }) {
     if (pending) {
         const sk = el('div');
         sk.setAttribute('aria-busy', 'true');
-        sk.append(el('p', 'sr-only', COPY.membersLoading), el('div', 'skeleton doa-skel'));
+        sk.append(el('p', 'sr-only', COPY.membersLoading), el('div', 'doa-skel'));
         s.append(sk);
     } else {
-        const view = V.delegationView(people, {
-            members: src.members.value,
-            sentiment: src.sentiment.value,
-            districtRows: src.science.value?.districtRows ?? null,
-            stateRows: src.science.value?.stateRows ?? null,
-            congress: src.science.value?.congress ?? null
-        });
+        const view = V.delegationView(people, { members: src.members.value, ...src.science.value });
         for (const g of view.groups) {
             const box = el('div', 'doa-place-group');
             if (g.heading) box.append(el('h3', 'doa-place-title', g.heading));
@@ -844,7 +685,6 @@ function buildDelegation(s, { people }) {
                     if (r.party) name.append(el('span', 'doa-party', ` (${r.party})`));
                     li.append(name);
                     if (r.note) li.append(el('p', 'doa-meta', r.note));
-                    if (r.sentiment) li.append(actionLink(r.sentiment, 'doa-row-link'));
                     ul.append(li);
                 }
                 box.append(ul);
@@ -858,15 +698,26 @@ function buildDelegation(s, { people }) {
 
 // ---- resources zone ----
 
+/** One staff section ("Prepare", "Event information"…): a row per resource, its title the link once there is one. */
+function infoGroup(info) {
+    const g = el('div', 'doa-group');
+    g.id = info.id;
+    g.append(heading(3, info.label, null, 'doa-group-title'));
+    for (const r of info.rows) {
+        const row = el('div', 'doa-row');
+        // A link labelled with the row's own title is the title, not a second line saying the same.
+        if (r.title) row.append(titleEl('h4', 'doa-row-title', r.title, r.linkOnTitle ? r.link : null));
+        if (r.bodyMarkdown) row.append(markdown(r.bodyMarkdown, 'doa-prose', 5));
+        if (r.link && !r.linkOnTitle) row.append(actionLink(r.link, 'doa-row-link'));
+        g.append(row);
+    }
+    return g;
+}
+
 function resourcesZone(groups) {
-    const s = zone('resources', COPY.zones.resources);
+    const s = zone(PAGE_IDS.resources, COPY.zones.resources);
     const grid = el('div', 'doa-resource-grid');
-    grid.append(...groups.map((g) => infoGroup(g, 3, 'resource')));
-    // Always there, so the zone is never empty.
-    const browse = el('div', 'doa-group doa-group--resource');
-    browse.id = PAGE_IDS.browse;
-    browse.append(heading(3, V.BROWSE_ALL.heading, null, 'doa-group-title'), linkList(V.BROWSE_ALL.links));
-    grid.append(browse);
+    grid.append(...groups.map(infoGroup));
     s.append(grid);
     return s;
 }
@@ -880,33 +731,21 @@ function rebuildDelegation() {
 }
 
 const openFolds = () => new Set([...document.querySelectorAll('details[open]')].map((d) => d.dataset.key));
-const reopenFolds = (keys, root = document) => root.querySelectorAll('details').forEach((d) => keys.has(d.dataset.key) && (d.open = true));
-
-function navItem({ id, label, count, countLabel }) {
-    const li = el('li');
-    const a = linkEl({ label, href: `#${id}` });
-    if (count) {
-        const n = el('span', 'doa-nav-count', String(count));
-        n.setAttribute('aria-hidden', 'true');
-        a.append(' ', n, sr(` (${countLabel})`));
-    }
-    li.append(a);
-    return li;
-}
+const reopenFolds = (keys, root) => root.querySelectorAll('details').forEach((d) => keys.has(d.dataset.key) && (d.open = true));
 
 /**
  * Draw the dashboard, or bring it up to date. Called on unlock, on new data, and whenever the visitor
  * comes back to the tab; each part is rebuilt and put in only if it changed, so focus and scroll stay put.
  */
 function renderDashboard({ landing = false, focusTitle = false } = {}) {
-    // One clock reading for the whole render, so the band and the agenda never disagree at a minute boundary.
+    // One clock reading for the whole render, so no two parts disagree at a minute boundary.
     const c = ctx();
     const { content, people } = c;
     const card = V.nowCard(content, c.now, c.tz);
     const { phase } = card;
     if (phase === 'closed') return showClosed();
 
-    const z = V.zones(content.info, phase);
+    const groups = V.infoView(content.info);
     swap($('band-body'), (box) => {
         const band = el('div', 'doa-now');
         band.id = PAGE_IDS.band;
@@ -914,36 +753,21 @@ function renderDashboard({ landing = false, focusTitle = false } = {}) {
         box.append(band);
     });
     $('band').dataset.phase = phase;
-    // Page order: schedule first, so the meeting schedule is reached early; wide screens place it in a right-hand column.
-    swap($('dashboard'), (d) =>
-        d.append(scheduleZone(card), logisticsZone(z.logistics, phase, c), membersZone(c), resourcesZone(z.resources), updatesZone(c))
-    );
-    const latest = V.latestUpdate(content.updates, seenIds());
-    renderLatest(latest);
-    renderBar(card.bar);
-
-    const nav = V.jumpNav(phase, latest?.newCount ?? 0);
-    const list = $('jump-list');
-    const navKey = JSON.stringify(nav);
-    const navChanged = list.dataset.nav !== navKey;
-    if (navChanged) {
-        const f = focusKey(list);
-        list.replaceChildren(...nav.map(navItem));
-        list.dataset.nav = navKey;
-        restoreFocus(list, f);
-    }
+    // Page order (the phone's); wide screens put everything but the resources in a right-hand column.
+    swap($('dashboard'), (d) => {
+        d.append(scheduleZone(card));
+        if (groups.length) d.append(resourcesZone(groups));
+        d.append(membersZone(c));
+        if (content.updates?.length) d.append(updatesZone(c));
+    });
+    renderLatest(V.newUpdates(content.updates, S.seen));
 
     $('greeting').textContent = V.greeting(people);
-    swap($('footer-contact'), (box) => box.append(lineEl(V.contactLine(V.contactEmail(S.event)))));
-    applyEvent(card);
+    setContact(card);
     show('dashboard');
-    // The same nav keeps its listeners and observer; only which entry is current may have moved.
-    if (navChanged || !S.observers.length) watchNav(nav);
-    else S.navUpdate?.();
-
     // Everything just drawn has now been shown once (written only when that list changes).
     const ids = (content.updates ?? []).map((u) => u.id);
-    if (S.saved && ids.join('\n') !== (S.saved.seen ?? []).join('\n')) {
+    if (ids.join('\n') !== S.saved.seen.join('\n')) {
         S.saved.seen = ids;
         persist();
     }
@@ -951,80 +775,10 @@ function renderDashboard({ landing = false, focusTitle = false } = {}) {
     if (landing) land(focusTitle);
 }
 
-/**
- * Mark the zone being read in the jump nav, keep that entry visible, and show which ends of the nav scroll.
- * "Being read" is the zone that starts lowest while still above a line a third down the screen. On wide
- * screens the schedule zone runs beside logistics from the top, so it only wins while nothing starts lower.
- */
-function watchNav(nav) {
-    S.observers.forEach((o) => o.disconnect());
-    const list = $('jump-list');
-    const links = new Map([...list.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
-    const update = () => {
-        if (!S.unlocked) return;
-        const root = document.documentElement;
-        // At the foot of the page a short last zone never reaches the line: the lowest one on screen is "here".
-        const atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
-        const limit = atEnd ? innerHeight : innerHeight / 3;
-        let current = nav[0]?.id;
-        let lowest = -Infinity;
-        for (const { id } of nav) {
-            const top = document.getElementById(id)?.getBoundingClientRect().top;
-            // Strictly lower: zones that start together (wide screens) go to the first in page order.
-            if (top !== undefined && top <= limit && top > lowest) {
-                lowest = top;
-                current = id;
-            }
-        }
-        for (const [id, a] of links) {
-            if (id === current) a.setAttribute('aria-current', 'location');
-            else a.removeAttribute('aria-current');
-        }
-        const a = links.get(current);
-        if (!a) return;
-        // Scroll the nav sideways only; scrollIntoView could also move the page.
-        if (a.offsetLeft < list.scrollLeft) list.scrollLeft = a.offsetLeft - 24;
-        else if (a.offsetLeft + a.offsetWidth > list.scrollLeft + list.clientWidth) {
-            list.scrollLeft = a.offsetLeft + a.offsetWidth - list.clientWidth + 24;
-        }
-    };
-    let frame = 0;
-    const onScroll = () => {
-        if (!frame) frame = requestAnimationFrame(() => ((frame = 0), update()));
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
-    const scrolling = {
-        disconnect() {
-            removeEventListener('scroll', onScroll);
-            removeEventListener('resize', onScroll);
-        }
-    };
-    update();
-    S.navUpdate = update;
-    S.observers = [scrolling];
-    if (!('IntersectionObserver' in window)) return;
-    const first = list.firstElementChild;
-    const last = list.lastElementChild;
-    const ends = new IntersectionObserver(
-        (entries) => {
-            for (const e of entries) $('jump').classList.toggle(e.target === first ? 'doa-more-left' : 'doa-more-right', e.intersectionRatio < 0.95);
-        },
-        { root: list, threshold: [0, 0.95] }
-    );
-    if (first) ends.observe(first);
-    if (last && last !== first) ends.observe(last);
-    S.observers.push(ends);
-}
-
-/**
- * Focus a jump target's heading (the page title for the band), without scrolling again: the first
- * focusable heading inside it, else its zone's heading (the agenda's day labels are not focus targets).
- */
+/** Focus a jump target's heading (the page title for the band), without scrolling again. */
 function focusSection(target) {
-    const own = (h) => h?.tabIndex === -1;
-    let h = target.id === PAGE_IDS.band ? $('title') : target.matches('h1, h2, h3, h4, h5') ? target : [...target.querySelectorAll('h2, h3, h4, h5')].find(own);
-    if (!own(h) && h !== $('title')) h = target.closest('.doa-zone')?.querySelector('[tabindex="-1"]');
+    const own = '[tabindex="-1"]';
+    const h = target.id === PAGE_IDS.band ? $('title') : target.matches(own) ? target : target.querySelector(own);
     h?.focus({ preventScroll: true });
 }
 
@@ -1036,8 +790,6 @@ function unfold(target) {
 
 /** An email link's #section only exists after unlocking, so jump there now; else focus the heading on unlock. */
 function land(focusTitle) {
-    if (S.landed) return;
-    S.landed = true;
     const id = hashId();
     const target = id && document.getElementById(id);
     if (inPage(target)) {
@@ -1058,18 +810,12 @@ function land(focusTitle) {
     }
 }
 
-/** Bring the time-dependent parts up to date when the visitor comes back to the tab (unchanged parts stay as they are). */
-function recompute() {
-    if (S.unlocked) renderDashboard();
-}
-
 // ---- unlock ----
 
 async function onSubmit(e) {
     e.preventDefault();
     const input = $('email');
     const button = $('unlock-button');
-    const status = $('unlock-status');
     const typed = input.value;
     if (button.disabled) return;
 
@@ -1078,13 +824,9 @@ async function onSubmit(e) {
 
     button.disabled = true;
     button.textContent = COPY.checking;
-    status.textContent = COPY.checking;
+    $('unlock-status').textContent = COPY.checking;
     ensureSources();
     try {
-        if (!S.event) {
-            S.event = await S.eventP;
-            applyEvent();
-        }
         // A form left open across a refresh may have either a new grant or a revocation.
         await S.refreshing;
         if (S.closed) return;
@@ -1096,26 +838,17 @@ async function onSubmit(e) {
         if (!result) return notFound(typed);
 
         S.session++;
-        S.data = data;
+        S.data = text;
         S.creds = creds;
         S.unlocked = result;
-        S.landed = false;
-        S.saved = {
-            event: S.event,
-            seed: toBase64(creds.seed),
-            key: toBase64(creds.key),
-            data: text,
-            savedAt: new Date().toISOString(),
-            // A first unlock shows nothing as "new"; the marks are for what arrives between visits.
-            seen: (result.content.updates ?? []).map((u) => u.id)
-        };
+        // A first unlock shows nothing as "new"; the marks are for what arrives between visits.
+        S.seen = (result.content.updates ?? []).map((u) => u.id);
+        S.saved = { seed: toBase64(creds.seed), key: toBase64(creds.key), seen: S.seen };
         persist();
-        status.textContent = '';
         input.value = '';
         setInvalid(false);
         renderDashboard({ landing: true, focusTitle: true });
     } catch {
-        status.textContent = '';
         showLoadError(true);
     } finally {
         resetButton();
@@ -1125,7 +858,6 @@ async function onSubmit(e) {
 function notFound(typed) {
     const input = $('email');
     const v = V.notFoundView(typed, S.event);
-    $('unlock-status').textContent = '';
     const box = el('div', 'doa-notice doa-notice--warn');
     box.append(lineEl(v, null));
     // An alert, above the field so the phone keyboard does not cover it; focus stays in the field to try again.
@@ -1136,131 +868,72 @@ function notFound(typed) {
 
 function signOut() {
     forget();
-    S.sessionNew.clear();
     $('unlock-message').replaceChildren();
     const input = showForm();
     input.value = '';
     setInvalid(false);
-    applyEvent();
+    setContact(null);
     input.focus();
 }
 
-// ---- refresh: background, on return to the tab, and when back online ----
+// ---- refresh: at start-up, every few minutes, and on return to the tab ----
 
+/** Fetch data.json (or take start-up's request for it) and bring the page up to date; opens the dashboard for a returning visitor. */
 function refresh(promise) {
+    // The tab can regain focus before event.json has loaded.
+    if (!S.event) return;
     if (S.refreshing) return S.refreshing;
     if (!$('unlock').hidden && $('unlock-button').disabled) return;
     S.refreshing = (async () => {
-        let data;
-        let text;
-        try {
-            text = await (promise ?? getFresh(URLS.data));
-            data = parseData(text);
-        } catch {
-            if (S.closed) return;
-            if (S.unlocked && S.saved) showStale();
-            else if (!S.data) showLoadError();
-            return;
-        }
-        // The file itself is good whoever is signed in now; only the unlock below belongs to one person.
+        const text = await (promise ?? getFresh(URLS.data));
+        const data = parseData(text);
         if (data.v !== VERSION) return reloadNotice();
-        S.data = data;
         if (data.closed) return showClosed();
-        if (S.unlocked) clearNotice();
-        if (!S.creds) return;
+        $('notice').replaceChildren();
+        if (S.unlocked && text === S.data) return renderDashboard();
 
-        const fetchedAt = new Date().toISOString();
-        if (text === S.saved?.data) {
-            S.saved.savedAt = fetchedAt;
-            persist();
-            return recompute();
-        }
         // Sign-out, a closed file or another unlock during the await below: its answer no longer applies.
         const session = S.session;
-        const result = await unlock(data, S.creds);
+        const result = S.creds && (await unlock(data, S.creds));
         if (session !== S.session) return;
-        if (!result) {
-            // Cancelled, or a new event: quietly back to the form.
-            signOut();
-            return;
-        }
+        // Only now: if the unlock throws, the next refresh must not take this text as already applied.
+        S.data = text;
+        if (!S.creds) return;
+        // Cancelled, or a new event: quietly back to the form.
+        if (!result) return signOut();
+        const landing = !S.unlocked;
         S.unlocked = result;
-        S.saved = { ...S.saved, data: text, savedAt: fetchedAt };
-        persist();
-        renderDashboard();
+        renderDashboard({ landing, focusTitle: S.retrying });
     })()
-        .catch(logError)
+        .catch(onFailure)
         .finally(() => (S.refreshing = null));
     return S.refreshing;
 }
 
 // ---- start ----
 
-/** A saved copy opened with its saved credentials: { result, creds }, or null when it no longer opens. */
-async function openSaved(entry) {
-    try {
-        const data = parseData(entry.data);
-        if (data.v !== VERSION || data.closed) return null;
-        const creds = { seed: fromBase64(entry.seed), key: fromBase64(entry.key) };
-        const result = await unlock(data, creds);
-        return result ? { result, creds } : null;
-    } catch {
-        return null;
-    }
-}
-
 async function start() {
-    S.eventP = getFresh(URLS.event, 'json');
     const dataP = getFresh(URLS.data);
-    S.eventP.catch(() => {});
-    dataP.catch(() => {});
-
-    // A saved copy draws at once, before (or without) the network.
-    const [entry] = savedEntries();
-    if (entry && !S.unlocked) {
-        S.event = entry.event;
-        const opened = await openSaved(entry);
-        if (opened) {
-            S.saved = entry;
-            S.creds = opened.creds;
-            S.unlocked = opened.result;
-            ensureSources();
-            renderDashboard({ landing: true });
-        } else {
-            forget(entry.event);
-        }
-    }
-
-    let ev = null;
-    try {
-        ev = await S.eventP;
-    } catch {
-        /* offline: keep the saved event, if any */
-    }
-    if (ev) {
-        if (S.event && S.event.event !== ev.event) {
-            forget(S.event);
-            forgetOffline();
-        }
-        S.event = ev;
-        dropOtherEvents(ev);
-        if (S.saved) {
-            S.saved.event = ev;
-            persist();
-        }
+    dataP.catch(() => {}); // refresh() handles a failure, but is never reached when event.json fails too
+    if (!S.event) {
+        S.event = JSON.parse(await getFresh(URLS.event)); // a failure goes to onFailure
         applyEvent();
-    } else if (!S.event) {
-        return showLoadError();
+        dropOtherEvents();
     }
-    if (!S.unlocked && !S.closed) showForm();
+    // No await from here to refresh(): one started in between would not see the saved sign-in.
+    if (restoreSignIn()) {
+        ensureSources();
+    } else {
+        forget();
+        showForm();
+    }
     await refresh(dataP);
 }
 
 async function retryStart() {
-    $('load-error').hidden = true;
-    $('booting').hidden = false;
+    show('booting');
     S.retrying = true;
-    await start().catch(logError);
+    await start().catch(onFailure);
     S.retrying = false;
     if (!$('unlock').hidden) $('email').focus();
 }
@@ -1272,7 +945,7 @@ function init() {
     $('sign-out').addEventListener('click', signOut);
     $('load-retry').addEventListener('click', retryStart);
 
-    // In-page links (jump nav, the latest-update strip, "See the Training section", staff #links):
+    // In-page links (the new-updates strip, staff #links):
     // open a folded target first, then the browser scrolls; move focus too.
     document.addEventListener('click', (e) => {
         const a = e.target.closest?.('a[href^="#"]');
@@ -1290,14 +963,14 @@ function init() {
         if (!backFrame) {
             backFrame = requestAnimationFrame(() => {
                 backFrame = 0;
-                recompute();
+                // The time-dependent parts first; they need no network.
+                if (S.unlocked) renderDashboard();
                 refresh();
             });
         }
     };
     document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && back());
     window.addEventListener('focus', back);
-    window.addEventListener('online', () => refresh());
     setInterval(() => {
         if (S.unlocked && document.visibilityState === 'visible') refresh();
     }, 5 * 60 * 1000);
@@ -1310,14 +983,7 @@ function init() {
     });
     window.addEventListener('afterprint', () => folded.forEach((d) => (d.open = false)));
 
-    // The worker registers once start-up settles: its first install fetches the whole shell, which must not
-    // compete with event.json and data.json.
-    start()
-        .catch((e) => {
-            logError(e);
-            if (!S.unlocked) showLoadError();
-        })
-        .finally(registerWorker);
+    start().catch(onFailure);
 }
 
 init();

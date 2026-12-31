@@ -1,15 +1,13 @@
 /**
  * Day of Action page styles. Builds on the shared tokens and components.
  *
- * Under a black band (countdown, key dates, what is next), five zones told apart by surface rather than card chrome:
+ * Under a black band (countdown, key dates, what is next), four zones told apart by surface rather than card chrome:
  *   schedule   one solid blue panel (the only saturated block)
- *   logistics  the agenda timeline and "Need to know" on white
- *   members    your members of Congress
  *   resources  quiet link rows on white, in a grid of groups
+ *   members    your members of Congress
  *   updates    dated notes on light grey
- * Phone: one column in that order, with the meeting-schedule button also in a bar fixed to the bottom.
- * Wide screens (64rem): logistics then resources in a main column, with schedule, members and updates
- * in a right-hand column.
+ * Phone: one column in that order. Wide screens (64rem): resources in the main column, the rest in a
+ * right-hand column.
  *
  * Contrast: white on --doa-blue-dark is 6.3:1 (the panel holds small text, so not Neptune #037CC2, 4.5:1);
  * Comet Dust on black 11.6:1, Lunar Soil on black 6.3:1, Medium Neptune on black 9.4:1;
@@ -35,7 +33,9 @@
   --doa-tap: 44px;
   --doa-max: 76rem;
   --doa-gutter: clamp(16px, 4vw, 40px);
-  --doa-ring: var(--doa-blue-dark); /* focus rings; lighter on black and on the solid blue panel */
+  --doa-ring: var(
+    --doa-blue-dark
+  ); /* focus rings; lighter on black and on the solid blue panel */
 
   /* Type scale */
   --doa-fs-sm: var(--text-sm);
@@ -46,14 +46,9 @@
 }
 
 html {
-  scroll-padding-top: 3.5rem; /* clears the sticky jump nav, in rem so it grows with the text */
+  scroll-padding-top: 1rem;
   /* Jumps land at once: an email link's section is held in place while data above it loads. */
   scroll-behavior: auto;
-}
-
-/* The offline notice under the jump nav can wrap to two lines on a phone. */
-html.doa-is-stale {
-  scroll-padding-top: 7rem;
 }
 
 body {
@@ -95,7 +90,7 @@ body {
 }
 
 /* A heading that a jump or a redraw moves focus to: a brief ring, so sighted keyboard users see where they are. */
-.doa :is(h1, h2, h3, h4, h5, p)[tabindex="-1"]:focus {
+.doa :is(h1, h2, h3, p)[tabindex="-1"]:focus {
   outline: 3px solid transparent;
   outline-offset: 4px;
   animation: doa-focus-flash 1800ms ease-out;
@@ -112,7 +107,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .doa :is(h1, h2, h3, h4, h5, p)[tabindex="-1"]:focus {
+  .doa :is(h1, h2, h3, p)[tabindex="-1"]:focus {
     animation: none;
     outline-color: var(--doa-ring);
   }
@@ -122,7 +117,8 @@ body {
 .btn,
 .navbar-nav a,
 .navbar-contact {
-  transition-property: background-color, border-color, color, box-shadow, transform;
+  transition-property:
+    background-color, border-color, color, box-shadow, transform;
 }
 
 a {
@@ -150,8 +146,7 @@ a:hover {
 
 /* ---------- site header ---------- */
 
-/* On this page the jump nav is the sticky bar; two stacked sticky bars would eat a phone screen.
-   The bar grows with large text instead of clipping the Contact button. */
+/* Not sticky here. The bar grows with large text instead of clipping the Contact button. */
 .navbar {
   position: static;
   background: var(--doa-black);
@@ -176,10 +171,6 @@ a:hover {
   padding: 0;
 }
 
-.doa:focus {
-  outline: none;
-}
-
 .doa-band {
   background: var(--doa-black);
   color: #ffffff;
@@ -200,6 +191,13 @@ a:hover {
 
 .doa-band--dashboard h1 {
   font-size: var(--doa-fs-md);
+}
+
+/* Filled only on the dashboard; empty, they take no space. */
+.doa-greeting:empty,
+.doa-band-body:empty,
+.doa-latest:empty {
+  display: none;
 }
 
 .doa-greeting {
@@ -533,11 +531,6 @@ a:hover {
   align-items: flex-start;
 }
 
-.doa-track-today.is-end {
-  transform: translateX(-100%);
-  align-items: flex-end;
-}
-
 .doa-track-today-label {
   font-size: var(--doa-fs-sm);
   font-weight: var(--font-weight-semibold);
@@ -637,7 +630,7 @@ a:hover {
   }
 }
 
-/* ---------- latest update strip ---------- */
+/* ---------- new updates strip ---------- */
 
 .doa-latest {
   background: var(--doa-brine);
@@ -655,15 +648,7 @@ a:hover {
   padding: 11px 0;
   min-height: var(--doa-tap);
   color: var(--doa-ink);
-  text-decoration: none;
   font-size: 0.9375rem;
-}
-
-.doa-latest-label {
-  color: var(--doa-crater);
-}
-
-.doa-latest-title {
   font-weight: var(--font-weight-semibold);
   text-decoration: underline;
   text-decoration-color: var(--doa-blue-dark);
@@ -673,117 +658,6 @@ a:hover {
 
 .doa-latest-link:hover {
   color: var(--doa-blue-dark);
-}
-
-/* ---------- jump nav ---------- */
-
-.doa-jump {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-sticky);
-  background: #ffffff;
-  border-bottom: 1px solid var(--doa-comet);
-}
-
-.doa-jump ul {
-  position: relative; /* offsetLeft of the links is measured from here */
-  list-style: none;
-  margin: 0 auto;
-  padding: 0 max(4px, calc(var(--doa-gutter) - 12px));
-  max-width: var(--doa-max);
-  display: flex;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.doa-jump ul::-webkit-scrollbar {
-  display: none;
-}
-
-.doa-jump li {
-  flex: 0 0 auto;
-  margin: 0;
-}
-
-.doa-jump a {
-  display: block;
-  white-space: nowrap;
-  overflow-wrap: normal;
-  line-height: var(--doa-tap);
-  padding: 0 12px;
-  color: var(--doa-ink);
-  font-size: 0.9375rem;
-  font-weight: var(--font-weight-medium);
-  text-decoration: none;
-}
-
-.doa-jump a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 10px;
-}
-
-/* Where you are: a thick Neptune rule and heavier type, so it never reads like a hover. */
-.doa-jump a[aria-current] {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 10px;
-  font-weight: var(--font-weight-semibold);
-  text-decoration-color: var(--doa-blue);
-}
-
-/* Unseen updates, beside "Updates". */
-.doa-nav-count {
-  display: inline-block;
-  min-width: 1.5em;
-  padding: 0 0.45em;
-  border-radius: var(--border-radius-full);
-  background: var(--doa-blue-dark);
-  color: #ffffff;
-  font-size: var(--doa-fs-sm);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.5;
-  text-align: center;
-  vertical-align: 0.05em;
-}
-
-/* Arrows at whichever end has entries off-screen (only on very narrow screens or large text). */
-.doa-jump.doa-more-left::before,
-.doa-jump.doa-more-right::after {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  height: var(--doa-tap);
-  width: 32px;
-  display: flex;
-  align-items: center;
-  background: #ffffff;
-  color: var(--doa-ink);
-  font-size: var(--text-lg);
-  pointer-events: none;
-}
-
-.doa-jump.doa-more-left::before {
-  content: "‹";
-  left: 0;
-  padding-left: 8px;
-}
-
-.doa-jump.doa-more-right::after {
-  content: "›";
-  right: 0;
-  justify-content: flex-end;
-  padding-right: 8px;
-}
-
-.doa-jump-stale {
-  margin: 0;
-  padding: 4px 16px;
-  background: var(--doa-brine);
-  border-top: 2px solid var(--doa-flame);
-  color: var(--doa-ink);
-  font-size: var(--doa-fs-sm);
-  text-align: center;
 }
 
 /* ---------- page body and zones ---------- */
@@ -804,11 +678,7 @@ a:hover {
   gap: 48px;
 }
 
-/*
- * Page order is the phone order: schedule, logistics, members, resources, updates. The schedule zone is
- * first so keyboard and screen-reader users reach it early; wide screens put it at the top of a right-hand
- * column with members and updates under it, and logistics then resources in the main column.
- */
+/* Page order is the phone order: schedule, resources, members, updates. */
 @media (min-width: 64rem) {
   .doa-now {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -840,46 +710,30 @@ a:hover {
   }
 
   /*
-   * Main column: logistics then resources. Right column: schedule, members, then updates. Each column
-   * stacks without waiting for the other: logistics spans the first three rows and updates the last two,
-   * so schedule and members alone set the first two rows and resources alone the last. Any slack lands
-   * in the flexible third row: under members, or above resources.
+   * Main column: the resources. Right column: schedule, members, then updates. Resources span all three
+   * rows, so neither column waits for the other; any slack lands under updates.
    */
   .doa-layout {
     display: grid;
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto 1fr;
     column-gap: clamp(32px, 4vw, 64px);
     row-gap: 0;
   }
 
-  .doa-zone--schedule {
-    grid-column: 2;
-    grid-row: 1;
-    padding-bottom: 40px;
-  }
-
-  .doa-zone--logistics {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-    align-self: start;
-    padding-bottom: 56px;
-  }
-
-  .doa-zone--members {
-    grid-column: 2;
-    grid-row: 2;
-    padding-bottom: 40px;
-  }
-
   .doa-zone--resources {
     grid-column: 1;
-    grid-row: 4;
+    grid-row: 1 / span 3;
+  }
+
+  .doa-zone--schedule,
+  .doa-zone--members {
+    grid-column: 2;
+    padding-bottom: 40px;
   }
 
   .doa-zone--updates {
     grid-column: 2;
-    grid-row: 3 / span 2;
     align-self: start;
   }
 }
@@ -889,12 +743,6 @@ a:hover {
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
   margin: 0 0 20px;
-}
-
-/* Logistics carries the band's black down into the page. */
-.doa-zone--logistics > .doa-zone-title {
-  padding-bottom: 10px;
-  border-bottom: 4px solid var(--doa-black);
 }
 
 .doa-zone--resources > .doa-zone-title {
@@ -911,11 +759,7 @@ a:hover {
 .doa-meta {
   color: var(--doa-crater);
   font-size: var(--doa-fs-sm);
-  margin-bottom: 4px;
-}
-
-.doa-empty {
-  color: var(--doa-crater);
+  margin: 0;
 }
 
 .doa-booting {
@@ -924,14 +768,11 @@ a:hover {
   gap: 16px;
 }
 
+/* Loading blocks are flat: no shimmer gradient. */
 .doa-skel {
   height: 5rem;
-}
-
-/* Loading blocks are flat: no shimmer gradient. */
-.doa .skeleton {
   background: var(--doa-brine);
-  animation: none;
+  border-radius: var(--border-radius);
 }
 
 /* ---------- buttons ---------- */
@@ -968,17 +809,6 @@ a:hover {
   border: 1px solid var(--doa-lunar);
 }
 
-.doa-btn-outline {
-  background: transparent;
-  color: var(--doa-black);
-  border: 2px solid var(--doa-black);
-}
-
-.doa-btn-outline:hover {
-  background: var(--doa-black);
-  color: #ffffff;
-}
-
 .doa-btn-light {
   background: #ffffff;
   color: var(--doa-black);
@@ -998,15 +828,7 @@ a:hover {
 }
 
 .doa-action {
-  margin: 12px 0;
-}
-
-.doa-action a:not(.btn) {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--doa-tap);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  margin-bottom: 0;
 }
 
 /* A link that opens a new tab, on a button: a small arrow (the words are in the screen-reader text). */
@@ -1016,14 +838,12 @@ a:hover {
   font-weight: var(--font-weight-normal);
 }
 
-/* On the big centred buttons the arrow sits in the corner, so it never pushes the label onto another line. */
-.doa-panel-btn,
-.doa-bar-btn {
+/* On the big centred button the arrow sits in the corner, so it never pushes the label onto another line. */
+.doa-panel-btn {
   position: relative;
 }
 
-.doa-panel-btn .doa-ext,
-.doa-bar-btn .doa-ext {
+.doa-panel-btn .doa-ext {
   position: absolute;
   top: 4px;
   right: 7px;
@@ -1044,14 +864,6 @@ a:hover {
   font-size: var(--text-lg);
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
-}
-
-.doa-band-side > .doa-action {
-  margin: 16px 0 0;
-}
-
-.doa-band-side > .doa-action:first-child {
-  margin-top: 0;
 }
 
 /* ---------- unlock, closed and error states ---------- */
@@ -1091,11 +903,6 @@ a:hover {
 
 .doa-input[aria-invalid="true"] {
   border-color: var(--red-700);
-}
-
-/* An empty live region stays in the accessibility tree but takes no space. */
-#doa-unlock-message:empty {
-  margin: 0;
 }
 
 .doa-load-error {
@@ -1139,7 +946,8 @@ a:hover {
 
 .doa-prose a,
 .doa-line a,
-.doa-links a {
+.doa-links a,
+.doa-row-link {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1195,19 +1003,12 @@ a:hover {
   white-space: nowrap;
 }
 
-.doa-badge--new,
-.doa-badge--now {
+.doa-badge--new {
   background: var(--doa-blue-dark);
   color: #ffffff;
 }
 
-.doa-badge--next {
-  border: 1px solid var(--doa-blue-dark);
-  color: var(--doa-blue-dark);
-}
-
-.doa-badge--pinned,
-.doa-badge--past {
+.doa-badge--pinned {
   background: #e4e4e4;
   color: var(--doa-ink);
 }
@@ -1216,7 +1017,7 @@ a:hover {
 
 .doa-fold {
   margin-top: 16px;
-  border-top: 1px solid var(--doa-rule);
+  border-top: 1px solid var(--doa-comet);
 }
 
 .doa-fold > summary {
@@ -1246,167 +1047,12 @@ a:hover {
   text-decoration: underline;
 }
 
-/* ---------- logistics: the agenda timeline ---------- */
-
-.doa-agenda {
-  container-type: inline-size;
-}
-
-.doa-day + .doa-day,
-.doa-agenda .doa-fold .doa-day {
-  margin-top: 8px;
-}
-
-.doa-day-label {
-  font-size: var(--doa-fs-base);
-  font-weight: var(--font-weight-semibold);
-  color: var(--doa-crater);
-  margin: 16px 0 12px;
-}
-
-.doa-day.is-today .doa-day-label {
-  color: var(--doa-black);
-  font-size: 1.0625rem;
-}
-
-.doa-timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* Each item is a dot on one vertical line; the line runs from this dot to the next one. */
-.doa-tl-item {
-  --dot-x: 9px;
-  position: relative;
-  padding: 0 0 22px 34px;
-  margin: 0;
-}
-
-.doa-tl-item::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--dot-x) - 1px);
-  top: 12px;
-  bottom: -12px;
-  width: 2px;
-  background: var(--doa-comet);
-}
-
-.doa-tl-item:last-child::before {
-  content: none;
-}
-
-.doa-tl-item::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--dot-x) - 8px);
-  top: 4px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid var(--doa-crater);
-}
-
-.doa-tl-item.is-now::after {
-  background: var(--doa-blue-dark);
-  border-color: var(--doa-blue-dark);
-  box-shadow: 0 0 0 4px var(--doa-blue-light);
-}
-
-.doa-tl-item.is-next::after {
-  border: 4px solid var(--doa-blue-dark);
-}
-
-.doa-tl-item.is-past::after {
-  background: var(--doa-lunar);
-  border-color: var(--doa-lunar);
-}
-
-.doa-tl-item.is-past {
-  color: var(--doa-crater);
-}
-
-.doa-tl-item p {
-  margin-bottom: 2px;
-}
-
-.doa-tl-when {
-  font-size: var(--doa-fs-base);
-  line-height: 1.4;
-  font-weight: var(--font-weight-semibold);
-  color: var(--doa-crater);
-}
-
-.doa-tl-item .doa-tl-where {
-  font-size: 0.9375rem;
-}
-
-.doa-tl-title {
-  font-size: 1.0625rem;
-  font-weight: var(--font-weight-semibold);
-}
-
-.doa-tl-item.is-now .doa-tl-title {
-  font-size: var(--doa-fs-md);
-}
-
-.doa-tl-item .doa-prose {
-  font-size: 0.9375rem;
-}
-
-/* Room for a time column: time | line | what and where. */
-@container (min-width: 36rem) {
-  .doa-tl-item {
-    --dot-x: calc(11rem + 16px);
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    column-gap: 32px;
-    padding-left: 0;
-  }
-
-  .doa-tl-item > * {
-    grid-column: 2;
-  }
-
-  .doa-tl-item > .doa-tl-when {
-    grid-column: 1;
-    grid-row: 1 / span 6;
-    text-align: right;
-    padding-top: 1px;
-  }
-
-  .doa-tl-when .doa-badge {
-    margin-top: 4px;
-  }
-}
-
-/* ---------- logistics: need to know ---------- */
-
-.doa-need {
-  margin-top: 36px;
-}
-
-.doa-need-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 28px 36px;
-}
-
-.doa-group--logistics {
-  border-top: 3px solid var(--doa-black);
-  padding-top: 12px;
-}
+/* ---------- resources ---------- */
 
 .doa-group-title {
   font-size: var(--text-lg);
   font-weight: var(--font-weight-semibold);
   margin: 0 0 8px;
-}
-
-.doa-row + .doa-row {
-  margin-top: 16px;
 }
 
 .doa-row-title {
@@ -1419,38 +1065,32 @@ a:hover {
   font-size: 0.9375rem;
 }
 
-.doa-row .doa-action {
-  margin: 8px 0 0;
-}
-
-/* ---------- resources ---------- */
-
 .doa-resource-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: 32px 36px;
 }
 
-.doa-group--resource .doa-row {
+.doa-row {
   padding-top: 12px;
   border-top: 1px solid var(--doa-rule);
 }
 
-.doa-group--resource .doa-row + .doa-row {
+.doa-row + .doa-row {
   margin-top: 12px;
 }
 
-.doa-group--resource .doa-action {
-  margin: 0;
-}
-
-/* Resource links, member background links and report links: full-width rows, at least 44px tall. */
-.doa-action a.doa-row-link {
+/* Links on their own line (a resource link with its own label, the reports): full-width rows, at least 44px tall. */
+.doa-row-link,
+.doa-links a {
   display: flex;
+  align-items: center;
   width: 100%;
   min-height: var(--doa-tap);
-  align-items: center;
-  padding-block: 6px;
+  padding: 6px 0;
+}
+
+.doa-row-link {
   font-weight: var(--font-weight-semibold);
 }
 
@@ -1468,11 +1108,6 @@ a:hover {
 }
 
 .doa-links a {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: var(--doa-tap);
-  padding: 6px 0;
   font-size: 0.9375rem;
 }
 
@@ -1490,10 +1125,6 @@ a:hover {
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
   margin: 0 0 16px;
-}
-
-.doa-panel .doa-action {
-  margin: 0;
 }
 
 .doa-panel-btn {
@@ -1599,15 +1230,6 @@ a:hover {
   color: var(--doa-crater);
 }
 
-.doa-members .doa-meta,
-.doa-members .doa-action {
-  margin: 0;
-}
-
-.doa-members .doa-action a {
-  font-size: 0.9375rem;
-}
-
 .doa-place-group .doa-links {
   margin-top: 4px;
 }
@@ -1652,10 +1274,6 @@ a:hover {
   margin: 0 0 6px;
 }
 
-.doa-zone--updates .doa-fold {
-  border-top-color: var(--doa-comet);
-}
-
 /* ---------- footer ---------- */
 
 .doa-footer {
@@ -1678,94 +1296,18 @@ a:hover {
   margin: 0;
 }
 
-/* ---------- bottom bar (phone width) ---------- */
-
-.doa-bar {
-  display: none;
-}
-
-@media (max-width: 63.99rem) {
-  .doa-bar:not([hidden]) {
-    display: block;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: var(--z-sticky);
-    background: #ffffff;
-    border-top: 1px solid var(--doa-comet);
-    box-shadow: 0 -2px 10px rgb(0 0 0 / 0.08);
-    padding: 8px max(var(--doa-gutter), env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))
-      max(var(--doa-gutter), env(safe-area-inset-left));
-  }
-
-  .doa-bar-inner {
-    display: flex;
-    gap: 8px;
-    max-width: 40rem;
-    margin: 0 auto;
-  }
-
-  .doa-bar-btn {
-    flex: 1 1 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 56px;
-    padding: 6px 24px; /* room for the corner arrow */
-    font-size: 0.9375rem;
-    line-height: 1.25;
-  }
-
-  .doa-bar-btn--schedule {
-    background: var(--doa-blue-dark);
-    color: #ffffff;
-  }
-
-  .doa-bar-btn--schedule:hover {
-    background: var(--doa-blue-hover);
-    color: #ffffff;
-  }
-
-  /* An outline button (.doa-btn-outline); the bar is white, so its clear fill matches. */
-  .doa-bar-btn--call {
-    flex: 0 1 auto;
-    padding-inline: 14px;
-  }
-
-  /* Room at the end of the page so the bar never covers the footer, and focus never lands under it. */
-  html.doa-has-bar body {
-    padding-bottom: calc(80px + env(safe-area-inset-bottom));
-  }
-
-  html.doa-has-bar {
-    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
-  }
-
-  /* The bar carries the call button, so the band does not repeat it. */
-  html.doa-has-bar .doa-band-phone {
-    display: none;
-  }
-}
-
 /* ---------- print ---------- */
 
 @media print {
   .navbar,
-  .doa-jump,
   .doa-skip,
   .doa-latest,
   .doa-track-rail,
-  .doa-bar,
   .doa-ext,
   button,
   .doa-notice-area,
   #doa-unlock {
     display: none !important;
-  }
-
-  html.doa-has-bar body {
-    padding-bottom: 0;
   }
 
   body,

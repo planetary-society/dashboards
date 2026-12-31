@@ -7,9 +7,9 @@ import { shapeSheet } from '../scripts/day-of-action/shape.mjs';
 import { parseCSV } from '../docs/shared/js/utils.js';
 import { CONTACT } from '../docs/shared/js/constants.js';
 import {
-    BROWSE_ALL,
     COPY,
-    agendaView,
+    PAGE_IDS,
+    agendaItems,
     contactEmail,
     dateTrack,
     dayLabel,
@@ -17,19 +17,15 @@ import {
     greeting,
     headerContact,
     infoView,
-    jumpNav,
-    latestUpdate,
     monthDay,
+    newUpdates,
     notFoundView,
     nowCard,
     shortDate,
     slug,
-    staleNotice,
     timelinePhase,
     updateAnchor,
-    updatesView,
-    zones,
-    zoneTitle
+    updatesView
 } from '../docs/day-of-action/js/views.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -56,6 +52,10 @@ const content = (edit = () => {}) => {
     edit(c);
     return c;
 };
+/** An untimed agenda row, and the order the build gives the agenda (date, then time). */
+const row = (date, title, link = null) => ({ date, start: null, end: null, title, location: null, link, details: null });
+const sortAgenda = (c) =>
+    c.agenda.sort((a, b) => a.date.localeCompare(b.date) || String(a.start ?? '').localeCompare(String(b.start ?? '')));
 const peopleOf = (email) => structuredClone(SHAPED.roster.find((e) => e.email === email).people);
 
 // Every test date is in winter, when Eastern time is UTC-5.
@@ -80,7 +80,7 @@ test('phase by calendar day in the event time zone, at both edges of each day', 
         ['2027-01-02', 'before', '30 days until the Day of Action'],
         ['2027-01-30', 'before', '2 days until the Day of Action'],
         ['2027-01-31', 'training', 'In-person training is today. The Day of Action is tomorrow.'],
-        ['2027-02-01', 'event', null],
+        ['2027-02-01', 'event', 'Today is the day.'],
         ['2027-02-02', 'after', null],
         ['2027-02-14', 'after', null],
         ['2027-02-15', 'closed', null]
@@ -143,7 +143,6 @@ test('Now card before the event: phase line, next item, deadlines, portal not ye
     assert.equal(card.item.location, 'Online');
     assert.equal(card.todayRows, null, 'rows only on the Day of Action');
     assert.equal(card.todayEmptyText, null);
-    assert.equal('nextStep' in card, false, 'no per-person next step');
     assert.equal(card.scheduleLine, null);
     assert.deepEqual(card.portal, {
         title: 'Your meeting schedule',
@@ -152,8 +151,6 @@ test('Now card before the event: phase line, next item, deadlines, portal not ye
         opensText: 'Opens January 25.',
         noteMarkdown: 'Sign in with the email you registered with.'
     });
-    assert.equal(card.bar, null, 'no bottom bar before the schedule opens');
-    assert.equal(card.primaryAction, null);
     assert.equal(card.phone, null);
     assert.equal(card.emptyText, null);
 });
@@ -198,21 +195,6 @@ test('portal: the Schedules row, in every open phase; plain text until the relea
     assert.deepEqual([first.title, first.link.href], ['First', 'https://first.example.org']);
 });
 
-test('bottom bar: the schedule button whenever it is open; the call button on the two event days', () => {
-    const bar = (day, edit, at = '10:00') => keep(nowCard(content(edit), et(day, at), TZ)).bar;
-    const SCHEDULE = PORTAL.link;
-    const CALL = { label: 'Call event line', href: 'tel:+12025550199' };
-    assert.equal(bar('2027-01-24'), null, 'before the release date');
-    assert.deepEqual(bar('2027-01-25'), { schedule: SCHEDULE, call: null });
-    assert.deepEqual(bar('2027-01-31'), { schedule: SCHEDULE, call: CALL });
-    assert.deepEqual(bar('2027-02-01'), { schedule: SCHEDULE, call: CALL });
-    assert.deepEqual(bar('2027-02-02'), { schedule: SCHEDULE, call: null }, 'after the event');
-    assert.deepEqual(bar('2027-02-01', (c) => (c.settings.dayOfPhone = null)), { schedule: SCHEDULE, call: null });
-    assert.equal(bar('2027-02-01', (c) => (schedules(c).linkUrl = null)), null, 'no portal link, no bar');
-    assert.equal(bar('2027-02-01', (c) => (c.info = c.info.filter((r) => r.section !== 'Schedules'))), null);
-    assert.equal(bar('2027-02-15'), null, 'closed');
-});
-
 test('header contact: call link on the two event days when there is a phone, else email', () => {
     const contact = (day, edit) => headerContact(nowCard(content(edit), et(day, '10:00'), TZ), 'advocacy@example.org');
     const MAILTO = { label: 'Contact', href: 'mailto:advocacy@example.org' };
@@ -246,18 +228,20 @@ test('portal: no URL shows only the note; no row, nothing; drives the schedule c
     assert.equal(nowCard(noBody, at, TZ).portal, null);
 });
 
-test('portal: the Schedules row is never an info section or jump-nav entry', () => {
-    for (const phase of ['before', 'training', 'event', 'after', 'undated']) {
-        const sections = infoView(SHAPED.content.info, phase);
-        assert.ok(sections.every((s) => s.id !== 'schedules' && s.rows.every((r) => r.title !== 'Your meeting schedule')), phase);
-        assert.ok(jumpNav(phase).every((x) => x.id !== 'schedules'), phase);
+test('portal: the Schedules row is never an info section', () => {
+    // Matched trimmed and in any case, like the portal itself.
+    for (const section of ['Schedules', ' SCHEDULES ']) {
+        const c = content((x) => (schedules(x).section = section));
+        const sections = infoView(c.info);
+        assert.ok(sections.length > 0);
+        assert.ok(sections.every((s) => s.id !== 'schedules' && s.rows.every((r) => r.title !== 'Your meeting schedule')), section);
     }
 });
 
 test('Now card on the Day of Action: headline, what is on now and next, staff note, phone', () => {
     const card = keep(nowCard(content(), et('2027-02-01', '10:00'), TZ));
     assert.equal(card.line, 'Today is the day.');
-    // The staff message is a small note under the rows now, not the headline.
+    // The staff message is a small note under the headline, not the headline.
     assert.equal(card.bannerMarkdown, '**Today is the day.** Check in at the registration table first.');
     assert.equal(card.bannerSmall, true);
     assert.equal(card.item, null, 'the rows replace the Next card');
@@ -266,7 +250,6 @@ test('Now card on the Day of Action: headline, what is on now and next, staff no
         { status: 'next', heading: 'Next', title: 'Reception', when: '5:00 PM ET', location: 'Example Hotel, Rooftop', link: null }
     ]);
     assert.deepEqual(card.phone, { label: 'Call the event line', href: 'tel:+12025550199', number: '+1 202-555-0199' });
-    assert.equal('tips' in card, false, 'no band tips');
     assert.deepEqual(card.portal, PORTAL);
     assert.equal(card.beforeYouGo, null);
     assert.equal(card.emptyText, null);
@@ -296,7 +279,7 @@ test('Day of Action note: only the staff message, as staff wrote it; none when u
 
 test('Now card: an untimed deadline today does not hide the next session', () => {
     const agenda = (day) => [
-        { date: day, start: null, end: null, title: 'Submit meeting reports', location: null, link: null, details: null },
+        row(day, 'Submit meeting reports'),
         { date: day, start: '08:00', end: '09:00', title: 'Breakfast', location: null, link: null, details: null },
         { date: day, start: '10:00', end: '16:00', title: 'Meetings', location: null, link: null, details: null }
     ];
@@ -319,7 +302,6 @@ test('Now card: an untimed deadline today does not hide the next session', () =>
 });
 
 test('before you go: future untimed agenda rows, earliest first, at most four, before the event only', () => {
-    const row = (date, title, link = null) => ({ date, start: null, end: null, title, location: null, link, details: null });
     const c = content((x) => {
         x.agenda.push(
             row('2026-12-20', 'Book your hotel', 'https://hotel.example.org/block'),
@@ -328,8 +310,7 @@ test('before you go: future untimed agenda rows, earliest first, at most four, b
             row('2027-01-28', 'Read the leave-behind'),
             row('2026-12-01', 'Already past')
         );
-        // The build sorts the agenda by date and time.
-        x.agenda.sort((a, b) => a.date.localeCompare(b.date) || String(a.start ?? '').localeCompare(String(b.start ?? '')));
+        sortAgenda(x);
     });
     const card = keep(nowCard(c, et('2026-12-02', '10:00'), TZ));
     assert.equal(card.item.title, 'Register a guest', 'the Next card');
@@ -356,7 +337,6 @@ test('before you go: future untimed agenda rows, earliest first, at most four, b
 });
 
 test('before you go: never repeats a stop on the date track', () => {
-    const row = (date, title) => ({ date, start: null, end: null, title, location: null, link: null, details: null });
     const at = (c, day) => nowCard(c, et(day, '10:00'), TZ);
     // Fixture: Jan. 25 "Meeting schedules released" is a track stop, so it is not listed again.
     const now = et('2027-01-20', '10:00');
@@ -365,13 +345,13 @@ test('before you go: never repeats a stop on the date track', () => {
     // A second deadline on a stop's date is not on the track (the stop shows the first title), so it stays.
     const two = content((x) => {
         x.agenda.push(row('2027-01-25', 'Send your photo'));
-        x.agenda.sort((a, b) => a.date.localeCompare(b.date) || String(a.start ?? '').localeCompare(String(b.start ?? '')));
+        sortAgenda(x);
     });
     assert.deepEqual(at(two, '2027-01-20').beforeYouGo.items.map((i) => `${i.dateLabel} ${i.title}`), ['Jan. 25 Send your photo']);
     // Beyond the track's four stops a deadline is listed.
     const many = content((x) => {
         x.agenda.push(row('2027-01-22', 'Book your hotel'), row('2027-01-23', 'Read the leave-behind'));
-        x.agenda.sort((a, b) => a.date.localeCompare(b.date) || String(a.start ?? '').localeCompare(String(b.start ?? '')));
+        sortAgenda(x);
     });
     const stops = dateTrack(many, now, TZ).stops.map((s) => s.title);
     const listed = at(many, '2027-01-20').beforeYouGo.items.map((i) => i.title);
@@ -379,10 +359,9 @@ test('before you go: never repeats a stop on the date track', () => {
     assert.ok(listed.every((t) => !stops.includes(t)), `${listed} vs ${stops}`);
 });
 
-test('Now card on Training Day: phone, and no band tips', () => {
+test('Now card on Training Day: phone', () => {
     const card = keep(nowCard(content(), et('2027-01-31', '10:00'), TZ));
     assert.equal(card.phone.label, 'Call the event line');
-    assert.equal('tips' in card, false);
     const noPhone = nowCard(content((c) => (c.settings.dayOfPhone = null)), et('2027-01-31', '10:00'), TZ);
     assert.equal(noPhone.phone, null);
 });
@@ -397,20 +376,14 @@ test('Now card with nothing to say shows the empty text', () => {
 
 test('Now card after the event and when closed', () => {
     const after = keep(nowCard(content(), et('2027-02-02', '00:30'), TZ));
-    // The banner asks for meeting reports, so their link is a main button too.
-    assert.deepEqual(after.primaryAction, { label: 'Meeting report form', href: 'https://forms.example.org/report' });
+    // Meeting reports are filed on the schedule site, so its button stays.
     assert.deepEqual(after.portal, PORTAL);
+    assert.equal(after.track, null, 'every date has passed');
     assert.equal(after.phone, null);
-    const noLink = content((c) => c.info.forEach((r) => r.section === 'After the event' && (r.linkUrl = null)));
-    assert.equal(nowCard(noLink, et('2027-02-02', '00:30'), TZ).primaryAction, null);
-    assert.equal(nowCard(content(), et('2027-01-02', '00:30'), TZ).primaryAction, null, 'only after the event');
     assert.equal(after.bannerMarkdown, 'Thank you! Please file your meeting reports.');
     assert.equal(after.item, null);
     assert.equal(after.line, null);
-    const closed = keep(nowCard(content(), et('2027-02-15', '00:30'), TZ));
-    assert.equal(closed.phase, 'closed');
-    assert.equal(closed.bannerMarkdown, null);
-    assert.equal(closed.portal, null);
+    assert.deepEqual(nowCard(content(), et('2027-02-15', '00:30'), TZ), { phase: 'closed' });
 });
 
 test('settings fallbacks (and no Schedules row)', () => {
@@ -422,7 +395,6 @@ test('settings fallbacks (and no Schedules row)', () => {
     assert.equal(day.line, COPY.dayOfHeadline);
     assert.equal(day.bannerMarkdown, null, 'no staff note, no fallback: the headline and rows say it');
     assert.equal(day.portal, null);
-    assert.equal(day.bar, null);
     assert.equal(day.phone, null);
     const after = keep(nowCard(blank, et('2027-03-30', '10:00'), TZ));
     assert.equal(after.phase, 'after', 'no close date keeps it open');
@@ -443,16 +415,15 @@ test('staff links with unsafe schemes are dropped', () => {
     });
     const card = nowCard(c, et('2027-01-25', '10:00'), TZ);
     assert.equal(card.portal.link, null);
-    assert.equal(card.bar, null);
     assert.equal(c.agenda[0].title, 'Virtual training');
     assert.equal(nowCard(c, et('2027-01-02', '10:00'), TZ).item.link, null);
-    assert.equal(agendaView(c.agenda, et('2027-01-02', '10:00'), TZ).upcoming[0].items[0].link, null);
-    assert.equal(infoView(c.info, 'before')[0].rows[0].link, null);
+    assert.equal(agendaItems(c.agenda, et('2027-01-02', '10:00'), TZ)[0].link, null);
+    assert.equal(infoView(c.info)[0].rows[0].link, null);
 });
 
 // ---- updates ----
 
-test('updates: order as given, first three shown, new marks, empty state', () => {
+test('updates: order as given, first three shown, new marks, none', () => {
     const view = keep(updatesView(SHAPED.content.updates, new Set()));
     assert.deepEqual(
         view.shown.map((u) => [u.title, u.dateLabel, u.pinned]),
@@ -465,7 +436,6 @@ test('updates: order as given, first three shown, new marks, empty state', () =>
     assert.ok(view.shown.every((u) => u.isNew && typeof u.bodyMarkdown === 'string'));
     assert.deepEqual(view.earlier, []);
     assert.equal(view.earlierLabel, null);
-    assert.equal(view.emptyText, null);
 
     const many = ['2027-01-05', '2027-01-04', '2027-01-03', '2027-01-02', '2027-01-01'].map((date, i) => ({
         id: `id${i}`, date, title: `U${i}`, body: 'b', pin: false
@@ -485,66 +455,70 @@ test('updates: order as given, first three shown, new marks, empty state', () =>
     ]);
     assert.deepEqual(updatesView(SHAPED.content.updates, ids).shown.map((u) => u.title)[0], 'Welcome to the 2027 Day of Action');
 
-    assert.deepEqual(keep(updatesView([])), { emptyText: COPY.updatesEmpty, shown: [], earlier: [], earlierLabel: null });
-    assert.equal(COPY.updatesEmpty, 'No updates yet.');
+    for (const none of [[], undefined]) assert.deepEqual(keep(updatesView(none)), { shown: [], earlier: [], earlierLabel: null });
+});
+
+test('new updates: a count that links to the Updates zone; null once all are seen', () => {
+    const { updates } = SHAPED.content;
+    const ids = updates.map((u) => u.id);
+    assert.deepEqual(keep(newUpdates(updates, [])), { label: '3 new updates', href: '#updates' });
+    assert.deepEqual(newUpdates(updates), { label: '3 new updates', href: '#updates' }, 'nothing seen yet');
+    assert.deepEqual(newUpdates(updates, [ids[1]]), { label: '2 new updates', href: '#updates' });
+    assert.deepEqual(keep(newUpdates(updates, new Set(ids.slice(1)))), { label: '1 new update', href: '#updates' });
+    assert.equal(newUpdates(updates, ids), null);
+    assert.equal(newUpdates([]), null);
+    assert.equal(newUpdates(undefined), null);
+    assert.ok(ids.every((id) => /^doa-update-[0-9a-f]{12}$/.test(updateAnchor(id))));
 });
 
 // ---- agenda ----
 
-const statuses = (view) => view.upcoming.flatMap((g) => g.items.map((i) => `${i.title}:${i.status}`));
+const statuses = (items) => items.map((i) => `${i.title}:${i.status}`);
 
 test('agenda before the event: chronological, labels, nothing marked', () => {
-    const view = keep(agendaView(SHAPED.content.agenda, et('2027-01-02', '23:30'), TZ));
-    assert.equal(view.emptyText, null);
-    assert.deepEqual(view.past, []);
-    assert.deepEqual(
-        view.upcoming.map((g) => g.label),
-        ['Friday, January 15', 'Monday, January 25', 'Sunday, January 31', 'Monday, February 1']
-    );
-    const day = view.upcoming[3].items;
-    assert.deepEqual(day.map((i) => [i.title, i.timeLabel]), [
-        ['Check-in and breakfast', '8:30 AM – 9:00 AM ET'],
-        ['Congressional meetings', '9:00 AM – 5:00 PM ET'],
-        ['Reception', '5:00 PM ET']
+    const items = keep(agendaItems(SHAPED.content.agenda, et('2027-01-02', '23:30'), TZ));
+    assert.deepEqual(items.map((i) => [i.dateLabel, i.title, i.timeLabel]), [
+        ['Friday, January 15', 'Virtual training', null],
+        ['Monday, January 25', 'Meeting schedules released', null],
+        ['Sunday, January 31', 'In-person training', '12:00 PM – 5:00 PM ET'],
+        ['Monday, February 1', 'Check-in and breakfast', '8:30 AM – 9:00 AM ET'],
+        ['Monday, February 1', 'Congressional meetings', '9:00 AM – 5:00 PM ET'],
+        ['Monday, February 1', 'Reception', '5:00 PM ET']
     ]);
-    assert.equal(view.upcoming[0].items[0].timeLabel, null);
-    assert.deepEqual(view.upcoming[0].items[0].link, { label: 'Virtual training', href: 'https://video.example.org/live' }, 'the title is the link');
-    assert.equal(view.upcoming[0].items[0].detailsMarkdown, 'Required for first-time participants.');
-    assert.ok(statuses(view).every((s) => s.endsWith(':null')));
+    assert.deepEqual(items[0], {
+        date: '2027-01-15',
+        dateLabel: 'Friday, January 15',
+        timeLabel: null,
+        title: 'Virtual training',
+        location: 'Online',
+        link: { label: 'Virtual training', href: 'https://video.example.org/live' }, // the title is the link
+        status: null
+    });
+    assert.ok(items.every((i) => i.status === null));
 });
 
-test('agenda on Training Day: today first, earlier days folded, current item marked', () => {
-    const view = keep(agendaView(SHAPED.content.agenda, et('2027-01-31', '13:00'), TZ));
-    assert.equal(view.upcoming[0].label, 'Today, Sunday, January 31');
-    assert.equal(view.upcoming[0].isToday, true);
-    assert.deepEqual(statuses(view).slice(0, 1), ['In-person training:now']);
-    assert.deepEqual(view.past.map((g) => g.date), ['2027-01-15', '2027-01-25']);
-    assert.ok(view.past.every((g) => g.items.every((i) => i.status === 'past')));
-    assert.equal(view.upcoming[0].items[0].badge, 'Happening now');
-    assert.ok(view.past.every((g) => g.items.every((i) => i.badge === null)), '"Ended" only on today\'s list');
-    const later = agendaView(SHAPED.content.agenda, et('2027-02-01', '09:00'), TZ).upcoming[0].items;
-    assert.deepEqual(later.map((i) => i.badge), ['Ended', 'Happening now', 'Next']);
-    assert.equal(view.pastLabel, 'Earlier (2)');
+test('agenda on Training Day: today first, earlier days left out, current item marked', () => {
+    const at = (t) => keep(agendaItems(SHAPED.content.agenda, et('2027-01-31', t), TZ));
+    const later = ['Check-in and breakfast:null', 'Congressional meetings:null', 'Reception:null'];
+    assert.deepEqual(statuses(at('00:30')), ['In-person training:next', ...later]);
+    assert.deepEqual(statuses(at('13:00')), ['In-person training:now', ...later]);
+    assert.deepEqual(statuses(at('23:30')), ['In-person training:past', ...later], 'over, but still today');
 });
 
 test('agenda on the Day of Action: current and next marked through the day', () => {
-    const at = (t) => statuses(agendaView(SHAPED.content.agenda, et('2027-02-01', t), TZ));
+    const at = (t) => statuses(agendaItems(SHAPED.content.agenda, et('2027-02-01', t), TZ));
     assert.deepEqual(at('00:30'), ['Check-in and breakfast:next', 'Congressional meetings:null', 'Reception:null']);
     assert.deepEqual(at('08:45'), ['Check-in and breakfast:now', 'Congressional meetings:next', 'Reception:null']);
     assert.deepEqual(at('09:00'), ['Check-in and breakfast:past', 'Congressional meetings:now', 'Reception:next']);
     assert.deepEqual(at('16:59'), ['Check-in and breakfast:past', 'Congressional meetings:now', 'Reception:next']);
     // No end time: runs until midnight.
     assert.deepEqual(at('23:30'), ['Check-in and breakfast:past', 'Congressional meetings:past', 'Reception:now']);
-    assert.equal(agendaView(SHAPED.content.agenda, et('2027-02-01', '23:30'), TZ).upcoming[0].isToday, true);
 });
 
-test('agenda after the event: everything folded; empty agenda', () => {
-    const view = keep(agendaView(SHAPED.content.agenda, et('2027-02-02', '00:30'), TZ));
-    assert.deepEqual(view.upcoming, []);
-    assert.equal(view.emptyText, 'Nothing else scheduled.');
-    assert.equal(view.pastLabel, 'Earlier (6)');
-    assert.equal(keep(agendaView([], et('2027-01-02', '10:00'), TZ)).emptyText, 'No agenda yet.');
-    assert.equal(agendaView(undefined, et('2027-01-02', '10:00'), TZ).emptyText, COPY.agendaEmpty);
+test('agenda after the event, and an empty agenda: no items', () => {
+    assert.deepEqual(agendaItems(SHAPED.content.agenda, et('2027-02-02', '00:30'), TZ), []);
+    assert.deepEqual(agendaItems([], et('2027-01-02', '10:00'), TZ), []);
+    assert.deepEqual(agendaItems(undefined, et('2027-01-02', '10:00'), TZ), []);
 });
 
 // ---- delegation ----
@@ -568,15 +542,6 @@ const HOUSE = [
     M('house', 'NY', '18', 'Pat', 'Ryan', 'D'),
     M('house', 'WY', '00', '', '', '', 'Vacant')
 ];
-const SENTIMENT = [
-    { chamber: 'senate', state: 'CA', member_id: 'sen-ca-padilla', public_filename: 'sen-ca-padilla.html', updated_at: '2026-04-19T05:08:00Z' },
-    { chamber: 'house', state: 'CA', member_id: 'rep-ca-12-simon', public_filename: 'rep-ca-12-simon.html', updated_at: '2026-04-19T05:08:00Z' },
-    // Two Schiff reports: ambiguous, so neither is linked.
-    { chamber: 'senate', state: 'CA', member_id: 'sen-ca-schiff', public_filename: 'a.html', updated_at: '2026-04-19T05:08:00Z' },
-    { chamber: 'senate', state: 'CA', member_id: 'sen-ca-schiff', public_filename: 'b.html', updated_at: '2026-04-19T05:08:00Z' },
-    // Same name, wrong chamber: not a match.
-    { chamber: 'house', state: 'AK', member_id: 'rep-ak-00-murkowski', public_filename: 'x.html', updated_at: '2026-04-19T05:08:00Z' }
-];
 const big = (k, v) => ({ [k]: v, fy_2024_obligations: '9000000.00', fy_2025_obligations: '9000000.00' });
 const DISTRICTS = [
     { ...big('district', 'CA-12'), state: 'CA' },
@@ -584,7 +549,7 @@ const DISTRICTS = [
     { ...big('district', 'NY-19'), state: 'NY' }
 ];
 const STATES = ['CA', 'NY', 'AK', 'WY', 'DC'].map((s) => big('state', s));
-const SOURCES = { members: [...SENATE, ...HOUSE], sentiment: SENTIMENT, districtRows: DISTRICTS, stateRows: STATES };
+const SOURCES = { members: [...SENATE, ...HOUSE], districtRows: DISTRICTS, stateRows: STATES };
 const P = (state, district, firstName = 'Pat') => ({ firstName, state, district });
 const deleg = (people, sources = {}) => {
     return keep(delegationView(people, { ...SOURCES, ...sources }));
@@ -592,21 +557,14 @@ const deleg = (people, sources = {}) => {
 const only = (view) => (assert.equal(view.groups.length, 1), view.groups[0]);
 const notes = (g) => g.notes.map((n) => n.text);
 
-test('browse-all block is the four fixed links', () => {
-    assert.equal(BROWSE_ALL.heading, 'All states and members');
-    assert.deepEqual(BROWSE_ALL.links.map((l) => l.href), ['../nasa-science/', '../sentiment.html', '../cancellations/', '../science-mission-impact/']);
-});
-
 test('delegation with full data', () => {
     const g = only(deleg([P('CA', 'CA-12')]));
     assert.equal(g.place, 'California, district 12');
     assert.equal(g.heading, null);
     assert.deepEqual(g.rows, [
-        { label: 'Senator Alex Padilla', party: 'Democrat', note: null,
-          sentiment: { label: 'Background on Senator Padilla (April 2026)', href: '../sentiment/sen-ca-padilla.html' } },
-        { label: 'Senator Adam Schiff', party: 'Democrat', note: null, sentiment: null },
-        { label: 'Representative Lateefah Simon', party: 'Democrat', note: null,
-          sentiment: { label: 'Background on Representative Simon (April 2026)', href: '../sentiment/rep-ca-12-simon.html' } }
+        { label: 'Senator Alex Padilla', party: 'Democrat', note: null },
+        { label: 'Senator Adam Schiff', party: 'Democrat', note: null },
+        { label: 'Representative Lateefah Simon', party: 'Democrat', note: null }
     ]);
     assert.deepEqual(g.reports.map((r) => r.label), ['NASA Science in California, district 12 (PDF)', 'NASA Science in California (PDF)']);
     assert.equal(g.reports[0].href, 'https://planetary.s3.amazonaws.com/assets/impact-reports/CA/12/CA-12-NASA-Science.pdf');
@@ -629,13 +587,12 @@ test('delegation with state blank: no personal rows, pending district', () => {
     assert.equal(g.place, null);
     assert.deepEqual(g.notes, [{ text: COPY.matchingDistrict }]);
     only(deleg([]));
-    only(deleg(null, { members: null, sentiment: null, districtRows: null, stateRows: null }));
+    only(deleg(null, { members: null, districtRows: null, stateRows: null }));
 });
 
 test('single-seat state and delegate match the one House row whatever the number', () => {
     const ak = only(deleg([P('AK', 'AK-01')]));
     assert.deepEqual(ak.rows.map((r) => r.label), ['Senator Lisa Murkowski', 'Senator Dan Sullivan', 'Representative Nicholas Begich']);
-    assert.equal(ak.rows[0].sentiment, null, 'a House report with the same name does not match');
     assert.equal(only(deleg([P('AK', 'AK-00')])).place, 'Alaska, at-large');
     assert.deepEqual(only(deleg([P('AK', 'AK-00')])).reports.map((r) => r.label), ['NASA Science in Alaska (PDF)']);
 
@@ -656,7 +613,7 @@ test('DC and territories: right House title while the list is unpublished, no se
 test('seat not listed, vacant seat with a note, undecided race', () => {
     // NY has one House row listed (NY-18); it must not be handed to NY-19.
     const ny = only(deleg([P('NY', 'NY-19')]));
-    assert.deepEqual(ny.rows[2], { label: 'House seat', party: null, note: 'Vacant or not yet listed.', sentiment: null });
+    assert.deepEqual(ny.rows[2], { label: 'House seat', party: null, note: 'Vacant or not yet listed.' });
     const md = only(deleg([P('MD', 'MD-07')]));
     assert.deepEqual(md.rows.map((r) => [r.label, r.note]), [
         ['Senate seat', 'Vacant or not yet listed.'],
@@ -700,12 +657,8 @@ test('each load failure shows a retry for that part only', () => {
     assert.deepEqual(noMembers.notes, [{ text: "Couldn't load your members of Congress.", link: null, retry: 'members' }]);
     assert.equal(noMembers.reports.length, 2);
 
-    const noSentiment = only(deleg([P('CA', 'CA-12')], { sentiment: null }));
-    assert.equal(noSentiment.rows.length, 3);
-    assert.ok(noSentiment.rows.every((r) => r.sentiment === null));
-    assert.deepEqual(noSentiment.notes, [{ text: "Couldn't load the background reports.", link: null, retry: 'sentiment' }]);
-
     const noScience = only(deleg([P('CA', 'CA-12')], { districtRows: null, stateRows: null }));
+    assert.equal(noScience.rows.length, 3);
     assert.deepEqual(noScience.reports, []);
     assert.deepEqual(noScience.notes, [{ text: "Couldn't load the NASA Science reports.", link: null, retry: 'science' }]);
     const noDistricts = only(deleg([P('CA', 'CA-12')], { districtRows: null }));
@@ -713,7 +666,7 @@ test('each load failure shows a retry for that part only', () => {
     assert.equal(noDistricts.notes[0].retry, 'science');
     assert.deepEqual(only(deleg([P('CA', null)], { districtRows: null })).notes.map((n) => n.retry), [undefined]);
 
-    const all = only(deleg([P('CA', 'CA-12')], { members: null, sentiment: null, districtRows: null, stateRows: null }));
+    const all = only(deleg([P('CA', 'CA-12')], { members: null, districtRows: null, stateRows: null }));
     assert.deepEqual(all.notes.map((n) => n.retry), ['members', 'science']);
 });
 
@@ -745,7 +698,7 @@ test('household in one state: senators and state report shown once', () => {
 });
 
 // ---- frozen samples of real data ----
-// Copied from members.csv, the sentiment manifest and the science CSVs on 2026-12-01, in their real
+// Copied from members.csv and the science CSVs on 2026-12-01, in their real
 // shapes. Frozen here because those files change on their own schedule and this suite gates the daily deploy.
 
 const REAL = {
@@ -763,14 +716,6 @@ senate,NM,,Ben Ray,Luján,D,L000570,unverified
 senate,WY,,John,Barrasso,R,B001261,
 senate,WY,,Harriet,Hageman,R,H001096,unverified
 `),
-    sentiment: [
-        { chamber: 'house', display_name: 'Representative Debbie Wasserman Schultz (D-FL-25)', district: '25', member_id: 'rep-fl-25-wasserman-schultz', party: 'D', public_filename: 'rep-fl-25-wasserman-schultz.html', sort_name: 'Debbie Wasserman Schultz', source_html_path: 'artifacts/rep-fl-25-wasserman-schultz/report.html', state: 'FL', updated_at: '2026-04-19T05:08:24.614743Z' },
-        { chamber: 'house', display_name: 'Representative Mario Diaz-Balart (R-FL-26)', district: '26', member_id: 'rep-fl-26-diaz-balart', party: 'R', public_filename: 'rep-fl-26-diaz-balart.html', sort_name: 'Mario Diaz-Balart', source_html_path: 'artifacts/rep-fl-26-diaz-balart/report.html', state: 'FL', updated_at: '2026-04-19T05:08:24.797945Z' },
-        { chamber: 'house', display_name: 'Representative Nydia M. Velázquez (D-NY-07)', district: '07', member_id: 'rep-ny-07-velázquez', party: 'D', public_filename: 'rep-ny-07-velázquez.html', sort_name: 'Nydia M. Velázquez', source_html_path: 'artifacts/rep-ny-07-velázquez/report.html', state: 'NY', updated_at: '2026-04-19T05:09:29.161381Z' },
-        { chamber: 'house', display_name: 'Representative Alexandria Ocasio-Cortez (D-NY-14)', district: '14', member_id: 'rep-ny-14-ocasio-cortez', party: 'D', public_filename: 'rep-ny-14-ocasio-cortez.html', sort_name: 'Alexandria Ocasio-Cortez', source_html_path: 'artifacts/rep-ny-14-ocasio-cortez/report.html', state: 'NY', updated_at: '2026-04-19T05:10:44.525295Z' },
-        { chamber: 'senate', display_name: 'Senator Chris Van Hollen (D-MD)', district: null, member_id: 'sen-md-van-hollen', party: 'D', public_filename: 'sen-md-van-hollen.html', sort_name: 'Chris Van Hollen', source_html_path: 'artifacts/sen-md-van-hollen/report.html', state: 'MD', updated_at: '2026-04-19T05:14:35.790650Z' },
-        { chamber: 'senate', display_name: 'Senator Ben Ray Luján (D-NM)', district: null, member_id: 'sen-nm-luján', party: 'D', public_filename: 'sen-nm-luján.html', sort_name: 'Ben Ray Luján', source_html_path: 'artifacts/sen-nm-luján/report.html', state: 'NM', updated_at: '2026-04-19T05:14:46.785459Z' }
-    ],
     districtRows: parseCSV(`state,district,fy_2024_obligations,fy_2025_obligations,fy_2026_obligations
 AS,AS-00,0.00,0.00,0.00
 CA,CA-12,49431065.11,108182398.03,57527457.70
@@ -783,27 +728,6 @@ WY,1120086.00,961123.00,986907.29
 AS,0.00,0.00,0.00
 `)
 };
-
-test('frozen manifest: multi-word, accented and hyphenated names match; new members do not', () => {
-    const link = (state) => Object.fromEntries(only(deleg([P(state, null)], REAL)).rows.map((r) => [r.label, r.sentiment?.href ?? null]));
-    assert.deepEqual(link('MD')['Senator Chris Van Hollen'], '../sentiment/sen-md-van-hollen.html');
-    assert.equal(link('NM')['Senator Ben Ray Luján'], `../sentiment/${encodeURIComponent('sen-nm-luján.html')}`);
-    assert.equal(link('AK')['Senator Mary Peltola'], null, 'no report for a new senator');
-    assert.equal(link('DE')['Senator Lisa Blunt Rochester'], null, 'not in the manifest');
-
-    const house = [
-        M('house', 'NY', '07', 'Nydia', 'Velazquez', 'D'), // unaccented in the roster, accented in the manifest
-        M('house', 'NY', '14', 'Alexandria', 'Ocasio-Cortez', 'D'),
-        M('house', 'FL', '25', 'Debbie', 'Wasserman Schultz', 'D'),
-        M('house', 'FL', '26', 'Mario', 'Díaz-Balart', 'R')
-    ];
-    const rep = (district) => only(deleg([P(district.slice(0, 2), district)], { ...REAL, members: [...REAL.members, ...house] })).rows[2].sentiment;
-    assert.equal(rep('NY-07').href, `../sentiment/${encodeURIComponent('rep-ny-07-velázquez.html')}`);
-    assert.equal(rep('NY-14').href, '../sentiment/rep-ny-14-ocasio-cortez.html');
-    assert.equal(rep('FL-25').href, '../sentiment/rep-fl-25-wasserman-schultz.html');
-    assert.equal(rep('FL-26').label, 'Background on Representative Díaz-Balart (April 2026)');
-    assert.equal(only(deleg([P('MD', null)], REAL)).rows[1].sentiment.label, 'Background on Senator Van Hollen (April 2026)');
-});
 
 test('slug rule', () => {
     assert.equal(slug("O'Rourke"), 'orourke');
@@ -830,7 +754,7 @@ test('frozen science rows: below-threshold district, at-large, territory', () =>
 const rowsOf = (sections, id) => sections.find((s) => s.id === id)?.rows.map((r) => r.title);
 
 test('info: grouped by section in order, stable anchors, links', () => {
-    const sections = keep(infoView(SHAPED.content.info, 'before'));
+    const sections = keep(infoView(SHAPED.content.info));
     assert.deepEqual(sections.map((s) => [s.id, s.label]), [
         ['the-ask', 'The Ask'],
         ['training', 'Training'],
@@ -853,79 +777,46 @@ test('info: grouped by section in order, stable anchors, links', () => {
         link: { label: 'Book a room', href: 'https://hotel.example.org/block' },
         linkOnTitle: false
     });
-    assert.deepEqual(infoView([], 'before'), []);
+    assert.deepEqual(infoView([]), []);
+    assert.deepEqual(infoView(undefined), []);
 });
 
-test('info: after-the-event first in the after phase; ids avoid fixed sections', () => {
-    assert.equal(infoView(SHAPED.content.info, 'after')[0].id, 'after-the-event');
+test('info: no section name is special; every group keeps its sheet order', () => {
+    const names = ['Travel', 'After the event', 'constructor', 'The Ask', 'Training'];
+    const info = names.map((section) => ({ section, title: 'A', body: null, linkLabel: null, linkUrl: null }));
+    assert.deepEqual(infoView(info).map((s) => s.label), names);
+    assert.deepEqual(infoView([...info].reverse()).map((s) => s.label), [...names].reverse());
+});
+
+test('info: a row with a title and body but no link is a placeholder without a link', () => {
+    const [group] = keep(infoView([{ section: 'Resources', title: 'Leave-behind', body: 'Coming in January', linkLabel: null, linkUrl: null }]));
+    assert.deepEqual(group.rows, [{ title: 'Leave-behind', bodyMarkdown: 'Coming in January', link: null, linkOnTitle: false }]);
+});
+
+test('info: rows grouped by slug, ids avoid fixed sections, link labels', () => {
     const info = [
         { section: 'Updates', title: null, body: 'x', linkLabel: null, linkUrl: '#travel', order: null },
         { section: 'updates', title: 'Same card', body: 'y', linkLabel: null, linkUrl: null, order: null }
     ];
-    const s = infoView(info, 'before');
+    const s = infoView(info);
     assert.deepEqual(s.map((x) => [x.id, x.rows.length]), [['updates-2', 2]]);
     // No link label: the title, else the section name.
     assert.deepEqual(s[0].rows[0].link, { label: 'Updates', href: '#travel' });
-    assert.deepEqual(infoView([{ ...info[0], title: 'Map' }], 'before')[0].rows[0].link, { label: 'Map', href: '#travel' });
+    assert.deepEqual(infoView([{ ...info[0], title: 'Map' }])[0].rows[0].link, { label: 'Map', href: '#travel' });
     // The page shows that title as the link, once; a label of its own is a separate link.
     assert.equal(s[0].rows[0].linkOnTitle, false, 'no title');
-    assert.equal(infoView([{ ...info[0], title: 'Map' }], 'before')[0].rows[0].linkOnTitle, true);
-    assert.equal(infoView([{ ...info[0], title: 'Map', linkLabel: 'Map' }], 'before')[0].rows[0].linkOnTitle, true);
-    assert.equal(infoView([{ ...info[0], title: 'Map', linkLabel: 'Open map' }], 'before')[0].rows[0].linkOnTitle, false);
+    assert.equal(infoView([{ ...info[0], title: 'Map' }])[0].rows[0].linkOnTitle, true);
+    assert.equal(infoView([{ ...info[0], title: 'Map', linkLabel: 'Map' }])[0].rows[0].linkOnTitle, true);
+    assert.equal(infoView([{ ...info[0], title: 'Map', linkLabel: 'Open map' }])[0].rows[0].linkOnTitle, false);
     assert.equal(s[0].rows[1].linkOnTitle, false, 'no link');
     assert.equal(s[0].rows[1].link, null);
 });
 
-test('jump nav: the page zones in page order, schedule first; Today on the two event days; new-update count', () => {
-    const entry = (id, label, count = 0) => ({ id, label, count, countLabel: count ? `${count} new` : null });
-    for (const phase of ['before', 'after', 'undated', null]) {
-        assert.deepEqual(jumpNav(phase), [
-            entry('schedule', 'My meetings'),
-            entry('logistics', 'Agenda'),
-            entry('members', 'Members of Congress'),
-            entry('resources', 'Resources'),
-            entry('updates', 'Updates')
-        ], String(phase));
-    }
-    for (const phase of ['training', 'event']) {
-        assert.equal(jumpNav(phase)[1].label, 'Today', phase);
-        assert.equal(zoneTitle(phase), 'Today');
-    }
-    assert.equal(zoneTitle('before'), 'Agenda');
-    assert.deepEqual(jumpNav('before', 2).at(-1), entry('updates', 'Updates', 2));
-    assert.ok(jumpNav('before', 2).slice(0, -1).every((x) => x.count === 0));
-});
-
-test('zones: logistics sections by slug, everything else a resource', () => {
-    const ids = (phase) => {
-        const z = keep(zones(SHAPED.content.info, phase));
-        return [z.logistics.map((s) => s.id), z.resources.map((s) => s.id)];
-    };
-    const logistics = ['training', 'locations-check-in', 'day-of-contacts', 'after-the-event'];
-    for (const phase of ['before', 'training', 'undated']) assert.deepEqual(ids(phase), [logistics, ['the-ask', 'travel']], phase);
-    assert.deepEqual(ids('after'), [['after-the-event', ...logistics.slice(0, 3)], ['the-ask', 'travel']], 'After the event leads');
-    // On the Day of Action The Ask leads the resources even when staff sort it lower.
-    const late = SHAPED.content.info.map((r) => (r.section === 'The Ask' ? { ...r } : r));
-    late.push(late.splice(late.findIndex((r) => r.section === 'The Ask'), 1)[0]);
-    assert.deepEqual(zones(late, 'event').resources.map((s) => s.id), ['the-ask', 'travel']);
-    assert.deepEqual(zones(late, 'before').resources.map((s) => s.id), ['travel', 'the-ask']);
-    // Matched by slug, so the label's case and punctuation do not matter; a suffixed duplicate id still maps.
-    const odd = [
-        { section: 'LOCATIONS & CHECK-IN', title: 'A', body: null, linkLabel: null, linkUrl: null },
-        { section: 'Resources', title: 'B', body: null, linkLabel: null, linkUrl: null }
-    ];
-    const z = zones(odd, 'before');
-    assert.deepEqual(z.logistics.map((s) => [s.id, s.label, s.zone]), [['locations-check-in', 'LOCATIONS & CHECK-IN', 'logistics']]);
-    assert.deepEqual(z.resources.map((s) => [s.id, s.zone]), [['resources-2', 'resources']], 'a zone id is never reused');
-    assert.deepEqual(zones([], 'before'), { logistics: [], resources: [] });
-    assert.deepEqual(zones(undefined, 'event'), { logistics: [], resources: [] });
-});
-
-test('info section ids never take a page id, old or new', () => {
-    const page = ['now', 'updates', 'agenda', 'delegation', 'logistics', 'schedule', 'members', 'resources', 'need-to-know', 'browse-all', 'schedule-panel'];
+test('info section ids never take a page id', () => {
+    const page = ['now', 'updates', 'delegation', 'schedule', 'members', 'resources', 'schedule-panel'];
     const info = page.map((name) => ({ section: name.replace('-', ' '), title: name, body: null, linkLabel: null, linkUrl: null }));
-    assert.deepEqual(infoView(info, 'before').map((s) => s.id), page.map((id) => `${id}-2`));
-    assert.ok(jumpNav().every((x) => page.includes(x.id)), 'every zone id is reserved');
+    assert.deepEqual(infoView(info).map((s) => s.id), page.map((id) => `${id}-2`));
+    assert.ok(Object.values(PAGE_IDS).every((id) => page.includes(id)), 'every block id is covered above');
 });
 
 // ---- date track ----
@@ -960,19 +851,18 @@ test('date track: today between stops, on a stop, and after the last', () => {
     const undatedDay = track('2027-02-01', (c) => (c.dates = { trainingDay: null, dayOfAction: null }), '00:30');
     assert.equal(undatedDay.stops[3].state, 'today');
     assert.equal(undatedDay.todayAt, 87.5);
-    const after = track('2027-02-02');
-    assert.ok(after.stops.every((s) => s.state === 'done'));
-    assert.equal(after.todayAt, 100);
+    for (const at of EDGES) assert.equal(track('2027-02-02', undefined, at), null, 'every date has passed');
 });
 
 test('date track: falls back to Training Day and the Day of Action; nothing to show is null', () => {
     const noAgenda = track('2027-01-02', (c) => (c.agenda = []));
     assert.deepEqual(stops(noAgenda), ['Jan. 31 In-person training: upcoming', 'Feb. 1 Day of Action: upcoming']);
-    const one = track('2027-02-02', (c) => {
+    const one = (day) => track(day, (c) => {
         c.agenda = [];
         c.dates.trainingDay = null;
     });
-    assert.deepEqual([stops(one), one.todayAt], [['Feb. 1 Day of Action: done'], 100]);
+    assert.deepEqual([stops(one('2027-01-31')), one('2027-01-31').todayAt], [['Feb. 1 Day of Action: upcoming'], 0]);
+    assert.equal(one('2027-02-02'), null, 'its one date has passed');
     assert.equal(track('2027-01-02', (c) => {
         c.agenda = [];
         c.dates = { trainingDay: null, dayOfAction: null };
@@ -983,40 +873,17 @@ test('date track: falls back to Training Day and the Day of Action; nothing to s
 });
 
 test('date track: at most four stops, keeping the two event days and the nearest others', () => {
-    const extra = (date, title) => ({ date, start: null, end: null, title, location: null, link: null, details: null });
-    const edit = (c) => c.agenda.push(extra('2026-12-10', 'Register a guest'), extra('2027-02-10', 'Reports due'));
+    const edit = (c) => c.agenda.push(row('2026-12-10', 'Register a guest'), row('2027-02-10', 'Reports due'));
     // Before everything: the two nearest upcoming others.
     assert.deepEqual(track('2026-12-02', edit).stops.map((s) => s.date), ['2026-12-10', '2027-01-15', '2027-01-31', '2027-02-01']);
     // After the Day of Action: the upcoming deadline, then the latest past date.
-    assert.deepEqual(track('2027-02-05', edit).stops.map((s) => s.date), ['2027-01-25', '2027-01-31', '2027-02-01', '2027-02-10']);
+    const late = track('2027-02-05', edit);
+    assert.deepEqual(late.stops.map((s) => s.date), ['2027-01-25', '2027-01-31', '2027-02-01', '2027-02-10']);
+    // 4 of the 9 days from the third stop (62.5) to the last (87.5).
+    assert.equal(late.todayAt, 73.6);
+    assert.equal(track('2027-02-10', edit).todayAt, 87.5, 'on the last date: its stop, never 100');
+    assert.equal(track('2027-02-11', edit), null);
     assert.ok(track('2027-01-20', edit).stops.length === 4);
-});
-
-// ---- latest update and the urgent next step ----
-
-test('latest update: the most recent date, not the pinned one; new until seen', () => {
-    const u = keep(latestUpdate(SHAPED.content.updates, []));
-    assert.equal(u.title, 'Formatting check');
-    assert.equal(u.dateLabel, 'January 15');
-    const latestId = SHAPED.content.updates.find((x) => x.title === 'Formatting check').id;
-    assert.equal(u.href, `#${updateAnchor(latestId)}`);
-    assert.match(u.href, /^#doa-update-[0-9a-f]{12}$/);
-    assert.equal(latestUpdate(SHAPED.content.updates, [latestId]).newCount, 2, 'seen: no longer counted');
-    // Unseen updates: a count line for the strip and the jump nav.
-    assert.equal(u.newCount, 3);
-    assert.equal(u.newText, '3 new updates');
-    assert.equal(u.newHref, '#updates');
-    const ids = SHAPED.content.updates.map((x) => x.id);
-    assert.equal(latestUpdate(SHAPED.content.updates, ids.slice(1)).newText, '1 new update');
-    const none = latestUpdate(SHAPED.content.updates, ids);
-    assert.deepEqual([none.newCount, none.newText, none.title], [0, null, 'Formatting check'], 'all seen: the latest-update line');
-    const tie = [
-        { id: 'a', date: '2027-01-02', title: 'First listed', body: '', pin: true },
-        { id: 'b', date: '2027-01-02', title: 'Second', body: '', pin: false }
-    ];
-    assert.equal(latestUpdate(tie).title, 'First listed');
-    assert.equal(latestUpdate([]), null);
-    assert.equal(latestUpdate(undefined), null);
 });
 
 // ---- greeting and copy ----
@@ -1037,11 +904,7 @@ test('not-found: one line with the typed address and the contact', () => {
     assert.deepEqual(keep(notFoundView('', EVENT)), { text: 'Enter your email address.', link: null });
 });
 
-test('stale-cache notice and fixed copy', () => {
-    const now = et('2027-02-01', '10:00');
-    assert.equal(staleNotice(et('2027-02-01', '09:14'), now, TZ), 'Offline. Info saved at 9:14 AM ET.');
-    assert.equal(staleNotice(et('2027-01-31', '21:05'), now, TZ), 'Offline. Info saved January 31 at 9:05 PM ET.');
-    assert.equal(staleNotice(new Date(NaN), now, TZ), 'Offline. Showing saved info.');
+test('fixed copy', () => {
     assert.equal(COPY.checking, 'Checking…');
     for (const key of ['emailLabel', 'reload', 'loadFailed', 'signOut']) assert.ok(COPY[key].length > 5, key);
 });
@@ -1052,25 +915,15 @@ test('static page copy the page author reads from COPY', () => {
     assert.equal(COPY.reloadButton, 'Reload');
     assert.equal(COPY.membersLoading, 'Loading your members of Congress…');
     assert.equal(COPY.nothingNow, 'Nothing scheduled right now.');
-    assert.deepEqual(COPY.badges, { now: 'Happening now', next: 'Next', past: 'Ended', pinned: 'Pinned', new: 'New' });
+    assert.deepEqual(COPY.badges, { now: 'Happening now', next: 'Next', pinned: 'Pinned', new: 'New' });
     // Every retry a delegation note can ask for names its source to screen readers after "Retry".
     assert.equal(COPY.retry, 'Retry');
     assert.deepEqual(COPY.retryLabels, {
         members: 'members of Congress',
-        sentiment: 'background reports',
         science: 'NASA Science reports'
     });
-    // Removed as page noise: tips, reassurance and lines that restate a heading or button.
-    for (const key of ['unlockIntro', 'emailHelp', 'slow', 'closedFallback', 'senatorsAbove', 'sentToScheduler', 'notSentToScheduler']) {
-        assert.equal(COPY[key], undefined, key);
-    }
-    // Removed with the status block: the page does not track a registrant's state.
-    for (const key of ['statusHeading', 'actionNeeded', 'marks', 'noTrainingRecord', 'trainingOnRecord', 'onlineTraining', 'trainingRecording', 'notScheduledPhone', 'notScheduledEmail']) {
-        assert.equal(COPY[key], undefined, key);
-    }
     const retries = deleg([P('CA', 'CA-12')], { members: null, districtRows: null }).groups[0].notes.map((n) => n.retry);
     assert.ok(retries.every((r) => COPY.retryLabels[r]));
-    assert.equal(COPY.sectionFailed, undefined, 'removed: each failure has its own line');
 });
 
 // ---- whole-module checks ----
@@ -1093,12 +946,12 @@ test('no returned string contains undefined, null or NaN', () => {
     for (const { people } of SHAPED.roster) {
         for (const day of days) {
             const now = et(day, '12:00');
-            const phase = timelinePhase(content(), now, TZ).phase;
+            keep(timelinePhase(content(), now, TZ));
             keep(nowCard(content(), now, TZ));
-            keep(infoView(SHAPED.content.info, phase));
-            keep(zones(SHAPED.content.info, phase));
+            keep(agendaItems(SHAPED.content.agenda, now, TZ));
             keep(dateTrack(content(), now, TZ));
         }
+        keep(infoView(SHAPED.content.info));
         keep(delegationView(people, SOURCES));
         keep(delegationView(people, REAL));
         keep(delegationView(people, {}));
@@ -1106,10 +959,9 @@ test('no returned string contains undefined, null or NaN', () => {
     }
     const blank = content((c) => Object.keys(c.settings).forEach((k) => (c.settings[k] = null)));
     for (const day of days) keep(nowCard(blank, et(day, '12:00'), TZ));
-    keep(jumpNav());
-    keep(latestUpdate(SHAPED.content.updates));
+    keep(updatesView(SHAPED.content.updates));
+    keep(newUpdates(SHAPED.content.updates));
     keep(COPY);
-    keep(BROWSE_ALL);
     const bad = strings(OUTPUTS).filter((s) => /undefined|null|NaN/.test(s));
     assert.deepEqual(bad, []);
     assert.ok(strings(OUTPUTS).length > 500);

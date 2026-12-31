@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
@@ -11,7 +14,11 @@
     <meta name="robots" content="noindex" />
     <title>Day of Action - The Planetary Society</title>
     <meta name="theme-color" content="#000000" />
-    <link rel="icon" type="image/png" href="../shared/img/TPS_Logo_3Stack-White.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../shared/img/TPS_Logo_3Stack-White.png"
+    />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +36,6 @@
     <!-- app.js's imports, fetched alongside it rather than after it: one round trip fewer before event.json and data.json. -->
     <link rel="modulepreload" href="js/views.js" />
     <link rel="modulepreload" href="js/vault.js" />
-    <link rel="modulepreload" href="js/offline.js" />
     <link rel="modulepreload" href="vendor/marked.esm.js" />
     <link rel="modulepreload" href="vendor/purify.es.mjs" />
     <link rel="modulepreload" href="../shared/js/utils.js" />
@@ -70,18 +76,13 @@
         <div class="doa-band-inner">
           <div class="doa-band-head">
             <h1 id="doa-title" tabindex="-1">Day of Action</h1>
-            <p id="doa-greeting" class="doa-greeting" hidden></p>
+            <p id="doa-greeting" class="doa-greeting"></p>
           </div>
-          <div id="doa-band-body" class="doa-band-body" hidden></div>
+          <div id="doa-band-body" class="doa-band-body"></div>
         </div>
       </div>
 
-      <div id="doa-latest" class="doa-latest" hidden></div>
-
-      <nav id="doa-jump" class="doa-jump" aria-label="Sections" hidden>
-        <ul id="doa-jump-list"></ul>
-        <p id="doa-jump-stale" class="doa-jump-stale" aria-hidden="true" hidden></p>
-      </nav>
+      <div id="doa-latest" class="doa-latest"></div>
 
       <div class="doa-body">
         <div id="doa-notice" class="doa-notice-area" role="status"></div>
@@ -91,14 +92,23 @@
         </noscript>
 
         <div id="doa-booting" class="doa-booting doa-narrow" aria-hidden="true">
-          <div class="skeleton doa-skel"></div>
-          <div class="skeleton doa-skel"></div>
+          <div class="doa-skel"></div>
+          <div class="doa-skel"></div>
         </div>
 
-        <section id="doa-unlock" class="doa-narrow doa-form-box" aria-labelledby="doa-unlock-heading" hidden>
+        <section
+          id="doa-unlock"
+          class="doa-narrow doa-form-box"
+          aria-labelledby="doa-unlock-heading"
+          hidden
+        >
           <h2 id="doa-unlock-heading"></h2>
           <form id="doa-form" novalidate>
-            <label id="doa-email-label" for="doa-email" class="doa-label"></label>
+            <label
+              id="doa-email-label"
+              for="doa-email"
+              class="doa-label"
+            ></label>
             <div id="doa-unlock-message" role="alert"></div>
             <input
               id="doa-email"
@@ -112,13 +122,22 @@
               enterkeyhint="go"
               required
             />
-            <button id="doa-unlock-button" type="submit" class="btn btn-primary doa-btn doa-btn-wide"></button>
+            <button
+              id="doa-unlock-button"
+              type="submit"
+              class="btn btn-primary doa-btn doa-btn-wide"
+            ></button>
             <!-- The button already shows "Checking…"; this says it to screen readers. -->
             <p id="doa-unlock-status" class="sr-only" role="status"></p>
           </form>
         </section>
 
-        <section id="doa-closed" class="doa-narrow doa-form-box" aria-labelledby="doa-closed-heading" hidden>
+        <section
+          id="doa-closed"
+          class="doa-narrow doa-form-box"
+          aria-labelledby="doa-closed-heading"
+          hidden
+        >
           <h2 id="doa-closed-heading"></h2>
           <p id="doa-closed-text" class="doa-lede"></p>
           <div id="doa-closed-contact"></div>
@@ -126,7 +145,11 @@
 
         <div id="doa-load-error" class="doa-narrow doa-load-error" hidden>
           <p id="doa-load-error-text" tabindex="-1"></p>
-          <button id="doa-load-retry" type="button" class="btn btn-secondary doa-btn"></button>
+          <button
+            id="doa-load-retry"
+            type="button"
+            class="btn btn-secondary doa-btn"
+          ></button>
         </div>
 
         <div id="doa-dashboard" class="doa-layout" hidden></div>
@@ -137,11 +160,12 @@
     <footer id="doa-footer" class="doa-footer" hidden>
       <div class="doa-footer-inner">
         <div id="doa-footer-contact"></div>
-        <button id="doa-sign-out" type="button" class="btn btn-secondary doa-btn"></button>
+        <button
+          id="doa-sign-out"
+          type="button"
+          class="btn btn-secondary doa-btn"
+        ></button>
       </div>
     </footer>
-
-    <!-- Phone width only: the meeting-schedule button (and on the two event days a call button), fixed at the bottom. -->
-    <div id="doa-bar" class="doa-bar" hidden></div>
   </body>
 </html>

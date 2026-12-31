@@ -142,7 +142,7 @@ export const DATA_URLS = {
     scienceState: '../data/science/NASA-state-Science-summary.csv',
     // Written by sync-spending-data.yml only when the science CSVs change
     scienceMetadata: '../data/science/metadata.json',
-    // Member sentiment report index (Day of Action page)
+    // Member sentiment report index (no page reads it for now; the Day of Action page's member links will)
     sentimentManifest: '../data/sentiment/manifest.json'
 };
 

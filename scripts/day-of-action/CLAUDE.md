@@ -1,6 +1,6 @@
 # Day of Action Registrant Dashboard
 
-A private information hub for registered advocates (updates, agenda, their members of Congress), published inside a public repo. The page is `docs/day-of-action/`; the build that encrypts its data is this folder.
+A private page of links for registered advocates (key dates, the meeting-schedule button, resources, their members of Congress, updates), published inside a public repo. It is a router: content lives in the linked documents, and meeting schedules, day-of details and meeting reports live on Advocacy Associates' site. Link to them; do not repeat them here. The page is `docs/day-of-action/`; the build that encrypts its data is this folder.
 
 ## Commands
 
@@ -22,6 +22,7 @@ Give `doa-fixture` and `doa-dry-run` a path outside the repo.
 - The build writes exactly one file, `docs/day-of-action/data.json`. Never hand-edit it, and never commit the output of `doa-fixture` or `doa-dry-run`.
 - `docs/day-of-action/event.json` is public. A private phone number or an unlisted link goes in a `Event Info` row instead (Markdown `tel:` links work).
 - Never give `day-of-action-update.yml` a `pull_request` or `pull_request_target` trigger: its secrets live in the `day-of-action` GitHub Environment, restricted to `main`.
+- The page needs a connection: do not add offline support. A phone keeps only the sign-in keys and the ids of updates already seen, never the dashboard data.
 - The page loads nothing from a CDN (marked and DOMPurify are vendored and pinned in `docs/day-of-action/vendor/`), is `noindex`, and stays out of the sitemap and off every other page.
 - A commit diff must show that something changed, not who: every record is regenerated when the registrant listing changes, records are padded to one length, and the list is padded with dummy entries to a multiple of 25. Keep that when changing `build.mjs` or `vault.js`.
 
@@ -35,7 +36,7 @@ Give `doa-fixture` and `doa-dry-run` a path outside the repo.
 | `fetch-members.mjs`              | Builds the roster of Congress                                                                                                          |
 | `docs/day-of-action/js/vault.js` | Encryption, shared by the browser and the build (WebCrypto only)                                                                       |
 | `docs/day-of-action/js/views.js` | Pure display copy and view models, including the fallback text for every missing setting and empty state                               |
-| `docs/day-of-action/js/app.js`   | Owns the DOM: unlock, saved copy, refresh, rendering                                                                                   |
+| `docs/day-of-action/js/app.js`   | Owns the DOM: unlock, saved sign-in, refresh, rendering                                                                                |
 | `docs/day-of-action/event.json`  | Event id, salt, iterations, contact, and the `settings` object                                                                         |
 
 ## How unlock works
@@ -47,7 +48,7 @@ Known limits, accepted by design:
 - Anyone holding a registrant's email can open that person's view, and can test offline whether an email is registered.
 - Every published snapshot stays in git history, so someone holding an email can work out when that person registered, changed or cancelled.
 - The registrant count is hidden only to within 25.
-- Saved credentials sit in browser storage shared with every page on this site.
+- Saved sign-in keys sit in browser storage shared with every page on this site.
 
 So nothing goes in the `Event` tabs that would be harmful if a registrant forwarded it.
 
@@ -56,13 +57,14 @@ So nothing goes in the `Event` tabs that would be harmful if a registrant forwar
 - A valid Ticket Tailor registration or a `Registrations` row with a usable Email and an unchecked `Canceled` box grants access. A guest can use their own email even when the ticket lists the purchaser. A checked, missing or malformed `Canceled` box cannot grant access through that row and does not revoke an independent valid ticket.
 - A voided Ticket Tailor registration or a checked `Cancelled` row in `Cancellations` blocks **both** sources for that email in this event, including later registrations. Clearing a checkbox cannot override a void. Add-ons, refunds alone and notes have no effect.
 - Match only by email (NFC, trimmed, lowercase). When both sources match, use the ticket holders once. Sheet-only logins use First Name from the sheet. Missing names or geographic details never prevent entry. Use only reliable State and District information. Never pair people by name or row position.
-- Sign-in checks the latest published data. Open, visible sessions recheck every five minutes, on return and when back online. Revocation clears the saved session on successful refresh. Previously downloaded copies can remain accessible offline.
+- Sign-in checks the latest published data. Open, visible sessions recheck every five minutes and on return to the tab. Revocation clears the saved sign-in on the next successful refresh.
 
 ## Sheet behaviour
 
-- Headers are matched trimmed and case-insensitively; columns not in `TABS` are never read. An `Event` row is published only when `Publish` is ticked. `Body` and `Details` are Markdown. Dates and times are real date/time cells in Eastern time.
-- `Event Info` holds two kinds of row: `Section` = `Updates` is an update (`Pin` keeps it on top); any other row is an info card under its `Section` heading (`Title` required; `Body`, `Link label`/`Link URL` optional; `Order` sorts). Exception: the first `Section` = `Schedules` row is never a card but the meeting-schedule button, shown at the top of the page in every open phase: `Link URL` is the portal, `Link label` the button text, `Body` the note under it. Without a `Link URL` only the note shows and the page says schedules come by email.
-- Section names the page places by name (`SECTIONS` in `views.js`, matched ignoring case and punctuation): `Training`, `Locations & check-in`, `Day-of contacts` and `After the event` go under "Need to know" (After the event first once the event is over), `The Ask` leads Resources on the Day of Action, and any other section is a resource, so renaming one of these moves it.
+- Headers are matched trimmed and case-insensitively; columns not in `TABS` are never read. An `Event` row is published only when `Publish` is ticked. `Body` is Markdown. Dates and times are real date/time cells in Eastern time.
+- `Event Info` holds two kinds of row: `Section` = `Updates` is an update (`Pin` keeps it on top); any other row is a resource under its `Section` heading (`Title` required; `Body`, `Link label`/`Link URL` optional; `Order` sorts). For a resource that is not ready, leave `Link URL` blank and say when in `Body` ("Coming in January."). Exception: the first `Section` = `Schedules` row is never a resource but the meeting-schedule button, shown under the top band in every open phase: `Link URL` is the portal, `Link label` the button text, `Body` the note under it. Without a `Link URL` only the note shows and the page says schedules come by email.
+- Sections appear in every phase, in the order of their lowest `Order`. A row that only matters later stays unpublished until then.
+- `Event Agenda` rows feed the key dates (at most four), the Next card and, on the Day of Action, the now and next rows; rows with no start time are deadlines under "Before you go". `Details` is not shown.
 - Settings are not in the sheet: they are `settings` in `event.json`. An unknown key or a bad date there stops the build.
 - Stop publication on missing or duplicated `Cancellations` (Email, Cancelled) or `Registrations` (Email, Canceled) tabs or columns, malformed checkboxes, checked rows without a usable address, provider errors, incomplete pagination, empty roster, more than 20% loss of distinct emails, or a registrant email in published content. The email guard covers both providers, including voided and canceled addresses, except the exact staff domain of `contactEmail`.
 - Missing or malformed geographic enrichment columns and bad Event cells produce warnings. Warnings identify only public schema names, row numbers and fixed phrases.
@@ -90,4 +92,4 @@ So nothing goes in the `Event` tabs that would be harmful if a registrant forwar
 ## Tests
 
 - Root-suite tests use only the synthetic fixture and inline samples. They must not import anything that needs this folder's `node_modules`, or read `members.csv` or `event.json`, which change on their own schedule and would fail the daily deploy.
-- `app.js` has no unit tests. Verify changes in a browser at phone width against a fixture build: unlock, return visit, offline, closed, and each timeline phase.
+- `app.js` has no unit tests. Verify changes in a browser at phone width against a fixture build: unlock, return visit, failed load with Retry, closed, and each timeline phase.

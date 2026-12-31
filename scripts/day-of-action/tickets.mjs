@@ -34,7 +34,7 @@ async function readPage(url, headers, deadline, request, wait) {
     }
 }
 
-/** Read all issued tickets, including voided addresses for the content leak guard. */
+/** Keep voids for email-wide cancellation and all addresses for the content leak guard. */
 export async function fetchTickets(eventId, apiKey, request = fetch, wait = sleep) {
     const headers = {
         Accept: 'application/json',
@@ -63,6 +63,7 @@ export async function fetchTickets(eventId, apiKey, request = fetch, wait = slee
             tickets.push({
                 email: ticket.email,
                 firstName: ticket.first_name,
+                voided: ticket.status === 'voided' && ticket.add_on_id == null,
                 eligible: ticket.status === 'valid' && !!ticket.ticket_type_id && ticket.add_on_id == null
             });
         }

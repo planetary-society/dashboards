@@ -346,6 +346,20 @@ function assertClean(lines) {
     for (const line of lines) for (const leak of LEAKS) assert.ok(!line.includes(leak), `printed "${leak}": ${line}`);
 }
 
+test('a void vetoes every registration for the email in either order, even with an unchecked sheet row', async () => {
+    const { data } = await (await fetchTickets()).json();
+    const voided = { ...data[0], id: 'it_void', email: ' ADA@Example.org ', status: 'voided' };
+    const addOn = { ...voided, id: 'it_extra', email: 'kim@example.org', add_on_id: 'ao_1' };
+    for (const tickets of [[voided, ...data], [...data, voided]]) {
+        const run = await runMain({ fetch: async () => Response.json({ links: { next: null }, data: [...tickets, addOn] }) });
+        assert.equal(run.code, 0);
+        const file = readFileSync(join(run.dir, 'data.json'), 'utf8');
+        assert.equal(await unlockAs(file, 'ada@example.org'), null);
+        assert.equal(await unlockAs(file, 'mae@example.org'), null);
+        assert.ok(await unlockAs(file, 'kim@example.org'));
+    }
+});
+
 test('real path with a stubbed Google: two reads, quoted ranges, one file written, status printed', async () => {
     const warnings = join(mkdtempSync(join(tmpdir(), 'doa-warn-')), 'warnings.md');
     const { code, lines, requests, dir } = await runMain({ env: { ...ENV, DOA_WARNINGS_FILE: warnings } });

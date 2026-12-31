@@ -273,6 +273,10 @@ function blockedEmails(tabs, remember) {
     const emailAt = index(columns.email);
     const flagAt = index(columns.cancelled);
     const blocked = new Set();
+    // Collect every veto before admitting anyone, regardless of ticket order or pagination.
+    for (const ticket of tabs._tickets) {
+        if (ticket.voided) blocked.add(remember(ticket.email));
+    }
     values.slice(1).forEach((cells, i) => {
         const where = { tab: name, row: i + 2, column: columns.cancelled.header };
         if (!Array.isArray(cells)) throw new StopBuild(STOP.flag, where);

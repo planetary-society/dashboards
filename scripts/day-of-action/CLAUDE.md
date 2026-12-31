@@ -54,7 +54,7 @@ So nothing goes in the `Event` tabs that would be harmful if a registrant forwar
 ## Access and cancellations
 
 - Use the email on a valid Ticket Tailor issued ticket for `ticketTailorEventId`. This is often the purchaser's address. A shared email opens one record with all eligible ticket holders. Voids and add-ons do not grant access. Reserved seating is allowed.
-- To block an address, enter the ticket email on `Cancellations` and check `Cancelled`. This blocks **every** ticket for the address, even a new registration. Clear all matching checkboxes to restore eligibility. A refund or a note alone has no effect.
+- A voided Ticket Tailor registration or a checked `Cancelled` row in `Cancellations` blocks **every** ticket for that email in this event, including later registrations. Clearing a checkbox cannot override a void. Voided add-ons, refunds alone and notes have no effect.
 - Match only by email (NFC, trimmed, lowercase). `Registrations` supplies State and District only. Its Canceled column has no effect. If the tab is missing or matching rows disagree, the person can still enter and sees only reliable geographic details. Never pair people by name or row position.
 - Sign-in checks the latest published data. Open, visible sessions recheck every five minutes, on return and when back online. Revocation clears the saved session on successful refresh. Previously downloaded copies can remain accessible offline.
 

@@ -24,8 +24,8 @@ test('event-scoped pagination keeps seated tickets, screens add-ons and retains 
     });
     const base = 'https://api.tickettailor.com/v1/issued_tickets?event_id=ev_123&limit=100';
     assert.deepEqual(urls, [base, base + '&starting_after=it_1']);
-    assert.deepEqual(result, [true, false, false, false].map(eligible => ({
-        email: ticket.email, firstName: 'Ada', eligible
+    assert.deepEqual(result, [true, false, false, false].map((eligible, i) => ({
+        email: ticket.email, firstName: 'Ada', eligible, voided: i === 1
     })));
 });
 

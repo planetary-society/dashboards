@@ -38,7 +38,7 @@ const CANARIES = [
 ];
 
 // Registrations columns (0-based) in the fixture.
-const COL = { firstName: 3, district: 32 };
+const COL = { firstName: 3, district: 32, email: 34 };
 
 const sheet = () => structuredClone(FIXTURE);
 const build = (tabs = sheet(), previousText = null, opts = {}) =>
@@ -227,6 +227,7 @@ test('the shrink guard stops a large drop unless allowShrink is set', async () =
     const tabs = sheet();
     const gone = new Set(['bob@example.org', 'dana@example.org', 'eli@example.org']); // 13 → 10
     tabs._tickets = tabs._tickets.filter(t => !gone.has(t.email));
+    tabs.Registrations = tabs.Registrations.filter(r => !gone.has(r[COL.email]));
     await assert.rejects(build(tabs, fileText), (err) => err.label === STOP.shrink);
     const allowed = await build(tabs, fileText, { allowShrink: true });
     assert.equal(allowed.status, 'recompiled');
@@ -568,4 +569,29 @@ test('new ticket unlocks before enrichment, then gets its district without chang
     tabs.Registrations = [['Email','State','District'], ['zed@example.org','WA',2]];
     const next = await build(tabs, first.fileText);
     assert.deepEqual(await people(next.fileText), [{ firstName: 'Zed', state: 'WA', district: 'WA-02' }]);
+});
+
+test('sheet guests unlock independently, without duplicating ticket holders or overriding either veto', async () => {
+    const tabs = sheet();
+    tabs.Registrations = [
+        ['Email', 'Canceled', 'First Name', 'State', 'District'],
+        [' Guest@Example.org ', false, 'Guest', '', ''],
+        ['guest@example.org', 'FALSE', 'Guest', '', ''],
+        ['unnamed@example.org', false, '', 'VA', 8],
+        ['ada@example.org', false, 'Sheet name', 'CA', 12],
+        ['fay@example.org', false, 'Voided ticket'],
+        ['mae@example.org', false, 'Checked cancellation'],
+        ['former@example.org', true, 'Cancelled row'],
+        ['invalid@example.org', 'unknown', 'Malformed checkbox']
+    ];
+    const first = await build(tabs);
+    const people = async email => (await unlockAs(first.fileText, email))?.record.people;
+    assert.deepEqual(await people('guest@example.org'), [{ firstName: 'Guest', state: null, district: null }]);
+    assert.deepEqual(await people('unnamed@example.org'), [{ firstName: null, state: 'VA', district: 'VA-08' }]);
+    assert.deepEqual(await people('ada@example.org'), [{ firstName: 'Ada', state: 'CA', district: 'CA-12' }]);
+    assert.ok(await people('grace@example.org'));
+    for (const email of ['fay', 'mae', 'former', 'invalid']) assert.equal(await people(email + '@example.org'), undefined);
+    tabs.Cancellations.push(['GUEST@example.org', true]);
+    const next = await build(tabs, first.fileText);
+    assert.equal(await unlockAs(next.fileText, 'guest@example.org'), null);
 });

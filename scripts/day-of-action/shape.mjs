@@ -29,6 +29,8 @@ export const TABS = {
         name: 'Registrations',
         columns: {
             email: col('Email', 'text', true),
+            canceled: col('Canceled', 'raw'),
+            firstName: col('First Name', 'raw'),
             state: col('State', 'raw'),
             district: col('District', 'raw')
         }
@@ -105,6 +107,7 @@ export const PROBLEMS = {
     notDate: 'is not a date',
     notTime: 'is not a time',
     notNumber: 'is not a number',
+    badFlag: 'must be a checked or unchecked box',
     conflict: 'has conflicting locations for the same email',
     badState: 'is not a recognised state',
     badDistrict: 'is not a recognised district',
@@ -153,8 +156,9 @@ const MAX_FIRST_NAME = 100;
 
 const isBlank = (v) => v === undefined || v === null || (typeof v === 'string' && v.trim() === '');
 const isTrue = (v) => v === true || (typeof v === 'string' && v.trim().toUpperCase() === 'TRUE');
+const isFalse = (v) => v === false || (typeof v === 'string' && v.trim().toUpperCase() === 'FALSE');
 // Unticked checkboxes fill whole template rows, so they do not make a row non-blank.
-const isEmptyCell = (v) => isBlank(v) || v === false || (typeof v === 'string' && v.trim().toUpperCase() === 'FALSE');
+const isEmptyCell = (v) => isBlank(v) || isFalse(v);
 const headerOf = (values) => (values[0] ?? []).map((h) => String(h ?? '').trim().toLowerCase());
 const pad2 = (n) => String(n).padStart(2, '0');
 
@@ -283,7 +287,7 @@ function blockedEmails(tabs, remember) {
         if (cells.every(isEmptyCell)) return;
         const email = remember(cells[emailAt]);
         const flag = cells[flagAt];
-        if (flag === false || (typeof flag === 'string' && flag.trim().toUpperCase() === 'FALSE')) return;
+        if (isFalse(flag)) return;
         if (!isTrue(flag)) throw new StopBuild(STOP.flag, where);
         if (!usableEmail(email)) throw new StopBuild(STOP.address, { ...where, column: columns.email.header });
         blocked.add(email);
@@ -291,7 +295,12 @@ function blockedEmails(tabs, remember) {
     return blocked;
 }
 
-function locations(tabs, warn, remember) {
+function firstNameOf(value) {
+    const name = typeof value === 'string' ? value.trim() : '';
+    return name && name.length <= MAX_FIRST_NAME ? name : null;
+}
+
+function registrations(tabs, warn, remember) {
     const { name, columns } = TABS.registrations;
     const values = tabs[name];
     // Guard addresses even if duplicated headers make the tab unusable for enrichment.
@@ -330,7 +339,10 @@ function locations(tabs, warn, remember) {
             if (state !== prior.state) state = null;
             district = null;
         }
-        places.set(email, { state, district });
+        const names = prior?.names ?? new Set();
+        if (isFalse(r.canceled)) names.add(firstNameOf(r.firstName));
+        else if (!isTrue(r.canceled) && r.canceled !== null) warn(name, r.row, 'Canceled', PROBLEMS.badFlag);
+        places.set(email, { state, district, names });
     }
     return places;
 }
@@ -343,15 +355,19 @@ function shapeRoster(tabs, warn) {
         return email;
     };
     const blocked = blockedEmails(tabs, remember);
-    const places = locations(tabs, warn, remember);
+    const sheet = registrations(tabs, warn, remember);
     const byEmail = new Map();
     for (const ticket of tabs._tickets) {
         const email = remember(ticket.email);
         if (!ticket.eligible || !usableEmail(email) || blocked.has(email)) continue;
-        const firstName = typeof ticket.firstName === 'string' ? ticket.firstName.trim() : '';
-        const { state = null, district = null } = places.get(email) ?? {};
+        const { state = null, district = null } = sheet.get(email) ?? {};
         if (!byEmail.has(email)) byEmail.set(email, []);
-        byEmail.get(email).push({ firstName: firstName && firstName.length <= MAX_FIRST_NAME ? firstName : null, state, district });
+        byEmail.get(email).push({ firstName: firstNameOf(ticket.firstName), state, district });
+    }
+    // Keep the ticket holder list when both sources have the same login.
+    for (const [email, { state, district, names }] of sheet) {
+        if (!names.size || !usableEmail(email) || blocked.has(email) || byEmail.has(email)) continue;
+        byEmail.set(email, [...names].map(firstName => ({ firstName, state, district })));
     }
     const roster = [...byEmail]
         .map(([email, people]) => ({ email, people: people.sort(personOrder) }))

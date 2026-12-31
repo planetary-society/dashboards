@@ -616,7 +616,7 @@ test('stop conditions throw StopBuild with fixed labels and no cell text', () =>
     for (const email of ['', 'secret-internal-note', 'x@', 'a@example.org,b@example.org']) {
         errors.push(assertStops({ ...sheet(), Cancellations: [['Email','Cancelled'], [email, true]] }, STOP.address));
     }
-    const empty = { ...sheet(), _tickets: [] };
+    const empty = { ...sheet(), _tickets: [], Registrations: [] };
     errors.push(assertStops(empty, STOP.emptyRoster));
 
     const leak = sheet();

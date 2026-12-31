@@ -8,7 +8,7 @@
   "meta": {
     "status": "Extended Mission",
     "failed": false,
-    "cost": null,
+    "cost": 237.1,
     "lcc": 165,
     "type": "Pointed Observatory",
     "selection": "competed",
@@ -32,12 +32,12 @@
     "m": 5.867,
     "i100": 63,
     "g": 145,
-    "tori": 63.057,
+    "tori": 63.138,
     "riq": 496
   },
   "facts": {
-    "papers": 1963,
-    "citations": 49549,
+    "papers": 1971,
+    "citations": 49629,
     "publicationYears": [
       2012,
       2026
@@ -74,9 +74,9 @@
       148,
       185,
       183,
-      181,
+      182,
       174,
-      220
+      227
     ],
     "citations": [
       0,
@@ -93,13 +93,13 @@
       5439,
       6546,
       6712,
-      7368
+      7448
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 49549,
-      "observed": 49549,
+      "expected": 49629,
+      "observed": 49629,
       "missing": 0
     }
   },
@@ -134,7 +134,7 @@
       148,
       185,
       183,
-      181,
+      182,
       174,
       0
     ],
@@ -153,20 +153,20 @@
       2590,
       2741,
       2101,
-      621
+      623
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 23696,
-      "observed": 23696,
+      "expected": 23698,
+      "observed": 23698,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 1963,
+    "papers": 1971,
     "us": {
-      "mapped": 1139,
+      "mapped": 1143,
       "top": [
         {
           "name": "California Institute of Technology",
@@ -174,7 +174,7 @@
         },
         {
           "name": "NASA Goddard Space Flight Center",
-          "papers": 465
+          "papers": 466
         },
         {
           "name": "University of California-Berkeley",
@@ -183,7 +183,7 @@
       ]
     },
     "world": {
-      "mapped": 1952,
+      "mapped": 1960,
       "top": [
         {
           "name": "California Institute of Technology",
@@ -191,7 +191,7 @@
         },
         {
           "name": "NASA Goddard Space Flight Center",
-          "papers": 465
+          "papers": 466
         },
         {
           "name": "University of California-Berkeley",
@@ -254,16 +254,16 @@
   "ranks": {
     "full": {
       "bins": [
-        88.532,
-        126.908,
-        157.614,
-        161.371,
-        176.524,
-        167.78,
-        162.849,
-        124.341,
-        127.762,
-        94.317
+        88.535,
+        126.954,
+        157.58,
+        161.455,
+        176.506,
+        166.813,
+        163.788,
+        124.311,
+        127.722,
+        94.336
       ],
       "top1": 8
     },
@@ -284,15 +284,15 @@
     },
     "lifetime": {
       "bins": [
-        271.257,
-        302.011,
-        270.109,
-        254.43,
-        221.829,
-        184.873,
-        151.91,
-        123.446,
-        124.135,
+        271.337,
+        305.53,
+        270.354,
+        255.161,
+        223.092,
+        185.047,
+        153.389,
+        123.315,
+        124.776,
         59
       ],
       "top1": 4
@@ -301,9 +301,9 @@
   "full": {
     "papers": 1388,
     "outputBasis": "measured",
-    "citations": 23696,
-    "top10": 67.354,
-    "top10ShareOfDivision": 0.01355,
+    "citations": 23698,
+    "top10": 67.369,
+    "top10ShareOfDivision": 0.01356,
     "top1": 5.167,
     "top1ShareOfDivision": 0.0104,
     "first": {
@@ -328,7 +328,7 @@
       "m": 4.501
     },
     "spread": {
-      "mean": 17.072,
+      "mean": 17.073,
       "median": 11,
       "uncited": 27,
       "i10": 762,
@@ -373,11 +373,11 @@
     }
   },
   "lifetime": {
-    "papers": 1963,
+    "papers": 1971,
     "outputBasis": "measured",
-    "citations": 49549,
+    "citations": 49629,
     "top10": 42.95,
-    "top10ShareOfDivision": 0.00673,
+    "top10ShareOfDivision": 0.00672,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -388,10 +388,10 @@
       "date": "2013-02-00"
     },
     "spread": {
-      "mean": 25.241,
+      "mean": 25.18,
       "median": 12,
-      "uncited": 140,
-      "i10": 1120,
+      "uncited": 143,
+      "i10": 1122,
       "i100": 63
     }
   },
@@ -399,15 +399,15 @@
     "arms": "(((abs:\"NuSTAR\" NOT (=abs:\"Facility for Antiproton and Ion Research\" OR =abs:\"Facility for Anti-proton and Ion Research\" OR =abs:\"Nuclear Structure Astrophysics and Reactions\" OR =abs:\"radioactive beam\" OR =abs:\"radioactive beams\" OR =abs:\"radioactive ion beam\" OR =abs:\"radioactive ion beams\" OR =abs:\"exotic nuclei\" OR abs:((DESPEC OR GSI) AND (nuclear OR nuclei OR isotope OR detector OR beam)))) OR =abs:\"Nuclear Spectroscopic Telescope Array\" OR facility:\"NuSTAR\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2012-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28abs%3A%22NuSTAR%22+NOT+%28%3Dabs%3A%22Facility+for+Antiproton+and+Ion+Research%22+OR+%3Dabs%3A%22Facility+for+Anti-proton+and+Ion+Research%22+OR+%3Dabs%3A%22Nuclear+Structure+Astrophysics+and+Reactions%22+OR+%3Dabs%3A%22radioactive+beam%22+OR+%3Dabs%3A%22radioactive+beams%22+OR+%3Dabs%3A%22radioactive+ion+beam%22+OR+%3Dabs%3A%22radioactive+ion+beams%22+OR+%3Dabs%3A%22exotic+nuclei%22+OR+abs%3A%28%28DESPEC+OR+GSI%29+AND+%28nuclear+OR+nuclei+OR+isotope+OR+detector+OR+beam%29%29%29%29+OR+%3Dabs%3A%22Nuclear+Spectroscopic+Telescope+Array%22+OR+facility%3A%22NuSTAR%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2012-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:34:34.798661+00:00",
+    "fetchedAt": "2026-12-30T02:37:57.575192+00:00",
     "reconciliation": {
-      "adsReturned": 1972,
+      "adsReturned": 1980,
       "curatedOut": 10,
       "curatedIn": 1,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 1963
+      "final": 1971
     }
   },
   "curation": {
@@ -521,7 +521,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 1959
+      "citations": 1963
     },
     {
       "bibcode": "2017Sci...358.1565E",
@@ -539,7 +539,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2022,
-      "citations": 405
+      "citations": 406
     },
     {
       "bibcode": "2016ApJ...831L..14F",
@@ -548,7 +548,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2016,
-      "citations": 341
+      "citations": 342
     },
     {
       "bibcode": "2015MNRAS.451.4375F",
@@ -557,7 +557,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 329
+      "citations": 331
     },
     {
       "bibcode": "2015A&ARv..23....1B",
@@ -566,7 +566,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 318
+      "citations": 319
     },
     {
       "bibcode": "2015ApJS..220....8M",
@@ -602,7 +602,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 261
+      "citations": 262
     },
     {
       "bibcode": "2018ApJ...864...84K",
@@ -647,7 +647,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2018,
-      "citations": 218
+      "citations": 219
     },
     {
       "bibcode": "2014ApJ...792...48W",
@@ -674,7 +674,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2020,
-      "citations": 185
+      "citations": 186
     },
     {
       "bibcode": "2021MNRAS.500..448C",
@@ -687,6 +687,6 @@
     }
   ],
   "papersFile": {
-    "rows": 1963
+    "rows": 1971
   }
 }

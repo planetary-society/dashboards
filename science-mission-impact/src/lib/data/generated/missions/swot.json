@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2031-10-01",
     "basis": "window",
-    "asOf": "2026-12-23"
+    "asOf": "2026-12-29"
   },
   "name": "SWOT",
   "fullName": "Surface Water and Ocean Topography",
@@ -37,12 +37,12 @@
     "m": 6,
     "i100": 2,
     "g": 39,
-    "tori": 5.136,
+    "tori": 5.145,
     "riq": 453
   },
   "facts": {
-    "papers": 512,
-    "citations": 2887,
+    "papers": 517,
+    "citations": 2886,
     "publicationYears": [
       2023,
       2026
@@ -59,25 +59,25 @@
       19,
       74,
       151,
-      268
+      273
     ],
     "citations": [
       2,
       123,
-      742,
-      2020
+      743,
+      2018
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 2887,
-      "observed": 2887,
+      "expected": 2886,
+      "observed": 2886,
       "missing": 0
     }
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 512,
+    "papers": 517,
     "us": {
       "mapped": 159,
       "top": [
@@ -96,11 +96,11 @@
       ]
     },
     "world": {
-      "mapped": 503,
+      "mapped": 508,
       "top": [
         {
           "name": "Centre National de la Recherche Scientifique, France",
-          "papers": 53
+          "papers": 54
         },
         {
           "name": "NASA Jet Propulsion Laboratory",
@@ -108,7 +108,7 @@
         },
         {
           "name": "Institut de Recherche pour le Developpement, France",
-          "papers": 44
+          "papers": 45
         }
       ]
     }
@@ -132,11 +132,11 @@
     "full": {
       "bins": [
         0.493,
-        2.687,
-        0.82,
+        2.689,
+        0.818,
         0,
         5.371,
-        4.757,
+        4.756,
         0.872,
         3,
         0,
@@ -146,30 +146,30 @@
     },
     "window": {
       "bins": [
-        182.213,
-        91.732,
-        54.504,
-        47.545,
-        31.422,
-        26.648,
-        16.489,
-        23.826,
-        18.057,
-        19.565
+        185.095,
+        93.413,
+        54.584,
+        47.714,
+        31.414,
+        26.75,
+        16.636,
+        23.714,
+        18.071,
+        19.609
       ],
       "top1": 2
     },
     "lifetime": {
       "bins": [
-        203.385,
-        103.437,
-        74.874,
-        45.292,
-        25.682,
-        24.28,
-        14.05,
-        12.115,
-        6.885,
+        204.468,
+        105.342,
+        75.809,
+        45.646,
+        26.507,
+        23.927,
+        14.301,
+        12,
+        7,
         2
       ],
       "top1": 1
@@ -178,7 +178,7 @@
   "full": {
     "papers": 19,
     "outputBasis": "measured",
-    "citations": 158,
+    "citations": 159,
     "top10": 1,
     "top10ShareOfDivision": 0.00025,
     "top1": 0,
@@ -205,7 +205,7 @@
       "m": 16.706
     },
     "spread": {
-      "mean": 8.316,
+      "mean": 8.368,
       "median": 7,
       "uncited": 0,
       "i10": 4,
@@ -213,13 +213,13 @@
     }
   },
   "window": {
-    "papers": 512,
+    "papers": 517,
     "outputBasis": "measured",
-    "citations": 2884,
-    "top10": 19.565,
-    "top10ShareOfDivision": 0.01698,
+    "citations": 2883,
+    "top10": 19.609,
+    "top10ShareOfDivision": 0.017,
     "top1": 2,
-    "top1ShareOfDivision": 0.01736,
+    "top1ShareOfDivision": 0.01734,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.019,
@@ -242,17 +242,17 @@
       "m": 4.881
     },
     "spread": {
-      "mean": 5.633,
+      "mean": 5.576,
       "median": 1,
-      "uncited": 201,
+      "uncited": 206,
       "i10": 77,
       "i100": 2
     }
   },
   "lifetime": {
-    "papers": 512,
+    "papers": 517,
     "outputBasis": "measured",
-    "citations": 2887,
+    "citations": 2886,
     "top10": 2,
     "top10ShareOfDivision": 0.00037,
     "top1": null,
@@ -265,9 +265,9 @@
       "date": "2024-02-00"
     },
     "spread": {
-      "mean": 5.639,
+      "mean": 5.582,
       "median": 1,
-      "uncited": 201,
+      "uncited": 206,
       "i10": 77,
       "i100": 2
     }
@@ -276,15 +276,15 @@
     "arms": "(((=abs:\"SWOT\" AND (=abs:\"satellite\" OR abs:\"KaRIn\")) OR =abs:\"Ka-band Radar Interferometer\" OR =abs:\"SWOT satellite\" OR =abs:\"Surface Water and Ocean Topography\" OR =abs:\"SWOT mission\") AND NOT =abs:\"SWOT─TOWS\")",
     "filters": "property:refereed AND doctype:article AND pubdate:[2023-08 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3A%22SWOT%22+AND+%28%3Dabs%3A%22satellite%22+OR+abs%3A%22KaRIn%22%29%29+OR+%3Dabs%3A%22Ka-band+Radar+Interferometer%22+OR+%3Dabs%3A%22SWOT+satellite%22+OR+%3Dabs%3A%22Surface+Water+and+Ocean+Topography%22+OR+%3Dabs%3A%22SWOT+mission%22%29+AND+NOT+%3Dabs%3A%22SWOT%E2%94%80TOWS%22%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2023-08+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:39:08.597678+00:00",
+    "fetchedAt": "2026-12-30T02:20:52.657344+00:00",
     "reconciliation": {
-      "adsReturned": 512,
+      "adsReturned": 517,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 512
+      "final": 517
     }
   },
   "curation": {
@@ -398,7 +398,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2025,
-      "citations": 37
+      "citations": 36
     },
     {
       "bibcode": "2024IJSTA..1713494Y",
@@ -474,6 +474,6 @@
     }
   ],
   "papersFile": {
-    "rows": 512
+    "rows": 517
   }
 }

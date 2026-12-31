@@ -32,12 +32,12 @@
     "m": 3.077,
     "i100": 65,
     "g": 143,
-    "tori": 253.504,
+    "tori": 253.506,
     "riq": 589
   },
   "facts": {
-    "papers": 851,
-    "citations": 31688,
+    "papers": 852,
+    "citations": 31689,
     "publicationYears": [
       2001,
       2026
@@ -98,7 +98,7 @@
       24,
       15,
       15,
-      16
+      17
     ],
     "citations": [
       0,
@@ -124,15 +124,15 @@
       2686,
       2865,
       2470,
-      2490,
+      2491,
       2541,
       1892
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 31688,
-      "observed": 31688,
+      "expected": 31689,
+      "observed": 31689,
       "missing": 0
     }
   },
@@ -221,9 +221,9 @@
     }
   },
   "affiliations": {
-    "papers": 851,
+    "papers": 852,
     "us": {
-      "mapped": 262,
+      "mapped": 261,
       "top": [
         {
           "name": "NASA Goddard Space Flight Center",
@@ -240,7 +240,7 @@
       ]
     },
     "world": {
-      "mapped": 828,
+      "mapped": 829,
       "top": [
         {
           "name": "NASA Goddard Space Flight Center",
@@ -260,7 +260,7 @@
   "fullAffiliations": {
     "papers": 653,
     "us": {
-      "mapped": 229,
+      "mapped": 228,
       "top": [
         {
           "name": "NASA Goddard Space Flight Center",
@@ -310,56 +310,56 @@
   "ranks": {
     "full": {
       "bins": [
-        91.396,
-        93.091,
-        78.749,
-        75.491,
-        65.548,
-        68.94,
-        61.956,
-        50.645,
-        46.947,
-        20.237
+        91.388,
+        93.145,
+        78.762,
+        75.471,
+        65.521,
+        68.921,
+        61.97,
+        50.662,
+        46.958,
+        20.2
       ],
       "top1": 3
     },
     "window": {
       "bins": [
-        11.66,
+        11.661,
         8.199,
-        2.151,
-        6.436,
-        5.75,
-        2.432,
-        2.155,
+        2.148,
+        6.433,
+        5.752,
+        2.434,
+        2.16,
         1.434,
-        2.784,
+        2.779,
         0
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        54.575,
-        75.599,
-        64.461,
-        90.3,
-        100.104,
-        88.491,
-        101.106,
-        88.552,
-        98.84,
-        88.972
+        53.547,
+        76.356,
+        64.128,
+        90.861,
+        99.878,
+        88.516,
+        101.456,
+        88.822,
+        98.971,
+        89.465
       ],
-      "top1": 11
+      "top1": 11.173
     }
   },
   "full": {
     "papers": 653,
     "outputBasis": "measured",
     "citations": 4848,
-    "top10": 17.182,
-    "top10ShareOfDivision": 0.00439,
+    "top10": 17.153,
+    "top10ShareOfDivision": 0.00438,
     "top1": 2.5,
     "top1ShareOfDivision": 0.00639,
     "first": {
@@ -429,11 +429,11 @@
     }
   },
   "lifetime": {
-    "papers": 851,
+    "papers": 852,
     "outputBasis": "measured",
-    "citations": 31688,
-    "top10": 75.467,
-    "top10ShareOfDivision": 0.01434,
+    "citations": 31689,
+    "top10": 75.747,
+    "top10ShareOfDivision": 0.01435,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -444,9 +444,9 @@
       "date": "2003-01-00"
     },
     "spread": {
-      "mean": 37.236,
+      "mean": 37.194,
       "median": 16,
-      "uncited": 48,
+      "uncited": 49,
       "i10": 559,
       "i100": 65
     }
@@ -455,15 +455,15 @@
     "arms": "((=abs:\"Earth Observing-1\" OR =abs:\"Earth Observing 1\" OR =abs:\"Earth Observing One\" OR (abs:\"EO-1\" AND (abs:Hyperion OR =abs:\"Advanced Land Imager\" OR abs:Landsat OR abs:hyperspectral OR =abs:\"remote sensing\" OR abs:multispectral OR abs:\"ETM+\" OR abs:satellite OR =abs:\"Earth observation\" OR abs:AVIRIS)) OR (abs:Hyperion AND (abs:hyperspectral OR abs:Landsat OR =abs:\"remote sensing\")) OR =abs:\"Advanced Land Imager\" OR (abs:\"ALI\" AND (=abs:\"Advanced Land Imager\" OR abs:Landsat OR abs:Hyperion))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2000-12 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Earth+Observing-1%22+OR+%3Dabs%3A%22Earth+Observing+1%22+OR+%3Dabs%3A%22Earth+Observing+One%22+OR+%28abs%3A%22EO-1%22+AND+%28abs%3AHyperion+OR+%3Dabs%3A%22Advanced+Land+Imager%22+OR+abs%3ALandsat+OR+abs%3Ahyperspectral+OR+%3Dabs%3A%22remote+sensing%22+OR+abs%3Amultispectral+OR+abs%3A%22ETM%2B%22+OR+abs%3Asatellite+OR+%3Dabs%3A%22Earth+observation%22+OR+abs%3AAVIRIS%29%29+OR+%28abs%3AHyperion+AND+%28abs%3Ahyperspectral+OR+abs%3ALandsat+OR+%3Dabs%3A%22remote+sensing%22%29%29+OR+%3Dabs%3A%22Advanced+Land+Imager%22+OR+%28abs%3A%22ALI%22+AND+%28%3Dabs%3A%22Advanced+Land+Imager%22+OR+abs%3ALandsat+OR+abs%3AHyperion%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2000-12+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:13:22.328423+00:00",
+    "fetchedAt": "2026-12-30T02:16:11.706427+00:00",
     "reconciliation": {
-      "adsReturned": 859,
+      "adsReturned": 860,
       "curatedOut": 3,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 5,
-      "final": 851
+      "final": 852
     }
   },
   "curation": {
@@ -678,6 +678,6 @@
     }
   ],
   "papersFile": {
-    "rows": 851
+    "rows": 852
   }
 }

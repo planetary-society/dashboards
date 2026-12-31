@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2030-10-01",
     "basis": "window",
-    "asOf": "2026-12-23"
+    "asOf": "2026-12-29"
   },
   "name": "PSP",
   "fullName": "Parker Solar Probe",
@@ -37,11 +37,11 @@
     "m": 7,
     "i100": 28,
     "g": 97,
-    "tori": 27.284,
-    "riq": 580
+    "tori": 27.38,
+    "riq": 523
   },
   "facts": {
-    "papers": 1053,
+    "papers": 1063,
     "citations": 21616,
     "publicationYears": [
       2018,
@@ -69,7 +69,7 @@
       131,
       145,
       150,
-      147
+      157
     ],
     "citations": [
       5,
@@ -92,17 +92,17 @@
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 1053,
+    "papers": 1063,
     "us": {
-      "mapped": 808,
+      "mapped": 813,
       "top": [
         {
           "name": "University of California-Berkeley",
-          "papers": 433
+          "papers": 434
         },
         {
           "name": "NASA Goddard Space Flight Center",
-          "papers": 338
+          "papers": 340
         },
         {
           "name": "Johns Hopkins Applied Physics Laboratory",
@@ -111,15 +111,15 @@
       ]
     },
     "world": {
-      "mapped": 1043,
+      "mapped": 1053,
       "top": [
         {
           "name": "University of California-Berkeley",
-          "papers": 433
+          "papers": 434
         },
         {
           "name": "NASA Goddard Space Flight Center",
-          "papers": 338
+          "papers": 340
         },
         {
           "name": "Johns Hopkins Applied Physics Laboratory",
@@ -147,45 +147,45 @@
     "full": {
       "bins": [
         14.618,
-        19.072,
-        41.332,
-        37.085,
-        33.175,
-        55.294,
-        61.984,
-        74.694,
-        102.627,
-        171.118
+        19.074,
+        41.317,
+        37.081,
+        33.195,
+        55.286,
+        61.989,
+        74.576,
+        102.745,
+        171.119
       ],
       "top1": 27.5
     },
     "window": {
       "bins": [
-        134.81,
-        101.584,
-        102.609,
-        99.139,
-        105.729,
-        83.096,
-        97.5,
-        104.733,
-        101.243,
-        122.557
+        141.73,
+        102.24,
+        102.76,
+        99.622,
+        106.239,
+        83.375,
+        97.318,
+        105.284,
+        101.614,
+        122.817
       ],
-      "top1": 15.807
+      "top1": 15.857
     },
     "lifetime": {
       "bins": [
-        132.268,
-        111.768,
-        119.64,
-        132.979,
-        109.668,
-        105.908,
-        94.668,
-        106.634,
-        85.653,
-        53.813
+        138.576,
+        112.514,
+        119.791,
+        133.596,
+        109.228,
+        107.796,
+        94.557,
+        105.987,
+        86.623,
+        54.331
       ],
       "top1": 3
     }
@@ -194,7 +194,7 @@
     "papers": 611,
     "outputBasis": "measured",
     "citations": 13063,
-    "top10": 152.352,
+    "top10": 152.353,
     "top10ShareOfDivision": 0.10242,
     "top1": 26.333,
     "top1ShareOfDivision": 0.17703,
@@ -228,13 +228,13 @@
     }
   },
   "window": {
-    "papers": 1053,
+    "papers": 1063,
     "outputBasis": "measured",
-    "citations": 15671,
-    "top10": 122.557,
-    "top10ShareOfDivision": 0.22942,
-    "top1": 15.807,
-    "top1ShareOfDivision": 0.29589,
+    "citations": 15669,
+    "top10": 122.817,
+    "top10ShareOfDivision": 0.22927,
+    "top1": 15.857,
+    "top1ShareOfDivision": 0.296,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.287,
@@ -257,19 +257,19 @@
       "m": 5.716
     },
     "spread": {
-      "mean": 14.882,
-      "median": 9,
-      "uncited": 112,
+      "mean": 14.74,
+      "median": 8,
+      "uncited": 122,
       "i10": 501,
       "i100": 13
     }
   },
   "lifetime": {
-    "papers": 1053,
+    "papers": 1063,
     "outputBasis": "measured",
     "citations": 21616,
-    "top10": 49.147,
-    "top10ShareOfDivision": 0.02541,
+    "top10": 49.664,
+    "top10ShareOfDivision": 0.0256,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -280,9 +280,9 @@
       "date": "2019-02-00"
     },
     "spread": {
-      "mean": 20.528,
-      "median": 11,
-      "uncited": 109,
+      "mean": 20.335,
+      "median": 10,
+      "uncited": 119,
       "i10": 548,
       "i100": 28
     }
@@ -291,15 +291,15 @@
     "arms": "((=abs:\"Parker Solar Probe\" OR (abs:WISPR AND abs:(solar OR corona OR coronal OR heliospheric))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2018-10 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Parker+Solar+Probe%22+OR+%28abs%3AWISPR+AND+abs%3A%28solar+OR+corona+OR+coronal+OR+heliospheric%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2018-10+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:40:26.177414+00:00",
+    "fetchedAt": "2026-12-30T02:28:32.293927+00:00",
     "reconciliation": {
-      "adsReturned": 1063,
+      "adsReturned": 1073,
       "curatedOut": 13,
       "curatedIn": 3,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 1053
+      "final": 1063
     }
   },
   "curation": {
@@ -558,7 +558,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2023,
-      "citations": 167
+      "citations": 166
     },
     {
       "bibcode": "2020ApJS..246...45H",
@@ -643,6 +643,6 @@
     }
   ],
   "papersFile": {
-    "rows": 1053
+    "rows": 1063
   }
 }

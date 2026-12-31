@@ -32,12 +32,12 @@
     "m": 5.467,
     "i100": 57,
     "g": 139,
-    "tori": 61.836,
-    "riq": 524
+    "tori": 62.027,
+    "riq": 525
   },
   "facts": {
-    "papers": 1450,
-    "citations": 39263,
+    "papers": 1456,
+    "citations": 39261,
     "publicationYears": [
       2012,
       2026
@@ -76,7 +76,7 @@
       101,
       104,
       111,
-      87
+      93
     ],
     "citations": [
       0,
@@ -92,14 +92,14 @@
       4244,
       4130,
       4701,
-      4544,
-      3416
+      4543,
+      3415
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 39263,
-      "observed": 39263,
+      "expected": 39261,
+      "observed": 39261,
       "missing": 0
     }
   },
@@ -158,9 +158,9 @@
     }
   },
   "affiliations": {
-    "papers": 1450,
+    "papers": 1456,
     "us": {
-      "mapped": 1080,
+      "mapped": 1081,
       "top": [
         {
           "name": "University of California-Los Angeles",
@@ -177,7 +177,7 @@
       ]
     },
     "world": {
-      "mapped": 1437,
+      "mapped": 1443,
       "top": [
         {
           "name": "University of California-Los Angeles",
@@ -248,46 +248,46 @@
   "ranks": {
     "full": {
       "bins": [
-        35.763,
-        55.373,
-        74.622,
-        68.737,
-        86.468,
-        105.465,
-        107.418,
-        97.747,
-        132.913,
-        135.493
+        35.757,
+        55.386,
+        74.599,
+        68.8,
+        86.439,
+        105.518,
+        107.327,
+        97.598,
+        133.016,
+        135.56
       ],
       "top1": 21
     },
     "window": {
       "bins": [
-        10.927,
-        16.893,
-        21.271,
-        20.778,
-        29.308,
-        22.585,
-        25.986,
-        32.451,
-        45.049,
+        10.91,
+        16.911,
+        21.252,
+        20.797,
+        29.303,
+        22.551,
+        25.944,
+        32.501,
+        45.08,
         51.751
       ],
       "top1": 10.473
     },
     "lifetime": {
       "bins": [
-        160.298,
-        149.41,
-        147.646,
-        163.806,
-        157.974,
-        140.532,
-        146.222,
-        137.891,
-        134.976,
-        111.245
+        162.833,
+        150.025,
+        147.25,
+        164.844,
+        158.89,
+        140.124,
+        147.079,
+        138.653,
+        134.912,
+        111.389
       ],
       "top1": 13
     }
@@ -296,8 +296,8 @@
     "papers": 900,
     "outputBasis": "measured",
     "citations": 13064,
-    "top10": 130.826,
-    "top10ShareOfDivision": 0.09088,
+    "top10": 130.893,
+    "top10ShareOfDivision": 0.09093,
     "top1": 20.333,
     "top1ShareOfDivision": 0.14125,
     "first": {
@@ -367,11 +367,11 @@
     }
   },
   "lifetime": {
-    "papers": 1450,
+    "papers": 1456,
     "outputBasis": "measured",
-    "citations": 39263,
-    "top10": 105.789,
-    "top10ShareOfDivision": 0.0573,
+    "citations": 39261,
+    "top10": 105.861,
+    "top10ShareOfDivision": 0.05719,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -382,9 +382,9 @@
       "date": "2013-04-00"
     },
     "spread": {
-      "mean": 27.078,
+      "mean": 26.965,
       "median": 12,
-      "uncited": 128,
+      "uncited": 133,
       "i10": 823,
       "i100": 57
     }
@@ -393,15 +393,15 @@
     "arms": "((=abs:\"Van Allen Probes\" OR =abs:\"Van Allen Probe\" OR =abs:\"Radiation Belt Storm Probes\" OR (abs:RBSP AND abs:(ECT OR EMFISIS OR EFW OR RBSPICE OR MagEIS OR REPT OR magnetic OR plasma OR \"radiation belt\" OR mission))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2012-12 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Van+Allen+Probes%22+OR+%3Dabs%3A%22Van+Allen+Probe%22+OR+%3Dabs%3A%22Radiation+Belt+Storm+Probes%22+OR+%28abs%3ARBSP+AND+abs%3A%28ECT+OR+EMFISIS+OR+EFW+OR+RBSPICE+OR+MagEIS+OR+REPT+OR+magnetic+OR+plasma+OR+%22radiation+belt%22+OR+mission%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2012-12+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:24:30.145199+00:00",
+    "fetchedAt": "2026-12-30T02:28:05.378596+00:00",
     "reconciliation": {
-      "adsReturned": 1456,
+      "adsReturned": 1462,
       "curatedOut": 8,
       "curatedIn": 4,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 2,
-      "final": 1450
+      "final": 1456
     }
   },
   "curation": {
@@ -661,7 +661,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 271
+      "citations": 270
     },
     {
       "bibcode": "2019JGRA..124.8319L",
@@ -737,6 +737,6 @@
     }
   ],
   "papersFile": {
-    "rows": 1450
+    "rows": 1456
   }
 }

@@ -3,7 +3,7 @@
   "inclusion": {
     "date": "2027-10-01",
     "basis": "window",
-    "asOf": "2026-12-23"
+    "asOf": "2026-12-29"
   },
   "name": "DART",
   "fullName": "Double Asteroid Redirection Test",
@@ -37,12 +37,12 @@
     "m": 5.2,
     "i100": 4,
     "g": 44,
-    "tori": 3.204,
+    "tori": 3.216,
     "riq": 298
   },
   "facts": {
-    "papers": 189,
-    "citations": 2633,
+    "papers": 193,
+    "citations": 2634,
     "publicationYears": [
       2022,
       2026
@@ -61,32 +61,32 @@
       45,
       70,
       31,
-      24
+      28
     ],
     "citations": [
       30,
       223,
       803,
-      800,
+      801,
       777
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 2633,
-      "observed": 2633,
+      "expected": 2634,
+      "observed": 2634,
       "missing": 0
     }
   },
   "fullSeries": null,
   "affiliations": {
-    "papers": 189,
+    "papers": 193,
     "us": {
-      "mapped": 119,
+      "mapped": 120,
       "top": [
         {
           "name": "Johns Hopkins Applied Physics Laboratory",
-          "papers": 67
+          "papers": 68
         },
         {
           "name": "University of Maryland-College Park",
@@ -99,11 +99,11 @@
       ]
     },
     "world": {
-      "mapped": 179,
+      "mapped": 182,
       "top": [
         {
           "name": "Johns Hopkins Applied Physics Laboratory",
-          "papers": 67
+          "papers": 68
         },
         {
           "name": "University of Maryland-College Park",
@@ -134,45 +134,45 @@
   "ranks": {
     "full": {
       "bins": [
-        9.465,
-        5.928,
+        9.456,
+        5.935,
         3.191,
-        3.417,
-        1.485,
-        4.237,
-        2.194,
+        3.418,
+        1.484,
+        4.241,
+        2.186,
         10.942,
-        12.782,
-        10.36
+        12.785,
+        10.361
       ],
       "top1": 4
     },
     "window": {
       "bins": [
-        16.353,
-        12.761,
-        9.375,
-        9.458,
-        7.629,
-        11.39,
-        14.729,
-        11.231,
-        14.074,
+        16.318,
+        12.785,
+        9.379,
+        9.453,
+        7.636,
+        11.392,
+        14.723,
+        11.215,
+        14.099,
         16
       ],
       "top1": 4
     },
     "lifetime": {
       "bins": [
-        44.267,
-        32.138,
-        27.597,
-        18.544,
-        17.79,
-        17.45,
-        13.574,
-        7.989,
-        4.651,
+        47.035,
+        32.692,
+        27.676,
+        18.671,
+        17.741,
+        17.754,
+        13.443,
+        8.214,
+        4.773,
         5
       ],
       "top1": 0
@@ -181,8 +181,8 @@
   "full": {
     "papers": 64,
     "outputBasis": "measured",
-    "citations": 1537,
-    "top10": 10.36,
+    "citations": 1538,
+    "top10": 10.361,
     "top10ShareOfDivision": 0.00911,
     "top1": 4,
     "top1ShareOfDivision": 0.03516,
@@ -208,7 +208,7 @@
       "m": 15.754
     },
     "spread": {
-      "mean": 24.016,
+      "mean": 24.031,
       "median": 14,
       "uncited": 6,
       "i10": 39,
@@ -218,11 +218,11 @@
   "window": {
     "papers": 123,
     "outputBasis": "measured",
-    "citations": 2376,
+    "citations": 2377,
     "top10": 15.5,
-    "top10ShareOfDivision": 0.02807,
+    "top10ShareOfDivision": 0.02806,
     "top1": 4,
-    "top1ShareOfDivision": 0.07244,
+    "top1ShareOfDivision": 0.07242,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.252,
@@ -245,7 +245,7 @@
       "m": 11.996
     },
     "spread": {
-      "mean": 19.317,
+      "mean": 19.325,
       "median": 10,
       "uncited": 11,
       "i10": 67,
@@ -253,11 +253,11 @@
     }
   },
   "lifetime": {
-    "papers": 189,
+    "papers": 193,
     "outputBasis": "measured",
-    "citations": 2633,
+    "citations": 2634,
     "top10": 5,
-    "top10ShareOfDivision": 0.00296,
+    "top10ShareOfDivision": 0.00295,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -268,9 +268,9 @@
       "date": "2023-04-00"
     },
     "spread": {
-      "mean": 13.931,
+      "mean": 13.648,
       "median": 5,
-      "uncited": 37,
+      "uncited": 41,
       "i10": 72,
       "i100": 4
     }
@@ -279,15 +279,15 @@
     "arms": "((abs:\"Double Asteroid Redirection Test\" OR (abs:DART AND (abs:asteroid OR abs:Didymos OR abs:Dimorphos))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2022-09 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28abs%3A%22Double+Asteroid+Redirection+Test%22+OR+%28abs%3ADART+AND+%28abs%3Aasteroid+OR+abs%3ADidymos+OR+abs%3ADimorphos%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2022-09+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:37:20.107272+00:00",
+    "fetchedAt": "2026-12-30T01:49:11.825428+00:00",
     "reconciliation": {
-      "adsReturned": 191,
+      "adsReturned": 195,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 2,
-      "final": 189
+      "final": 193
     }
   },
   "curation": {
@@ -486,6 +486,6 @@
     }
   ],
   "papersFile": {
-    "rows": 189
+    "rows": 193
   }
 }

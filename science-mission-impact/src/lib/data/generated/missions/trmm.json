@@ -8,8 +8,8 @@
   "meta": {
     "status": "Completed",
     "failed": false,
-    "cost": 2426.3,
-    "lcc": 1040,
+    "cost": 1999.4,
+    "lcc": 857,
     "type": "Orbiter",
     "selection": "directed",
     "management": "agency",
@@ -32,12 +32,12 @@
     "m": 4.966,
     "i100": 250,
     "g": 246,
-    "tori": 772.583,
+    "tori": 773.174,
     "riq": 926
   },
   "facts": {
-    "papers": 3030,
-    "citations": 127351,
+    "papers": 3033,
+    "citations": 127366,
     "publicationYears": [
       1998,
       2026
@@ -104,7 +104,7 @@
       119,
       99,
       79,
-      48
+      51
     ],
     "citations": [
       5,
@@ -130,18 +130,18 @@
       7880,
       8667,
       10126,
-      11607,
-      12299,
-      10484,
-      10130,
-      9915,
-      8044
+      11608,
+      12300,
+      10485,
+      10134,
+      9914,
+      8053
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 127351,
-      "observed": 127351,
+      "expected": 127366,
+      "observed": 127366,
       "missing": 0
     }
   },
@@ -230,7 +230,7 @@
     }
   },
   "affiliations": {
-    "papers": 3030,
+    "papers": 3033,
     "us": {
       "mapped": 1113,
       "top": [
@@ -249,7 +249,7 @@
       ]
     },
     "world": {
-      "mapped": 2939,
+      "mapped": 2942,
       "top": [
         {
           "name": "NASA Goddard Space Flight Center",
@@ -257,7 +257,7 @@
         },
         {
           "name": "Chinese Academy of Sciences",
-          "papers": 102
+          "papers": 101
         },
         {
           "name": "China Meteorological Administration",
@@ -320,46 +320,46 @@
   "ranks": {
     "full": {
       "bins": [
-        206.558,
-        208.336,
-        170.168,
-        161.792,
-        166.498,
-        146.445,
-        140.185,
-        150.465,
-        155.889,
-        118.664
+        206.541,
+        208.456,
+        170.195,
+        161.765,
+        166.426,
+        146.405,
+        140.218,
+        150.522,
+        155.913,
+        118.559
       ],
       "top1": 14
     },
     "window": {
       "bins": [
-        24.597,
-        24.067,
-        28.399,
-        25.499,
-        30.027,
-        15.922,
-        19.62,
-        11.518,
-        12.37,
-        14.981
+        24.599,
+        24.071,
+        28.381,
+        25.495,
+        30.034,
+        15.93,
+        19.639,
+        11.513,
+        12.354,
+        14.983
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        157.763,
-        243.197,
-        265.051,
-        276.613,
-        293.594,
-        318.78,
-        327.969,
-        349.598,
-        399.491,
-        397.944
+        154.087,
+        243.528,
+        265.482,
+        278.486,
+        293.964,
+        318.145,
+        328.619,
+        351.383,
+        400.377,
+        398.93
       ],
       "top1": 45
     }
@@ -368,10 +368,10 @@
     "papers": 1625,
     "outputBasis": "measured",
     "citations": 16029,
-    "top10": 101.057,
-    "top10ShareOfDivision": 0.02583,
+    "top10": 100.956,
+    "top10ShareOfDivision": 0.0258,
     "top1": 9.417,
-    "top1ShareOfDivision": 0.02407,
+    "top1ShareOfDivision": 0.02406,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.479,
@@ -405,7 +405,7 @@
     "papers": 207,
     "outputBasis": "measured",
     "citations": 1950,
-    "top10": 13.981,
+    "top10": 13.983,
     "top10ShareOfDivision": 0.01434,
     "top1": 0,
     "top1ShareOfDivision": 0,
@@ -439,11 +439,11 @@
     }
   },
   "lifetime": {
-    "papers": 3030,
+    "papers": 3033,
     "outputBasis": "measured",
-    "citations": 127351,
-    "top10": 335.016,
-    "top10ShareOfDivision": 0.06368,
+    "citations": 127366,
+    "top10": 335.701,
+    "top10ShareOfDivision": 0.06362,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -454,9 +454,9 @@
       "date": "1998-06-00"
     },
     "spread": {
-      "mean": 42.03,
+      "mean": 41.993,
       "median": 18,
-      "uncited": 139,
+      "uncited": 141,
       "i10": 2060,
       "i100": 250
     }
@@ -465,15 +465,15 @@
     "arms": "(((abs:\"TRMM\" AND abs:\"satellite\") OR =abs:\"Tropical Rainfall Measuring Mission\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1998-01 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28abs%3A%22TRMM%22+AND+abs%3A%22satellite%22%29+OR+%3Dabs%3A%22Tropical+Rainfall+Measuring+Mission%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1998-01+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:11:26.610873+00:00",
+    "fetchedAt": "2026-12-30T02:14:47.622058+00:00",
     "reconciliation": {
-      "adsReturned": 3036,
+      "adsReturned": 3039,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 6,
-      "final": 3030
+      "final": 3033
     }
   },
   "curation": {
@@ -663,6 +663,6 @@
     }
   ],
   "papersFile": {
-    "rows": 3030
+    "rows": 3033
   }
 }

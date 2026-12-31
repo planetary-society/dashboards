@@ -32,12 +32,12 @@
     "m": 3.563,
     "i100": 138,
     "g": 181,
-    "tori": 312.727,
+    "tori": 312.811,
     "riq": 535
   },
   "facts": {
-    "papers": 1790,
-    "citations": 63645,
+    "papers": 1793,
+    "citations": 63679,
     "publicationYears": [
       1995,
       2026
@@ -110,7 +110,7 @@
       63,
       60,
       73,
-      88
+      91
     ],
     "citations": [
       8,
@@ -143,14 +143,14 @@
       3434,
       3692,
       4013,
-      4298,
-      4208
+      4297,
+      4243
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 63645,
-      "observed": 63645,
+      "expected": 63679,
+      "observed": 63679,
       "missing": 0
     }
   },
@@ -258,24 +258,24 @@
       650,
       577,
       412,
-      214
+      215
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 14592,
-      "observed": 14592,
+      "expected": 14593,
+      "observed": 14593,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 1790,
+    "papers": 1793,
     "us": {
-      "mapped": 1126,
+      "mapped": 1129,
       "top": [
         {
           "name": "NASA Goddard Space Flight Center",
-          "papers": 493
+          "papers": 496
         },
         {
           "name": "University of California-Berkeley",
@@ -288,11 +288,11 @@
       ]
     },
     "world": {
-      "mapped": 1705,
+      "mapped": 1708,
       "top": [
         {
           "name": "NASA Goddard Space Flight Center",
-          "papers": 493
+          "papers": 496
         },
         {
           "name": "University of California-Berkeley",
@@ -354,51 +354,51 @@
     ],
     "authorCount": 15,
     "year": 1995,
-    "citations": 1423
+    "citations": 1425
   },
   "ranks": {
     "full": {
       "bins": [
-        221.489,
-        194.665,
-        182.661,
-        158.198,
-        144.333,
-        130.479,
-        138.792,
-        140.571,
-        131.217,
-        126.594
+        221.465,
+        194.709,
+        182.605,
+        158.347,
+        144.246,
+        130.516,
+        138.696,
+        140.264,
+        131.503,
+        126.648
       ],
       "top1": 16
     },
     "window": {
       "bins": [
-        42.139,
-        42.092,
-        34.225,
-        27.414,
-        26.561,
-        15.189,
-        16.13,
-        19.951,
-        14.862,
+        42.093,
+        42.138,
+        34.199,
+        27.44,
+        26.558,
+        15.175,
+        16.066,
+        20.027,
+        14.867,
         10.438
       ],
       "top1": 0
     },
     "lifetime": {
       "bins": [
-        174.449,
-        178.176,
-        171.099,
-        156.721,
-        163.828,
-        173.421,
-        174.639,
-        177.382,
-        185.06,
-        235.226
+        172.939,
+        177.99,
+        172.529,
+        157.28,
+        164.335,
+        173.046,
+        175.084,
+        178.414,
+        185.44,
+        235.943
       ],
       "top1": 27
     }
@@ -406,9 +406,9 @@
   "full": {
     "papers": 1569,
     "outputBasis": "measured",
-    "citations": 14592,
-    "top10": 101.945,
-    "top10ShareOfDivision": 0.07082,
+    "citations": 14593,
+    "top10": 101.99,
+    "top10ShareOfDivision": 0.07085,
     "top1": 12.75,
     "top1ShareOfDivision": 0.08857,
     "first": {
@@ -433,7 +433,7 @@
       "m": 1.307
     },
     "spread": {
-      "mean": 9.3,
+      "mean": 9.301,
       "median": 6,
       "uncited": 163,
       "i10": 534,
@@ -478,11 +478,11 @@
     }
   },
   "lifetime": {
-    "papers": 1790,
+    "papers": 1793,
     "outputBasis": "measured",
-    "citations": 63645,
-    "top10": 192.157,
-    "top10ShareOfDivision": 0.10408,
+    "citations": 63679,
+    "top10": 192.731,
+    "top10ShareOfDivision": 0.10412,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -493,10 +493,10 @@
       "date": "1995-02-00"
     },
     "spread": {
-      "mean": 35.556,
+      "mean": 35.515,
       "median": 15,
-      "uncited": 139,
-      "i10": 1104,
+      "uncited": 141,
+      "i10": 1105,
       "i100": 138
     }
   },
@@ -504,15 +504,15 @@
     "arms": "(((((=abs:\"Wind spacecraft\" OR =abs:\"Konus-Wind\" OR =abs:\"Wind/Konus\" OR =abs:\"Transient Gamma-Ray Spectrometer\" OR ((=abs:\"Wind satellite\" OR (=abs:\"Wind observations\" AND NOT abs:(\"solar wind observations\" OR \"polar wind\" OR \"stellar wind\" OR \"neutral wind\" OR \"wind speed\" OR \"wind field\")) OR =abs:\"Wind/3DP\" OR =abs:\"Wind/MFI\" OR =abs:\"Wind/SWE\" OR =abs:\"Wind/EPACT\" OR =abs:\"Wind/STICS\" OR (=abs:\"Wind/WAVES\" AND NOT =abs:\"solar wind waves\") OR abstract:WIND OR title:WIND OR abs:EPACT OR abs:3DP) AND abs:(=\"solar wind\" OR interplanetary OR magnetosphere OR magnetosheath OR heliosphere OR \"bow shock\" OR =foreshock OR \"gamma-ray burst\" OR GRB OR \"radio burst\" OR \"magnetic cloud\")) OR (abs:TGRS AND abs:(positron OR annihilation OR \"gamma-ray line\" OR \"gamma-ray burst\")) OR ((=abs:\"ACE and Wind\" OR =abs:\"Wind and ACE\" OR =abs:\"Explorer and Wind\" OR =abs:\"Wind and Advanced Composition Explorer\" OR =abs:\"Wind and Geotail\" OR =abs:\"Geotail and Wind\" OR =abs:\"Wind and IMP\" OR =abs:\"IMP-8 and Wind\" OR =abs:\"Ulysses and Wind\" OR =abs:\"Wind and Ulysses\" OR =abs:\"STEREO and Wind\" OR =abs:\"Wind and STEREO\" OR =abs:\"SOHO and Wind\" OR =abs:\"Wind and SOHO\" OR =abs:\"Wind and DSCOVR\" OR =abs:\"DSCOVR and Wind\" OR =abs:\"Helios and Wind\" OR =abs:\"Wind and Helios\" OR =abs:\"PSP and Wind\" OR =abs:\"Wind and PSP\" OR =abs:\"Parker Solar Probe and Wind\" OR =abs:\"Wind and Parker Solar Probe\") AND NOT (=abs:\"solar wind and ACE\" OR =abs:\"solar wind and Advanced\" OR =abs:\"solar wind and Geotail\" OR =abs:\"solar wind and IMP\" OR =abs:\"solar wind and Ulysses\" OR =abs:\"solar wind and STEREO\" OR =abs:\"solar wind and SOHO\" OR =abs:\"solar wind and Helios\" OR =abs:\"solar wind and PSP\" OR =abs:\"solar wind and Parker\") AND abs:(=\"solar wind\" OR interplanetary OR magnetosphere OR magnetosheath OR heliosphere OR \"bow shock\" OR =foreshock OR \"magnetic cloud\"))))) OR facility:Wind OR =abs:\"Wind 3D Plasma\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1994-12 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%28%28%3Dabs%3A%22Wind+spacecraft%22+OR+%3Dabs%3A%22Konus-Wind%22+OR+%3Dabs%3A%22Wind%2FKonus%22+OR+%3Dabs%3A%22Transient+Gamma-Ray+Spectrometer%22+OR+%28%28%3Dabs%3A%22Wind+satellite%22+OR+%28%3Dabs%3A%22Wind+observations%22+AND+NOT+abs%3A%28%22solar+wind+observations%22+OR+%22polar+wind%22+OR+%22stellar+wind%22+OR+%22neutral+wind%22+OR+%22wind+speed%22+OR+%22wind+field%22%29%29+OR+%3Dabs%3A%22Wind%2F3DP%22+OR+%3Dabs%3A%22Wind%2FMFI%22+OR+%3Dabs%3A%22Wind%2FSWE%22+OR+%3Dabs%3A%22Wind%2FEPACT%22+OR+%3Dabs%3A%22Wind%2FSTICS%22+OR+%28%3Dabs%3A%22Wind%2FWAVES%22+AND+NOT+%3Dabs%3A%22solar+wind+waves%22%29+OR+abstract%3AWIND+OR+title%3AWIND+OR+abs%3AEPACT+OR+abs%3A3DP%29+AND+abs%3A%28%3D%22solar+wind%22+OR+interplanetary+OR+magnetosphere+OR+magnetosheath+OR+heliosphere+OR+%22bow+shock%22+OR+%3Dforeshock+OR+%22gamma-ray+burst%22+OR+GRB+OR+%22radio+burst%22+OR+%22magnetic+cloud%22%29%29+OR+%28abs%3ATGRS+AND+abs%3A%28positron+OR+annihilation+OR+%22gamma-ray+line%22+OR+%22gamma-ray+burst%22%29%29+OR+%28%28%3Dabs%3A%22ACE+and+Wind%22+OR+%3Dabs%3A%22Wind+and+ACE%22+OR+%3Dabs%3A%22Explorer+and+Wind%22+OR+%3Dabs%3A%22Wind+and+Advanced+Composition+Explorer%22+OR+%3Dabs%3A%22Wind+and+Geotail%22+OR+%3Dabs%3A%22Geotail+and+Wind%22+OR+%3Dabs%3A%22Wind+and+IMP%22+OR+%3Dabs%3A%22IMP-8+and+Wind%22+OR+%3Dabs%3A%22Ulysses+and+Wind%22+OR+%3Dabs%3A%22Wind+and+Ulysses%22+OR+%3Dabs%3A%22STEREO+and+Wind%22+OR+%3Dabs%3A%22Wind+and+STEREO%22+OR+%3Dabs%3A%22SOHO+and+Wind%22+OR+%3Dabs%3A%22Wind+and+SOHO%22+OR+%3Dabs%3A%22Wind+and+DSCOVR%22+OR+%3Dabs%3A%22DSCOVR+and+Wind%22+OR+%3Dabs%3A%22Helios+and+Wind%22+OR+%3Dabs%3A%22Wind+and+Helios%22+OR+%3Dabs%3A%22PSP+and+Wind%22+OR+%3Dabs%3A%22Wind+and+PSP%22+OR+%3Dabs%3A%22Parker+Solar+Probe+and+Wind%22+OR+%3Dabs%3A%22Wind+and+Parker+Solar+Probe%22%29+AND+NOT+%28%3Dabs%3A%22solar+wind+and+ACE%22+OR+%3Dabs%3A%22solar+wind+and+Advanced%22+OR+%3Dabs%3A%22solar+wind+and+Geotail%22+OR+%3Dabs%3A%22solar+wind+and+IMP%22+OR+%3Dabs%3A%22solar+wind+and+Ulysses%22+OR+%3Dabs%3A%22solar+wind+and+STEREO%22+OR+%3Dabs%3A%22solar+wind+and+SOHO%22+OR+%3Dabs%3A%22solar+wind+and+Helios%22+OR+%3Dabs%3A%22solar+wind+and+PSP%22+OR+%3Dabs%3A%22solar+wind+and+Parker%22%29+AND+abs%3A%28%3D%22solar+wind%22+OR+interplanetary+OR+magnetosphere+OR+magnetosheath+OR+heliosphere+OR+%22bow+shock%22+OR+%3Dforeshock+OR+%22magnetic+cloud%22%29%29%29%29%29+OR+facility%3AWind+OR+%3Dabs%3A%22Wind+3D+Plasma%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1994-12+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:20:43.503549+00:00",
+    "fetchedAt": "2026-12-30T02:24:27.443024+00:00",
     "reconciliation": {
-      "adsReturned": 1809,
+      "adsReturned": 1812,
       "curatedOut": 13,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 6,
-      "final": 1790
+      "final": 1793
     }
   },
   "curation": {
@@ -632,7 +632,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1995,
-      "citations": 1423
+      "citations": 1425
     },
     {
       "bibcode": "2005JGRA..110.2104K",
@@ -641,7 +641,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2005,
-      "citations": 1204
+      "citations": 1205
     },
     {
       "bibcode": "1995SSRv...71...55O",
@@ -650,7 +650,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1995,
-      "citations": 1149
+      "citations": 1151
     },
     {
       "bibcode": "1995SSRv...71..125L",
@@ -659,7 +659,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1995,
-      "citations": 855
+      "citations": 856
     },
     {
       "bibcode": "1995SSRv...71..231B",
@@ -695,7 +695,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 614
+      "citations": 613
     },
     {
       "bibcode": "2001Natur.412..414O",
@@ -803,10 +803,10 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 287
+      "citations": 288
     }
   ],
   "papersFile": {
-    "rows": 1790
+    "rows": 1793
   }
 }

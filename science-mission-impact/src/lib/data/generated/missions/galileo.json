@@ -32,12 +32,12 @@
     "m": 3,
     "i100": 129,
     "g": 156,
-    "tori": 323.022,
+    "tori": 323.126,
     "riq": 485
   },
   "facts": {
-    "papers": 1557,
-    "citations": 58155,
+    "papers": 1559,
+    "citations": 58172,
     "publicationYears": [
       1991,
       2026
@@ -118,7 +118,7 @@
       33,
       40,
       51,
-      45
+      47
     ],
     "citations": [
       18,
@@ -155,14 +155,14 @@
       2878,
       2802,
       3620,
-      3640,
-      3307
+      3639,
+      3325
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 58155,
-      "observed": 58155,
+      "expected": 58172,
+      "observed": 58172,
       "missing": 0
     }
   },
@@ -221,9 +221,9 @@
     }
   },
   "affiliations": {
-    "papers": 1557,
+    "papers": 1559,
     "us": {
-      "mapped": 1098,
+      "mapped": 1100,
       "top": [
         {
           "name": "NASA Jet Propulsion Laboratory",
@@ -240,7 +240,7 @@
       ]
     },
     "world": {
-      "mapped": 1427,
+      "mapped": 1429,
       "top": [
         {
           "name": "NASA Jet Propulsion Laboratory",
@@ -306,32 +306,32 @@
     ],
     "authorCount": 6,
     "year": 2000,
-    "citations": 482
+    "citations": 483
   },
   "ranks": {
     "full": {
       "bins": [
-        136.459,
-        91.589,
-        95.666,
-        88.654,
-        67.515,
-        64.842,
-        59.341,
-        71.52,
-        57.936,
-        47.478
+        136.373,
+        91.627,
+        95.668,
+        88.697,
+        67.484,
+        64.895,
+        59.297,
+        71.532,
+        57.947,
+        47.48
       ],
       "top1": 1
     },
     "window": {
       "bins": [
         65.122,
-        41.218,
+        41.265,
         38.683,
-        34.358,
-        39.911,
-        32.344,
+        34.31,
+        39.919,
+        32.337,
         40.842,
         36.884,
         28.308,
@@ -341,16 +341,16 @@
     },
     "lifetime": {
       "bins": [
-        133.752,
-        114.373,
-        125.486,
-        153.032,
-        140.417,
-        158.562,
-        161.619,
-        193.43,
-        193.579,
-        182.75
+        133.256,
+        112.477,
+        127.623,
+        153.671,
+        140.641,
+        158.888,
+        161.817,
+        192.919,
+        194.504,
+        183.206
       ],
       "top1": 13
     }
@@ -359,7 +359,7 @@
     "papers": 781,
     "outputBasis": "measured",
     "citations": 7054,
-    "top10": 46.978,
+    "top10": 46.98,
     "top10ShareOfDivision": 0.04317,
     "top1": 1,
     "top1ShareOfDivision": 0.00919,
@@ -430,11 +430,11 @@
     }
   },
   "lifetime": {
-    "papers": 1557,
+    "papers": 1559,
     "outputBasis": "measured",
-    "citations": 58155,
-    "top10": 177.125,
-    "top10ShareOfDivision": 0.11165,
+    "citations": 58172,
+    "top10": 177.535,
+    "top10ShareOfDivision": 0.11169,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -445,9 +445,9 @@
       "date": "1991-09-00"
     },
     "spread": {
-      "mean": 37.351,
+      "mean": 37.314,
       "median": 21,
-      "uncited": 101,
+      "uncited": 102,
       "i10": 1082,
       "i100": 129
     }
@@ -456,15 +456,15 @@
     "arms": "((((=abs:Galileo AND abs:(Jupiter OR Jovian OR Io OR Europa OR Ganymede OR Callisto OR Amalthea OR Thebe OR Gaspra OR Dactyl OR \"Shoemaker-Levy\" OR =abs:(\"Galilean satellites\" OR \"Galilean satellite\" OR \"Galilean moons\" OR \"Galilean moon\")) NOT =abs:(\"Telescopio Nazionale Galileo\" OR \"Telescopio Nazinale Galileo\")) OR (=abs:Galileo AND collection:astronomy AND (abs:(spacecraft OR flyby OR asteroid OR magnetometer) OR =abs:(\"entry probe\" OR orbiter)) NOT (=abs:(\"navigation satellite\" OR \"satellite navigation\" OR \"positioning system\" OR \"Galileo Project\" OR \"Galileo FOC\" OR \"Galileo IOV\" OR \"Galileo constellation\" OR \"Galileo for Science\" OR \"Telescopio Nazionale Galileo\" OR \"Telescopio Nazinale Galileo\") OR abs:(GLONASS OR BeiDou))) OR =abs:\"Galileo probe\" OR (collection:astronomy AND (=abs:(\"Near-Infrared Mapping Spectrometer\" OR \"Near Infrared Mapping Spectrometer\" OR \"Photopolarimeter-Radiometer\" OR \"Solid State Imaging\" OR \"Energetic Particles Detector\" OR \"Heavy Ion Counter\" OR \"Dust Detector System\" OR \"Probe Mass Spectrometer\" OR \"Net Flux Radiometer\") OR abs:(NIMS OR SSI OR PPR OR EPD)) AND abs:(Jupiter OR Jovian OR Io OR Europa OR Ganymede OR Callisto OR Amalthea OR Gaspra OR Ida OR Dactyl))) NOT =abs:(Galilei OR \"Sidereus Nuncius\" OR \"Galileo Avionica\")))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1996-01 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%28%3Dabs%3AGalileo+AND+abs%3A%28Jupiter+OR+Jovian+OR+Io+OR+Europa+OR+Ganymede+OR+Callisto+OR+Amalthea+OR+Thebe+OR+Gaspra+OR+Dactyl+OR+%22Shoemaker-Levy%22+OR+%3Dabs%3A%28%22Galilean+satellites%22+OR+%22Galilean+satellite%22+OR+%22Galilean+moons%22+OR+%22Galilean+moon%22%29%29+NOT+%3Dabs%3A%28%22Telescopio+Nazionale+Galileo%22+OR+%22Telescopio+Nazinale+Galileo%22%29%29+OR+%28%3Dabs%3AGalileo+AND+collection%3Aastronomy+AND+%28abs%3A%28spacecraft+OR+flyby+OR+asteroid+OR+magnetometer%29+OR+%3Dabs%3A%28%22entry+probe%22+OR+orbiter%29%29+NOT+%28%3Dabs%3A%28%22navigation+satellite%22+OR+%22satellite+navigation%22+OR+%22positioning+system%22+OR+%22Galileo+Project%22+OR+%22Galileo+FOC%22+OR+%22Galileo+IOV%22+OR+%22Galileo+constellation%22+OR+%22Galileo+for+Science%22+OR+%22Telescopio+Nazionale+Galileo%22+OR+%22Telescopio+Nazinale+Galileo%22%29+OR+abs%3A%28GLONASS+OR+BeiDou%29%29%29+OR+%3Dabs%3A%22Galileo+probe%22+OR+%28collection%3Aastronomy+AND+%28%3Dabs%3A%28%22Near-Infrared+Mapping+Spectrometer%22+OR+%22Near+Infrared+Mapping+Spectrometer%22+OR+%22Photopolarimeter-Radiometer%22+OR+%22Solid+State+Imaging%22+OR+%22Energetic+Particles+Detector%22+OR+%22Heavy+Ion+Counter%22+OR+%22Dust+Detector+System%22+OR+%22Probe+Mass+Spectrometer%22+OR+%22Net+Flux+Radiometer%22%29+OR+abs%3A%28NIMS+OR+SSI+OR+PPR+OR+EPD%29%29+AND+abs%3A%28Jupiter+OR+Jovian+OR+Io+OR+Europa+OR+Ganymede+OR+Callisto+OR+Amalthea+OR+Gaspra+OR+Ida+OR+Dactyl%29%29%29+NOT+%3Dabs%3A%28Galilei+OR+%22Sidereus+Nuncius%22+OR+%22Galileo+Avionica%22%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1996-01+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:03:31.915404+00:00",
+    "fetchedAt": "2026-12-30T01:42:14.209154+00:00",
     "reconciliation": {
-      "adsReturned": 1513,
+      "adsReturned": 1515,
       "curatedOut": 35,
       "curatedIn": 84,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 5,
-      "final": 1557
+      "final": 1559
     }
   },
   "curation": {
@@ -1433,7 +1433,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2000,
-      "citations": 482
+      "citations": 483
     },
     {
       "bibcode": "1998Natur.395..777K",
@@ -1608,6 +1608,6 @@
     }
   ],
   "papersFile": {
-    "rows": 1557
+    "rows": 1559
   }
 }

@@ -32,12 +32,12 @@
     "m": 2.611,
     "i100": 83,
     "g": 141,
-    "tori": 305.026,
+    "tori": 304.966,
     "riq": 485
   },
   "facts": {
     "papers": 1343,
-    "citations": 45912,
+    "citations": 45872,
     "publicationYears": [
       1991,
       2026
@@ -155,14 +155,14 @@
       1135,
       1143,
       1137,
-      1104,
-      942
+      1094,
+      912
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 45912,
-      "observed": 45912,
+      "expected": 45872,
+      "observed": 45872,
       "missing": 0
     }
   },
@@ -332,46 +332,46 @@
   "ranks": {
     "full": {
       "bins": [
-        117.639,
-        119.075,
-        96.908,
-        133.833,
-        107.341,
-        124.21,
-        112.962,
-        108.311,
-        81.438,
-        76.284
+        117.629,
+        119.144,
+        96.922,
+        133.84,
+        107.289,
+        124.175,
+        112.983,
+        108.381,
+        81.398,
+        76.24
       ],
       "top1": 2
     },
     "window": {
       "bins": [
-        16.044,
+        16.045,
         12.587,
-        9.053,
-        9.874,
-        11.03,
-        13.922,
-        14.055,
+        9.048,
+        9.871,
+        11.029,
+        13.93,
+        14.064,
         15.867,
-        19.606,
-        16.962
+        19.591,
+        16.967
       ],
       "top1": 1
     },
     "lifetime": {
       "bins": [
-        66.056,
-        78.25,
-        94.909,
-        110.629,
-        136.942,
-        165.54,
-        181.261,
-        188.79,
-        176.68,
-        143.944
+        64.769,
+        77.935,
+        94.338,
+        111.81,
+        136.332,
+        165.825,
+        181.115,
+        190.526,
+        175.42,
+        144.93
       ],
       "top1": 10
     }
@@ -380,8 +380,8 @@
     "papers": 1078,
     "outputBasis": "measured",
     "citations": 9752,
-    "top10": 74.261,
-    "top10ShareOfDivision": 0.01898,
+    "top10": 74.22,
+    "top10ShareOfDivision": 0.01897,
     "top1": 2,
     "top1ShareOfDivision": 0.00511,
     "first": {
@@ -417,8 +417,8 @@
     "papers": 139,
     "outputBasis": "measured",
     "citations": 1880,
-    "top10": 16.962,
-    "top10ShareOfDivision": 0.01739,
+    "top10": 16.967,
+    "top10ShareOfDivision": 0.0174,
     "top1": 1,
     "top1ShareOfDivision": 0.01025,
     "first": {
@@ -453,9 +453,9 @@
   "lifetime": {
     "papers": 1343,
     "outputBasis": "measured",
-    "citations": 45912,
-    "top10": 131.399,
-    "top10ShareOfDivision": 0.02498,
+    "citations": 45872,
+    "top10": 132.193,
+    "top10ShareOfDivision": 0.02505,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -466,9 +466,9 @@
       "date": "1992-01-00"
     },
     "spread": {
-      "mean": 34.186,
+      "mean": 34.156,
       "median": 20,
-      "uncited": 59,
+      "uncited": 60,
       "i10": 983,
       "i100": 83
     }
@@ -477,7 +477,7 @@
     "arms": "((=abs:(\"Upper Atmosphere Research Satellite\" OR \"Upper Atmospheric Research Satellite\" OR \"Halogen Occultation Experiment\" OR \"Cryogenic Limb Array Etalon Spectrometer\" OR \"Improved Stratospheric and Mesospheric Sounder\" OR \"High Resolution Doppler Imager\" OR \"Particle Environment Monitor\") OR (abs:UARS AND abs:(atmosphere OR atmospheric OR stratospher* OR mesospher* OR thermospher* OR mesopause OR ozone OR irradiance OR limb OR wind OR winds OR aerosol OR aerosols OR airglow OR dayglow OR tide OR tides OR radar OR radars OR auroral OR aurora OR ionospher* OR solar OR spacecraft OR satellite OR MLS OR SOLSTICE OR ACRIM OR PEM)) OR (abs:(HALOE OR CLAES OR ISAMS) AND abs:(atmosphere OR atmospheric OR stratospher* OR mesospher* OR thermospher* OR ozone OR aerosol OR aerosols OR limb OR tropopause OR vortex OR =\"water vapor\" OR methane OR tracer OR tracers OR transport)) OR (abs:(HRDI OR WINDII) AND abs:(atmosphere OR atmospheric OR stratospher* OR mesospher* OR thermospher* OR mesopause OR wind OR winds OR tide OR tides OR airglow OR dayglow OR nightglow OR ozone)) OR (=abs:\"Wind Imaging Interferometer\" AND abs:(atmosphere OR atmospheric OR stratospher* OR mesospher* OR thermospher* OR mesopause OR wind OR winds OR tide OR tides OR airglow OR dayglow OR nightglow OR ozone) NOT abs:(static OR polarization OR polarizing OR birefringent OR \"four-quadrant\")) OR (abs:SUSIM AND abs:(irradiance OR ultraviolet OR UV) NOT abs:(ATLAS OR Spacelab))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1991-11 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%28%22Upper+Atmosphere+Research+Satellite%22+OR+%22Upper+Atmospheric+Research+Satellite%22+OR+%22Halogen+Occultation+Experiment%22+OR+%22Cryogenic+Limb+Array+Etalon+Spectrometer%22+OR+%22Improved+Stratospheric+and+Mesospheric+Sounder%22+OR+%22High+Resolution+Doppler+Imager%22+OR+%22Particle+Environment+Monitor%22%29+OR+%28abs%3AUARS+AND+abs%3A%28atmosphere+OR+atmospheric+OR+stratospher%2A+OR+mesospher%2A+OR+thermospher%2A+OR+mesopause+OR+ozone+OR+irradiance+OR+limb+OR+wind+OR+winds+OR+aerosol+OR+aerosols+OR+airglow+OR+dayglow+OR+tide+OR+tides+OR+radar+OR+radars+OR+auroral+OR+aurora+OR+ionospher%2A+OR+solar+OR+spacecraft+OR+satellite+OR+MLS+OR+SOLSTICE+OR+ACRIM+OR+PEM%29%29+OR+%28abs%3A%28HALOE+OR+CLAES+OR+ISAMS%29+AND+abs%3A%28atmosphere+OR+atmospheric+OR+stratospher%2A+OR+mesospher%2A+OR+thermospher%2A+OR+ozone+OR+aerosol+OR+aerosols+OR+limb+OR+tropopause+OR+vortex+OR+%3D%22water+vapor%22+OR+methane+OR+tracer+OR+tracers+OR+transport%29%29+OR+%28abs%3A%28HRDI+OR+WINDII%29+AND+abs%3A%28atmosphere+OR+atmospheric+OR+stratospher%2A+OR+mesospher%2A+OR+thermospher%2A+OR+mesopause+OR+wind+OR+winds+OR+tide+OR+tides+OR+airglow+OR+dayglow+OR+nightglow+OR+ozone%29%29+OR+%28%3Dabs%3A%22Wind+Imaging+Interferometer%22+AND+abs%3A%28atmosphere+OR+atmospheric+OR+stratospher%2A+OR+mesospher%2A+OR+thermospher%2A+OR+mesopause+OR+wind+OR+winds+OR+tide+OR+tides+OR+airglow+OR+dayglow+OR+nightglow+OR+ozone%29+NOT+abs%3A%28static+OR+polarization+OR+polarizing+OR+birefringent+OR+%22four-quadrant%22%29%29+OR+%28abs%3ASUSIM+AND+abs%3A%28irradiance+OR+ultraviolet+OR+UV%29+NOT+abs%3A%28ATLAS+OR+Spacelab%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1991-11+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:10:42.452706+00:00",
+    "fetchedAt": "2026-12-30T02:14:24.738020+00:00",
     "reconciliation": {
       "adsReturned": 1350,
       "curatedOut": 3,
@@ -579,7 +579,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 343
+      "citations": 342
     },
     {
       "bibcode": "1993JGR....9810725S",
@@ -588,7 +588,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1993,
-      "citations": 334
+      "citations": 333
     },
     {
       "bibcode": "2006QJRMS.132.1179C",
@@ -606,7 +606,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1999,
-      "citations": 303
+      "citations": 302
     },
     {
       "bibcode": "1998JGR...10313837S",
@@ -687,7 +687,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1993,
-      "citations": 213
+      "citations": 212
     },
     {
       "bibcode": "1997JGR...10226019G",
@@ -696,7 +696,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1997,
-      "citations": 206
+      "citations": 205
     }
   ],
   "papersFile": {

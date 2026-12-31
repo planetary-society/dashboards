@@ -32,12 +32,12 @@
     "m": 2.095,
     "i100": 79,
     "g": 150,
-    "tori": 302.5,
+    "tori": 302.486,
     "riq": 414
   },
   "facts": {
     "papers": 833,
-    "citations": 34825,
+    "citations": 34822,
     "publicationYears": [
       1985,
       2026
@@ -174,13 +174,13 @@
       1070,
       995,
       1000,
-      832
+      829
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 34825,
-      "observed": 34825,
+      "expected": 34822,
+      "observed": 34822,
       "missing": 0
     }
   },
@@ -369,16 +369,16 @@
   "ranks": {
     "full": {
       "bins": [
-        115.775,
-        87.019,
-        88.033,
-        64.828,
-        66.489,
-        68.545,
-        56.952,
-        44.837,
-        43.38,
-        35.142
+        115.768,
+        87.075,
+        88.052,
+        64.795,
+        66.468,
+        68.524,
+        56.963,
+        44.866,
+        43.368,
+        35.12
       ],
       "top1": 3
     },
@@ -386,10 +386,10 @@
       "bins": [
         15.384,
         5.16,
-        3.467,
-        3.213,
-        6.071,
-        3.961,
+        3.464,
+        3.212,
+        6.07,
+        3.965,
         2.745,
         1,
         0,
@@ -399,16 +399,16 @@
     },
     "lifetime": {
       "bins": [
-        47.811,
-        56.652,
-        68.856,
-        71.734,
-        84.341,
-        92.341,
-        101.216,
-        102.103,
-        95.975,
-        111.972
+        46.327,
+        56.976,
+        68.722,
+        71.854,
+        84.713,
+        91.972,
+        101.818,
+        101.943,
+        96.21,
+        112.465
       ],
       "top1": 11
     }
@@ -417,8 +417,8 @@
     "papers": 671,
     "outputBasis": "measured",
     "citations": 5175,
-    "top10": 32.619,
-    "top10ShareOfDivision": 0.00834,
+    "top10": 32.6,
+    "top10ShareOfDivision": 0.00833,
     "top1": 3,
     "top1ShareOfDivision": 0.00767,
     "first": {
@@ -490,9 +490,9 @@
   "lifetime": {
     "papers": 833,
     "outputBasis": "measured",
-    "citations": 34825,
-    "top10": 97.839,
-    "top10ShareOfDivision": 0.0186,
+    "citations": 34822,
+    "top10": 98.223,
+    "top10ShareOfDivision": 0.01861,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -503,7 +503,7 @@
       "date": "1985-04-00"
     },
     "spread": {
-      "mean": 41.807,
+      "mean": 41.803,
       "median": 19,
       "uncited": 43,
       "i10": 580,
@@ -514,7 +514,7 @@
     "arms": "((=abs:(\"Earth Radiation Budget Satellite\" OR \"Stratospheric Aerosol and Gas Experiment II\") OR (=abs:\"Earth Radiation Budget Experiment\" NOT abs:Nimbus NOT =abs:(\"Geostationary Earth Radiation Budget\" OR \"Moon and Earth Radiation Budget\")) OR (abs:ERBS AND abs:(stratospher* OR troposph* OR ozone OR aerosol OR aerosols OR cloud OR clouds OR cloudiness OR radiative OR irradiance OR albedo OR longwave OR shortwave OR occultation OR volcanic OR =\"water vapor\" OR NO2 OR ERBE OR SAGE OR OLR OR nonscanner OR scanner OR =\"radiation budget\")) OR (abs:ERBE AND abs:(atmosphere OR atmospheric OR stratospher* OR troposph* OR mesospher* OR ozone OR aerosol OR aerosols OR cloud OR clouds OR cloudiness OR radiation OR radiative OR irradiance OR climate OR albedo OR flux OR fluxes OR longwave OR shortwave OR limb OR occultation OR volcanic OR =\"water vapor\" OR NO2 OR satellite)) OR (=abs:(\"SAGE II\" OR \"SAGE I and II\") AND abs:(atmosphere OR atmospheric OR stratospher* OR troposph* OR mesospher* OR ozone OR aerosol OR aerosols OR cloud OR clouds OR occultation OR extinction OR volcanic OR =\"water vapor\" OR NO2 OR limb OR climate))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1984-12 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%28%22Earth+Radiation+Budget+Satellite%22+OR+%22Stratospheric+Aerosol+and+Gas+Experiment+II%22%29+OR+%28%3Dabs%3A%22Earth+Radiation+Budget+Experiment%22+NOT+abs%3ANimbus+NOT+%3Dabs%3A%28%22Geostationary+Earth+Radiation+Budget%22+OR+%22Moon+and+Earth+Radiation+Budget%22%29%29+OR+%28abs%3AERBS+AND+abs%3A%28stratospher%2A+OR+troposph%2A+OR+ozone+OR+aerosol+OR+aerosols+OR+cloud+OR+clouds+OR+cloudiness+OR+radiative+OR+irradiance+OR+albedo+OR+longwave+OR+shortwave+OR+occultation+OR+volcanic+OR+%3D%22water+vapor%22+OR+NO2+OR+ERBE+OR+SAGE+OR+OLR+OR+nonscanner+OR+scanner+OR+%3D%22radiation+budget%22%29%29+OR+%28abs%3AERBE+AND+abs%3A%28atmosphere+OR+atmospheric+OR+stratospher%2A+OR+troposph%2A+OR+mesospher%2A+OR+ozone+OR+aerosol+OR+aerosols+OR+cloud+OR+clouds+OR+cloudiness+OR+radiation+OR+radiative+OR+irradiance+OR+climate+OR+albedo+OR+flux+OR+fluxes+OR+longwave+OR+shortwave+OR+limb+OR+occultation+OR+volcanic+OR+%3D%22water+vapor%22+OR+NO2+OR+satellite%29%29+OR+%28%3Dabs%3A%28%22SAGE+II%22+OR+%22SAGE+I+and+II%22%29+AND+abs%3A%28atmosphere+OR+atmospheric+OR+stratospher%2A+OR+troposph%2A+OR+mesospher%2A+OR+ozone+OR+aerosol+OR+aerosols+OR+cloud+OR+clouds+OR+occultation+OR+extinction+OR+volcanic+OR+%3D%22water+vapor%22+OR+NO2+OR+limb+OR+climate%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1984-12+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:10:24.908681+00:00",
+    "fetchedAt": "2026-12-30T02:13:56.687821+00:00",
     "reconciliation": {
       "adsReturned": 849,
       "curatedOut": 10,

@@ -32,12 +32,12 @@
     "m": 7.667,
     "i100": 80,
     "g": 137,
-    "tori": 124.367,
-    "riq": 857
+    "tori": 124.626,
+    "riq": 858
   },
   "facts": {
-    "papers": 1880,
-    "citations": 40725,
+    "papers": 1889,
+    "citations": 40748,
     "publicationYears": [
       2015,
       2026
@@ -70,7 +70,7 @@
       183,
       198,
       240,
-      287
+      296
     ],
     "citations": [
       28,
@@ -79,18 +79,18 @@
       1063,
       2110,
       2630,
-      3788,
+      3789,
       5345,
       5013,
-      5927,
-      7031,
-      7154
+      5926,
+      7036,
+      7172
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 40725,
-      "observed": 40725,
+      "expected": 40748,
+      "observed": 40748,
       "missing": 0
     }
   },
@@ -130,25 +130,25 @@
       1060,
       1967,
       2164,
-      2467,
+      2468,
       3040,
       2403,
-      2383,
-      1916,
-      603
+      2382,
+      1919,
+      605
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 18665,
-      "observed": 18665,
+      "expected": 18670,
+      "observed": 18670,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 1880,
+    "papers": 1889,
     "us": {
-      "mapped": 826,
+      "mapped": 828,
       "top": [
         {
           "name": "NASA Jet Propulsion Laboratory",
@@ -165,7 +165,7 @@
       ]
     },
     "world": {
-      "mapped": 1863,
+      "mapped": 1872,
       "top": [
         {
           "name": "NASA Jet Propulsion Laboratory",
@@ -236,46 +236,46 @@
   "ranks": {
     "full": {
       "bins": [
-        44.485,
-        66.964,
-        73.889,
-        103.343,
-        111.886,
-        120.335,
-        122.439,
-        151.09,
-        152.62,
-        207.948
+        44.481,
+        67.011,
+        74.855,
+        102.882,
+        110.672,
+        120.467,
+        122.416,
+        151.753,
+        152.665,
+        207.799
       ],
       "top1": 20
     },
     "window": {
       "bins": [
-        18.151,
-        24.742,
-        25.834,
-        44.951,
-        46.362,
-        56.376,
-        51.846,
-        62.685,
-        81.149,
-        96.905
+        18.153,
+        24.745,
+        25.817,
+        44.936,
+        46.35,
+        56.413,
+        51.885,
+        62.69,
+        81.095,
+        96.917
       ],
       "top1": 9
     },
     "lifetime": {
       "bins": [
-        293.253,
-        254.153,
-        232.917,
-        197.626,
-        189.078,
-        167.869,
-        148.69,
-        148.331,
-        128.11,
-        119.972
+        294.192,
+        257.622,
+        233.249,
+        197.546,
+        189.932,
+        169.527,
+        148.715,
+        149.302,
+        128.449,
+        120.465
       ],
       "top1": 5
     }
@@ -283,11 +283,11 @@
   "full": {
     "papers": 1155,
     "outputBasis": "measured",
-    "citations": 18665,
-    "top10": 184.73,
-    "top10ShareOfDivision": 0.04721,
+    "citations": 18670,
+    "top10": 184.602,
+    "top10ShareOfDivision": 0.04717,
     "top1": 18.167,
-    "top1ShareOfDivision": 0.04643,
+    "top1ShareOfDivision": 0.04642,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.145,
@@ -310,10 +310,10 @@
       "m": 6.169
     },
     "spread": {
-      "mean": 16.16,
+      "mean": 16.165,
       "median": 10,
       "uncited": 34,
-      "i10": 609,
+      "i10": 610,
       "i100": 11
     }
   },
@@ -321,10 +321,10 @@
     "papers": 509,
     "outputBasis": "measured",
     "citations": 9908,
-    "top10": 91.238,
+    "top10": 91.25,
     "top10ShareOfDivision": 0.09356,
     "top1": 9,
-    "top1ShareOfDivision": 0.09229,
+    "top1ShareOfDivision": 0.09228,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.145,
@@ -355,11 +355,11 @@
     }
   },
   "lifetime": {
-    "papers": 1880,
+    "papers": 1889,
     "outputBasis": "measured",
-    "citations": 40725,
-    "top10": 106.389,
-    "top10ShareOfDivision": 0.02022,
+    "citations": 40748,
+    "top10": 106.882,
+    "top10ShareOfDivision": 0.02025,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -370,10 +370,10 @@
       "date": "2015-05-00"
     },
     "spread": {
-      "mean": 21.662,
+      "mean": 21.571,
       "median": 8,
-      "uncited": 270,
-      "i10": 876,
+      "uncited": 278,
+      "i10": 877,
       "i100": 80
     }
   },
@@ -381,15 +381,15 @@
     "arms": "((=abs:\"Soil Moisture Active Passive\" OR =abs:\"SMAP Reflectometry\" OR (abs:SMAP AND (abs:(satellite OR soil OR radiometer OR microwave OR ocean OR freeze OR thaw OR vegetation OR drought OR SAR) OR =abs:salinity OR =abs:\"remote sensing\" OR =abs:\"land surface\" OR =abs:\"gap filling\" OR abs:\"L-band\"))) AND NOT =abs:\"GIC-SMAP\")",
     "filters": "property:refereed AND doctype:article AND pubdate:[2015-04 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Soil+Moisture+Active+Passive%22+OR+%3Dabs%3A%22SMAP+Reflectometry%22+OR+%28abs%3ASMAP+AND+%28abs%3A%28satellite+OR+soil+OR+radiometer+OR+microwave+OR+ocean+OR+freeze+OR+thaw+OR+vegetation+OR+drought+OR+SAR%29+OR+%3Dabs%3Asalinity+OR+%3Dabs%3A%22remote+sensing%22+OR+%3Dabs%3A%22land+surface%22+OR+%3Dabs%3A%22gap+filling%22+OR+abs%3A%22L-band%22%29%29%29+AND+NOT+%3Dabs%3A%22GIC-SMAP%22%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2015-04+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:17:31.621386+00:00",
+    "fetchedAt": "2026-12-30T02:19:45.238475+00:00",
     "reconciliation": {
-      "adsReturned": 1883,
+      "adsReturned": 1892,
       "curatedOut": 3,
       "curatedIn": 2,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 2,
-      "final": 1880
+      "final": 1889
     }
   },
   "curation": {
@@ -621,6 +621,6 @@
     }
   ],
   "papersFile": {
-    "rows": 1880
+    "rows": 1889
   }
 }

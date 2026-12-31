@@ -8,7 +8,7 @@
   "meta": {
     "status": "Completed",
     "failed": false,
-    "cost": null,
+    "cost": 2231.9,
     "lcc": 1191,
     "type": "Pointed Observatory",
     "selection": "directed",
@@ -30,14 +30,14 @@
   "indices": {
     "h": 237,
     "m": 10.304,
-    "i100": 947,
+    "i100": 948,
     "g": 379,
-    "tori": 679.404,
+    "tori": 680.486,
     "riq": 1086
   },
   "facts": {
-    "papers": 6442,
-    "citations": 385986,
+    "papers": 6450,
+    "citations": 386285,
     "publicationYears": [
       2004,
       2026
@@ -92,7 +92,7 @@
       174,
       177,
       150,
-      150
+      158
     ],
     "citations": [
       410,
@@ -115,15 +115,15 @@
       20575,
       21747,
       21189,
-      24266,
-      23533,
-      23683
+      24269,
+      23534,
+      23978
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 385986,
-      "observed": 385986,
+      "expected": 386285,
+      "observed": 386285,
       "missing": 0
     }
   },
@@ -209,9 +209,9 @@
     }
   },
   "affiliations": {
-    "papers": 6442,
+    "papers": 6450,
     "us": {
-      "mapped": 4745,
+      "mapped": 4749,
       "top": [
         {
           "name": "California Institute of Technology",
@@ -228,7 +228,7 @@
       ]
     },
     "world": {
-      "mapped": 6358,
+      "mapped": 6365,
       "top": [
         {
           "name": "California Institute of Technology",
@@ -294,21 +294,21 @@
     ],
     "authorCount": 65,
     "year": 2004,
-    "citations": 2923
+    "citations": 2924
   },
   "ranks": {
     "full": {
       "bins": [
-        334.474,
-        475.444,
-        504.537,
-        543.94,
-        550.777,
-        601.903,
-        594.831,
-        614.698,
-        662.057,
-        742.338
+        334.482,
+        475.574,
+        504.451,
+        544.181,
+        550.844,
+        601.677,
+        595.013,
+        614.488,
+        661.845,
+        742.444
       ],
       "top1": 55.624
     },
@@ -329,16 +329,16 @@
     },
     "lifetime": {
       "bins": [
-        315.292,
-        424.211,
-        500.322,
-        603.104,
-        636.28,
-        703.187,
-        698.003,
-        770.984,
-        874.505,
-        916.112
+        316.02,
+        422.59,
+        504.188,
+        602.11,
+        634.846,
+        705.158,
+        698.703,
+        772.447,
+        876.88,
+        917.058
       ],
       "top1": 91
     }
@@ -347,8 +347,8 @@
     "papers": 5625,
     "outputBasis": "measured",
     "citations": 119859,
-    "top10": 613.031,
-    "top10ShareOfDivision": 0.12335,
+    "top10": 613.115,
+    "top10ShareOfDivision": 0.12337,
     "top1": 40.979,
     "top1ShareOfDivision": 0.08245,
     "first": {
@@ -418,11 +418,11 @@
     }
   },
   "lifetime": {
-    "papers": 6442,
+    "papers": 6450,
     "outputBasis": "measured",
-    "citations": 385986,
-    "top10": 765.864,
-    "top10ShareOfDivision": 0.11998,
+    "citations": 386285,
+    "top10": 766.684,
+    "top10ShareOfDivision": 0.11988,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -433,26 +433,26 @@
       "date": "2004-03-00"
     },
     "spread": {
-      "mean": 59.917,
+      "mean": 59.889,
       "median": 30,
-      "uncited": 179,
-      "i10": 5203,
-      "i100": 947
+      "uncited": 185,
+      "i10": 5204,
+      "i100": 948
     }
   },
   "query": {
     "arms": "(((=abs:Spitzer NOT =abs:(\"Spitzer value\" OR \"Spitzer values\" OR \"Spitzer resistivity\" OR \"Spitzer conductivity\" OR \"Spitzer conduction\" OR \"Spitzer conductive\" OR \"Spitzer thermal conduction\" OR \"Spitzer thermal conductivity\" OR \"Spitzer heat\" OR \"Spitzer Harm\" OR \"Spitzer Braginskii\" OR \"Spitzer-like\" OR \"Spitzer viscosity\" OR \"Spitzer instability\" OR \"Spitzer sheets\" OR \"Lyman Spitzer\" OR \"Spitzer Fellow\" OR \"Spitzer rate\" OR \"Spitzer diffusion\")) OR =abs:\"Infrared Array Camera\" OR =abs:\"GLIMPSE Survey\" OR abs:\"GOODS Survey\" OR abs:\"SWIRE Survey\" OR abs:\"SINGS Survey\" OR abs:\"SIMPLE Survey\" OR abs:\"SCOSMOS Survey\" OR abs:\"SEDS Survey\") AND collection:astronomy)",
     "filters": "property:refereed AND doctype:article AND pubdate:[2004-01 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%3Dabs%3ASpitzer+NOT+%3Dabs%3A%28%22Spitzer+value%22+OR+%22Spitzer+values%22+OR+%22Spitzer+resistivity%22+OR+%22Spitzer+conductivity%22+OR+%22Spitzer+conduction%22+OR+%22Spitzer+conductive%22+OR+%22Spitzer+thermal+conduction%22+OR+%22Spitzer+thermal+conductivity%22+OR+%22Spitzer+heat%22+OR+%22Spitzer+Harm%22+OR+%22Spitzer+Braginskii%22+OR+%22Spitzer-like%22+OR+%22Spitzer+viscosity%22+OR+%22Spitzer+instability%22+OR+%22Spitzer+sheets%22+OR+%22Lyman+Spitzer%22+OR+%22Spitzer+Fellow%22+OR+%22Spitzer+rate%22+OR+%22Spitzer+diffusion%22%29%29+OR+%3Dabs%3A%22Infrared+Array+Camera%22+OR+%3Dabs%3A%22GLIMPSE+Survey%22+OR+abs%3A%22GOODS+Survey%22+OR+abs%3A%22SWIRE+Survey%22+OR+abs%3A%22SINGS+Survey%22+OR+abs%3A%22SIMPLE+Survey%22+OR+abs%3A%22SCOSMOS+Survey%22+OR+abs%3A%22SEDS+Survey%22%29+AND+collection%3Aastronomy%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2004-01+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:31:52.177940+00:00",
+    "fetchedAt": "2026-12-30T02:34:55.396123+00:00",
     "reconciliation": {
-      "adsReturned": 6446,
+      "adsReturned": 6455,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
-      "duplicates": 4,
-      "final": 6442
+      "duplicates": 5,
+      "final": 6450
     }
   },
   "curation": {
@@ -467,7 +467,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 2923
+      "citations": 2924
     },
     {
       "bibcode": "2004ApJS..154....1W",
@@ -485,7 +485,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 1894
+      "citations": 1897
     },
     {
       "bibcode": "2004ApJS..154...25R",
@@ -494,7 +494,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 1810
+      "citations": 1811
     },
     {
       "bibcode": "2007ApJ...660L..43N",
@@ -512,7 +512,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 1721
+      "citations": 1722
     },
     {
       "bibcode": "2005MNRAS.362..799M",
@@ -548,7 +548,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 1400
+      "citations": 1402
     },
     {
       "bibcode": "2007ApJ...670..156D",
@@ -566,7 +566,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2008,
-      "citations": 1361
+      "citations": 1363
     },
     {
       "bibcode": "2004ApJS..154...18H",
@@ -620,7 +620,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 1003
+      "citations": 1004
     },
     {
       "bibcode": "2011A&A...529A..75C",
@@ -629,7 +629,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 997
+      "citations": 998
     },
     {
       "bibcode": "2008A&A...488..463M",
@@ -642,6 +642,6 @@
     }
   ],
   "papersFile": {
-    "rows": 6442
+    "rows": 6450
   }
 }

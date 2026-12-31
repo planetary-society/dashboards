@@ -8,7 +8,7 @@
   "meta": {
     "status": "Completed",
     "failed": false,
-    "cost": null,
+    "cost": 1884.9,
     "lcc": 617,
     "type": "Survey Observatory",
     "selection": "directed",
@@ -28,16 +28,16 @@
     }
   },
   "indices": {
-    "h": 152,
-    "m": 4.222,
+    "h": 153,
+    "m": 4.25,
     "i100": 279,
     "g": 257,
-    "tori": 720.786,
+    "tori": 720.889,
     "riq": 745
   },
   "facts": {
     "papers": 2766,
-    "citations": 124048,
+    "citations": 124079,
     "publicationYears": [
       1991,
       2026
@@ -151,18 +151,18 @@
       3534,
       3439,
       3233,
-      3583,
-      3690,
-      3421,
-      3730,
+      3586,
+      3691,
+      3423,
+      3733,
       3843,
-      3616
+      3638
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 124048,
-      "observed": 124048,
+      "expected": 124079,
+      "observed": 124079,
       "missing": 0
     }
   },
@@ -317,16 +317,16 @@
   "ranks": {
     "full": {
       "bins": [
-        369.645,
-        245.032,
-        191.349,
-        165.827,
-        156.485,
-        118.313,
-        111.31,
-        113.228,
-        100.869,
-        89.941
+        369.651,
+        245.077,
+        191.315,
+        165.893,
+        156.499,
+        118.238,
+        111.355,
+        113.179,
+        100.839,
+        89.954
       ],
       "top1": 6
     },
@@ -347,26 +347,26 @@
     },
     "lifetime": {
       "bins": [
-        374.49,
-        346.846,
-        289.033,
-        274.437,
-        245.145,
-        233.557,
-        239.863,
-        242.221,
-        250.08,
-        270.326
+        370.184,
+        347.683,
+        290.419,
+        274.306,
+        243.929,
+        235.834,
+        240.217,
+        242.142,
+        250.455,
+        270.831
       ],
-      "top1": 29.437
+      "top1": 29.62
     }
   },
   "full": {
     "papers": 1662,
     "outputBasis": "measured",
     "citations": 19889,
-    "top10": 87.941,
-    "top10ShareOfDivision": 0.01769,
+    "top10": 87.954,
+    "top10ShareOfDivision": 0.0177,
     "top1": 6,
     "top1ShareOfDivision": 0.01207,
     "first": {
@@ -438,8 +438,8 @@
   "lifetime": {
     "papers": 2766,
     "outputBasis": "measured",
-    "citations": 124048,
-    "top10": 239.556,
+    "citations": 124079,
+    "top10": 240.029,
     "top10ShareOfDivision": 0.03753,
     "top1": null,
     "top1ShareOfDivision": null,
@@ -451,7 +451,7 @@
       "date": "1992-01-00"
     },
     "spread": {
-      "mean": 44.847,
+      "mean": 44.859,
       "median": 17,
       "uncited": 212,
       "i10": 1756,
@@ -462,7 +462,7 @@
     "arms": "((=abs:\"Compton Gamma Ray Observatory\" OR =abs:\"Compton Observatory\" OR =abs:\"Compton GRO\" OR (=abs:\"Gamma Ray Observatory\" AND =abs:GRO) OR facility:CGRO OR =abs:\"Burst and Transient Source Experiment\" OR =abs:\"Energetic Gamma Ray Experiment Telescope\" OR =abs:\"Oriented Scintillation Spectrometer Experiment\" OR ((=abs:CGRO OR abs:BATSE OR =abs:EGRET OR abs:COMPTEL) AND (collection:astronomy OR =abs:\"gamma ray\" OR =abs:\"gamma rays\") NOT =abs:\"Egret Member\") OR (=abs:OSSE AND (=abs:\"gamma ray\" OR =abs:\"gamma rays\" OR (collection:astronomy AND abs:(Compton OR CGRO OR keV OR annihilation OR positron))))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1991-06 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Compton+Gamma+Ray+Observatory%22+OR+%3Dabs%3A%22Compton+Observatory%22+OR+%3Dabs%3A%22Compton+GRO%22+OR+%28%3Dabs%3A%22Gamma+Ray+Observatory%22+AND+%3Dabs%3AGRO%29+OR+facility%3ACGRO+OR+%3Dabs%3A%22Burst+and+Transient+Source+Experiment%22+OR+%3Dabs%3A%22Energetic+Gamma+Ray+Experiment+Telescope%22+OR+%3Dabs%3A%22Oriented+Scintillation+Spectrometer+Experiment%22+OR+%28%28%3Dabs%3ACGRO+OR+abs%3ABATSE+OR+%3Dabs%3AEGRET+OR+abs%3ACOMPTEL%29+AND+%28collection%3Aastronomy+OR+%3Dabs%3A%22gamma+ray%22+OR+%3Dabs%3A%22gamma+rays%22%29+NOT+%3Dabs%3A%22Egret+Member%22%29+OR+%28%3Dabs%3AOSSE+AND+%28%3Dabs%3A%22gamma+ray%22+OR+%3Dabs%3A%22gamma+rays%22+OR+%28collection%3Aastronomy+AND+abs%3A%28Compton+OR+CGRO+OR+keV+OR+annihilation+OR+positron%29%29%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1991-06+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:28:36.714620+00:00",
+    "fetchedAt": "2026-12-30T02:32:25.270089+00:00",
     "reconciliation": {
       "adsReturned": 2848,
       "curatedOut": 76,
@@ -1120,7 +1120,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2004,
-      "citations": 1536
+      "citations": 1535
     },
     {
       "bibcode": "2009PhRvD..79a5014A",
@@ -1165,7 +1165,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1996,
-      "citations": 1080
+      "citations": 1081
     },
     {
       "bibcode": "2010ApJ...716...30A",
@@ -1174,7 +1174,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 947
+      "citations": 948
     },
     {
       "bibcode": "1992Natur.357..472U",

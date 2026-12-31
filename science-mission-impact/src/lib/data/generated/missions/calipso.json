@@ -8,8 +8,8 @@
   "meta": {
     "status": "Completed",
     "failed": false,
-    "cost": 504.9,
-    "lcc": 283,
+    "cost": 510.2,
+    "lcc": 286,
     "type": "Orbiter",
     "selection": "competed",
     "management": "pi",
@@ -32,12 +32,12 @@
     "m": 5.238,
     "i100": 132,
     "g": 174,
-    "tori": 250.486,
+    "tori": 250.515,
     "riq": 719
   },
   "facts": {
-    "papers": 2388,
-    "citations": 73942,
+    "papers": 2397,
+    "citations": 73939,
     "publicationYears": [
       2006,
       2026
@@ -88,7 +88,7 @@
       139,
       162,
       138,
-      142
+      151
     ],
     "citations": [
       0,
@@ -107,17 +107,17 @@
       5171,
       5508,
       6658,
-      7044,
-      6417,
-      6902,
+      7045,
+      6418,
+      6896,
       6912,
-      6439
+      6440
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 73942,
-      "observed": 73942,
+      "expected": 73939,
+      "observed": 73939,
       "missing": 0
     }
   },
@@ -185,24 +185,24 @@
       1633,
       1710,
       2077,
-      1817,
+      1818,
       1651,
-      1477,
+      1474,
       1039,
       418
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 23139,
-      "observed": 23139,
+      "expected": 23137,
+      "observed": 23137,
       "missing": 0
     }
   },
   "affiliations": {
-    "papers": 2388,
+    "papers": 2397,
     "us": {
-      "mapped": 1001,
+      "mapped": 1002,
       "top": [
         {
           "name": "NASA Langley Research Center",
@@ -219,7 +219,7 @@
       ]
     },
     "world": {
-      "mapped": 2364,
+      "mapped": 2373,
       "top": [
         {
           "name": "NASA Langley Research Center",
@@ -290,46 +290,46 @@
   "ranks": {
     "full": {
       "bins": [
-        103.26,
-        145.909,
-        166.432,
+        103.249,
+        146.002,
+        166.49,
         196.907,
-        202.986,
-        242.043,
-        223.99,
-        247.367,
-        207.3,
-        209.806
+        202.894,
+        241.982,
+        224.041,
+        246.656,
+        208.1,
+        209.679
       ],
       "top1": 12
     },
     "window": {
       "bins": [
-        11.044,
-        21.849,
-        13.802,
-        13.421,
-        28.551,
-        32.121,
-        38.017,
-        38.277,
-        32.957,
-        32.962
+        11.045,
+        21.853,
+        13.791,
+        13.415,
+        28.541,
+        32.141,
+        38.044,
+        38.274,
+        32.928,
+        32.967
       ],
       "top1": 3
     },
     "lifetime": {
       "bins": [
-        189.367,
-        236.552,
-        241.405,
-        232.652,
-        218.951,
-        259.684,
-        245.034,
-        269.273,
-        254.462,
-        240.62
+        192.085,
+        238.027,
+        242.951,
+        230.492,
+        221.634,
+        259.057,
+        245.961,
+        270.879,
+        254.473,
+        241.441
       ],
       "top1": 19
     }
@@ -337,9 +337,9 @@
   "full": {
     "papers": 1946,
     "outputBasis": "measured",
-    "citations": 23139,
-    "top10": 155.739,
-    "top10ShareOfDivision": 0.0398,
+    "citations": 23137,
+    "top10": 155.649,
+    "top10ShareOfDivision": 0.03977,
     "top1": 10.333,
     "top1ShareOfDivision": 0.02641,
     "first": {
@@ -364,7 +364,7 @@
       "m": 2.571
     },
     "spread": {
-      "mean": 11.891,
+      "mean": 11.89,
       "median": 8,
       "uncited": 78,
       "i10": 852,
@@ -375,7 +375,7 @@
     "papers": 263,
     "outputBasis": "measured",
     "citations": 4081,
-    "top10": 27.641,
+    "top10": 27.644,
     "top10ShareOfDivision": 0.02834,
     "top1": 3,
     "top1ShareOfDivision": 0.03076,
@@ -409,11 +409,11 @@
     }
   },
   "lifetime": {
-    "papers": 2388,
+    "papers": 2397,
     "outputBasis": "measured",
-    "citations": 73942,
-    "top10": 170.231,
-    "top10ShareOfDivision": 0.03236,
+    "citations": 73939,
+    "top10": 170.669,
+    "top10ShareOfDivision": 0.03234,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -424,10 +424,10 @@
       "date": "2007-04-00"
     },
     "spread": {
-      "mean": 30.964,
+      "mean": 30.846,
       "median": 15,
-      "uncited": 169,
-      "i10": 1458,
+      "uncited": 178,
+      "i10": 1460,
       "i100": 132
     }
   },
@@ -435,15 +435,15 @@
     "arms": "((=abs:\"Infrared Pathfinder\" OR =abs:\"Aerosol Lidar Pathfinder\" OR =abs:\"Lidar with Orthogonal Polarization\" OR (abs:caliop AND abs:(satellite OR lidar OR aerosol OR cloud OR atmosphere OR stratosphere OR ocean OR fog OR CALIPSO OR =\"boundary layer\")) OR ((abs:calipso AND abs:(satellite OR lidar OR aerosol OR cloud OR atmosphere OR ocean OR CloudSat OR dust OR snow OR cirrus OR convection OR cumulus OR fog OR IIR OR WFC)) NOT =abs:\"sea-calipso\")))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2006-07 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%22Infrared+Pathfinder%22+OR+%3Dabs%3A%22Aerosol+Lidar+Pathfinder%22+OR+%3Dabs%3A%22Lidar+with+Orthogonal+Polarization%22+OR+%28abs%3Acaliop+AND+abs%3A%28satellite+OR+lidar+OR+aerosol+OR+cloud+OR+atmosphere+OR+stratosphere+OR+ocean+OR+fog+OR+CALIPSO+OR+%3D%22boundary+layer%22%29%29+OR+%28%28abs%3Acalipso+AND+abs%3A%28satellite+OR+lidar+OR+aerosol+OR+cloud+OR+atmosphere+OR+ocean+OR+CloudSat+OR+dust+OR+snow+OR+cirrus+OR+convection+OR+cumulus+OR+fog+OR+IIR+OR+WFC%29%29+NOT+%3Dabs%3A%22sea-calipso%22%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2006-07+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:16:02.843883+00:00",
+    "fetchedAt": "2026-12-30T02:18:13.016300+00:00",
     "reconciliation": {
-      "adsReturned": 2389,
+      "adsReturned": 2398,
       "curatedOut": 0,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 1,
-      "final": 2388
+      "final": 2397
     }
   },
   "curation": {
@@ -650,6 +650,6 @@
     }
   ],
   "papersFile": {
-    "rows": 2388
+    "rows": 2397
   }
 }

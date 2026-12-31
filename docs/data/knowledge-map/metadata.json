@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-12-23",
+  "lastUpdated": "2026-12-29",
   "congress": 120,
-  "papers": 149488,
-  "mappedPapers": 78557,
-  "mappedCitations": 4152898,
-  "papersWithoutAffiliations": 3929,
+  "papers": 149848,
+  "mappedPapers": 78657,
+  "mappedCitations": 4154730,
+  "papersWithoutAffiliations": 3937,
   "directoryHashes": [
     "5d598dd41d0706df12264ca8fbe571249ff655256caf333cdc3933ffe46b8e57"
   ],
@@ -26,7 +26,7 @@
       "name": "Earth Science",
       "c50": 13,
       "c90": 73,
-      "c99": 294
+      "c99": 293
     },
     "heliophysics": {
       "name": "Heliophysics",
@@ -36,12 +36,20 @@
     },
     "planetary": {
       "name": "Planetary Science",
-      "c50": 17,
+      "c50": 16,
       "c90": 80,
       "c99": 293
     }
   },
   "missions": [
+    {
+      "id": "halosat",
+      "name": "HaloSat",
+      "fullName": "HaloSat",
+      "division": "astrophysics",
+      "launchYear": 2018,
+      "papers": 15
+    },
     {
       "id": "asteria",
       "name": "ASTERIA",
@@ -59,68 +67,12 @@
       "papers": 4
     },
     {
-      "id": "cobe",
-      "name": "COBE",
-      "fullName": "Cosmic Background Explorer",
+      "id": "swas",
+      "name": "SWAS",
+      "fullName": "Submillimeter Wave Astronomy Satellite",
       "division": "astrophysics",
-      "launchYear": 1989,
-      "papers": 1419
-    },
-    {
-      "id": "chandra",
-      "name": "Chandra",
-      "fullName": "Chandra X-ray Observatory",
-      "division": "astrophysics",
-      "launchYear": 1999,
-      "papers": 9259
-    },
-    {
-      "id": "cgro",
-      "name": "Compton",
-      "fullName": "Compton Gamma Ray Observatory",
-      "division": "astrophysics",
-      "launchYear": 1991,
-      "papers": 2766
-    },
-    {
-      "id": "euve",
-      "name": "EUVE",
-      "fullName": "Extreme Ultraviolet Explorer",
-      "division": "astrophysics",
-      "launchYear": 1992,
-      "papers": 467
-    },
-    {
-      "id": "fuse",
-      "name": "FUSE",
-      "fullName": "Far Ultraviolet Spectroscopic Explorer",
-      "division": "astrophysics",
-      "launchYear": 1999,
-      "papers": 799
-    },
-    {
-      "id": "fermi",
-      "name": "Fermi",
-      "fullName": "Fermi Gamma-ray Space Telescope",
-      "division": "astrophysics",
-      "launchYear": 2008,
-      "papers": 6701
-    },
-    {
-      "id": "galex",
-      "name": "GALEX",
-      "fullName": "Galaxy Evolution Explorer",
-      "division": "astrophysics",
-      "launchYear": 2003,
-      "papers": 1596
-    },
-    {
-      "id": "gp_b",
-      "name": "GP-B",
-      "fullName": "Gravity Probe B",
-      "division": "astrophysics",
-      "launchYear": 2004,
-      "papers": 124
+      "launchYear": 1998,
+      "papers": 75
     },
     {
       "id": "hete_1",
@@ -132,6 +84,14 @@
       "failed": true
     },
     {
+      "id": "wire",
+      "name": "WIRE",
+      "fullName": "Wide-Field Infrared Explorer",
+      "division": "astrophysics",
+      "launchYear": 1999,
+      "papers": 25
+    },
+    {
       "id": "hete_2",
       "name": "HETE 2",
       "fullName": "High Energy Transient Explorer 2",
@@ -140,20 +100,84 @@
       "papers": 127
     },
     {
-      "id": "halosat",
-      "name": "HaloSat",
-      "fullName": "HaloSat",
+      "id": "nustar",
+      "name": "NuSTAR",
+      "fullName": "Nuclear Spectroscopic Telescope Array",
       "division": "astrophysics",
-      "launchYear": 2018,
-      "papers": 15
+      "launchYear": 2012,
+      "papers": 1971
     },
     {
-      "id": "hst",
-      "name": "Hubble",
-      "fullName": "Hubble Space Telescope",
+      "id": "galex",
+      "name": "GALEX",
+      "fullName": "Galaxy Evolution Explorer",
       "division": "astrophysics",
-      "launchYear": 1990,
-      "papers": 18989
+      "launchYear": 2003,
+      "papers": 1597
+    },
+    {
+      "id": "wmap",
+      "name": "WMAP",
+      "fullName": "Wilkinson Microwave Anisotropy Probe",
+      "division": "astrophysics",
+      "launchYear": 2001,
+      "papers": 3299
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "fullName": "Neil Gehrels Swift Observatory",
+      "division": "astrophysics",
+      "launchYear": 2004,
+      "papers": 5587
+    },
+    {
+      "id": "tess",
+      "name": "TESS",
+      "fullName": "Transiting Exoplanet Survey Satellite",
+      "division": "astrophysics",
+      "launchYear": 2018,
+      "papers": 3712
+    },
+    {
+      "id": "fuse",
+      "name": "FUSE",
+      "fullName": "Far Ultraviolet Spectroscopic Explorer",
+      "division": "astrophysics",
+      "launchYear": 1999,
+      "papers": 799
+    },
+    {
+      "id": "wise",
+      "name": "WISE",
+      "fullName": "Wide-field Infrared Survey Explorer",
+      "division": "astrophysics",
+      "launchYear": 2009,
+      "papers": 2650
+    },
+    {
+      "id": "cobe",
+      "name": "COBE",
+      "fullName": "Cosmic Background Explorer",
+      "division": "astrophysics",
+      "launchYear": 1989,
+      "papers": 1419
+    },
+    {
+      "id": "rxte",
+      "name": "RXTE",
+      "fullName": "Rossi X-ray Timing Explorer",
+      "division": "astrophysics",
+      "launchYear": 1995,
+      "papers": 2576
+    },
+    {
+      "id": "euve",
+      "name": "EUVE",
+      "fullName": "Extreme Ultraviolet Explorer",
+      "division": "astrophysics",
+      "launchYear": 1992,
+      "papers": 467
     },
     {
       "id": "iras",
@@ -169,31 +193,31 @@
       "fullName": "Kepler",
       "division": "astrophysics",
       "launchYear": 2009,
-      "papers": 4613
+      "papers": 4628
     },
     {
-      "id": "nustar",
-      "name": "NuSTAR",
-      "fullName": "Nuclear Spectroscopic Telescope Array",
+      "id": "fermi",
+      "name": "Fermi",
+      "fullName": "Fermi Gamma-ray Space Telescope",
       "division": "astrophysics",
-      "launchYear": 2012,
-      "papers": 1963
+      "launchYear": 2008,
+      "papers": 6719
     },
     {
-      "id": "rxte",
-      "name": "RXTE",
-      "fullName": "Rossi X-ray Timing Explorer",
+      "id": "gp_b",
+      "name": "GP-B",
+      "fullName": "Gravity Probe B",
       "division": "astrophysics",
-      "launchYear": 1995,
-      "papers": 2576
+      "launchYear": 2004,
+      "papers": 124
     },
     {
-      "id": "swas",
-      "name": "SWAS",
-      "fullName": "Submillimeter Wave Astronomy Satellite",
+      "id": "cgro",
+      "name": "Compton",
+      "fullName": "Compton Gamma Ray Observatory",
       "division": "astrophysics",
-      "launchYear": 1998,
-      "papers": 75
+      "launchYear": 1991,
+      "papers": 2766
     },
     {
       "id": "sirtf",
@@ -201,47 +225,23 @@
       "fullName": "Spitzer Space Telescope",
       "division": "astrophysics",
       "launchYear": 2003,
-      "papers": 6442
+      "papers": 6450
     },
     {
-      "id": "swift",
-      "name": "Swift",
-      "fullName": "Neil Gehrels Swift Observatory",
-      "division": "astrophysics",
-      "launchYear": 2004,
-      "papers": 5574
-    },
-    {
-      "id": "tess",
-      "name": "TESS",
-      "fullName": "Transiting Exoplanet Survey Satellite",
-      "division": "astrophysics",
-      "launchYear": 2018,
-      "papers": 3683
-    },
-    {
-      "id": "wire",
-      "name": "WIRE",
-      "fullName": "Wide-Field Infrared Explorer",
+      "id": "chandra",
+      "name": "Chandra",
+      "fullName": "Chandra X-ray Observatory",
       "division": "astrophysics",
       "launchYear": 1999,
-      "papers": 25
+      "papers": 9277
     },
     {
-      "id": "wise",
-      "name": "WISE",
-      "fullName": "Wide-field Infrared Survey Explorer",
+      "id": "hst",
+      "name": "Hubble",
+      "fullName": "Hubble Space Telescope",
       "division": "astrophysics",
-      "launchYear": 2009,
-      "papers": 2640
-    },
-    {
-      "id": "wmap",
-      "name": "WMAP",
-      "fullName": "Wilkinson Microwave Anisotropy Probe",
-      "division": "astrophysics",
-      "launchYear": 2001,
-      "papers": 3298
+      "launchYear": 1990,
+      "papers": 19026
     },
     {
       "id": "ecamsat",
@@ -411,7 +411,7 @@
       "fullName": "Quick Scatterometer Mission",
       "division": "earth",
       "launchYear": 1999,
-      "papers": 826
+      "papers": 828
     },
     {
       "id": "cygnss",
@@ -419,7 +419,7 @@
       "fullName": "Cyclone Global Navigation Satellite System",
       "division": "earth",
       "launchYear": 2016,
-      "papers": 494
+      "papers": 502
     },
     {
       "id": "sorce",
@@ -435,7 +435,7 @@
       "fullName": "Gravity Recovery and Climate Experiment",
       "division": "earth",
       "launchYear": 2002,
-      "papers": 4778
+      "papers": 4800
     },
     {
       "id": "cloudsat",
@@ -443,7 +443,7 @@
       "fullName": "CloudSat",
       "division": "earth",
       "launchYear": 2006,
-      "papers": 989
+      "papers": 990
     },
     {
       "id": "icesat",
@@ -459,7 +459,7 @@
       "fullName": "Earth Observing-1",
       "division": "earth",
       "launchYear": 2000,
-      "papers": 851
+      "papers": 852
     },
     {
       "id": "dynamics_explorer",
@@ -484,7 +484,7 @@
       "fullName": "Cloud-Aerosol Lidar and Infrared Pathfinder Satellite Observations",
       "division": "earth",
       "launchYear": 2006,
-      "papers": 2388
+      "papers": 2397
     },
     {
       "id": "dscovr",
@@ -500,7 +500,7 @@
       "fullName": "Orbiting Carbon Observatory-2",
       "division": "earth",
       "launchYear": 2014,
-      "papers": 711
+      "papers": 718
     },
     {
       "id": "glory",
@@ -526,7 +526,7 @@
       "fullName": "Landsat 7",
       "division": "earth",
       "launchYear": 1999,
-      "papers": 4147
+      "papers": 4151
     },
     {
       "id": "landsat_5",
@@ -534,7 +534,7 @@
       "fullName": "Landsat 5",
       "division": "earth",
       "launchYear": 1984,
-      "papers": 999
+      "papers": 1002
     },
     {
       "id": "landsat_4",
@@ -542,7 +542,7 @@
       "fullName": "Landsat 4",
       "division": "earth",
       "launchYear": 1982,
-      "papers": 188
+      "papers": 189
     },
     {
       "id": "smap",
@@ -550,7 +550,7 @@
       "fullName": "Soil Moisture Active Passive",
       "division": "earth",
       "launchYear": 2015,
-      "papers": 1880
+      "papers": 1889
     },
     {
       "id": "landsat_8",
@@ -558,7 +558,7 @@
       "fullName": "Landsat 8",
       "division": "earth",
       "launchYear": 2013,
-      "papers": 6759
+      "papers": 6782
     },
     {
       "id": "suomi_npp",
@@ -566,7 +566,7 @@
       "fullName": "Suomi National Polar-orbiting Partnership",
       "division": "earth",
       "launchYear": 2011,
-      "papers": 950
+      "papers": 953
     },
     {
       "id": "icesat_2",
@@ -574,7 +574,7 @@
       "fullName": "Ice, Cloud, and Land Elevation Satellite 2",
       "division": "earth",
       "launchYear": 2018,
-      "papers": 1306
+      "papers": 1322
     },
     {
       "id": "topex_poseidon",
@@ -590,7 +590,7 @@
       "fullName": "Global Precipitation Measurement Core Observatory",
       "division": "earth",
       "launchYear": 2014,
-      "papers": 2908
+      "papers": 2920
     },
     {
       "id": "aura",
@@ -598,7 +598,23 @@
       "fullName": "Aura",
       "division": "earth",
       "launchYear": 2004,
-      "papers": 2988
+      "papers": 2992
+    },
+    {
+      "id": "trmm",
+      "name": "TRMM",
+      "fullName": "Tropical Rainfall Measuring Mission",
+      "division": "earth",
+      "launchYear": 1997,
+      "papers": 3033
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua",
+      "fullName": "Aqua",
+      "division": "earth",
+      "launchYear": 2002,
+      "papers": 12279
     },
     {
       "id": "uars",
@@ -609,28 +625,12 @@
       "papers": 1343
     },
     {
-      "id": "aqua",
-      "name": "Aqua",
-      "fullName": "Aqua",
-      "division": "earth",
-      "launchYear": 2002,
-      "papers": 12242
-    },
-    {
-      "id": "trmm",
-      "name": "TRMM",
-      "fullName": "Tropical Rainfall Measuring Mission",
-      "division": "earth",
-      "launchYear": 1997,
-      "papers": 3030
-    },
-    {
       "id": "terra",
       "name": "Terra",
       "fullName": "Terra",
       "division": "earth",
       "launchYear": 1999,
-      "papers": 15123
+      "papers": 15165
     },
     {
       "id": "minxss_2",
@@ -697,7 +697,7 @@
       "fullName": "Electron Losses and Fields Investigation",
       "division": "heliophysics",
       "launchYear": 2018,
-      "papers": 72
+      "papers": 74
     },
     {
       "id": "curie",
@@ -780,7 +780,7 @@
       "fullName": "Interface Region Imaging Spectrograph",
       "division": "heliophysics",
       "launchYear": 2013,
-      "papers": 682
+      "papers": 683
     },
     {
       "id": "ibex",
@@ -788,7 +788,7 @@
       "fullName": "Interstellar Boundary Explorer",
       "division": "heliophysics",
       "launchYear": 2008,
-      "papers": 376
+      "papers": 377
     },
     {
       "id": "aim",
@@ -812,7 +812,7 @@
       "fullName": "Time History of Events and Macroscale Interactions during Substorms / Acceleration, Reconnection, Turbulence and Electrodynamics of the Moon’s Interaction with the Sun",
       "division": "heliophysics",
       "launchYear": 2007,
-      "papers": 931
+      "papers": 932
     },
     {
       "id": "image",
@@ -828,7 +828,7 @@
       "fullName": "Ionospheric Connection Explorer",
       "division": "heliophysics",
       "launchYear": 2019,
-      "papers": 217
+      "papers": 221
     },
     {
       "id": "timed",
@@ -836,7 +836,7 @@
       "fullName": "Thermosphere Ionosphere Mesosphere Energetics and Dynamics",
       "division": "heliophysics",
       "launchYear": 2001,
-      "papers": 1274
+      "papers": 1278
     },
     {
       "id": "ace",
@@ -844,7 +844,7 @@
       "fullName": "Advanced Composition Explorer",
       "division": "heliophysics",
       "launchYear": 1997,
-      "papers": 1517
+      "papers": 1518
     },
     {
       "id": "smm",
@@ -868,7 +868,7 @@
       "fullName": "Van Allen Probes",
       "division": "heliophysics",
       "launchYear": 2012,
-      "papers": 1450
+      "papers": 1456
     },
     {
       "id": "stereo",
@@ -876,7 +876,7 @@
       "fullName": "Solar Terrestrial Relations Observatory A & B",
       "division": "heliophysics",
       "launchYear": 2006,
-      "papers": 1915
+      "papers": 1918
     },
     {
       "id": "wind",
@@ -884,7 +884,7 @@
       "fullName": "Comprehensive Solar Wind Laboratory for Long-Term Solar Wind Measurements",
       "division": "heliophysics",
       "launchYear": 1994,
-      "papers": 1790
+      "papers": 1793
     },
     {
       "id": "sdo",
@@ -892,7 +892,7 @@
       "fullName": "Solar Dynamics Observatory",
       "division": "heliophysics",
       "launchYear": 2010,
-      "papers": 4048
+      "papers": 4071
     },
     {
       "id": "mms",
@@ -900,7 +900,7 @@
       "fullName": "Magnetospheric Multiscale Mission",
       "division": "heliophysics",
       "launchYear": 2015,
-      "papers": 1463
+      "papers": 1468
     },
     {
       "id": "q_pace",
@@ -960,7 +960,7 @@
       "fullName": "Lunar Prospector",
       "division": "planetary",
       "launchYear": 1998,
-      "papers": 290
+      "papers": 291
     },
     {
       "id": "contour",
@@ -1011,7 +1011,7 @@
       "fullName": "Stardust / Stardust NExT",
       "division": "planetary",
       "launchYear": 1999,
-      "papers": 407
+      "papers": 408
     },
     {
       "id": "neowise",
@@ -1043,7 +1043,7 @@
       "fullName": "Mars Global Surveyor",
       "division": "planetary",
       "launchYear": 1996,
-      "papers": 1504
+      "papers": 1505
     },
     {
       "id": "ody",
@@ -1051,7 +1051,7 @@
       "fullName": "Mars Odyssey",
       "division": "planetary",
       "launchYear": 2001,
-      "papers": 614
+      "papers": 616
     },
     {
       "id": "deep_impact_epoxi",
@@ -1099,7 +1099,7 @@
       "fullName": "MErcury Surface, Space ENvironment, GEochemistry, and Ranging",
       "division": "planetary",
       "launchYear": 2004,
-      "papers": 770
+      "papers": 771
     },
     {
       "id": "dawn",
@@ -1123,7 +1123,7 @@
       "fullName": "Mars Atmosphere & Volatile EvolutioN",
       "division": "planetary",
       "launchYear": 2013,
-      "papers": 973
+      "papers": 975
     },
     {
       "id": "lro",
@@ -1131,7 +1131,7 @@
       "fullName": "Lunar Reconnaissance Orbiter",
       "division": "planetary",
       "launchYear": 2009,
-      "papers": 1024
+      "papers": 1027
     },
     {
       "id": "new_horizons",
@@ -1139,7 +1139,7 @@
       "fullName": "New Horizons",
       "division": "planetary",
       "launchYear": 2006,
-      "papers": 441
+      "papers": 442
     },
     {
       "id": "mro",
@@ -1147,7 +1147,7 @@
       "fullName": "Mars Reconnaissance Orbiter",
       "division": "planetary",
       "launchYear": 2005,
-      "papers": 1293
+      "papers": 1300
     },
     {
       "id": "insight",
@@ -1163,7 +1163,7 @@
       "fullName": "Magellan",
       "division": "planetary",
       "launchYear": 1989,
-      "papers": 380
+      "papers": 381
     },
     {
       "id": "juno",
@@ -1171,7 +1171,7 @@
       "fullName": "Juno",
       "division": "planetary",
       "launchYear": 2011,
-      "papers": 850
+      "papers": 856
     },
     {
       "id": "mars_observer",
@@ -1188,7 +1188,7 @@
       "fullName": "Mars Science Laboratory Curiosity",
       "division": "planetary",
       "launchYear": 2011,
-      "papers": 1122
+      "papers": 1128
     },
     {
       "id": "galileo",
@@ -1196,7 +1196,7 @@
       "fullName": "Galileo",
       "division": "planetary",
       "launchYear": 1989,
-      "papers": 1557
+      "papers": 1559
     },
     {
       "id": "cassini",
@@ -1204,7 +1204,7 @@
       "fullName": "Cassini-Huygens",
       "division": "planetary",
       "launchYear": 1997,
-      "papers": 3418
+      "papers": 3419
     }
   ]
 }

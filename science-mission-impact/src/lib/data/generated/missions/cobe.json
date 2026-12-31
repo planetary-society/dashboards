@@ -8,7 +8,7 @@
   "meta": {
     "status": "Completed",
     "failed": false,
-    "cost": null,
+    "cost": 588.7,
     "lcc": 192.7,
     "type": "Survey Observatory",
     "selection": "competed",
@@ -32,12 +32,12 @@
     "m": 3.892,
     "i100": 224,
     "g": 279,
-    "tori": 696.632,
+    "tori": 697.063,
     "riq": 713
   },
   "facts": {
     "papers": 1419,
-    "citations": 102847,
+    "citations": 102884,
     "publicationYears": [
       1990,
       2026
@@ -144,7 +144,7 @@
       2869,
       2957,
       3212,
-      3348,
+      3350,
       3314,
       3261,
       3184,
@@ -159,13 +159,13 @@
       2698,
       3079,
       3235,
-      3222
+      3257
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 102847,
-      "observed": 102847,
+      "expected": 102884,
+      "observed": 102884,
       "missing": 0
     }
   },
@@ -299,20 +299,20 @@
     ],
     "authorCount": 3,
     "year": 1998,
-    "citations": 13365
+    "citations": 13373
   },
   "ranks": {
     "full": {
       "bins": [
-        86.569,
-        40.453,
-        40.325,
-        48.271,
-        39.371,
-        33.257,
-        26.661,
-        37.189,
-        36.905,
+        86.57,
+        40.46,
+        40.322,
+        48.293,
+        39.361,
+        33.246,
+        26.666,
+        37.185,
+        36.897,
         53
       ],
       "top1": 9.248
@@ -334,16 +334,16 @@
     },
     "lifetime": {
       "bins": [
-        152.887,
-        151.694,
-        123.568,
-        128.482,
-        142.677,
-        109.446,
-        113.664,
-        126.378,
-        151.122,
-        219.082
+        150.436,
+        152.244,
+        123.608,
+        129.274,
+        142.817,
+        109.798,
+        113.732,
+        125.948,
+        151.935,
+        219.208
       ],
       "top1": 37
     }
@@ -425,9 +425,9 @@
   "lifetime": {
     "papers": 1419,
     "outputBasis": "measured",
-    "citations": 102847,
-    "top10": 200.748,
-    "top10ShareOfDivision": 0.03145,
+    "citations": 102884,
+    "top10": 200.874,
+    "top10ShareOfDivision": 0.03141,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -438,10 +438,10 @@
       "date": "1990-05-00"
     },
     "spread": {
-      "mean": 72.479,
+      "mean": 72.505,
       "median": 22,
       "uncited": 92,
-      "i10": 991,
+      "i10": 992,
       "i100": 224
     }
   },
@@ -449,7 +449,7 @@
     "arms": "((=abs:(\"Cosmic Background Explorer\" OR \"Diffuse Infrared Background Experiment\" OR \"Far Infrared Absolute Spectrophotometer\" OR \"Differential Microwave Radiometer\" OR \"Differential Microwave Radiometers\") OR facility:COBE OR (abs:COBE AND (collection:astronomy OR (abs:(inflation OR inflationary OR microwave OR anisotropy OR anisotropies OR cosmological OR cosmology OR cosmic OR blackbody OR infrared OR spectrometer OR dewar OR cryogenic OR neutrino OR neutrinos) NOT =abs:\"sea surface\"))) OR (abs:(DIRBE OR FIRAS) AND (collection:astronomy OR abs:(blackbody OR CMB OR microwave OR infrared OR spectrometer OR spectrometry) OR =abs:\"background radiation\")) OR (abs:DMR AND collection:astronomy AND abs:(microwave OR CMB OR anisotropy OR anisotropies))))",
     "filters": "property:refereed AND doctype:article AND pubdate:[1989-12 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%3Dabs%3A%28%22Cosmic+Background+Explorer%22+OR+%22Diffuse+Infrared+Background+Experiment%22+OR+%22Far+Infrared+Absolute+Spectrophotometer%22+OR+%22Differential+Microwave+Radiometer%22+OR+%22Differential+Microwave+Radiometers%22%29+OR+facility%3ACOBE+OR+%28abs%3ACOBE+AND+%28collection%3Aastronomy+OR+%28abs%3A%28inflation+OR+inflationary+OR+microwave+OR+anisotropy+OR+anisotropies+OR+cosmological+OR+cosmology+OR+cosmic+OR+blackbody+OR+infrared+OR+spectrometer+OR+dewar+OR+cryogenic+OR+neutrino+OR+neutrinos%29+NOT+%3Dabs%3A%22sea+surface%22%29%29%29+OR+%28abs%3A%28DIRBE+OR+FIRAS%29+AND+%28collection%3Aastronomy+OR+abs%3A%28blackbody+OR+CMB+OR+microwave+OR+infrared+OR+spectrometer+OR+spectrometry%29+OR+%3Dabs%3A%22background+radiation%22%29%29+OR+%28abs%3ADMR+AND+collection%3Aastronomy+AND+abs%3A%28microwave+OR+CMB+OR+anisotropy+OR+anisotropies%29%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B1989-12+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:26:59.004748+00:00",
+    "fetchedAt": "2026-12-30T02:30:30.156890+00:00",
     "reconciliation": {
       "adsReturned": 1426,
       "curatedOut": 6,
@@ -521,7 +521,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1998,
-      "citations": 13365
+      "citations": 13373
     },
     {
       "bibcode": "1992ApJ...396L...1S",
@@ -530,7 +530,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1992,
-      "citations": 2255
+      "citations": 2256
     },
     {
       "bibcode": "1996ApJ...473..576F",
@@ -539,7 +539,7 @@
       "authors": null,
       "authorCount": null,
       "year": 1996,
-      "citations": 1347
+      "citations": 1349
     },
     {
       "bibcode": "2001ApJ...554..778L",
@@ -584,7 +584,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2009,
-      "citations": 864
+      "citations": 866
     },
     {
       "bibcode": "1998ApJ...508..483W",

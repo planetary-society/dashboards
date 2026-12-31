@@ -32,12 +32,12 @@
     "m": 4.556,
     "i100": 185,
     "g": 193,
-    "tori": 308.507,
+    "tori": 308.645,
     "riq": 627
   },
   "facts": {
-    "papers": 3418,
-    "citations": 111792,
+    "papers": 3419,
+    "citations": 111804,
     "publicationYears": [
       2000,
       2026
@@ -100,7 +100,7 @@
       93,
       85,
       118,
-      99
+      100
     ],
     "citations": [
       0,
@@ -125,17 +125,17 @@
       6707,
       6948,
       6391,
-      6188,
+      6189,
       5503,
       6732,
       7111,
-      7050
+      7061
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 111792,
-      "observed": 111792,
+      "expected": 111804,
+      "observed": 111804,
       "missing": 0
     }
   },
@@ -212,9 +212,9 @@
     }
   },
   "affiliations": {
-    "papers": 3418,
+    "papers": 3419,
     "us": {
-      "mapped": 2543,
+      "mapped": 2544,
       "top": [
         {
           "name": "NASA Jet Propulsion Laboratory",
@@ -222,7 +222,7 @@
         },
         {
           "name": "Johns Hopkins Applied Physics Laboratory",
-          "papers": 508
+          "papers": 509
         },
         {
           "name": "University of Arizona",
@@ -231,7 +231,7 @@
       ]
     },
     "world": {
-      "mapped": 3368,
+      "mapped": 3369,
       "top": [
         {
           "name": "NASA Jet Propulsion Laboratory",
@@ -239,7 +239,7 @@
         },
         {
           "name": "Johns Hopkins Applied Physics Laboratory",
-          "papers": 508
+          "papers": 509
         },
         {
           "name": "University of Arizona",
@@ -296,32 +296,32 @@
     ],
     "authorCount": 3,
     "year": 2003,
-    "citations": 1495
+    "citations": 1496
   },
   "ranks": {
     "full": {
       "bins": [
-        232.682,
-        242.658,
-        270.482,
-        278.471,
-        282.867,
-        270.558,
-        286.432,
-        265.745,
-        261.022,
-        193.081
+        232.485,
+        242.715,
+        270.496,
+        278.58,
+        282.741,
+        270.8,
+        286.26,
+        265.786,
+        261.038,
+        193.1
       ],
       "top1": 18
     },
     "window": {
       "bins": [
         114.615,
-        103.035,
-        123.419,
-        122.481,
-        108.266,
-        121.265,
+        103.18,
+        123.416,
+        122.34,
+        108.295,
+        121.236,
         108.143,
         107.953,
         102.506,
@@ -331,16 +331,16 @@
     },
     "lifetime": {
       "bins": [
-        246.164,
-        322.039,
-        304.403,
-        368.252,
-        392.243,
-        386.141,
-        365.904,
-        401.99,
-        365.113,
-        265.75
+        243.036,
+        322.046,
+        304.703,
+        368.372,
+        392.288,
+        386.709,
+        366.519,
+        403.198,
+        365.924,
+        266.206
       ],
       "top1": 31
     }
@@ -349,10 +349,10 @@
     "papers": 2584,
     "outputBasis": "measured",
     "citations": 29635,
-    "top10": 190.781,
-    "top10ShareOfDivision": 0.17533,
+    "top10": 190.8,
+    "top10ShareOfDivision": 0.17534,
     "top1": 18,
-    "top1ShareOfDivision": 0.16543,
+    "top1ShareOfDivision": 0.16541,
     "first": {
       "state": "reached",
       "yearsFromScienceStart": 0.468,
@@ -420,11 +420,11 @@
     }
   },
   "lifetime": {
-    "papers": 3418,
+    "papers": 3419,
     "outputBasis": "measured",
-    "citations": 111792,
-    "top10": 260.2,
-    "top10ShareOfDivision": 0.16401,
+    "citations": 111804,
+    "top10": 260.656,
+    "top10ShareOfDivision": 0.16398,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -435,10 +435,10 @@
       "date": "2002-02-00"
     },
     "spread": {
-      "mean": 32.707,
+      "mean": 32.701,
       "median": 18,
-      "uncited": 188,
-      "i10": 2326,
+      "uncited": 189,
+      "i10": 2327,
       "i100": 185
     }
   },
@@ -446,15 +446,15 @@
     "arms": "((((abs:Cassini OR abs:(VIMS OR CIRS OR UVIS OR INMS OR RPWS OR CAPS OR CDA OR MIMI)) AND abs:(Saturn OR Saturnian OR Titan OR Enceladus OR Iapetus OR Rhea OR Dione OR Hyperion OR Mimas OR Tethys OR Phoebe)) OR (abs:Cassini AND abs:(Jupiter OR Jovian OR Io OR INCA OR heliosphere OR heliosheath OR heliospheric OR \"energetic neutral\" OR \"interplanetary shock\" OR \"interstellar dust\" OR \"radio science\" OR \"radio tracking\" OR \"solar conjunction\" OR \"Earth flyby\" OR \"Venus flyby\" OR \"solar wind\") NOT abs:\"Cassini state\") OR (abs:Cassini AND abs:VIMS AND abs:(lunar OR Moon)) OR (abs:Huygens AND abs:Titan)))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2004-04 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28%28abs%3ACassini+OR+abs%3A%28VIMS+OR+CIRS+OR+UVIS+OR+INMS+OR+RPWS+OR+CAPS+OR+CDA+OR+MIMI%29%29+AND+abs%3A%28Saturn+OR+Saturnian+OR+Titan+OR+Enceladus+OR+Iapetus+OR+Rhea+OR+Dione+OR+Hyperion+OR+Mimas+OR+Tethys+OR+Phoebe%29%29+OR+%28abs%3ACassini+AND+abs%3A%28Jupiter+OR+Jovian+OR+Io+OR+INCA+OR+heliosphere+OR+heliosheath+OR+heliospheric+OR+%22energetic+neutral%22+OR+%22interplanetary+shock%22+OR+%22interstellar+dust%22+OR+%22radio+science%22+OR+%22radio+tracking%22+OR+%22solar+conjunction%22+OR+%22Earth+flyby%22+OR+%22Venus+flyby%22+OR+%22solar+wind%22%29+NOT+abs%3A%22Cassini+state%22%29+OR+%28abs%3ACassini+AND+abs%3AVIMS+AND+abs%3A%28lunar+OR+Moon%29%29+OR+%28abs%3AHuygens+AND+abs%3ATitan%29%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2004-04+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:04:47.342302+00:00",
+    "fetchedAt": "2026-12-30T01:43:45.160940+00:00",
     "reconciliation": {
-      "adsReturned": 3417,
+      "adsReturned": 3418,
       "curatedOut": 32,
       "curatedIn": 33,
       "libraryOut": 0,
       "otherOut": 0,
       "duplicates": 0,
-      "final": 3418
+      "final": 3419
     }
   },
   "curation": {
@@ -999,7 +999,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2003,
-      "citations": 1495
+      "citations": 1496
     },
     {
       "bibcode": "2006Sci...311.1393P",
@@ -1053,7 +1053,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2021,
-      "citations": 459
+      "citations": 461
     },
     {
       "bibcode": "2017Sci...356..155W",
@@ -1107,7 +1107,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2006,
-      "citations": 436
+      "citations": 437
     },
     {
       "bibcode": "2005Natur.438..765T",
@@ -1125,7 +1125,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2007,
-      "citations": 401
+      "citations": 402
     },
     {
       "bibcode": "2011Natur.474..620P",
@@ -1174,6 +1174,6 @@
     }
   ],
   "papersFile": {
-    "rows": 3418
+    "rows": 3419
   }
 }

@@ -8,7 +8,7 @@
   "meta": {
     "status": "Completed",
     "failed": false,
-    "cost": null,
+    "cost": 1113.7,
     "lcc": 686.6,
     "type": "Survey Observatory",
     "selection": "competed",
@@ -30,14 +30,14 @@
   "indices": {
     "h": 191,
     "m": 10.611,
-    "i100": 488,
+    "i100": 490,
     "g": 304,
-    "tori": 476.509,
-    "riq": 1148
+    "tori": 477.407,
+    "riq": 1149
   },
   "facts": {
-    "papers": 4613,
-    "citations": 213680,
+    "papers": 4628,
+    "citations": 214017,
     "publicationYears": [
       2009,
       2026
@@ -82,7 +82,7 @@
       228,
       232,
       255,
-      246
+      261
     ],
     "citations": [
       24,
@@ -99,16 +99,16 @@
       16572,
       17810,
       18000,
-      17256,
+      17259,
       19512,
       20875,
-      21073
+      21407
     ],
     "partialFromYear": 2026,
     "citationCoverage": {
       "status": "complete",
-      "expected": 213680,
-      "observed": 213680,
+      "expected": 214017,
+      "observed": 214017,
       "missing": 0
     }
   },
@@ -173,9 +173,9 @@
     }
   },
   "affiliations": {
-    "papers": 4613,
+    "papers": 4628,
     "us": {
-      "mapped": 2622,
+      "mapped": 2626,
       "top": [
         {
           "name": "Center for Astrophysics | Harvard & Smithsonian",
@@ -192,11 +192,11 @@
       ]
     },
     "world": {
-      "mapped": 4464,
+      "mapped": 4478,
       "top": [
         {
           "name": "Aarhus University, Denmark",
-          "papers": 559
+          "papers": 560
         },
         {
           "name": "Center for Astrophysics | Harvard & Smithsonian",
@@ -258,21 +258,21 @@
     ],
     "authorCount": 71,
     "year": 2010,
-    "citations": 3519
+    "citations": 3522
   },
   "ranks": {
     "full": {
       "bins": [
-        248.867,
-        250.092,
-        239.322,
-        243.619,
-        285.989,
-        295.985,
-        310.529,
-        347.853,
-        358.606,
-        456.139
+        248.872,
+        250.156,
+        239.277,
+        243.745,
+        286.015,
+        295.872,
+        310.599,
+        347.768,
+        358.497,
+        456.199
       ],
       "top1": 49.624
     },
@@ -293,16 +293,16 @@
     },
     "lifetime": {
       "bins": [
-        532.276,
-        477.812,
-        479.481,
-        435.728,
-        457.617,
-        477.764,
-        417.439,
-        416.468,
-        453.873,
-        464.541
+        537.396,
+        477.56,
+        479.551,
+        437.048,
+        457.392,
+        481.266,
+        419.503,
+        415.446,
+        457.233,
+        465.604
       ],
       "top1": 44
     }
@@ -311,8 +311,8 @@
     "papers": 3037,
     "outputBasis": "measured",
     "citations": 71036,
-    "top10": 438.493,
-    "top10ShareOfDivision": 0.08823,
+    "top10": 438.548,
+    "top10ShareOfDivision": 0.08824,
     "top1": 49.124,
     "top1ShareOfDivision": 0.09884,
     "first": {
@@ -382,11 +382,11 @@
     }
   },
   "lifetime": {
-    "papers": 4613,
+    "papers": 4628,
     "outputBasis": "measured",
-    "citations": 213680,
-    "top10": 450.707,
-    "top10ShareOfDivision": 0.07061,
+    "citations": 214017,
+    "top10": 451.771,
+    "top10ShareOfDivision": 0.07064,
     "top1": null,
     "top1ShareOfDivision": null,
     "first": {
@@ -397,26 +397,26 @@
       "date": "2009-06-00"
     },
     "spread": {
-      "mean": 46.321,
+      "mean": 46.244,
       "median": 20,
-      "uncited": 322,
-      "i10": 3124,
-      "i100": 488
+      "uncited": 335,
+      "i10": 3130,
+      "i100": 490
     }
   },
   "query": {
     "arms": "(((facility:\"Kepler\" OR (=abs:(\"Kepler mission\"~2 OR \"Kepler missions\"~2 OR \"Kepler spacecraft\"~2 OR \"Kepler satellite\"~2 OR \"Kepler telescope\"~3 OR \"Kepler photometry\"~2 OR \"Kepler data\"~2 OR \"Kepler observations\"~2 OR \"Kepler observed\"~2 OR \"Kepler light curve\"~3 OR \"Kepler light curves\"~3 OR \"Kepler targets\"~2 OR \"Kepler field\"~2 OR \"Kepler catalog\"~3 OR \"Kepler survey\"~2 OR \"Kepler candidates\"~2 OR \"Kepler sample\"~2 OR \"Kepler asteroseismology\"~3 OR \"Kepler asteroseismic\"~3 OR \"Kepler eclipsing\"~2 OR \"Kepler binary\"~2 OR \"Kepler binaries\"~2))) OR facility:K2 OR abs:/kepler[0-9]+[a-z]?/ OR ((=abs:(\"K2 mission\"~2 OR \"K2 campaign\"~3 OR \"K2 data\"~2 OR \"K2 photometry\"~2 OR \"K2 light curve\"~3 OR \"K2 observations\"~2 OR \"K2 observed\"~2 OR \"K2 TESS\"~3 OR \"K2 b\"~2 OR \"K2 planet\"~2 OR \"K2 planets\"~2) OR (abs:/k2[0-9]+[a-z]?/ AND abs:K2)) AND =abs:(star OR stars OR stellar OR planet OR planets OR planetary OR transit OR transits OR photometry OR asteroseismology OR \"light curve\" OR \"light curves\" OR Kepler OR EPIC))) AND NOT =abs:(\"Kepler supernova remnant\"~3 OR \"Kepler SNR\"))",
     "filters": "property:refereed AND doctype:article AND pubdate:[2009-06 TO 2040-01] AND NOT bibstem:(\"A&R\" OR \"ACPD\" OR \"AIASJ\" OR \"AMTD\" OR \"AeAm\" OR \"AirSp\" OR \"AsNow\" OR \"AsUAI\" OR \"AvWST\" OR \"BGD\" OR \"C&E\" OR \"C&T\" OR \"CAPJ\" OR \"CliPD\" OR \"E&S\" OR \"ENews\" OR \"ESDD\" OR \"ESSDD\" OR \"ESuDD\" OR \"GID\" OR \"GMDD\" OR \"GeCAS\" OR \"HESSD\" OR \"IrAJ\" OR \"JCos\" OR \"JRASC\" OR \"LAstr\" OR \"MNSSA\" OR \"Met\" OR \"NHESD\" OR \"NPGD\" OR \"NewSc\" OR \"OcScD\" OR \"Orion\" OR \"PhT\" OR \"PhTea\" OR \"PhuZ\" OR \"PhyOJ\" OR \"PhyW\" OR \"PlR\" OR \"SOILD\" OR \"SciAm\" OR \"SpFl\" OR \"TCD\" OR \"ZemVs\")",
     "url": "https://scixplorer.org/search/?q=%28%28%28facility%3A%22Kepler%22+OR+%28%3Dabs%3A%28%22Kepler+mission%22~2+OR+%22Kepler+missions%22~2+OR+%22Kepler+spacecraft%22~2+OR+%22Kepler+satellite%22~2+OR+%22Kepler+telescope%22~3+OR+%22Kepler+photometry%22~2+OR+%22Kepler+data%22~2+OR+%22Kepler+observations%22~2+OR+%22Kepler+observed%22~2+OR+%22Kepler+light+curve%22~3+OR+%22Kepler+light+curves%22~3+OR+%22Kepler+targets%22~2+OR+%22Kepler+field%22~2+OR+%22Kepler+catalog%22~3+OR+%22Kepler+survey%22~2+OR+%22Kepler+candidates%22~2+OR+%22Kepler+sample%22~2+OR+%22Kepler+asteroseismology%22~3+OR+%22Kepler+asteroseismic%22~3+OR+%22Kepler+eclipsing%22~2+OR+%22Kepler+binary%22~2+OR+%22Kepler+binaries%22~2%29%29%29+OR+facility%3AK2+OR+abs%3A%2Fkepler%5B0-9%5D%2B%5Ba-z%5D%3F%2F+OR+%28%28%3Dabs%3A%28%22K2+mission%22~2+OR+%22K2+campaign%22~3+OR+%22K2+data%22~2+OR+%22K2+photometry%22~2+OR+%22K2+light+curve%22~3+OR+%22K2+observations%22~2+OR+%22K2+observed%22~2+OR+%22K2+TESS%22~3+OR+%22K2+b%22~2+OR+%22K2+planet%22~2+OR+%22K2+planets%22~2%29+OR+%28abs%3A%2Fk2%5B0-9%5D%2B%5Ba-z%5D%3F%2F+AND+abs%3AK2%29%29+AND+%3Dabs%3A%28star+OR+stars+OR+stellar+OR+planet+OR+planets+OR+planetary+OR+transit+OR+transits+OR+photometry+OR+asteroseismology+OR+%22light+curve%22+OR+%22light+curves%22+OR+Kepler+OR+EPIC%29%29%29+AND+NOT+%3Dabs%3A%28%22Kepler+supernova+remnant%22~3+OR+%22Kepler+SNR%22%29%29+AND+property%3Arefereed+AND+doctype%3Aarticle+AND+pubdate%3A%5B2009-06+TO+2040-01%5D+AND+NOT+bibstem%3A%28%22A%26R%22+OR+%22ACPD%22+OR+%22AIASJ%22+OR+%22AMTD%22+OR+%22AeAm%22+OR+%22AirSp%22+OR+%22AsNow%22+OR+%22AsUAI%22+OR+%22AvWST%22+OR+%22BGD%22+OR+%22C%26E%22+OR+%22C%26T%22+OR+%22CAPJ%22+OR+%22CliPD%22+OR+%22E%26S%22+OR+%22ENews%22+OR+%22ESDD%22+OR+%22ESSDD%22+OR+%22ESuDD%22+OR+%22GID%22+OR+%22GMDD%22+OR+%22GeCAS%22+OR+%22HESSD%22+OR+%22IrAJ%22+OR+%22JCos%22+OR+%22JRASC%22+OR+%22LAstr%22+OR+%22MNSSA%22+OR+%22Met%22+OR+%22NHESD%22+OR+%22NPGD%22+OR+%22NewSc%22+OR+%22OcScD%22+OR+%22Orion%22+OR+%22PhT%22+OR+%22PhTea%22+OR+%22PhuZ%22+OR+%22PhyOJ%22+OR+%22PhyW%22+OR+%22PlR%22+OR+%22SOILD%22+OR+%22SciAm%22+OR+%22SpFl%22+OR+%22TCD%22+OR+%22ZemVs%22%29&sort=date+desc",
-    "fetchedAt": "2026-12-17T21:33:45.905804+00:00",
+    "fetchedAt": "2026-12-30T02:37:17.245872+00:00",
     "reconciliation": {
-      "adsReturned": 4631,
+      "adsReturned": 4646,
       "curatedOut": 2,
       "curatedIn": 0,
       "libraryOut": 0,
       "otherOut": 9,
       "duplicates": 7,
-      "final": 4613
+      "final": 4628
     }
   },
   "curation": {
@@ -448,7 +448,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 3519
+      "citations": 3522
     },
     {
       "bibcode": "2013ApJS..208....4P",
@@ -457,7 +457,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 3375
+      "citations": 3376
     },
     {
       "bibcode": "2014PASP..126..398H",
@@ -466,7 +466,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 1646
+      "citations": 1648
     },
     {
       "bibcode": "2017AJ....154..109F",
@@ -475,7 +475,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 1277
+      "citations": 1282
     },
     {
       "bibcode": "2013ApJ...765..131K",
@@ -484,7 +484,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 1272
+      "citations": 1273
     },
     {
       "bibcode": "2010ApJ...713L..79K",
@@ -493,7 +493,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2010,
-      "citations": 1043
+      "citations": 1044
     },
     {
       "bibcode": "2012ApJS..201...15H",
@@ -502,7 +502,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 986
+      "citations": 988
     },
     {
       "bibcode": "2013ApJ...766...81F",
@@ -511,7 +511,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 968
+      "citations": 970
     },
     {
       "bibcode": "2013ApJS..204...24B",
@@ -520,7 +520,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 954
+      "citations": 955
     },
     {
       "bibcode": "2012PASP..124.1000S",
@@ -529,7 +529,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2012,
-      "citations": 948
+      "citations": 949
     },
     {
       "bibcode": "2017AJ....154..220F",
@@ -538,7 +538,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 909
+      "citations": 912
     },
     {
       "bibcode": "2015ApJ...807...45D",
@@ -547,7 +547,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2015,
-      "citations": 892
+      "citations": 893
     },
     {
       "bibcode": "2011ApJ...736...19B",
@@ -574,7 +574,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 787
+      "citations": 788
     },
     {
       "bibcode": "2017ApJ...847...29O",
@@ -583,7 +583,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2017,
-      "citations": 782
+      "citations": 783
     },
     {
       "bibcode": "2013PASP..125..989A",
@@ -592,7 +592,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2013,
-      "citations": 757
+      "citations": 758
     },
     {
       "bibcode": "2011AJ....142..112B",
@@ -601,7 +601,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2011,
-      "citations": 745
+      "citations": 746
     },
     {
       "bibcode": "2014ApJS..211...24M",
@@ -610,7 +610,7 @@
       "authors": null,
       "authorCount": null,
       "year": 2014,
-      "citations": 704
+      "citations": 705
     },
     {
       "bibcode": "2014ApJ...790..146F",
@@ -623,6 +623,6 @@
     }
   ],
   "papersFile": {
-    "rows": 4613
+    "rows": 4628
   }
 }
